@@ -11957,9 +11957,11 @@ path.partWithSelectedTag {
 .bp3-dark .veCutsite {
   fill: #f5f8fa;
 }
+
 .bp3-dark .veEditor:not(.tg-simple-dna-view) {
   background: #293742 !important;
 }
+
 .veLabelLine,
 .aminoAcidNumber {
   stroke: black;
@@ -11975,28 +11977,35 @@ path.partWithSelectedTag {
   stroke: #f5f8fa !important;
   background: #f5f8fa !important;
 }
+
 .bp3-dark .veEditor .veRowViewCaret {
   background: #f5f8fa !important;
 }
+
 .bp3-dark .veEditor text {
   fill: #f5f8fa;
 }
+
 .bp3-dark .veRowViewPartsContainer text,
 .bp3-dark .veLabelText.black {
   fill: #f5f8fa !important;
 }
+
 .bp3-dark .tag-selection.selected {
   border-color: #f5f8fa !important;
 }
+
 .bp3-dark .veLinearView text {
   fill: #f5f8fa !important;
 }
 .bp3-dark .veCircularViewAxisNumber rect {
   fill: #f5f8fa !important;
 }
+
 .bp3-dark .menu-bar {
   background: none !important;
 }
+
 .alignmentViewTrackContainer {
   background: white;
 }
@@ -12009,35 +12018,44 @@ path.partWithSelectedTag {
 .bp3-dark [data-tick-mark] {
   fill: #f5f8fa !important;
 }
+
 .bp3-dark .rowViewTextContainer *::selection {
   fill: #f5f8fa !important;
 }
 .bp3-dark .veRowViewAxis *::selection {
   fill: #f5f8fa !important;
 }
+
 /* .bp3-dark .veRowViewAxis text {
   stroke: #f5f8fa !important;
 } */
+
 .bp3-dark .translationLayer text {
   fill: black !important;
 }
+
 .bp3-dark .step-group.active .step-text {
   color: #2b95d6 !important;
 }
+
 .bp3-dark .step-group.active .step-mark {
   background-color: #2b95d6 !important;
   border-color: #2b95d6 !important;
 }
+
 .bp3-dark .tool-select-item:hover {
   background: #0e5a8a !important;
 }
+
 .bp3-dark .veWhiteBackground {
   background: #293742;
 }
+
 .bp3-dark .vePart path:first-of-type {
   stroke-width: 1;
   stroke: #df7ff1 !important;
 }
+
 .bp3-dark .vePart .veLabelText,
 .bp3-dark .veLabelText.vePart {
   fill: #ac68cc !important;
@@ -12047,9 +12065,11 @@ path.partWithSelectedTag {
   flex-grow: 1;
   min-width: 0px;
 }
+
 .taProductViewer {
   display: flex;
 }
+
 .RowViewSide,
 .CircularViewSide {
   width: 100%;
@@ -12068,18 +12088,21 @@ path.partWithSelectedTag {
 .ve-clickable-black:hover {
   color: black;
 }
+
 .veRightClickTabMenu {
   opacity: 0.4;
 }
 .veRightClickTabMenu:hover {
   opacity: 1;
 }
+
 .reflex-layout > .reflex-element {
   overflow: hidden !important;
 }
 .reflex-layout.reflex-container {
   height: inherit !important;
 }
+
 .preview-mode-container {
   display: flex;
   align-items: center;
@@ -12096,6 +12119,7 @@ path.partWithSelectedTag {
   box-shadow: 0 0 3px #ccc;
   padding: 2px;
 }
+
 .preview-mode-view-fullscreen {
   top: 1%;
   left: 1%;
@@ -12105,15 +12129,18 @@ path.partWithSelectedTag {
 
   /* opacity: .9; */
 }
+
 /* .preview-mode-container>div:hover .preview-mode-view-fullscreen {
  opacity: 1;
 } */
+
 .preview-mode-view-fullscreen:hover {
   background: #0e5a8a;
 }
 .bp3-tag.tg-smallTag {
   transform: scale(0.8);
 }
+
 .veSearchLayer {
   cursor: pointer;
 
@@ -12164,18 +12191,22 @@ path.partWithSelectedTag {
 .veSearchLayerActive.veSearchLayerBottomStrand:before {
   border-right-color: red !important;
 }
+
 .veSearchLayer.veCaret {
   cursor: pointer;
 }
+
 .veRowView,
 .veCircularView {
   outline: none;
 }
+
 @keyframes blinker {
   50% {
     opacity: 0;
   }
 }
+
 .veVectorInteractionWrapper .veSelectionLayer:not(.veCaret) {
   background: gray;
   fill: gray;
@@ -12188,6 +12219,7 @@ path.partWithSelectedTag {
   fill: #0099ff;
   background: #0099ff;
 }
+
 .veVectorInteractionWrapper:focus .veCaret:not(.selectionLayerCaret) {
   animation: blinker 1s step-start infinite;
 }
@@ -12222,12 +12254,14 @@ path.partWithSelectedTag {
   color: #48aff0 !important;
   border-bottom-color: #48aff0 !important;
 }
+
 [cmd="filterPartsByTagCmd"] > .bp3-text-overflow-ellipsis {
   overflow: visible;
 }
 .vePart {
   fill-opacity: 0;
 }
+
 .vePart text,
 text.vePart,
 tspan.vePart {
@@ -12239,6 +12273,7 @@ tspan.vePart {
   right: 5px;
   display: flex;
 }
+
 .ve-draggable-tabs {
   display: flex;
   align-items: flex-end;
@@ -12249,13 +12284,16 @@ tspan.vePart {
   padding-top: 3px;
   padding-bottom: 3px;
 }
+
 .ve-draggable-tabs.is-dragging-over {
   background: #e5f3ff;
 }
+
 .bp3-dark .veEditor .ve-draggable-tabs {
   color: #f5f8fa !important;
   border-bottom: 1px solid #4a4b4b;
 }
+
 .bp3-dark .veEditor .ve-draggable-tabs.is-dragging-over {
   background: #0c5174;
 }
