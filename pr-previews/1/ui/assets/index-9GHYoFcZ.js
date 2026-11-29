@@ -449,7 +449,7 @@ function getDefaultExportFromCjs(x2) {
 }
 __name(getDefaultExportFromCjs, "getDefaultExportFromCjs");
 function getAugmentedNamespace(n2) {
-  if (n2.__esModule) return n2;
+  if (Object.prototype.hasOwnProperty.call(n2, "__esModule")) return n2;
   var f2 = n2.default;
   if (typeof f2 == "function") {
     var a2 = /* @__PURE__ */ __name(function a3() {
@@ -9682,7 +9682,7 @@ function requireGetIntrinsic() {
           if (!allowMissing) {
             throw new $TypeError("base intrinsic for " + name2 + " exists, but the property is not available.");
           }
-          return void 0;
+          return void undefined$1;
         }
         if ($gOPD && i2 + 1 >= parts.length) {
           var desc = $gOPD(value, part);
@@ -10703,7 +10703,7 @@ var createClass = /* @__PURE__ */ function() {
     return Constructor;
   };
 }();
-var defineProperty$2 = /* @__PURE__ */ __name(function(obj, key, value) {
+var defineProperty$3 = /* @__PURE__ */ __name(function(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, {
       value,
@@ -10715,7 +10715,7 @@ var defineProperty$2 = /* @__PURE__ */ __name(function(obj, key, value) {
     obj[key] = value;
   }
   return obj;
-}, "defineProperty$2");
+}, "defineProperty$3");
 var _extends$f = Object.assign || function(target) {
   for (var i2 = 1; i2 < arguments.length; i2++) {
     var source = arguments[i2];
@@ -11314,7 +11314,7 @@ function arrow$2(data, options) {
   var sideValue = center - data.offsets.popper[side] - popperMarginSide - popperBorderSide;
   sideValue = Math.max(Math.min(popper2[len] - arrowElementSize, sideValue), 0);
   data.arrowElement = arrowElement;
-  data.offsets.arrow = (_data$offsets$arrow = {}, defineProperty$2(_data$offsets$arrow, side, Math.round(sideValue)), defineProperty$2(_data$offsets$arrow, altSide, ""), _data$offsets$arrow);
+  data.offsets.arrow = (_data$offsets$arrow = {}, defineProperty$3(_data$offsets$arrow, side, Math.round(sideValue)), defineProperty$3(_data$offsets$arrow, altSide, ""), _data$offsets$arrow);
   return data;
 }
 __name(arrow$2, "arrow$2");
@@ -11545,7 +11545,7 @@ function preventOverflow$2(data, options) {
       if (popper2[placement] < boundaries[placement] && !options.escapeWithReference) {
         value = Math.max(popper2[placement], boundaries[placement]);
       }
-      return defineProperty$2({}, placement, value);
+      return defineProperty$3({}, placement, value);
     }, "primary"),
     secondary: /* @__PURE__ */ __name(function secondary(placement) {
       var mainSide = placement === "right" ? "left" : "top";
@@ -11553,7 +11553,7 @@ function preventOverflow$2(data, options) {
       if (popper2[placement] > boundaries[placement] && !options.escapeWithReference) {
         value = Math.min(popper2[mainSide], boundaries[placement] - (placement === "right" ? popper2.width : popper2.height));
       }
-      return defineProperty$2({}, mainSide, value);
+      return defineProperty$3({}, mainSide, value);
     }, "secondary")
   };
   order2.forEach(function(placement) {
@@ -11574,8 +11574,8 @@ function shift(data) {
     var side = isVertical ? "left" : "top";
     var measurement = isVertical ? "width" : "height";
     var shiftOffsets = {
-      start: defineProperty$2({}, side, reference2[side]),
-      end: defineProperty$2({}, side, reference2[side] + reference2[measurement] - popper2[measurement])
+      start: defineProperty$3({}, side, reference2[side]),
+      end: defineProperty$3({}, side, reference2[side] + reference2[measurement] - popper2[measurement])
     };
     data.offsets.popper = _extends$f({}, popper2, shiftOffsets[shiftvariation]);
   }
@@ -22421,7 +22421,6 @@ function DividerWithText({ text: text2, className, style }) {
 __name(DividerWithText, "DividerWithText");
 const AssignDefaultsModeContext = React.createContext({
   inAssignDefaultsMode: false,
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   setAssignDefaultsMode: /* @__PURE__ */ __name(() => {
   }, "setAssignDefaultsMode")
 });
@@ -26009,16 +26008,16 @@ function createSubscription(store2, parentSub) {
 __name(createSubscription, "createSubscription");
 const canUseDOM$2 = !!(typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined");
 const useIsomorphicLayoutEffect$1 = canUseDOM$2 ? reactExports.useLayoutEffect : reactExports.useEffect;
-function is(x2, y2) {
+function is$1(x2, y2) {
   if (x2 === y2) {
     return x2 !== 0 || y2 !== 0 || 1 / x2 === 1 / y2;
   } else {
     return x2 !== x2 && y2 !== y2;
   }
 }
-__name(is, "is");
+__name(is$1, "is$1");
 function shallowEqual(objA, objB) {
-  if (is(objA, objB)) return true;
+  if (is$1(objA, objB)) return true;
   if (typeof objA !== "object" || objA === null || typeof objB !== "object" || objB === null) {
     return false;
   }
@@ -26026,7 +26025,7 @@ function shallowEqual(objA, objB) {
   const keysB = Object.keys(objB);
   if (keysA.length !== keysB.length) return false;
   for (let i2 = 0; i2 < keysA.length; i2++) {
-    if (!Object.prototype.hasOwnProperty.call(objB, keysA[i2]) || !is(objA[keysA[i2]], objB[keysA[i2]])) {
+    if (!Object.prototype.hasOwnProperty.call(objB, keysA[i2]) || !is$1(objA[keysA[i2]], objB[keysA[i2]])) {
       return false;
     }
   }
@@ -30289,9 +30288,9 @@ function require_createAssigner() {
   var baseRest2 = require_baseRest(), isIterateeCall2 = require_isIterateeCall();
   function createAssigner2(assigner) {
     return baseRest2(function(object2, sources) {
-      var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard = length > 2 ? sources[2] : void 0;
+      var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard2 = length > 2 ? sources[2] : void 0;
       customizer4 = assigner.length > 3 && typeof customizer4 == "function" ? (length--, customizer4) : void 0;
-      if (guard && isIterateeCall2(sources[0], sources[1], guard)) {
+      if (guard2 && isIterateeCall2(sources[0], sources[1], guard2)) {
         customizer4 = length < 3 ? void 0 : customizer4;
         length = 1;
       }
@@ -32396,7 +32395,7 @@ function toFinite(value) {
     return value === 0 ? value : 0;
   }
   value = toNumber(value);
-  if (value === INFINITY$1 || value === -Infinity) {
+  if (value === INFINITY$1 || value === -INFINITY$1) {
     var sign2 = value < 0 ? -1 : 1;
     return sign2 * MAX_INTEGER;
   }
@@ -32540,7 +32539,7 @@ function constant(value) {
   };
 }
 __name(constant, "constant");
-var defineProperty$1 = function() {
+var defineProperty$2 = function() {
   try {
     var func = getNative(Object, "defineProperty");
     func({}, "", {});
@@ -32548,8 +32547,8 @@ var defineProperty$1 = function() {
   } catch (e) {
   }
 }();
-var baseSetToString = !defineProperty$1 ? identity$1 : function(func, string2) {
-  return defineProperty$1(func, "toString", {
+var baseSetToString = !defineProperty$2 ? identity$1 : function(func, string2) {
+  return defineProperty$2(func, "toString", {
     "configurable": true,
     "enumerable": false,
     "value": constant(string2),
@@ -32609,8 +32608,8 @@ function isIndex(value, length) {
 }
 __name(isIndex, "isIndex");
 function baseAssignValue(object2, key, value) {
-  if (key == "__proto__" && defineProperty$1) {
-    defineProperty$1(object2, key, {
+  if (key == "__proto__" && defineProperty$2) {
+    defineProperty$2(object2, key, {
       "configurable": true,
       "enumerable": true,
       "value": value,
@@ -32697,9 +32696,9 @@ function isIterateeCall(value, index2, object2) {
 __name(isIterateeCall, "isIterateeCall");
 function createAssigner(assigner) {
   return baseRest(function(object2, sources) {
-    var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard = length > 2 ? sources[2] : void 0;
+    var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard2 = length > 2 ? sources[2] : void 0;
     customizer4 = assigner.length > 3 && typeof customizer4 == "function" ? (length--, customizer4) : void 0;
-    if (guard && isIterateeCall(sources[0], sources[1], guard)) {
+    if (guard2 && isIterateeCall(sources[0], sources[1], guard2)) {
       customizer4 = length < 3 ? void 0 : customizer4;
       length = 1;
     }
@@ -33482,7 +33481,7 @@ function unicodeWords(string2) {
   return string2.match(reUnicodeWord) || [];
 }
 __name(unicodeWords, "unicodeWords");
-function words(string2, pattern, guard) {
+function words(string2, pattern, guard2) {
   string2 = toString$4(string2);
   pattern = pattern;
   if (pattern === void 0) {
@@ -34258,7 +34257,7 @@ function baseAggregator(collection, setter, iteratee, accumulator) {
 __name(baseAggregator, "baseAggregator");
 function createAggregator(setter, initializer) {
   return function(collection, iteratee) {
-    var func = isArray$2(collection) ? arrayAggregator : baseAggregator, accumulator = {};
+    var func = isArray$2(collection) ? arrayAggregator : baseAggregator, accumulator = initializer ? initializer() : {};
     return func(collection, setter, baseIteratee(iteratee), accumulator);
   };
 }
@@ -34521,7 +34520,7 @@ function baseEvery(collection, predicate) {
   return result;
 }
 __name(baseEvery, "baseEvery");
-function every(collection, predicate, guard) {
+function every(collection, predicate, guard2) {
   var func = isArray$2(collection) ? arrayEvery : baseEvery;
   return func(collection, baseIteratee(predicate));
 }
@@ -34588,7 +34587,7 @@ function values(object2) {
 }
 __name(values, "values");
 var nativeMax$1 = Math.max;
-function includes(collection, value, fromIndex, guard) {
+function includes(collection, value, fromIndex, guard2) {
   collection = isArrayLike(collection) ? collection : values(collection);
   fromIndex = fromIndex && true ? toInteger(fromIndex) : 0;
   var length = collection.length;
@@ -34914,7 +34913,7 @@ function baseOrderBy(collection, iteratees, orders) {
   });
 }
 __name(baseOrderBy, "baseOrderBy");
-function orderBy$1(collection, iteratees, orders, guard) {
+function orderBy$1(collection, iteratees, orders, guard2) {
   if (collection == null) {
     return [];
   }
@@ -35074,7 +35073,7 @@ function baseSome(collection, predicate) {
   return !!result;
 }
 __name(baseSome, "baseSome");
-function some2(collection, predicate, guard) {
+function some2(collection, predicate, guard2) {
   var func = isArray$2(collection) ? arraySome : baseSome;
   return func(collection, baseIteratee(predicate));
 }
@@ -35089,7 +35088,7 @@ function startsWith(string2, target, position2) {
   return string2.slice(position2, position2 + target.length) == target;
 }
 __name(startsWith, "startsWith");
-function take(array2, n2, guard) {
+function take(array2, n2, guard2) {
   if (!(array2 && array2.length)) {
     return [];
   }
@@ -66840,7 +66839,6 @@ function convertSchema(schema2) {
 __name(convertSchema, "convertSchema");
 const TableFormTrackerContext = React.createContext({
   formNames: [],
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   pushFormName: /* @__PURE__ */ __name(() => {
   }, "pushFormName"),
   isActive: false
@@ -74555,7 +74553,20 @@ const MAP = 5;
 const SET = 6;
 const ERROR = 7;
 const BIGINT = 8;
+const { defineProperty: defineProperty$1 } = Object;
 const env = typeof self === "object" ? self : globalThis;
+const guard = /* @__PURE__ */ __name((name2, init) => {
+  switch (name2) {
+    case "Function":
+    case "SharedWorker":
+    case "Worker":
+    case "eval":
+    case "setInterval":
+    case "setTimeout":
+      throw new TypeError("unable to deserialize " + name2);
+  }
+  return new env[name2](init);
+}, "guard");
 const deserializer = /* @__PURE__ */ __name(($, _2) => {
   const as = /* @__PURE__ */ __name((out, index2) => {
     $.set(index2, out);
@@ -74577,8 +74588,16 @@ const deserializer = /* @__PURE__ */ __name(($, _2) => {
       }
       case OBJECT: {
         const object2 = as({}, index2);
-        for (const [key, index3] of value)
-          object2[unpair(key)] = unpair(index3);
+        for (const [key, index3] of value) {
+          const k2 = unpair(key), value2 = unpair(index3);
+          if (k2 === "__proto__") defineProperty$1(object2, k2, {
+            value: value2,
+            configurable: true,
+            enumerable: true,
+            writable: true
+          });
+          else object2[k2] = value2;
+        }
         return object2;
       }
       case DATE:
@@ -74601,21 +74620,32 @@ const deserializer = /* @__PURE__ */ __name(($, _2) => {
       }
       case ERROR: {
         const { name: name2, message } = value;
-        return as(new env[name2](message), index2);
+        return as(
+          typeof env[name2] === "function" ? guard(name2, message) : new Error(message),
+          index2
+        );
       }
       case BIGINT:
         return as(BigInt(value), index2);
       case "BigInt":
         return as(Object(BigInt(value)), index2);
+      case "ArrayBuffer":
+        return as(new Uint8Array(value).buffer, value);
+      case "DataView": {
+        const { buffer } = new Uint8Array(value);
+        return as(new DataView(buffer), value);
+      }
+      case "-0":
+        return -0;
     }
-    return as(new env[type2](value), index2);
+    return as(guard(type2, value), index2);
   }, "unpair");
   return unpair;
 }, "deserializer");
 const deserialize = /* @__PURE__ */ __name((serialized) => deserializer(/* @__PURE__ */ new Map(), serialized)(0), "deserialize");
 const EMPTY = "";
 const { toString: toString$2 } = {};
-const { keys } = Object;
+const { keys, is } = Object;
 const typeOf = /* @__PURE__ */ __name((value) => {
   const type2 = typeof value;
   if (type2 !== "object" || !value)
@@ -74634,11 +74664,13 @@ const typeOf = /* @__PURE__ */ __name((value) => {
       return [MAP, EMPTY];
     case "Set":
       return [SET, EMPTY];
+    case "DataView":
+      return [ARRAY, asString];
   }
   if (asString.includes("Array"))
     return [ARRAY, asString];
-  if (asString.includes("Error"))
-    return [ERROR, asString];
+  if (value instanceof Error)
+    return [ERROR, value.name || "Error"];
   return [OBJECT, asString];
 }, "typeOf");
 const shouldSkip = /* @__PURE__ */ __name(([TYPE, type2]) => TYPE === PRIMITIVE && (type2 === "function" || type2 === "symbol"), "shouldSkip");
@@ -74660,6 +74692,10 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
             TYPE = BIGINT;
             entry = value.toString();
             break;
+          case "number":
+            if (!value && is(value, -0))
+              return _2.push(["-0"]) - 1;
+            break;
           case "function":
           case "symbol":
             if (strict)
@@ -74672,8 +74708,15 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
         return as([TYPE, entry], value);
       }
       case ARRAY: {
-        if (type2)
-          return as([type2, [...value]], value);
+        if (type2) {
+          let spread = value;
+          if (type2 === "DataView") {
+            spread = new Uint8Array(value.buffer);
+          } else if (type2 === "ArrayBuffer") {
+            spread = new Uint8Array(value);
+          }
+          return as([type2, [...spread]], value);
+        }
         const arr = [];
         const index2 = as([TYPE, arr], value);
         for (const entry of value)
@@ -74702,7 +74745,7 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
         return index2;
       }
       case DATE:
-        return as([TYPE, value.toISOString()], value);
+        return as([TYPE, isNaN(value.getTime()) ? EMPTY : value.toISOString()], value);
       case REGEXP: {
         const { source, flags } = value;
         return as([TYPE, { source, flags }], value);
@@ -75046,7 +75089,7 @@ function visit(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
   let reverse2;
   let test;
   let visitor;
-  if (typeof testOrVisitor === "function" && true) {
+  if (typeof testOrVisitor === "function" && typeof visitorOrReverse !== "function") {
     test = void 0;
     visitor = testOrVisitor;
     reverse2 = visitorOrReverse;
@@ -82386,7 +82429,7 @@ function _toPrimitive(input, hint) {
     if (typeof res !== "object") return res;
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
-  return String(input);
+  return (hint === "string" ? String : Number)(input);
 }
 __name(_toPrimitive, "_toPrimitive");
 function _toPropertyKey(arg) {
@@ -82833,7 +82876,7 @@ function decorate_20223_$4(desc, context2) {
   function initializeObservable(target, value) {
     var _ann$options_$enhance, _ann$options_;
     var adm = asObservableObject(target)[$mobx];
-    var observable2 = new ObservableValue(value, (_ann$options_$enhance = (_ann$options_ = ann.options_) == null ? void 0 : _ann$options_.enhancer) != null ? _ann$options_$enhance : deepEnhancer, "ObservableObject." + name2.toString(), false);
+    var observable2 = new ObservableValue(value, (_ann$options_$enhance = (_ann$options_ = ann.options_) == null ? void 0 : _ann$options_.enhancer) != null ? _ann$options_$enhance : deepEnhancer, "ObservableObject." + name2.toString());
     adm.values_.set(name2, observable2);
     initializedObjects.add(target);
   }
@@ -84890,7 +84933,7 @@ var ObservableMap = /* @__PURE__ */ function() {
     }
     var entry = this.hasMap_.get(key);
     if (!entry) {
-      var newEntry = entry = new ObservableValue(this.has_(key), referenceEnhancer, "ObservableMap.key?", false);
+      var newEntry = entry = new ObservableValue(this.has_(key), referenceEnhancer, "ObservableMap.key?");
       this.hasMap_.set(key, newEntry);
       onBecomeUnobserved(newEntry, function() {
         return _this2.hasMap_["delete"](key);
@@ -84984,7 +85027,7 @@ var ObservableMap = /* @__PURE__ */ function() {
     checkIfStateModificationsAreAllowed(this.keysAtom_);
     transaction(function() {
       var _this4$hasMap_$get;
-      var observable2 = new ObservableValue(newValue, _this4.enhancer_, "ObservableMap.key", false);
+      var observable2 = new ObservableValue(newValue, _this4.enhancer_, "ObservableMap.key");
       _this4.data_.set(key, observable2);
       newValue = observable2.value_;
       (_this4$hasMap_$get = _this4.hasMap_.get(key)) == null ? void 0 : _this4$hasMap_$get.setNewValue_(true);
@@ -85513,7 +85556,7 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
     this.pendingKeys_ || (this.pendingKeys_ = /* @__PURE__ */ new Map());
     var entry = this.pendingKeys_.get(key);
     if (!entry) {
-      entry = new ObservableValue(key in this.target_, referenceEnhancer, "ObservableObject.key?", false);
+      entry = new ObservableValue(key in this.target_, referenceEnhancer, "ObservableObject.key?");
       this.pendingKeys_.set(key, entry);
     }
     return entry.get();
@@ -101566,7 +101609,6 @@ const _MenuBarDemo = class _MenuBarDemo extends React.Component {
           return [
             {
               text: "yay I'm a dynamic submenu",
-              // eslint-disable-next-line @typescript-eslint/no-empty-function
               onClick: /* @__PURE__ */ __name(() => {
               }, "onClick")
             }
@@ -101633,7 +101675,6 @@ const _MenuBarDemo = class _MenuBarDemo extends React.Component {
       showHotkeys: { hotkey: "mod+n", handler: this.showDialog }
     };
     const commands = genericCommandFactory({
-      /* eslint-enable no-undef*/
       commandDefs,
       getArguments: /* @__PURE__ */ __name(() => [], "getArguments"),
       handleReturn: /* @__PURE__ */ __name(() => {
@@ -102111,7 +102152,6 @@ const _MenuBarDemo = class _MenuBarDemo extends React.Component {
       {
         onClick: /* @__PURE__ */ __name((e) => {
           return showCommandContextMenu(
-            /* eslint-enable no-undef*/
             this.menu[0].submenu,
             this.commands,
             {
@@ -102131,7 +102171,6 @@ const _MenuBarDemo = class _MenuBarDemo extends React.Component {
       {
         onClick: /* @__PURE__ */ __name((e) => {
           showContextMenu(
-            /* eslint-enable no-undef*/
             [
               { text: "hey" },
               void 0,
@@ -102251,7 +102290,7 @@ function requireChance() {
   (function(module2, exports2) {
     (function() {
       var MAX_INT = 9007199254740992;
-      var MIN_INT = -9007199254740992;
+      var MIN_INT = -MAX_INT;
       var NUMBERS = "0123456789";
       var CHARS_LOWER = "abcdefghijklmnopqrstuvwxyz";
       var CHARS_UPPER = CHARS_LOWER.toUpperCase();
@@ -112241,12 +112280,22 @@ const seen = {};
 const __vitePreload = /* @__PURE__ */ __name(function preload(baseModule, deps, importerUrl) {
   let promise = Promise.resolve();
   if (deps && deps.length > 0) {
+    let allSettled2 = /* @__PURE__ */ __name(function(promises) {
+      return Promise.all(
+        promises.map(
+          (p2) => Promise.resolve(p2).then(
+            (value) => ({ status: "fulfilled", value }),
+            (reason) => ({ status: "rejected", reason })
+          )
+        )
+      );
+    }, "allSettled2");
     const links = document.getElementsByTagName("link");
     const cspNonceMeta = document.querySelector(
       "meta[property=csp-nonce]"
     );
     const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
-    promise = Promise.allSettled(
+    promise = allSettled2(
       deps.map((dep) => {
         dep = assetsURL(dep, importerUrl);
         if (dep in seen) return;
@@ -112332,7 +112381,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-ByMz9Rd7.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BTgDswWo.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CUMjusv-.js"), true ? [] : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-MbP-6BK-.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-JIl_cfa2.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C0ioGj1Z.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-EqPJd4R-.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-NTbFSULM.js"), true ? [] : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C6gzFMMT.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
