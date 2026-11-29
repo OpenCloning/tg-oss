@@ -1,5 +1,4 @@
-/* eslint-disable no-var*/
-import { convertAACaretPositionOrRangeToDna } from "@teselagen/sequence-utils";
+import { convertAACaretPositionOrRangeToDna } from "@opencloning/tg-oss-sequence-utils";
 
 import { gbDivisions, untitledSequenceName } from "./utils/constants";
 import flattenSequenceArray from "./utils/flattenSequenceArray";
@@ -200,7 +199,7 @@ function genbankToJson(string, options = {}) {
 
       // IGNORE LINES: DO NOT EVEN PROCESS
       if (line.trim() === "" || key === ";") {
-        //tnr: don't add the following message because it is not particularly informative
+        // TODO: don't add the following message because it is not particularly informative
         // addMessage(
         //     "Warning: Empty line, or ';' detected. Ignoring line: " +
         //     line);
@@ -526,10 +525,8 @@ function genbankToJson(string, options = {}) {
       );
     }
   }
-  /* eslint-disable no-var */
   var lastLineWasFeaturesTag;
   var lastLineWasLocation;
-  /* eslint-enable no-var*/
 
   function parseFeatures(line, key, val) {
     let strand;

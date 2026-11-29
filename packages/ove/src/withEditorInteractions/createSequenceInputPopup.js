@@ -1,6 +1,6 @@
 import { render, unmountComponentAtNode, findDOMNode } from "react-dom";
 
-import { getRangeLength } from "@teselagen/range-utils";
+import { getRangeLength } from "@opencloning/tg-oss-range-utils";
 // import Tether from "tether";
 import Popper from "popper.js";
 
@@ -8,7 +8,7 @@ import {
   getInsertBetweenVals,
   convertDnaCaretPositionOrRangeToAA,
   filterSequenceString
-} from "@teselagen/sequence-utils";
+} from "@opencloning/tg-oss-sequence-utils";
 import React from "react";
 import { divideBy3 } from "../utils/proteinUtils";
 import "./createSequenceInputPopupStyle.css";
@@ -31,12 +31,16 @@ class SequenceInputNoHotkeys extends React.Component {
   }
 
   componentWillUnmount() {
+    // the mousedown listener and handleUnmount's timeout can still fire after unmounting,
+    // when findDOMNode would throw
+    this.isUnmounted = true;
     document.removeEventListener(
       "mousedown",
       this.handleUnmountIfClickOustidePopup
     );
   }
   handleUnmountIfClickOustidePopup = e => {
+    if (this.isUnmounted) return;
     const n = findDOMNode(this);
     if (!n) return;
     const node = n.parentNode;
@@ -48,6 +52,7 @@ class SequenceInputNoHotkeys extends React.Component {
   };
   handleUnmount = () => {
     setTimeout(() => {
+      if (this.isUnmounted) return;
       const n = findDOMNode(this);
       if (!n) return;
       const node = n.parentNode;
@@ -154,7 +159,7 @@ class SequenceInputNoHotkeys extends React.Component {
                 ...sequenceData,
                 name: undefined,
                 getAcceptedInsertChars
-              },
+              }
             );
             if (warnings.length) {
               this.setState({
@@ -271,10 +276,7 @@ const getActiveElement = function (document) {
   // Check if the active element is in the main web or iframe
   if (
     document.body === document.activeElement ||
-    /* eslint-disable eqeqeq*/
-
     document.activeElement.tagName == "IFRAME"
-    /* eslint-enable eqeqeq*/
   ) {
     // Get iframes
     const iframes = document.getElementsByTagName("iframe");

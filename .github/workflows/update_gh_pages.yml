@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - master
+permissions:
+  contents: write # for deploying to the gh-pages branch
 jobs:
   update-gh-pages:
     strategy:
@@ -15,9 +17,9 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version: 24
       - name: Check if version already deployed
         id: check
         run: |
@@ -41,12 +43,15 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         run: 'echo "Version change found! New version: ${{ steps.check.outputs.version }}"'
 
-      - uses: bahmutov/npm-install@v1
+      - name: Enable corepack (Yarn 4)
         if: steps.check.outputs.changed == 'true'
-        with:
-          install-command: yarn
+        run: npm install -g corepack@latest && corepack enable
 
-      - run: yarn nx run ${{ matrix.package_name }}:build --configuration=demo
+      - name: Install dependencies
+        if: steps.check.outputs.changed == 'true'
+        run: yarn install --immutable
+
+      - run: yarn workspace @opencloning/tg-oss-${{ matrix.package_name }} build:demo
         if: steps.check.outputs.changed == 'true'
 
       - name: Deploy Version  🚀

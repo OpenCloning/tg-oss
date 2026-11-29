@@ -116,13 +116,17 @@ describe("find tool", function () {
   });
   it(`clear search layers when closed and retain the previous search and be selected when re-opened`, () => {
     cy.get(`[data-test="ve-find-tool-toggle"]`).click();
-    cy.focused().type("gattac", { noPrevValue: true }); //this should cause 1 region to be selected
+    cy.get(".veFindBar input")
+      .should("have.focus")
+      .type("gattac", { noPrevValue: true }); //this should cause 1 region to be selected
     cy.get(".veSearchLayerContainer").should("exist");
     cy.get(".veFindBar .bp3-icon-small-cross").click();
     cy.get(".veSearchLayerContainer").should("not.exist");
     cy.get(`[data-test="ve-find-tool-toggle"]`).click();
     cy.get(".veSearchLayerContainer").should("exist"); //test that the search didn't get cleared
-    cy.focused().type("gattac", { noPrevValue: true }); //this should override the existing search because the existing search should already be highlighted
+    cy.get(".veFindBar input")
+      .should("have.focus")
+      .type("gattac", { noPrevValue: true }); //this should override the existing search because the existing search should already be highlighted
     cy.get(".veSearchLayerContainer").should("exist"); //asserts that there is at least 1 valid search found
   });
 
@@ -157,7 +161,7 @@ describe("find tool", function () {
     cy.contains("3999 to 4007");
   });
 
-  //tnr: this doesn't work in cypress on linux rn
+  // TODO: this doesn't work in cypress on linux rn
   it.skip(`cmd+f should open find tool if it is closed 
   cmd+f should refocus find tool if it is already open and unfocused
   cmd+f should do nothing if find tool is already open and focused

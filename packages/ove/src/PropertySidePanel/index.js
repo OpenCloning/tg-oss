@@ -9,7 +9,7 @@ import {
   scrollToAlignmentSelection,
   updateCaretPosition
 } from "../AlignmentView/utils";
-import { DataTable } from "@teselagen/ui";
+import { DataTable } from "@opencloning/tg-oss-ui";
 
 export default ({ properties, setProperties, style }) => {
   const sidebarRef = React.useRef(null);
@@ -196,7 +196,10 @@ export default ({ properties, setProperties, style }) => {
           </div>
           {frequencyEntries.map(([aa, data], idx) => {
             return (
-              <div className={`sidebar-row property-amino-acid-${idx}`}>
+              <div
+                key={aa}
+                className={`sidebar-row property-amino-acid-${idx}`}
+              >
                 <div className="sidebar-cell">
                   {aa} {isProtein ? `(${aminoAcidShortNames[aa]})` : ""}
                 </div>

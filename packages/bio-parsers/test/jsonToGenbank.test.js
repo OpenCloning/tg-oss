@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-expressions*/
 import assert from "assert";
 
 import parseGenbank from "../src/genbankToJson";
@@ -8,8 +7,6 @@ import jsonToGenbank, {
 import path from "path";
 import fs from "fs";
 import * as chai from "chai";
-import chaiSubset from "chai-subset";
-chai.use(chaiSubset);
 chai.use(require("chai-things"));
 chai.should();
 describe("genbank exporter/parser conversion", function () {
@@ -174,7 +171,7 @@ describe("genbank exporter/parser conversion", function () {
         }
       ]
     });
-    // tnr: the old string used to look like:
+    // TODO: the old string used to look like:
     //  j5_propagated_part2046..2063
     //                  /label="ssrA_tag_3prime"
     //                  /pragma="j5_lineage_annotation"

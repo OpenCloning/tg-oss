@@ -1,23 +1,23 @@
-# TeselaGen Open Source Monorepo Guidance
+# tg-oss Monorepo Guidance
 
 Prefer bun over node for running scripts.
 
 ## Project Overview
 
-TeselaGen's monorepo contains multiple open-source packages focused on biological sequence visualization, manipulation, and analysis:
+This monorepo contains multiple open-source packages focused on biological sequence visualization, manipulation, and analysis:
 
-- **@teselagen/ove**: Open Vector Editor - DNA/AA sequence viewer and editor
-- **@teselagen/ui**: Reusable React UI components library
-- **@teselagen/bio-parsers**: Parsers for biological file formats (GenBank, FASTA, etc.)
-- **@teselagen/sequence-utils**: Utilities for manipulating biological sequences
-- **@teselagen/range-utils**: Utilities for working with biological sequence ranges
-- **@teselagen/file-utils**: General file manipulation utilities
+- **@opencloning/tg-oss-ove**: Open Vector Editor - DNA/AA sequence viewer and editor
+- **@opencloning/tg-oss-ui**: Reusable React UI components library
+- **@opencloning/tg-oss-bio-parsers**: Parsers for biological file formats (GenBank, FASTA, etc.)
+- **@opencloning/tg-oss-sequence-utils**: Utilities for manipulating biological sequences
+- **@opencloning/tg-oss-range-utils**: Utilities for working with biological sequence ranges
+- **@opencloning/tg-oss-file-utils**: General file manipulation utilities
 
 ## Architecture
 
 ### Monorepo Structure
 
-- Uses NX for monorepo management
+- Yarn 4 workspaces monorepo, tasks are `package.json` scripts
 - Packages in `/packages/{package-name}`
 - Each UI package has:
 
@@ -27,7 +27,7 @@ TeselaGen's monorepo contains multiple open-source packages focused on biologica
 
 ### Key Packages
 
-#### @teselagen/ove (Open Vector Editor)
+#### @opencloning/tg-oss-ove (Open Vector Editor)
 
 - React/Redux-based DNA sequence editor
 - Key components:
@@ -37,7 +37,7 @@ TeselaGen's monorepo contains multiple open-source packages focused on biologica
 - UMD build available for non-React environments
 - Supports DNA and Protein sequence visualization
 
-#### @teselagen/ui
+#### @opencloning/tg-oss-ui
 
 - Blueprint-based UI component library
 - Contains reusable components like:
@@ -56,24 +56,24 @@ yarn
 
 ### Running Tasks
 
-Use NX to run tasks:
+Tasks are `package.json` scripts (see CONTRIBUTING.md):
 
 ```bash
 # Start demos
-nx run ui:start
-nx run ove:start
+yarn workspace @opencloning/tg-oss-ui start
+yarn workspace @opencloning/tg-oss-ove start
 
 # Run E2E tests
-nx run ove:launch-e2e
+yarn workspace @opencloning/tg-oss-ove launch-e2e
 
 # Build packages
-nx run-many --target=build
+yarn build
 ```
 
 ### Testing
 
 - **Unit tests**: Run with `bun test` from root
-- **E2E tests**: Run with `nx run [package]:launch-e2e`
+- **E2E tests**: Run with `yarn workspace @opencloning/tg-oss-<package> launch-e2e`
 - **CI**: Runs on GitHub Actions on push/PR
 
 ## Key Concepts
