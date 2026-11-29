@@ -1,12 +1,10 @@
 // TODO: half finished test.
 
 import * as chai from "chai";
-import chaiSubset from "chai-subset";
 
 import getSequenceDataBetweenRange from "./getSequenceDataBetweenRange";
 
 chai.should();
-chai.use(chaiSubset);
 
 describe("getSequenceDataBetweenRange", () => {
   it("should handle range.overlapsSelf flag", () => {

@@ -1,5 +1,6 @@
 // Copied from @nx/eslint-plugin 20.4.6 (src/configs/react-base.js) when nx was removed,
-// so that linting keeps the exact same rules. Used from /.eslintrc.json.
+// so that linting keeps the exact same rules. Converted to ESLint flat config;
+// composed in /eslint.config.js.
 /**
  * This configuration is intended to be applied to ALL files within a React
  * project in an Nx workspace.
@@ -14,14 +15,22 @@
  * Rule set originally adapted from:
  * https://github.com/facebook/create-react-app/blob/567f36c9235f1e1fd4a76dc6d1ae00be754ca047/packages/eslint-config-react-app/index.js
  */
-module.exports = {
-  plugins: ["import"],
-  env: {
-    browser: true,
-    commonjs: true,
-    es6: true,
-    jest: true,
-    node: true
+import confusingBrowserGlobals from "confusing-browser-globals";
+import importX from "eslint-plugin-import-x";
+import globals from "globals";
+
+export default {
+  // eslint-plugin-import-x is registered as "import" so that the rule names
+  // (and existing eslint-disable comments) stay the same as with eslint-plugin-import
+  plugins: { import: importX },
+  languageOptions: {
+    globals: {
+      ...globals.browser,
+      ...globals.commonjs,
+      ...globals.es2015,
+      ...globals.jest,
+      ...globals.node
+    }
   },
   rules: {
     /**
@@ -90,9 +99,7 @@ module.exports = {
     "no-template-curly-in-string": "warn",
     "no-this-before-super": "warn",
     "no-throw-literal": "warn",
-    "no-restricted-globals": ["error"].concat(
-      require("confusing-browser-globals")
-    ),
+    "no-restricted-globals": ["error"].concat(confusingBrowserGlobals),
     "no-unexpected-multiline": "warn",
     "no-unreachable": "warn",
     "no-unused-expressions": "off",

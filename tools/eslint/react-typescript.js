@@ -1,5 +1,6 @@
 // Copied from @nx/eslint-plugin 20.4.6 (src/configs/react-typescript.js) when nx was removed,
-// so that linting keeps the exact same rules. Used from /.eslintrc.json.
+// so that linting keeps the exact same rules. Converted to ESLint flat config;
+// composed in /eslint.config.js.
 /**
  * This configuration is intended to be applied to ONLY .ts and .tsx files within a
  * React project in an Nx workspace.
@@ -10,7 +11,7 @@
  * This configuration is intended to be combined with other configs from this
  * package.
  */
-module.exports = {
+export default {
   rules: {
     // TypeScript"s `noFallthroughCasesInSwitch` option is more robust (#6906)
     "default-case": "off",
@@ -37,7 +38,8 @@ module.exports = {
       "warn",
       {
         args: "none",
-        ignoreRestSiblings: true
+        ignoreRestSiblings: true,
+        caughtErrors: "none"
       }
     ],
     "no-useless-constructor": "off",

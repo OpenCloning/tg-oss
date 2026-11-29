@@ -5,10 +5,8 @@ import genbankToJson, { parseFeatureLocation } from "../src/genbankToJson";
 import path from "path";
 import fs from "fs";
 import * as chai from "chai";
-import chaiSubset from "chai-subset";
 import jsonToGenbank from "../src/jsonToGenbank";
 
-chai.use(chaiSubset);
 chai.use(require("chai-things"));
 chai.should();
 

@@ -1,5 +1,6 @@
 // Copied from @nx/eslint-plugin 20.4.6 (src/configs/react-jsx.js) when nx was removed,
-// so that linting keeps the exact same rules. Used from /.eslintrc.json.
+// so that linting keeps the exact same rules. Converted to ESLint flat config;
+// composed in /eslint.config.js.
 /**
  * This configuration is intended to be applied to ONLY files which contain JSX/TSX
  * code.
@@ -10,11 +11,21 @@
  * This configuration is intended to be combined with other configs from this
  * package.
  */
-module.exports = {
-  settings: { react: { version: "detect" } },
-  plugins: ["jsx-a11y", "react"],
-  extends: ["plugin:react-hooks/recommended"],
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+
+export default {
+  // "detect" is not compatible with ESLint 10 in eslint-plugin-react 7.37
+  settings: { react: { version: "18.3" } },
+  plugins: { "jsx-a11y": jsxA11y, react, "react-hooks": reactHooks },
   rules: {
+    /**
+     * Same rules as "plugin:react-hooks/recommended" in eslint-plugin-react-hooks v4
+     * (v7's recommended config also enables the React Compiler rules)
+     */
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
     /**
      * React-specific rule configurations
      * https://github.com/yannickcr/eslint-plugin-react
