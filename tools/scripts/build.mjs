@@ -20,15 +20,23 @@ if (!projectRoot || projectRoot.startsWith("..")) {
 }
 
 const fullProjectRoot = path.resolve(workspaceRoot, projectRoot);
-const distDir = path.resolve(workspaceRoot, "dist", projectRoot);
+// Matches the vite configs' outDir: dist/<package folder name>, e.g. dist/ove
+const distDir = path.resolve(workspaceRoot, "dist", path.basename(projectRoot));
+const mode = args
+  .find(arg => arg.startsWith("--mode="))
+  ?.slice("--mode=".length);
 
 console.info(`Building ${projectRoot}...`);
 
 /**
- * 3. Canonical Cleanup
- * Bun's Shell ($) is faster and handles errors via promises.
+ * 3. Cleanup, only for the regular library build (ES + CJS).
+ * - --mode=umd adds index.umd.js to the existing dist folder: publishing runs `build` and then
+ *   `build:umd` and publishes that folder with all three formats, so it must not wipe it.
+ * - --mode=demo writes to demo-dist/, so dist/ is left alone.
  */
-await $`rm -rf ${distDir}`;
+if (mode === undefined) {
+  await $`rm -rf ${distDir}`;
+}
 
 /**
  * 4. Run Vite Build
@@ -48,7 +56,7 @@ try {
  * 5. Update package dependencies
  * Skip if building in demo mode (no package.json to update)
  */
-if (args.some(arg => arg.includes("mode=demo"))) {
+if (mode === "demo") {
   console.info("Demo build detected. Skipping dependency updates.");
   process.exit(0);
 }
