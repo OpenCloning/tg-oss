@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { globSync } from "node:fs";
 import { defineConfig } from "cypress";
 import { getPort } from "./getPort";
@@ -13,9 +14,20 @@ export default ({ name = "pass_the_package_name_here" }) =>
         runMode: 3,
         openMode: 0
       },
-      // CI splits the specs across jobs: with SPLIT=<number of jobs> and SPLIT_GROUP=<1..SPLIT>,
-      // this job runs every SPLIT-th spec (in sorted order), starting at the SPLIT_GROUP-th one.
-      setupNodeEvents(_on, config) {
+      setupNodeEvents(on, config) {
+        on("task", {
+          // Builds the package's UMD bundle into dist/<package> (used by ove's umdDemo spec)
+          buildUmd() {
+            execSync("yarn build:umd", {
+              cwd: config.projectRoot,
+              stdio: "inherit"
+            });
+            return null;
+          }
+        });
+
+        // CI splits the specs across jobs: with SPLIT=<number of jobs> and SPLIT_GROUP=<1..SPLIT>,
+        // this job runs every SPLIT-th spec (in sorted order), starting at the SPLIT_GROUP-th one.
         const split = Number(process.env.SPLIT);
         if (!split) return config;
         const group = Number(process.env.SPLIT_GROUP);

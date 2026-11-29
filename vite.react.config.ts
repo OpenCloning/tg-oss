@@ -123,6 +123,9 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                 entry: "src/index.js",
                 name,
                 fileName: format => `index.${format}.js`,
+                // Vite 6+ names the CSS after the package (tg-oss-ove.css) by default; keep style.css,
+                // which ui's package.json exports and the README / UMD demo point to
+                cssFileName: "style",
                 formats: isUmd ? ["umd"] : ["es", "cjs"]
                 // Change this to the formats you want to support.
                 // Don't forgot to update your package.json as well.
