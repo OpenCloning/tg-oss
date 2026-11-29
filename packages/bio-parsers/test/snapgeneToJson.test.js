@@ -6,9 +6,7 @@ import snapgeneToJson from "../src/snapgeneToJson";
 import path from "path";
 import fs from "fs";
 import * as chai from "chai";
-import chaiSubset from "chai-subset";
 chai.use(require("chai-things"));
-chai.use(chaiSubset);
 chai.should();
 
 describe("snapgene file parser", function () {

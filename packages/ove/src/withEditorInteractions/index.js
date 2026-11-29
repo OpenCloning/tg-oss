@@ -1188,11 +1188,8 @@ function VectorInteractionHOC(Component /* options */) {
       //do this in two steps to determine propsToPass
 
       let {
-        // eslint-disable-next-line prefer-const
         children,
-        // eslint-disable-next-line prefer-const
         vectorInteractionWrapperStyle = {},
-        // eslint-disable-next-line prefer-const
         disableEditorClickAndDrag = false,
         ...propsToPass
       } = this.props;

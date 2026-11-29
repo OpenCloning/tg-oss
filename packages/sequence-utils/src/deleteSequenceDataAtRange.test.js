@@ -4,12 +4,10 @@ import * as chai from "chai";
 
 import { getRangeLength } from "@opencloning/tg-oss-range-utils";
 import { cloneDeep } from "lodash-es";
-import chaiSubset from "chai-subset";
 
 import deleteSequenceDataAtRange from "./deleteSequenceDataAtRange";
 
 chai.should();
-chai.use(chaiSubset);
 
 describe("deleteSequenceDataAtRange", () => {
   it("Deletes everything if the range spans the whole sequence", () => {

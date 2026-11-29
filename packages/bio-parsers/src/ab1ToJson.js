@@ -62,7 +62,6 @@ function abConverter(inputArrayBuffer) {
     do {
       const currTagName = this.getTagName(curElem);
       const tagNum = inputArrayBuffer.getInt32(curElem + 4);
-      // eslint-disable-next-line eqeqeq
       if (currTagName == inTag.tagName && tagNum === inTag.tagNum) {
         const numEntries = inputArrayBuffer.getInt32(curElem + 16);
         const entryOffset = inputArrayBuffer.getInt32(curElem + 20);

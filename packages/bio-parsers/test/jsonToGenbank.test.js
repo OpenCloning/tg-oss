@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-expressions*/
 import assert from "assert";
 
 import parseGenbank from "../src/genbankToJson";
@@ -8,8 +7,6 @@ import jsonToGenbank, {
 import path from "path";
 import fs from "fs";
 import * as chai from "chai";
-import chaiSubset from "chai-subset";
-chai.use(chaiSubset);
 chai.use(require("chai-things"));
 chai.should();
 describe("genbank exporter/parser conversion", function () {

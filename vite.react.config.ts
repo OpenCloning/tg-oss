@@ -9,7 +9,6 @@ import { getPort } from "./getPort";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import path from "node:path";
 import dts from "vite-plugin-dts";
-import { joinPathFragments } from "nx/src/devkit-exports";
 
 //vite config for react packages
 
@@ -64,7 +63,7 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         dts({
           exclude: ["**/*.test.ts", "**/*.spec.ts"],
           entryRoot: "src",
-          tsconfigPath: joinPathFragments(dir, "tsconfig.json")
+          tsconfigPath: path.join(dir, "tsconfig.json")
           // skipDiagnostics: true,
         }),
         react({
@@ -124,6 +123,9 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                 entry: "src/index.js",
                 name,
                 fileName: format => `index.${format}.js`,
+                // Vite 6+ names the CSS after the package (tg-oss-ove.css) by default; keep style.css,
+                // which ui's package.json exports and the README / UMD demo point to
+                cssFileName: "style",
                 formats: isUmd ? ["umd"] : ["es", "cjs"]
                 // Change this to the formats you want to support.
                 // Don't forgot to update your package.json as well.

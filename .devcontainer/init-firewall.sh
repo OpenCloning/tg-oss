@@ -124,12 +124,10 @@ for domain in \
 done
 
 echo adding project hosts
-# Cypress binary downloads (yarn cypress install) and Cypress Cloud (e2e "record": true in nx.json)
+# Cypress binary downloads (yarn cypress install)
 for domain in \
     "download.cypress.io" \
-    "cdn.cypress.io" \
-    "api.cypress.io" \
-    "cloud.cypress.io"; do
+    "cdn.cypress.io"; do
     add_domain "$domain" optional
 done
 

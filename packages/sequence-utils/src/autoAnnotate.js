@@ -137,10 +137,7 @@ function convertApELikeRegexToRegex(regString = "") {
   let hitLeftCaret;
   let hitRightCaret;
 
-  // eslint-disable-next-line no-unused-vars
   for (const bp of regString.replace("(", "").replace(")", "")) {
-    /* eslint-disable no-loop-func*/
-    /* eslint-disable no-inner-declarations*/
     function maybeHandleRightCaret(justAdded) {
       if (hitRightCaret) {
         rightOfCaretHolder += justAdded;
@@ -149,8 +146,6 @@ function convertApELikeRegexToRegex(regString = "") {
         }${afterRightCaretHolder}`;
       }
     }
-    /* eslint-enable no-loop-func*/
-    /* eslint-enable no-inner-declarations*/
     const ambigVal = ambiguous_dna_values[bp.toUpperCase()];
     if (ambigVal && ambigVal.length > 1) {
       let valToUse;

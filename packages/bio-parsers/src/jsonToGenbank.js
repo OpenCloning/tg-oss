@@ -1,4 +1,3 @@
-/* eslint-disable no-var*/
 import { get, cloneDeep, map, each, isObject, flatMap } from "lodash-es";
 import color from "color";
 

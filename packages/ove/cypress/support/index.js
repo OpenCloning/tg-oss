@@ -77,7 +77,6 @@ Cypress.Commands.add("dragBetween", (dragSelector, dropSelector) => {
         ) // We perform a small move event of > 5 pixels this means we don't get dismissed by the sloppy click detection
         .tick(5000); // react-beautiful-dnd has a minimum 150ms timeout before starting a drag operation, so wait at least this long.
 
-      // eslint-disable-next-line cypress/unsafe-to-chain-command
       cy.get("html") // now we perform drags on the whole screen, not just the draggable
         .trigger(
           "mousemove",
@@ -134,12 +133,9 @@ Cypress.Commands.add("dragBetweenSimple", (dragSelector, dropSelector) => {
 });
 
 Cypress.Commands.add("tgToggle", (type, onOrOff = true) => {
-  /* eslint-disable no-unexpected-multiline*/
-
   return cy
     .get(`[data-test="${type}"]`)
     [onOrOff ? "check" : "uncheck"]({ force: true });
-  /* eslint-enable no-unexpected-multiline*/
 });
 
 /**
@@ -322,12 +318,11 @@ Cypress.Commands.add("replaceSelection", sequenceString => {
   );
 });
 Cypress.Commands.add("deleteSelection", () => {
-  cy.get(
-    ".veRowViewSelectionLayer.notCaret:not(.cutsiteLabelSelectionLayer):not(.veSearchLayer)"
-  )
-    .first()
-    .trigger("contextmenu", { force: true });
-  cy.contains(".bp3-menu-item", "Cut").click();
+  // Cut needs a real (trusted) click for document.execCommand("cut") to work. Use the menu bar
+  // rather than the right click menu, which can open partly off screen (it is position: fixed,
+  // so realClick can't scroll it into view).
+  cy.get(".tg-menu-bar").contains("Edit").click();
+  cy.get(".tg-menu-bar-popover").contains("Cut").realClick();
 });
 
 Cypress.Commands.add("waitForDialogClose", ({ timeout } = {}) => {
