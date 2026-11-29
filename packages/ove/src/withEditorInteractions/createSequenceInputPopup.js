@@ -31,12 +31,16 @@ class SequenceInputNoHotkeys extends React.Component {
   }
 
   componentWillUnmount() {
+    // the mousedown listener and handleUnmount's timeout can still fire after unmounting,
+    // when findDOMNode would throw
+    this.isUnmounted = true;
     document.removeEventListener(
       "mousedown",
       this.handleUnmountIfClickOustidePopup
     );
   }
   handleUnmountIfClickOustidePopup = e => {
+    if (this.isUnmounted) return;
     const n = findDOMNode(this);
     if (!n) return;
     const node = n.parentNode;
@@ -48,6 +52,7 @@ class SequenceInputNoHotkeys extends React.Component {
   };
   handleUnmount = () => {
     setTimeout(() => {
+      if (this.isUnmounted) return;
       const n = findDOMNode(this);
       if (!n) return;
       const node = n.parentNode;

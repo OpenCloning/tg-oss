@@ -318,12 +318,11 @@ Cypress.Commands.add("replaceSelection", sequenceString => {
   );
 });
 Cypress.Commands.add("deleteSelection", () => {
-  cy.get(
-    ".veRowViewSelectionLayer.notCaret:not(.cutsiteLabelSelectionLayer):not(.veSearchLayer)"
-  )
-    .first()
-    .trigger("contextmenu", { force: true });
-  cy.contains(".bp3-menu-item", "Cut").click();
+  // Cut needs a real (trusted) click for document.execCommand("cut") to work. Use the menu bar
+  // rather than the right click menu, which can open partly off screen (it is position: fixed,
+  // so realClick can't scroll it into view).
+  cy.get(".tg-menu-bar").contains("Edit").click();
+  cy.get(".tg-menu-bar-popover").contains("Cut").realClick();
 });
 
 Cypress.Commands.add("waitForDialogClose", ({ timeout } = {}) => {
