@@ -3,12 +3,8 @@ import { getPort } from "./getPort";
 // import vitePreprocessor from "cypress-vite";
 // import path from "path";
 
-export default ({
-  name = "pass_the_package_name_here",
-  projectId = "pass_a_cypress_project_id_here"
-}) =>
+export default ({ name = "pass_the_package_name_here" }) =>
   defineConfig({
-    projectId,
     viewportHeight: 800,
     viewportWidth: 1280,
     video: false,

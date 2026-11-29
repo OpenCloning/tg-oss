@@ -22,7 +22,7 @@ Packages in this repo depend on each other with `workspace:*` (e.g. `"@opencloni
 
 ## Running tasks
 
-Tasks are `package.json` scripts. Each package has its own (`build`, `lint`, `test`, and for ove and ui also `start`, `build:demo`, `build:umd`, `e2e`, `e2e:local` and `launch-e2e`), and the root ones run them across all packages.
+Tasks are `package.json` scripts. Each package has its own (`build`, `lint`, `test`, and for ove and ui also `start`, `build:demo`, `build:umd`, `e2e` and `launch-e2e`), and the root ones run them across all packages.
 
 ### One package
 
@@ -36,7 +36,7 @@ or `yarn <script>` from inside `packages/<package>`. For example:
 yarn workspace @opencloning/tg-oss-ui start          # demo dev server
 yarn workspace @opencloning/tg-oss-ove start
 yarn workspace @opencloning/tg-oss-ove launch-e2e    # dev server + Cypress app
-yarn workspace @opencloning/tg-oss-ove e2e:local     # dev server + headless Cypress
+yarn workspace @opencloning/tg-oss-ove e2e           # dev server + headless Cypress
 yarn workspace @opencloning/tg-oss-ove build         # into dist/ove
 yarn workspace @opencloning/tg-oss-ove build:demo    # demo app into demo-dist/ove
 ```

@@ -8,8 +8,7 @@
     "build:umd": "yarn workspaces foreach --all --exclude @opencloning/source --parallel run build:umd",
     "lint": "yarn workspaces foreach --all --exclude @opencloning/source --parallel run lint",
     "test": "bun test",
-    "e2e": "yarn workspaces foreach --all --exclude @opencloning/source run e2e",
-    "e2e:local": "yarn workspaces foreach --all --exclude @opencloning/source run e2e:local"
+    "e2e": "yarn workspaces foreach --all --exclude @opencloning/source run e2e"
   },
   "type": "module",
   "repository": "https://github.com/OpenCloning/tg-oss",

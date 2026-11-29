@@ -1,14 +1,27 @@
 name: Cypress tests
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs, but let every master run finish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
-  cypress-run:
-    name: Cypress run
+  cypress-e2e:
+    name: cypress-e2e (${{ matrix.package }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # Cypress Cloud distributes each project's specs across these machines.
-        machines: [1, 2, 3, 4, 5, 6]
+        package: [ove, ui]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Node
@@ -25,27 +38,17 @@ jobs:
             packages/*/node_modules
             ~/.cache/Cypress
           key: ${{ runner.os }}-node22-yarn-${{ hashFiles('yarn.lock') }}
+      # Fast no-op when the cache was restored
       - name: Install dependencies
         run: yarn install --immutable
       - name: Install Cypress binary
-        id: install-cypress
         run: yarn cypress install
-      # Both packages always run (there is no "affected" filtering without nx).
-      # Each is its own Cypress Cloud project, and --parallel splits its specs across the machines.
-      # TODO: these record keys used to be committed in project.json; move them to repository
-      # secrets (e.g. ${{ secrets.CYPRESS_RECORD_KEY_OVE }}) and rotate them.
-      - name: e2e ove
-        run: yarn workspace @opencloning/tg-oss-ove e2e
-        env:
-          CYPRESS_RECORD_KEY: 373658d4-4931-4ffd-9263-8eb78a838ab9
-      - name: e2e ui
-        if: ${{ !cancelled() && steps.install-cypress.outcome == 'success' }}
-        run: yarn workspace @opencloning/tg-oss-ui e2e
-        env:
-          CYPRESS_RECORD_KEY: 1ced39be-1a3a-4fd8-b2d5-a88951d9b766
+      # Starts the package's dev server, runs Cypress headless against it, then stops the server
+      - name: e2e
+        run: yarn workspace @opencloning/tg-oss-${{ matrix.package }} e2e
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: cypress-screenshots-${{ matrix.machines }}
-          path: packages/*/cypress/screenshots
+          name: cypress-screenshots-${{ matrix.package }}
+          path: packages/${{ matrix.package }}/cypress/screenshots
           if-no-files-found: ignore
