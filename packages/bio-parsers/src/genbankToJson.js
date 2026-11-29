@@ -1,4 +1,3 @@
-/* eslint-disable no-var*/
 import { convertAACaretPositionOrRangeToDna } from "@opencloning/tg-oss-sequence-utils";
 
 import { gbDivisions, untitledSequenceName } from "./utils/constants";
@@ -526,10 +525,8 @@ function genbankToJson(string, options = {}) {
       );
     }
   }
-  /* eslint-disable no-var */
   var lastLineWasFeaturesTag;
   var lastLineWasLocation;
-  /* eslint-enable no-var*/
 
   function parseFeatures(line, key, val) {
     let strand;

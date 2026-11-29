@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-expressions*/
 import assert from "assert";
 import genbankToJson, { parseFeatureLocation } from "../src/genbankToJson";
 

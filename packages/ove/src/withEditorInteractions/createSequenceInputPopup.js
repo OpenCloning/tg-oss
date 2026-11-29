@@ -271,10 +271,7 @@ const getActiveElement = function (document) {
   // Check if the active element is in the main web or iframe
   if (
     document.body === document.activeElement ||
-    /* eslint-disable eqeqeq*/
-
     document.activeElement.tagName == "IFRAME"
-    /* eslint-enable eqeqeq*/
   ) {
     // Get iframes
     const iframes = document.getElementsByTagName("iframe");

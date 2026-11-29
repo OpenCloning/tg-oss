@@ -33,7 +33,6 @@ export default function getOrfsFromSequence(options) {
   let m;
   const orfRanges = [];
   //loop through orf hits!
-  /* eslint-disable no-cond-assign*/
 
   while ((m = re.exec(sequence)) !== null) {
     //stuff to get the regex to work

@@ -23,7 +23,6 @@ describe("getPossiblePartsFromSequenceAndEnzymes", () => {
     const parts = getPossiblePartsFromSequenceAndEnzymes(sequence, [
       enzymeList["bamhi"]
     ]);
-    // eslint-disable-next-line no-unused-expressions
     parts.should.be.an("array");
     parts.length.should.equal(2);
     parts[0].start.should.equal(29);

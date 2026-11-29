@@ -1225,7 +1225,6 @@ const Uploader = ({
                           {...(url && !onFileClick
                             ? { download: true, href: url }
                             : {})}
-                          /* eslint-disable react/jsx-no-bind*/
                           onClick={() => {
                             if (onFileClick) {
                               onFileClick(file);
@@ -1236,7 +1235,6 @@ const Uploader = ({
                               }
                             }
                           }}
-                          /* eslint-enable react/jsx-no-bind*/
                           {...(downloadName ? { download: downloadName } : {})}
                         >
                           {" "}

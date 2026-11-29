@@ -40,7 +40,6 @@ let clearMe;
       lastMouseOverElement = element;
 
       const id = "tippyEllipsizedEl";
-      // eslint-disable-next-line no-inner-declarations
       function clearOldTippys(maybeInst) {
         //clear old tippys
         tippys = tippys.filter(t => {

@@ -94,7 +94,7 @@ export default function withHover(WrappedComponent) {
           editorName = "StandaloneEditor",
           className,
           passHoveredId,
-          noRedux, // eslint-disable-line no-unused-vars
+          noRedux,
           ...restProps
         } = this.props;
 

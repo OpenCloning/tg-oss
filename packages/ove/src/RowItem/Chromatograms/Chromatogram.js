@@ -244,7 +244,6 @@ function drawTrace({
       const hasGaps = gapsBefore !== gapsAt;
       const traceLength = traceForIndex.length;
       const tracePointSpacing = charWidth / traceLength;
-      // eslint-disable-next-line no-loop-func
       traceForIndex.forEach((_tracePoint, tracePointIndex) => {
         const tracePoint = scaledHeight - scalePct * _tracePoint;
         if (hasGaps && tracePointIndex === 0) {

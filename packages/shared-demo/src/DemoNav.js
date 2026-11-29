@@ -3,7 +3,6 @@ import { NavLink } from "react-router-dom";
 import "./style.css";
 import { Button, Icon, InputGroup } from "@blueprintjs/core";
 
-// eslint-disable-next-line import/no-anonymous-default-export
 export default ({ demos, isOpen, setIsOpen }) => {
   const [search, setSearch] = useState("");
 

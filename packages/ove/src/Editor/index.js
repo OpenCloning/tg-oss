@@ -23,14 +23,12 @@ import AlignmentView from "../AlignmentView";
 // import { Button } from "@blueprintjs/core";
 import { compose } from "redux";
 // TODO: this can be removed once https://github.com/leefsmp/Re-Flex/pull/30 is merged and deployed
-/* eslint-disable */
 import { connectToEditor, handleSave } from "../withEditorProps";
 import { withHandlers } from "recompose";
 
 import CommandHotkeyHandler from "./CommandHotkeyHandler";
 
 import { ReflexContainer, ReflexSplitter, ReflexElement } from "../Reflex";
-/* eslint-enable */
 
 import { flatMap, map, filter, pick, camelCase } from "lodash-es";
 

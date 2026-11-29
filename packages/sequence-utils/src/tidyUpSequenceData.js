@@ -98,10 +98,7 @@ export default function tidyUpSequenceData(pSeqData, options = {}) {
     : seqData.proteinSequence.length;
   if (
     seqData.circular === "false" ||
-    /* eslint-disable eqeqeq*/
-
     seqData.circular == -1 ||
-    /* eslint-enable eqeqeq*/
     seqData.circular === false ||
     (!seqData.circular && seqData.sequenceTypeCode !== "CIRCULAR_DNA")
   ) {

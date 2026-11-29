@@ -77,7 +77,6 @@ Cypress.Commands.add("dragBetween", (dragSelector, dropSelector) => {
         ) // We perform a small move event of > 5 pixels this means we don't get dismissed by the sloppy click detection
         .tick(5000); // react-beautiful-dnd has a minimum 150ms timeout before starting a drag operation, so wait at least this long.
 
-      // eslint-disable-next-line cypress/unsafe-to-chain-command
       cy.get("html") // now we perform drags on the whole screen, not just the draggable
         .trigger(
           "mousemove",
@@ -134,12 +133,9 @@ Cypress.Commands.add("dragBetweenSimple", (dragSelector, dropSelector) => {
 });
 
 Cypress.Commands.add("tgToggle", (type, onOrOff = true) => {
-  /* eslint-disable no-unexpected-multiline*/
-
   return cy
     .get(`[data-test="${type}"]`)
     [onOrOff ? "check" : "uncheck"]({ force: true });
-  /* eslint-enable no-unexpected-multiline*/
 });
 
 /**

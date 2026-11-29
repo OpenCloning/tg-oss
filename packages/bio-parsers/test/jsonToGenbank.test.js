@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-expressions*/
 import assert from "assert";
 
 import parseGenbank from "../src/genbankToJson";

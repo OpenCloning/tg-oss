@@ -1,4 +1,3 @@
-/* eslint-disable cypress/unsafe-to-chain-command */
 describe("MenuBar", () => {
   beforeEach(() => {
     cy.visit("#/MenuBar");
@@ -10,13 +9,13 @@ describe("MenuBar", () => {
     cy.get("body")
       .type("{meta}/")
       .then(() => {
-        // eslint-disable-next-line no-unused-expressions, @typescript-eslint/no-unused-expressions
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         expect(window.Cypress.submenuComputed).to.be.undefined;
       });
     cy.focused()
       .type("c")
       .then(() => {
-        // eslint-disable-next-line no-unused-expressions, @typescript-eslint/no-unused-expressions
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         expect(window.Cypress.submenuComputed).to.be.true;
       });
   });

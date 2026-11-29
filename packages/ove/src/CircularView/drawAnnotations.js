@@ -176,7 +176,6 @@ function drawAnnotations(props) {
       let angleAdjust;
 
       if (name && showCicularViewInternalLabels) {
-        // eslint-disable-next-line no-inner-declarations
         function getEllipsizedName(totalAngle) {
           let ellipsizedName;
           const arcLength =
