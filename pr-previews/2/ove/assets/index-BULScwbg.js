@@ -151567,6 +151567,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
       hasTempError: false
     });
     __publicField(this, "handleUnmountIfClickOustidePopup", /* @__PURE__ */ __name((e2) => {
+      if (this.isUnmounted) return;
       const n2 = reactDomExports.findDOMNode(this);
       if (!n2) return;
       const node2 = n2.parentNode;
@@ -151578,6 +151579,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     }, "handleUnmountIfClickOustidePopup"));
     __publicField(this, "handleUnmount", /* @__PURE__ */ __name(() => {
       setTimeout(() => {
+        if (this.isUnmounted) return;
         const n2 = reactDomExports.findDOMNode(this);
         if (!n2) return;
         const node2 = n2.parentNode;
@@ -151595,6 +151597,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     );
   }
   componentWillUnmount() {
+    this.isUnmounted = true;
     document.removeEventListener(
       "mousedown",
       this.handleUnmountIfClickOustidePopup
