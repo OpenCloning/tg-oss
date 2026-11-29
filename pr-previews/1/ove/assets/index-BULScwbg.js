@@ -118,7 +118,7 @@ function getDefaultExportFromCjs(x2) {
 }
 __name(getDefaultExportFromCjs, "getDefaultExportFromCjs");
 function getAugmentedNamespace(n2) {
-  if (n2.__esModule) return n2;
+  if (Object.prototype.hasOwnProperty.call(n2, "__esModule")) return n2;
   var f2 = n2.default;
   if (typeof f2 == "function") {
     var a2 = /* @__PURE__ */ __name(function a3() {
@@ -8396,16 +8396,16 @@ function createSubscription(store2, parentSub) {
 __name(createSubscription, "createSubscription");
 const canUseDOM$2 = !!(typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined");
 const useIsomorphicLayoutEffect$2 = canUseDOM$2 ? reactExports.useLayoutEffect : reactExports.useEffect;
-function is$1(x2, y2) {
+function is$2(x2, y2) {
   if (x2 === y2) {
     return x2 !== 0 || y2 !== 0 || 1 / x2 === 1 / y2;
   } else {
     return x2 !== x2 && y2 !== y2;
   }
 }
-__name(is$1, "is$1");
+__name(is$2, "is$2");
 function shallowEqual$1(objA, objB) {
-  if (is$1(objA, objB)) return true;
+  if (is$2(objA, objB)) return true;
   if (typeof objA !== "object" || objA === null || typeof objB !== "object" || objB === null) {
     return false;
   }
@@ -8413,7 +8413,7 @@ function shallowEqual$1(objA, objB) {
   const keysB = Object.keys(objB);
   if (keysA.length !== keysB.length) return false;
   for (let i2 = 0; i2 < keysA.length; i2++) {
-    if (!Object.prototype.hasOwnProperty.call(objB, keysA[i2]) || !is$1(objA[keysA[i2]], objB[keysA[i2]])) {
+    if (!Object.prototype.hasOwnProperty.call(objB, keysA[i2]) || !is$2(objA[keysA[i2]], objB[keysA[i2]])) {
       return false;
     }
   }
@@ -11221,7 +11221,7 @@ function requireGetIntrinsic() {
           if (!allowMissing) {
             throw new $TypeError("base intrinsic for " + name2 + " exists, but the property is not available.");
           }
-          return void 0;
+          return void undefined$1;
         }
         if ($gOPD && i2 + 1 >= parts2.length) {
           var desc = $gOPD(value, part);
@@ -12242,7 +12242,7 @@ var createClass = /* @__PURE__ */ function() {
     return Constructor;
   };
 }();
-var defineProperty$2 = /* @__PURE__ */ __name(function(obj, key, value) {
+var defineProperty$3 = /* @__PURE__ */ __name(function(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, {
       value,
@@ -12254,7 +12254,7 @@ var defineProperty$2 = /* @__PURE__ */ __name(function(obj, key, value) {
     obj[key] = value;
   }
   return obj;
-}, "defineProperty$2");
+}, "defineProperty$3");
 var _extends$g = Object.assign || function(target) {
   for (var i2 = 1; i2 < arguments.length; i2++) {
     var source = arguments[i2];
@@ -12853,7 +12853,7 @@ function arrow$2(data, options) {
   var sideValue = center - data.offsets.popper[side] - popperMarginSide - popperBorderSide;
   sideValue = Math.max(Math.min(popper2[len] - arrowElementSize, sideValue), 0);
   data.arrowElement = arrowElement;
-  data.offsets.arrow = (_data$offsets$arrow = {}, defineProperty$2(_data$offsets$arrow, side, Math.round(sideValue)), defineProperty$2(_data$offsets$arrow, altSide, ""), _data$offsets$arrow);
+  data.offsets.arrow = (_data$offsets$arrow = {}, defineProperty$3(_data$offsets$arrow, side, Math.round(sideValue)), defineProperty$3(_data$offsets$arrow, altSide, ""), _data$offsets$arrow);
   return data;
 }
 __name(arrow$2, "arrow$2");
@@ -13084,7 +13084,7 @@ function preventOverflow$2(data, options) {
       if (popper2[placement] < boundaries[placement] && !options.escapeWithReference) {
         value = Math.max(popper2[placement], boundaries[placement]);
       }
-      return defineProperty$2({}, placement, value);
+      return defineProperty$3({}, placement, value);
     }, "primary"),
     secondary: /* @__PURE__ */ __name(function secondary(placement) {
       var mainSide = placement === "right" ? "left" : "top";
@@ -13092,7 +13092,7 @@ function preventOverflow$2(data, options) {
       if (popper2[placement] > boundaries[placement] && !options.escapeWithReference) {
         value = Math.min(popper2[mainSide], boundaries[placement] - (placement === "right" ? popper2.width : popper2.height));
       }
-      return defineProperty$2({}, mainSide, value);
+      return defineProperty$3({}, mainSide, value);
     }, "secondary")
   };
   order2.forEach(function(placement) {
@@ -13113,8 +13113,8 @@ function shift$1(data) {
     var side = isVertical ? "left" : "top";
     var measurement = isVertical ? "width" : "height";
     var shiftOffsets = {
-      start: defineProperty$2({}, side, reference2[side]),
-      end: defineProperty$2({}, side, reference2[side] + reference2[measurement] - popper2[measurement])
+      start: defineProperty$3({}, side, reference2[side]),
+      end: defineProperty$3({}, side, reference2[side] + reference2[measurement] - popper2[measurement])
     };
     data.offsets.popper = _extends$g({}, popper2, shiftOffsets[shiftvariation]);
   }
@@ -24497,7 +24497,6 @@ const LoadingDots = /* @__PURE__ */ __name(() => {
 }, "LoadingDots");
 const AssignDefaultsModeContext = React$1.createContext({
   inAssignDefaultsMode: false,
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   setAssignDefaultsMode: /* @__PURE__ */ __name(() => {
   }, "setAssignDefaultsMode")
 });
@@ -31177,9 +31176,9 @@ function require_createAssigner() {
   var baseRest2 = require_baseRest(), isIterateeCall2 = require_isIterateeCall();
   function createAssigner2(assigner) {
     return baseRest2(function(object3, sources) {
-      var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard = length > 2 ? sources[2] : void 0;
+      var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard2 = length > 2 ? sources[2] : void 0;
       customizer4 = assigner.length > 3 && typeof customizer4 == "function" ? (length--, customizer4) : void 0;
-      if (guard && isIterateeCall2(sources[0], sources[1], guard)) {
+      if (guard2 && isIterateeCall2(sources[0], sources[1], guard2)) {
         customizer4 = length < 3 ? void 0 : customizer4;
         length = 1;
       }
@@ -33284,7 +33283,7 @@ function toFinite(value) {
     return value === 0 ? value : 0;
   }
   value = toNumber$1(value);
-  if (value === INFINITY$1 || value === -Infinity) {
+  if (value === INFINITY$1 || value === -INFINITY$1) {
     var sign2 = value < 0 ? -1 : 1;
     return sign2 * MAX_INTEGER;
   }
@@ -33428,7 +33427,7 @@ function constant(value) {
   };
 }
 __name(constant, "constant");
-var defineProperty$1 = function() {
+var defineProperty$2 = function() {
   try {
     var func = getNative(Object, "defineProperty");
     func({}, "", {});
@@ -33436,8 +33435,8 @@ var defineProperty$1 = function() {
   } catch (e2) {
   }
 }();
-var baseSetToString = !defineProperty$1 ? identity$3 : function(func, string2) {
-  return defineProperty$1(func, "toString", {
+var baseSetToString = !defineProperty$2 ? identity$3 : function(func, string2) {
+  return defineProperty$2(func, "toString", {
     "configurable": true,
     "enumerable": false,
     "value": constant(string2),
@@ -33497,8 +33496,8 @@ function isIndex(value, length) {
 }
 __name(isIndex, "isIndex");
 function baseAssignValue(object3, key, value) {
-  if (key == "__proto__" && defineProperty$1) {
-    defineProperty$1(object3, key, {
+  if (key == "__proto__" && defineProperty$2) {
+    defineProperty$2(object3, key, {
       "configurable": true,
       "enumerable": true,
       "value": value,
@@ -33585,9 +33584,9 @@ function isIterateeCall(value, index2, object3) {
 __name(isIterateeCall, "isIterateeCall");
 function createAssigner(assigner) {
   return baseRest(function(object3, sources) {
-    var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard = length > 2 ? sources[2] : void 0;
+    var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : void 0, guard2 = length > 2 ? sources[2] : void 0;
     customizer4 = assigner.length > 3 && typeof customizer4 == "function" ? (length--, customizer4) : void 0;
-    if (guard && isIterateeCall(sources[0], sources[1], guard)) {
+    if (guard2 && isIterateeCall(sources[0], sources[1], guard2)) {
       customizer4 = length < 3 ? void 0 : customizer4;
       length = 1;
     }
@@ -34386,7 +34385,7 @@ function unicodeWords(string2) {
   return string2.match(reUnicodeWord) || [];
 }
 __name(unicodeWords, "unicodeWords");
-function words(string2, pattern, guard) {
+function words(string2, pattern, guard2) {
   string2 = toString$4(string2);
   pattern = pattern;
   if (pattern === void 0) {
@@ -35193,7 +35192,7 @@ function baseAggregator(collection, setter, iteratee, accumulator) {
 __name(baseAggregator, "baseAggregator");
 function createAggregator(setter, initializer) {
   return function(collection, iteratee) {
-    var func = isArray$2(collection) ? arrayAggregator : baseAggregator, accumulator = {};
+    var func = isArray$2(collection) ? arrayAggregator : baseAggregator, accumulator = initializer ? initializer() : {};
     return func(collection, setter, baseIteratee(iteratee), accumulator);
   };
 }
@@ -35475,7 +35474,7 @@ function baseEvery(collection, predicate) {
   return result;
 }
 __name(baseEvery, "baseEvery");
-function every(collection, predicate, guard) {
+function every(collection, predicate, guard2) {
   var func = isArray$2(collection) ? arrayEvery : baseEvery;
   return func(collection, baseIteratee(predicate));
 }
@@ -35571,7 +35570,7 @@ function values(object3) {
 }
 __name(values, "values");
 var nativeMax$1 = Math.max;
-function includes(collection, value, fromIndex, guard) {
+function includes(collection, value, fromIndex, guard2) {
   collection = isArrayLike(collection) ? collection : values(collection);
   fromIndex = fromIndex && true ? toInteger(fromIndex) : 0;
   var length = collection.length;
@@ -35953,7 +35952,7 @@ function baseOrderBy(collection, iteratees, orders) {
   });
 }
 __name(baseOrderBy, "baseOrderBy");
-function orderBy$1(collection, iteratees, orders, guard) {
+function orderBy$1(collection, iteratees, orders, guard2) {
   if (collection == null) {
     return [];
   }
@@ -36123,7 +36122,7 @@ function baseSome(collection, predicate) {
   return !!result;
 }
 __name(baseSome, "baseSome");
-function some2(collection, predicate, guard) {
+function some2(collection, predicate, guard2) {
   var func = isArray$2(collection) ? arraySome : baseSome;
   return func(collection, baseIteratee(predicate));
 }
@@ -36150,7 +36149,7 @@ function startsWith(string2, target, position2) {
   return string2.slice(position2, position2 + target.length) == target;
 }
 __name(startsWith, "startsWith");
-function take(array2, n2, guard) {
+function take(array2, n2, guard2) {
   if (!(array2 && array2.length)) {
     return [];
   }
@@ -36377,15 +36376,15 @@ var pick = /* @__PURE__ */ __name(function pick2(obj, keys22) {
   return result;
 }, "pick2");
 var hasOwnProperty$3 = Object.prototype.hasOwnProperty;
-function is(x2, y2) {
+function is$1(x2, y2) {
   if (x2 === y2) {
     return x2 !== 0 || y2 !== 0 || 1 / x2 === 1 / y2;
   }
   return x2 !== x2 && y2 !== y2;
 }
-__name(is, "is");
+__name(is$1, "is$1");
 function shallowEqual(objA, objB) {
-  if (is(objA, objB)) {
+  if (is$1(objA, objB)) {
     return true;
   }
   if (typeof objA !== "object" || objA === null || typeof objB !== "object" || objB === null) {
@@ -36397,7 +36396,7 @@ function shallowEqual(objA, objB) {
     return false;
   }
   for (var i2 = 0; i2 < keysA.length; i2++) {
-    if (!hasOwnProperty$3.call(objB, keysA[i2]) || !is(objA[keysA[i2]], objB[keysA[i2]])) {
+    if (!hasOwnProperty$3.call(objB, keysA[i2]) || !is$1(objA[keysA[i2]], objB[keysA[i2]])) {
       return false;
     }
   }
@@ -67925,7 +67924,6 @@ function convertSchema(schema2) {
 __name(convertSchema, "convertSchema");
 const TableFormTrackerContext = React$1.createContext({
   formNames: [],
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   pushFormName: /* @__PURE__ */ __name(() => {
   }, "pushFormName"),
   isActive: false
@@ -75640,7 +75638,20 @@ const MAP = 5;
 const SET = 6;
 const ERROR = 7;
 const BIGINT = 8;
+const { defineProperty: defineProperty$1 } = Object;
 const env = typeof self === "object" ? self : globalThis;
+const guard = /* @__PURE__ */ __name((name2, init) => {
+  switch (name2) {
+    case "Function":
+    case "SharedWorker":
+    case "Worker":
+    case "eval":
+    case "setInterval":
+    case "setTimeout":
+      throw new TypeError("unable to deserialize " + name2);
+  }
+  return new env[name2](init);
+}, "guard");
 const deserializer = /* @__PURE__ */ __name(($, _2) => {
   const as = /* @__PURE__ */ __name((out, index2) => {
     $.set(index2, out);
@@ -75662,8 +75673,16 @@ const deserializer = /* @__PURE__ */ __name(($, _2) => {
       }
       case OBJECT: {
         const object3 = as({}, index2);
-        for (const [key, index3] of value)
-          object3[unpair(key)] = unpair(index3);
+        for (const [key, index3] of value) {
+          const k2 = unpair(key), value2 = unpair(index3);
+          if (k2 === "__proto__") defineProperty$1(object3, k2, {
+            value: value2,
+            configurable: true,
+            enumerable: true,
+            writable: true
+          });
+          else object3[k2] = value2;
+        }
         return object3;
       }
       case DATE:
@@ -75686,21 +75705,32 @@ const deserializer = /* @__PURE__ */ __name(($, _2) => {
       }
       case ERROR: {
         const { name: name2, message } = value;
-        return as(new env[name2](message), index2);
+        return as(
+          typeof env[name2] === "function" ? guard(name2, message) : new Error(message),
+          index2
+        );
       }
       case BIGINT:
         return as(BigInt(value), index2);
       case "BigInt":
         return as(Object(BigInt(value)), index2);
+      case "ArrayBuffer":
+        return as(new Uint8Array(value).buffer, value);
+      case "DataView": {
+        const { buffer: buffer2 } = new Uint8Array(value);
+        return as(new DataView(buffer2), value);
+      }
+      case "-0":
+        return -0;
     }
-    return as(new env[type2](value), index2);
+    return as(guard(type2, value), index2);
   }, "unpair");
   return unpair;
 }, "deserializer");
 const deserialize = /* @__PURE__ */ __name((serialized) => deserializer(/* @__PURE__ */ new Map(), serialized)(0), "deserialize");
 const EMPTY = "";
 const { toString: toString$2 } = {};
-const { keys } = Object;
+const { keys, is } = Object;
 const typeOf = /* @__PURE__ */ __name((value) => {
   const type2 = typeof value;
   if (type2 !== "object" || !value)
@@ -75719,11 +75749,13 @@ const typeOf = /* @__PURE__ */ __name((value) => {
       return [MAP, EMPTY];
     case "Set":
       return [SET, EMPTY];
+    case "DataView":
+      return [ARRAY, asString];
   }
   if (asString.includes("Array"))
     return [ARRAY, asString];
-  if (asString.includes("Error"))
-    return [ERROR, asString];
+  if (value instanceof Error)
+    return [ERROR, value.name || "Error"];
   return [OBJECT, asString];
 }, "typeOf");
 const shouldSkip = /* @__PURE__ */ __name(([TYPE, type2]) => TYPE === PRIMITIVE && (type2 === "function" || type2 === "symbol"), "shouldSkip");
@@ -75745,6 +75777,10 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
             TYPE = BIGINT;
             entry = value.toString();
             break;
+          case "number":
+            if (!value && is(value, -0))
+              return _2.push(["-0"]) - 1;
+            break;
           case "function":
           case "symbol":
             if (strict)
@@ -75757,8 +75793,15 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
         return as([TYPE, entry], value);
       }
       case ARRAY: {
-        if (type2)
-          return as([type2, [...value]], value);
+        if (type2) {
+          let spread = value;
+          if (type2 === "DataView") {
+            spread = new Uint8Array(value.buffer);
+          } else if (type2 === "ArrayBuffer") {
+            spread = new Uint8Array(value);
+          }
+          return as([type2, [...spread]], value);
+        }
         const arr = [];
         const index2 = as([TYPE, arr], value);
         for (const entry of value)
@@ -75787,7 +75830,7 @@ const serializer = /* @__PURE__ */ __name((strict, json, $, _2) => {
         return index2;
       }
       case DATE:
-        return as([TYPE, value.toISOString()], value);
+        return as([TYPE, isNaN(value.getTime()) ? EMPTY : value.toISOString()], value);
       case REGEXP: {
         const { source, flags } = value;
         return as([TYPE, { source, flags }], value);
@@ -76131,7 +76174,7 @@ function visit(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
   let reverse2;
   let test;
   let visitor;
-  if (typeof testOrVisitor === "function" && true) {
+  if (typeof testOrVisitor === "function" && typeof visitorOrReverse !== "function") {
     test = void 0;
     visitor = testOrVisitor;
     reverse2 = visitorOrReverse;
@@ -83468,7 +83511,7 @@ function _toPrimitive$1(input, hint) {
     if (typeof res !== "object") return res;
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
-  return String(input);
+  return (hint === "string" ? String : Number)(input);
 }
 __name(_toPrimitive$1, "_toPrimitive$1");
 function _toPropertyKey$1(arg) {
@@ -83915,7 +83958,7 @@ function decorate_20223_$4(desc, context2) {
   function initializeObservable(target, value) {
     var _ann$options_$enhance, _ann$options_;
     var adm = asObservableObject(target)[$mobx];
-    var observable2 = new ObservableValue(value, (_ann$options_$enhance = (_ann$options_ = ann.options_) == null ? void 0 : _ann$options_.enhancer) != null ? _ann$options_$enhance : deepEnhancer, "ObservableObject." + name2.toString(), false);
+    var observable2 = new ObservableValue(value, (_ann$options_$enhance = (_ann$options_ = ann.options_) == null ? void 0 : _ann$options_.enhancer) != null ? _ann$options_$enhance : deepEnhancer, "ObservableObject." + name2.toString());
     adm.values_.set(name2, observable2);
     initializedObjects.add(target);
   }
@@ -85972,7 +86015,7 @@ var ObservableMap = /* @__PURE__ */ function() {
     }
     var entry = this.hasMap_.get(key);
     if (!entry) {
-      var newEntry = entry = new ObservableValue(this.has_(key), referenceEnhancer, "ObservableMap.key?", false);
+      var newEntry = entry = new ObservableValue(this.has_(key), referenceEnhancer, "ObservableMap.key?");
       this.hasMap_.set(key, newEntry);
       onBecomeUnobserved(newEntry, function() {
         return _this2.hasMap_["delete"](key);
@@ -86066,7 +86109,7 @@ var ObservableMap = /* @__PURE__ */ function() {
     checkIfStateModificationsAreAllowed(this.keysAtom_);
     transaction(function() {
       var _this4$hasMap_$get;
-      var observable2 = new ObservableValue(newValue, _this4.enhancer_, "ObservableMap.key", false);
+      var observable2 = new ObservableValue(newValue, _this4.enhancer_, "ObservableMap.key");
       _this4.data_.set(key, observable2);
       newValue = observable2.value_;
       (_this4$hasMap_$get = _this4.hasMap_.get(key)) == null ? void 0 : _this4$hasMap_$get.setNewValue_(true);
@@ -86595,7 +86638,7 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
     this.pendingKeys_ || (this.pendingKeys_ = /* @__PURE__ */ new Map());
     var entry = this.pendingKeys_.get(key);
     if (!entry) {
-      entry = new ObservableValue(key in this.target_, referenceEnhancer, "ObservableObject.key?", false);
+      entry = new ObservableValue(key in this.target_, referenceEnhancer, "ObservableObject.key?");
       this.pendingKeys_.set(key, entry);
     }
     return entry.get();
@@ -103252,14 +103295,9 @@ const minimumOrfSize$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.de
   getMinimumOrfSize,
   minimumOrfSizeUpdate
 }, Symbol.toStringTag, { value: "Module" }));
-const protein_letters = "ACDEFGHIKLMNPQRSTVWY";
-const protein_letters_withUandX = "ACDEFGHIKLMNPQRSTVWYUX";
 const extended_protein_letters = "ACDEFGHIKLMNPQRSTVWYBXZJUO*";
 const ambiguous_dna_letters = "GATCRYWSMKHBVDN";
-const unambiguous_dna_letters = "GATC";
 const ambiguous_rna_letters = "GAUCRYWSMKHBVDN";
-const unambiguous_rna_letters = "GAUC";
-const extended_dna_letters = "GATCBDSW";
 const ambiguous_dna_values$1 = {
   ".": ".",
   A: "A",
@@ -103318,13 +103356,8 @@ const bioData = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePrope
   ambiguous_dna_letters,
   ambiguous_dna_values: ambiguous_dna_values$1,
   ambiguous_rna_letters,
-  extended_dna_letters,
   extended_protein_letters,
-  extended_protein_values,
-  protein_letters,
-  protein_letters_withUandX,
-  unambiguous_dna_letters,
-  unambiguous_rna_letters
+  extended_protein_values
 }, Symbol.toStringTag, { value: "Module" }));
 const aminoAcidToDegenerateDnaMap = {
   "-": "---",
@@ -105874,9 +105907,7 @@ function tidyUpSequenceData(pSeqData, options = {}) {
   }
   seqData.size = seqData.noSequence ? seqData.size : seqData.sequence.length;
   seqData.proteinSize = seqData.noSequence ? seqData.proteinSize : seqData.proteinSequence.length;
-  if (seqData.circular === "false" || /* eslint-disable eqeqeq*/
-  seqData.circular == -1 || /* eslint-enable eqeqeq*/
-  seqData.circular === false || !seqData.circular && seqData.sequenceTypeCode !== "CIRCULAR_DNA") {
+  if (seqData.circular === "false" || seqData.circular == -1 || seqData.circular === false || !seqData.circular && seqData.sequenceTypeCode !== "CIRCULAR_DNA") {
     seqData.circular = false;
   } else {
     seqData.circular = true;
@@ -124006,7 +124037,7 @@ function requireBuffer_list() {
       if (typeof res !== "object") return res;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
-    return String(input);
+    return (hint === "string" ? String : Number)(input);
   }
   __name(_toPrimitive2, "_toPrimitive");
   var _require = requireBuffer(), Buffer2 = _require.Buffer;
@@ -145468,7 +145499,7 @@ function drawDirectedPiePiece({
   if (overlapsSelf) {
     const arrowheadPointInner = polarToSpecialCartesian(
       radius,
-      -0.03
+      -stickOutThisMuch
     );
     path2 = path2.lineto(arrowheadPointInner.x, arrowheadPointInner.y).lineto(arrowheadPoint.x, arrowheadPoint.y);
   }
@@ -149445,6 +149476,7 @@ const repository = "https://github.com/OpenCloning/tg-oss";
 const exports$1 = { ".": { "import": "./index.es.js", "require": "./index.cjs.js" }, "./*": "./*" };
 const dependencies = { "@blueprintjs/core": "3.54.0", "@hello-pangea/dnd": "16.2.0", "@opencloning/tg-oss-bio-parsers": "workspace:*", "@opencloning/tg-oss-file-utils": "workspace:*", "@opencloning/tg-oss-range-utils": "workspace:*", "@opencloning/tg-oss-sequence-utils": "workspace:*", "@opencloning/tg-oss-ui": "workspace:*", "@risingstack/react-easy-state": "^6.3.0", "@teselagen/react-list": "0.8.18", "@use-gesture/react": "10.3.0", "classnames": "^2.3.2", "clipboard": "^2.0.11", "color": "^3.2.1", "combokeys": "^3.0.1", "copy-to-clipboard": "^3.3.1", "deep-equal": "^1.1.1", "dom-to-image": "^2.6.0", "downloadjs": "^1.4.7", "file-saver": "^2.0.5", "html2canvas": "^1.4.1", "immer": "^9.0.15", "is-mobile": "^3.0.0", "lodash": "^4.18.1", "lodash-es": "^4.17.21", "nanoid": "^5.1.16", "node-interval-tree": "^1.3.3", "papaparse": "5.3.2", "paths-js": "^0.4.11", "pluralize": "^7.0.0", "popper.js": "^1.16.1", "prop-types": "^15.6.2", "react": "^18.3.1", "react-dom": "^18.3.1", "react-draggable": "4.4.5", "react-dropzone": "^11.4.2", "react-measure": "^2.5.2", "react-redux": "^8.0.5", "react-sizeme": "^2.6.12", "recompose": "npm:react-recompose@0.31.1", "redux": "^4.1.2", "redux-act": "^1.8.0", "redux-form": "^8.3.10", "redux-thunk": "2.4.1", "reselect": "^4.1.7", "tg-use-local-storage-state": "^16.0.3", "use-debounce": "^8.0.4", "validate.io-nonnegative-integer-array": "^1.0.1" };
 const devDependencies = { "biomsa": "^0.2.4", "react-markdown": "9.0.1", "remark-gfm": "^4.0.0", "to-regex-range": "5.0.1" };
+const scripts = { "start": "yarn run -T vite", "build": "bun ../../tools/scripts/build.mjs", "build:demo": "bun ../../tools/scripts/build.mjs --mode=demo", "build:umd": "bun ../../tools/scripts/build.mjs --mode=umd", "lint": 'yarn run -T eslint "**/*.{ts,tsx,js,jsx}" package.json --max-warnings=0', "test": "cd ../.. && bun test packages/ove", "e2e": "node ../../tools/scripts/e2e.mjs run --e2e", "launch-e2e": "node ../../tools/scripts/e2e.mjs open --e2e --browser chrome" };
 const packageJson = {
   name,
   version,
@@ -149453,7 +149485,8 @@ const packageJson = {
   repository,
   exports: exports$1,
   dependencies,
-  devDependencies
+  devDependencies,
+  scripts
 };
 const _package = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
@@ -149464,6 +149497,7 @@ const _package = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   main,
   name,
   repository,
+  scripts,
   type,
   version
 }, Symbol.toStringTag, { value: "Module" }));
@@ -150278,20 +150312,17 @@ const fileCommandDefs = __spreadValues(__spreadProps(__spreadValues({
     isHidden: /* @__PURE__ */ __name((props) => !props.allPartTags, "isHidden"),
     name: "Search Parts By Tag",
     component: /* @__PURE__ */ __name((props) => () => {
-      return (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
-        /* @__PURE__ */ React$1.createElement(
-          "div",
-          {
-            className: "bp3-menu-item",
-            style: {
-              padding: 3,
-              paddingLeft: 30
-            },
-            "data-test": "filter-parts-by-tag"
+      return /* @__PURE__ */ React$1.createElement(
+        "div",
+        {
+          className: "bp3-menu-item",
+          style: {
+            padding: 3,
+            paddingLeft: 30
           },
-          /* @__PURE__ */ React$1.createElement(PartTagSearch, __spreadValues({ dontAutoOpen: true }, props))
-        )
+          "data-test": "filter-parts-by-tag"
+        },
+        /* @__PURE__ */ React$1.createElement(PartTagSearch, __spreadValues({ dontAutoOpen: true }, props))
       );
     }, "component"),
     handler: noop$8
@@ -151536,6 +151567,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
       hasTempError: false
     });
     __publicField(this, "handleUnmountIfClickOustidePopup", /* @__PURE__ */ __name((e2) => {
+      if (this.isUnmounted) return;
       const n2 = reactDomExports.findDOMNode(this);
       if (!n2) return;
       const node2 = n2.parentNode;
@@ -151547,6 +151579,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     }, "handleUnmountIfClickOustidePopup"));
     __publicField(this, "handleUnmount", /* @__PURE__ */ __name(() => {
       setTimeout(() => {
+        if (this.isUnmounted) return;
         const n2 = reactDomExports.findDOMNode(this);
         if (!n2) return;
         const node2 = n2.parentNode;
@@ -151564,6 +151597,7 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     );
   }
   componentWillUnmount() {
+    this.isUnmounted = true;
     document.removeEventListener(
       "mousedown",
       this.handleUnmountIfClickOustidePopup
@@ -151722,8 +151756,7 @@ function createSequenceInputPopup(props) {
 __name(createSequenceInputPopup, "createSequenceInputPopup");
 const getActiveElement = /* @__PURE__ */ __name(function(document2) {
   document2 = document2 || window.document;
-  if (document2.body === document2.activeElement || /* eslint-disable eqeqeq*/
-  document2.activeElement.tagName == "IFRAME") {
+  if (document2.body === document2.activeElement || document2.activeElement.tagName == "IFRAME") {
     const iframes = document2.getElementsByTagName("iframe");
     for (let i2 = 0; i2 < iframes.length; i2++) {
       const focused = getActiveElement(iframes[i2].contentWindow.document);
@@ -153459,15 +153492,12 @@ function VectorInteractionHOC(Component) {
         // fitHeight //used to allow the editor to expand to fill the height of its containing component
       } = this.props;
       let _a2 = this.props, {
-        children: children,
-        vectorInteractionWrapperStyle: vectorInteractionWrapperStyle = {},
-        disableEditorClickAndDrag: disableEditorClickAndDrag = false
+        children,
+        vectorInteractionWrapperStyle = {},
+        disableEditorClickAndDrag = false
       } = _a2, propsToPass = __objRest(_a2, [
-        // eslint-disable-next-line prefer-const
         "children",
-        // eslint-disable-next-line prefer-const
         "vectorInteractionWrapperStyle",
-        // eslint-disable-next-line prefer-const
         "disableEditorClickAndDrag"
       ]);
       const { width, height } = this.props.dimensions || {};
@@ -161369,7 +161399,7 @@ function requireLodash() {
             return symbolToString2 ? symbolToString2.call(value) : "";
           }
           var result2 = value + "";
-          return result2 == "0" && 1 / value == -Infinity ? "-0" : result2;
+          return result2 == "0" && 1 / value == -INFINITY2 ? "-0" : result2;
         }
         __name(baseToString2, "baseToString");
         function baseUniq2(array2, iteratee2, comparator) {
@@ -161646,9 +161676,9 @@ function requireLodash() {
         __name(createAggregator2, "createAggregator");
         function createAssigner2(assigner) {
           return baseRest2(function(object3, sources) {
-            var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : undefined$1, guard = length > 2 ? sources[2] : undefined$1;
+            var index2 = -1, length = sources.length, customizer4 = length > 1 ? sources[length - 1] : undefined$1, guard2 = length > 2 ? sources[2] : undefined$1;
             customizer4 = assigner.length > 3 && typeof customizer4 == "function" ? (length--, customizer4) : undefined$1;
-            if (guard && isIterateeCall2(sources[0], sources[1], guard)) {
+            if (guard2 && isIterateeCall2(sources[0], sources[1], guard2)) {
               customizer4 = length < 3 ? undefined$1 : customizer4;
               length = 1;
             }
@@ -162686,7 +162716,7 @@ function requireLodash() {
             return value;
           }
           var result2 = value + "";
-          return result2 == "0" && 1 / value == -Infinity ? "-0" : result2;
+          return result2 == "0" && 1 / value == -INFINITY2 ? "-0" : result2;
         }
         __name(toKey2, "toKey");
         function toSource2(func) {
@@ -162724,8 +162754,8 @@ function requireLodash() {
           return result2;
         }
         __name(wrapperClone, "wrapperClone");
-        function chunk(array2, size4, guard) {
-          if (guard ? isIterateeCall2(array2, size4, guard) : size4 === undefined$1) {
+        function chunk(array2, size4, guard2) {
+          if (guard2 ? isIterateeCall2(array2, size4, guard2) : size4 === undefined$1) {
             size4 = 1;
           } else {
             size4 = nativeMax2(toInteger2(size4), 0);
@@ -162781,21 +162811,21 @@ function requireLodash() {
           }
           return isArrayLikeObject2(array2) ? baseDifference2(array2, baseFlatten2(values4, 1, isArrayLikeObject2, true), undefined$1, comparator) : [];
         });
-        function drop2(array2, n2, guard) {
+        function drop2(array2, n2, guard2) {
           var length = array2 == null ? 0 : array2.length;
           if (!length) {
             return [];
           }
-          n2 = guard || n2 === undefined$1 ? 1 : toInteger2(n2);
+          n2 = guard2 || n2 === undefined$1 ? 1 : toInteger2(n2);
           return baseSlice2(array2, n2 < 0 ? 0 : n2, length);
         }
         __name(drop2, "drop");
-        function dropRight(array2, n2, guard) {
+        function dropRight(array2, n2, guard2) {
           var length = array2 == null ? 0 : array2.length;
           if (!length) {
             return [];
           }
-          n2 = guard || n2 === undefined$1 ? 1 : toInteger2(n2);
+          n2 = guard2 || n2 === undefined$1 ? 1 : toInteger2(n2);
           n2 = length - n2;
           return baseSlice2(array2, 0, n2 < 0 ? 0 : n2);
         }
@@ -163049,20 +163079,20 @@ function requireLodash() {
           return length ? baseSlice2(array2, 1, length) : [];
         }
         __name(tail, "tail");
-        function take2(array2, n2, guard) {
+        function take2(array2, n2, guard2) {
           if (!(array2 && array2.length)) {
             return [];
           }
-          n2 = guard || n2 === undefined$1 ? 1 : toInteger2(n2);
+          n2 = guard2 || n2 === undefined$1 ? 1 : toInteger2(n2);
           return baseSlice2(array2, 0, n2 < 0 ? 0 : n2);
         }
         __name(take2, "take");
-        function takeRight2(array2, n2, guard) {
+        function takeRight2(array2, n2, guard2) {
           var length = array2 == null ? 0 : array2.length;
           if (!length) {
             return [];
           }
-          n2 = guard || n2 === undefined$1 ? 1 : toInteger2(n2);
+          n2 = guard2 || n2 === undefined$1 ? 1 : toInteger2(n2);
           n2 = length - n2;
           return baseSlice2(array2, n2 < 0 ? 0 : n2, length);
         }
@@ -163266,9 +163296,9 @@ function requireLodash() {
             baseAssignValue2(result2, key, 1);
           }
         });
-        function every2(collection, predicate, guard) {
+        function every2(collection, predicate, guard2) {
           var func = isArray2(collection) ? arrayEvery2 : baseEvery2;
-          if (guard && isIterateeCall2(collection, predicate, guard)) {
+          if (guard2 && isIterateeCall2(collection, predicate, guard2)) {
             predicate = undefined$1;
           }
           return func(collection, getIteratee(predicate, 3));
@@ -163311,9 +163341,9 @@ function requireLodash() {
             baseAssignValue2(result2, key, [value]);
           }
         });
-        function includes2(collection, value, fromIndex, guard) {
+        function includes2(collection, value, fromIndex, guard2) {
           collection = isArrayLike2(collection) ? collection : values3(collection);
-          fromIndex = fromIndex && !guard ? toInteger2(fromIndex) : 0;
+          fromIndex = fromIndex && !guard2 ? toInteger2(fromIndex) : 0;
           var length = collection.length;
           if (fromIndex < 0) {
             fromIndex = nativeMax2(length + fromIndex, 0);
@@ -163336,14 +163366,14 @@ function requireLodash() {
           return func(collection, getIteratee(iteratee2, 3));
         }
         __name(map3, "map");
-        function orderBy2(collection, iteratees, orders, guard) {
+        function orderBy2(collection, iteratees, orders, guard2) {
           if (collection == null) {
             return [];
           }
           if (!isArray2(iteratees)) {
             iteratees = iteratees == null ? [] : [iteratees];
           }
-          orders = guard ? undefined$1 : orders;
+          orders = guard2 ? undefined$1 : orders;
           if (!isArray2(orders)) {
             orders = orders == null ? [] : [orders];
           }
@@ -163375,8 +163405,8 @@ function requireLodash() {
           return func(collection);
         }
         __name(sample, "sample");
-        function sampleSize(collection, n2, guard) {
-          if (guard ? isIterateeCall2(collection, n2, guard) : n2 === undefined$1) {
+        function sampleSize(collection, n2, guard2) {
+          if (guard2 ? isIterateeCall2(collection, n2, guard2) : n2 === undefined$1) {
             n2 = 1;
           } else {
             n2 = toInteger2(n2);
@@ -163404,9 +163434,9 @@ function requireLodash() {
           return baseKeys2(collection).length;
         }
         __name(size3, "size");
-        function some3(collection, predicate, guard) {
+        function some3(collection, predicate, guard2) {
           var func = isArray2(collection) ? arraySome2 : baseSome2;
-          if (guard && isIterateeCall2(collection, predicate, guard)) {
+          if (guard2 && isIterateeCall2(collection, predicate, guard2)) {
             predicate = undefined$1;
           }
           return func(collection, getIteratee(predicate, 3));
@@ -163439,8 +163469,8 @@ function requireLodash() {
           };
         }
         __name(after, "after");
-        function ary(func, n2, guard) {
-          n2 = guard ? undefined$1 : n2;
+        function ary(func, n2, guard2) {
+          n2 = guard2 ? undefined$1 : n2;
           n2 = func && n2 == null ? func.length : n2;
           return createWrap(func, WRAP_ARY_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, n2);
         }
@@ -163478,15 +163508,15 @@ function requireLodash() {
           }
           return createWrap(key, bitmask, object3, partials, holders);
         });
-        function curry(func, arity, guard) {
-          arity = guard ? undefined$1 : arity;
+        function curry(func, arity, guard2) {
+          arity = guard2 ? undefined$1 : arity;
           var result2 = createWrap(func, WRAP_CURRY_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, undefined$1, arity);
           result2.placeholder = curry.placeholder;
           return result2;
         }
         __name(curry, "curry");
-        function curryRight(func, arity, guard) {
-          arity = guard ? undefined$1 : arity;
+        function curryRight(func, arity, guard2) {
+          arity = guard2 ? undefined$1 : arity;
           var result2 = createWrap(func, WRAP_CURRY_RIGHT_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, undefined$1, arity);
           result2.placeholder = curryRight.placeholder;
           return result2;
@@ -163882,7 +163912,7 @@ function requireLodash() {
         __name(isPlainObject2, "isPlainObject");
         var isRegExp = nodeIsRegExp ? baseUnary2(nodeIsRegExp) : baseIsRegExp;
         function isSafeInteger(value) {
-          return isInteger(value) && value >= -9007199254740991 && value <= MAX_SAFE_INTEGER2;
+          return isInteger(value) && value >= -MAX_SAFE_INTEGER2 && value <= MAX_SAFE_INTEGER2;
         }
         __name(isSafeInteger, "isSafeInteger");
         var isSet2 = nodeIsSet2 ? baseUnary2(nodeIsSet2) : baseIsSet2;
@@ -163930,7 +163960,7 @@ function requireLodash() {
             return value === 0 ? value : 0;
           }
           value = toNumber2(value);
-          if (value === INFINITY2 || value === -Infinity) {
+          if (value === INFINITY2 || value === -INFINITY2) {
             var sign2 = value < 0 ? -1 : 1;
             return sign2 * MAX_INTEGER2;
           }
@@ -163970,7 +164000,7 @@ function requireLodash() {
         }
         __name(toPlainObject2, "toPlainObject");
         function toSafeInteger(value) {
-          return value ? baseClamp2(toInteger2(value), -9007199254740991, MAX_SAFE_INTEGER2) : value === 0 ? value : 0;
+          return value ? baseClamp2(toInteger2(value), -MAX_SAFE_INTEGER2, MAX_SAFE_INTEGER2) : value === 0 ? value : 0;
         }
         __name(toSafeInteger, "toSafeInteger");
         function toString4(value) {
@@ -164007,8 +164037,8 @@ function requireLodash() {
           object3 = Object2(object3);
           var index2 = -1;
           var length = sources.length;
-          var guard = length > 2 ? sources[2] : undefined$1;
-          if (guard && isIterateeCall2(sources[0], sources[1], guard)) {
+          var guard2 = length > 2 ? sources[2] : undefined$1;
+          if (guard2 && isIterateeCall2(sources[0], sources[1], guard2)) {
             length = 1;
           }
           while (++index2 < length) {
@@ -164364,8 +164394,8 @@ function requireLodash() {
           return length && strLength < length ? createPadding2(length - strLength, chars) + string2 : string2;
         }
         __name(padStart2, "padStart");
-        function parseInt2(string2, radix, guard) {
-          if (guard || radix == null) {
+        function parseInt2(string2, radix, guard2) {
+          if (guard2 || radix == null) {
             radix = 0;
           } else if (radix) {
             radix = +radix;
@@ -164373,8 +164403,8 @@ function requireLodash() {
           return nativeParseInt(toString4(string2).replace(reTrimStart2, ""), radix || 0);
         }
         __name(parseInt2, "parseInt");
-        function repeat(string2, n2, guard) {
-          if (guard ? isIterateeCall2(string2, n2, guard) : n2 === undefined$1) {
+        function repeat(string2, n2, guard2) {
+          if (guard2 ? isIterateeCall2(string2, n2, guard2) : n2 === undefined$1) {
             n2 = 1;
           } else {
             n2 = toInteger2(n2);
@@ -164418,9 +164448,9 @@ function requireLodash() {
           return string2.slice(position2, position2 + target.length) == target;
         }
         __name(startsWith2, "startsWith");
-        function template(string2, options, guard) {
+        function template(string2, options, guard2) {
           var settings = lodash2.templateSettings;
-          if (guard && isIterateeCall2(string2, options, guard)) {
+          if (guard2 && isIterateeCall2(string2, options, guard2)) {
             options = undefined$1;
           }
           string2 = toString4(string2);
@@ -164481,9 +164511,9 @@ function requireLodash() {
           return toString4(value).toUpperCase();
         }
         __name(toUpper, "toUpper");
-        function trim(string2, chars, guard) {
+        function trim(string2, chars, guard2) {
           string2 = toString4(string2);
-          if (string2 && (guard || chars === undefined$1)) {
+          if (string2 && (guard2 || chars === undefined$1)) {
             return baseTrim2(string2);
           }
           if (!string2 || !(chars = baseToString2(chars))) {
@@ -164493,9 +164523,9 @@ function requireLodash() {
           return castSlice2(strSymbols, start2, end2).join("");
         }
         __name(trim, "trim");
-        function trimEnd(string2, chars, guard) {
+        function trimEnd(string2, chars, guard2) {
           string2 = toString4(string2);
-          if (string2 && (guard || chars === undefined$1)) {
+          if (string2 && (guard2 || chars === undefined$1)) {
             return string2.slice(0, trimmedEndIndex2(string2) + 1);
           }
           if (!string2 || !(chars = baseToString2(chars))) {
@@ -164505,9 +164535,9 @@ function requireLodash() {
           return castSlice2(strSymbols, 0, end2).join("");
         }
         __name(trimEnd, "trimEnd");
-        function trimStart(string2, chars, guard) {
+        function trimStart(string2, chars, guard2) {
           string2 = toString4(string2);
-          if (string2 && (guard || chars === undefined$1)) {
+          if (string2 && (guard2 || chars === undefined$1)) {
             return string2.replace(reTrimStart2, "");
           }
           if (!string2 || !(chars = baseToString2(chars))) {
@@ -164574,9 +164604,9 @@ function requireLodash() {
           return result2 + (index2 ? " " : "") + word.toUpperCase();
         });
         var upperFirst2 = createCaseFirst2("toUpperCase");
-        function words2(string2, pattern, guard) {
+        function words2(string2, pattern, guard2) {
           string2 = toString4(string2);
-          pattern = guard ? undefined$1 : pattern;
+          pattern = guard2 ? undefined$1 : pattern;
           if (pattern === undefined$1) {
             return hasUnicodeWord2(string2) ? unicodeWords2(string2) : asciiWords2(string2);
           }
@@ -170329,7 +170359,16 @@ const PropertySidePanel = /* @__PURE__ */ __name(({ properties: properties2, set
         title: `${isProtein2 ? "Amino Acid" : "Base Pair"} Frequencies`
       }
     ), /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-table" }, /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-row" }, /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, isProtein2 ? "Amino Acid" : "Base"), /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, "Count"), /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, "Percentage")), frequencyEntries.map(([aa, data], idx) => {
-      return /* @__PURE__ */ React$1.createElement("div", { className: `sidebar-row property-amino-acid-${idx}` }, /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, aa, " ", isProtein2 ? `(${aminoAcidShortNames[aa]})` : ""), /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, data.count), /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, data.percentage.toFixed(1), "%"));
+      return /* @__PURE__ */ React$1.createElement(
+        "div",
+        {
+          key: aa,
+          className: `sidebar-row property-amino-acid-${idx}`
+        },
+        /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, aa, " ", isProtein2 ? `(${aminoAcidShortNames[aa]})` : ""),
+        /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, data.count),
+        /* @__PURE__ */ React$1.createElement("div", { className: "sidebar-cell" }, data.percentage.toFixed(1), "%")
+      );
     })));
   } else {
     trackInner = /* @__PURE__ */ React$1.createElement(
@@ -176869,12 +176908,22 @@ const seen = {};
 const __vitePreload = /* @__PURE__ */ __name(function preload(baseModule, deps, importerUrl) {
   let promise = Promise.resolve();
   if (deps && deps.length > 0) {
+    let allSettled2 = /* @__PURE__ */ __name(function(promises) {
+      return Promise.all(
+        promises.map(
+          (p2) => Promise.resolve(p2).then(
+            (value) => ({ status: "fulfilled", value }),
+            (reason) => ({ status: "rejected", reason })
+          )
+        )
+      );
+    }, "allSettled2");
     const links = document.getElementsByTagName("link");
     const cspNonceMeta = document.querySelector(
       "meta[property=csp-nonce]"
     );
     const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
-    promise = Promise.allSettled(
+    promise = allSettled2(
       deps.map((dep) => {
         dep = assetsURL(dep, importerUrl);
         if (dep in seen) return;
@@ -179220,7 +179269,7 @@ function requireScroll() {
       var child = document.createElement("div");
       child.style.cssText = buildCssTextString(["position: absolute", "width: " + width * 2 + "px", "height: " + height * 2 + "px", "visibility: hidden", "margin: 0", "padding: 0"]);
       var container = document.createElement("div");
-      container.style.cssText = buildCssTextString(["position: absolute", "width: " + width + "px", "height: " + height + "px", "overflow: scroll", "visibility: none", "top: " + -500 * 3 + "px", "left: " + -500 * 3 + "px", "visibility: hidden", "margin: 0", "padding: 0"]);
+      container.style.cssText = buildCssTextString(["position: absolute", "width: " + width + "px", "height: " + height + "px", "overflow: scroll", "visibility: none", "top: " + -width * 3 + "px", "left: " + -height * 3 + "px", "visibility: hidden", "margin: 0", "padding: 0"]);
       container.appendChild(child);
       document.body.insertBefore(container, document.body.firstChild);
       var widthSize = width - container.clientWidth;
@@ -184335,9 +184384,7 @@ FRT	GAAGTTCCTATTCTCTAGAAAGTATAGGAACTTC	misc_recomb	orchid	pink	0	0`,
           }), "validateRow");
           if (fileType === "implementerDefined") {
             for (const [
-              // eslint-disable-next-line no-unused-vars
               i2,
-              // eslint-disable-next-line no-unused-vars
               { name: name2, sequence: sequence2, matchType, type: type2, isRegex: isRegex2 }
             ] of customAnnResponse.list.entries()) {
               yield validateRow(
@@ -187296,7 +187343,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-ByMz9Rd7.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BTgDswWo.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-MbP-6BK-.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-JIl_cfa2.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C0ioGj1Z.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-EqPJd4R-.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C6gzFMMT.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
