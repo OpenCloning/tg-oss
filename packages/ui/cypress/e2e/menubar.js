@@ -2,6 +2,9 @@
 describe("MenuBar", () => {
   beforeEach(() => {
     cy.visit("#/MenuBar");
+    // The search hotkey only works once the MenuBar has mounted and registered it, so wait for
+    // it before typing on body (cy.visit can resolve before the demo has rendered)
+    cy.get(".tg-menu-bar");
   });
   it(`menubar submenus shouldn't be getting computed until someone is actually searching`, () => {
     cy.get("body")

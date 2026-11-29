@@ -1,7 +1,6 @@
+import { globSync } from "node:fs";
 import { defineConfig } from "cypress";
 import { getPort } from "./getPort";
-// import vitePreprocessor from "cypress-vite";
-// import path from "path";
 
 export default ({ name = "pass_the_package_name_here" }) =>
   defineConfig({
@@ -14,24 +13,27 @@ export default ({ name = "pass_the_package_name_here" }) =>
         runMode: 3,
         openMode: 0
       },
-      // setupNodeEvents(on, config) {
-      //   on(
-      //     "file:preprocessor",
-      //     vitePreprocessor({
-      //       // configFile: "./vite.config.js",
-      //       configFile: path.resolve(__dirname, "./vite.config.js"),
-      //       mode: "development"
-      //     })
-      //   );
-
-      //   // return require("./cypress/plugins/index.js")(on, config);
-      // },
+      // CI splits the specs across jobs: with SPLIT=<number of jobs> and SPLIT_GROUP=<1..SPLIT>,
+      // this job runs every SPLIT-th spec (in sorted order), starting at the SPLIT_GROUP-th one.
+      setupNodeEvents(_on, config) {
+        const split = Number(process.env.SPLIT);
+        if (!split) return config;
+        const group = Number(process.env.SPLIT_GROUP);
+        if (!Number.isInteger(group) || group < 1 || group > split) {
+          throw new Error(
+            `SPLIT_GROUP must be an integer from 1 to ${split}, got "${process.env.SPLIT_GROUP}"`
+          );
+        }
+        const specs = globSync(config.specPattern as string, {
+          cwd: config.projectRoot
+        }).sort();
+        config.specPattern = specs.filter((_, i) => i % split === group - 1);
+        console.info(
+          `Split ${group}/${split}: running ${config.specPattern.length} of ${specs.length} specs`
+        );
+        return config;
+      },
       supportFile: "cypress/support/index.js",
-      // We've imported your old cypress plugins here.
-      // You may want to clean this up later by importing these.
-      // setupNodeEvents(on, config) {
-      //   return require('./cypress/plugins/index.js')(on, config)
-      // },
       baseUrl: `http://localhost:${getPort(name)}`,
       specPattern: "cypress/e2e/**/*.{js,jsx,ts,tsx}"
     }

@@ -16,12 +16,20 @@ permissions:
 
 jobs:
   cypress-e2e:
-    name: cypress-e2e (${{ matrix.package }})
+    name: cypress-e2e (${{ matrix.package }}${{ matrix.split && format(' {0}/{1}', matrix.group, matrix.split) || '' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        package: [ove, ui]
+        # ove's specs are split across 5 jobs (see setupNodeEvents in cypress.config.ts); ui runs in one.
+        # To change the number of ove jobs, update both `split` and the list of groups.
+        include:
+          - { package: ove, split: 5, group: 1 }
+          - { package: ove, split: 5, group: 2 }
+          - { package: ove, split: 5, group: 3 }
+          - { package: ove, split: 5, group: 4 }
+          - { package: ove, split: 5, group: 5 }
+          - { package: ui }
     steps:
       - uses: actions/checkout@v7
       - name: Set up Node
@@ -46,9 +54,12 @@ jobs:
       # Starts the package's dev server, runs Cypress headless against it, then stops the server
       - name: e2e
         run: yarn workspace @opencloning/tg-oss-${{ matrix.package }} e2e
+        env:
+          SPLIT: ${{ matrix.split }}
+          SPLIT_GROUP: ${{ matrix.group }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: cypress-screenshots-${{ matrix.package }}
+          name: cypress-screenshots-${{ matrix.package }}${{ matrix.split && format('-{0}', matrix.group) || '' }}
           path: packages/${{ matrix.package }}/cypress/screenshots
           if-no-files-found: ignore
