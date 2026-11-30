@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-bio-parsers-v1.0.0...tg-oss-bio-parsers-v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Place GenBank BASE COUNT after the feature table ([#7](https://github.com/OpenCloning/tg-oss/issues/7)) ([766e576](https://github.com/OpenCloning/tg-oss/commit/766e5768214f67b9a1d9df0d12840413d36f8890))
+
 ## 1.0.0 (2026-11-27)
 
 - BREAKING: package renamed from `@teselagen/bio-parsers` to `@opencloning/tg-oss-bio-parsers`. This is a fork of [TeselaGen/tg-oss](https://github.com/TeselaGen/tg-oss), which is no longer maintained by its original authors. Update your dependencies and imports, or keep existing imports with an npm alias: `"@teselagen/bio-parsers": "npm:@opencloning/tg-oss-bio-parsers@^1.0.0"`
