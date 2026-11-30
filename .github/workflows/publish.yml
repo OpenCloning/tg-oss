@@ -9,9 +9,9 @@
 # 2. Merging the release PR tags each released package (e.g. tg-oss-ove-v1.0.2), creates the GitHub
 #    releases, and publishes the packages whose version is not on npm yet.
 #
-# Beta versions (for linking to a branch from another project): bump the version by hand with a
-# "-beta" suffix and push to the beta branch. release-please does not run there, the packages are
-# just published with the "beta" tag.
+# Beta versions (for linking to a branch from another project): push to the beta branch.
+# CI derives versions from each package's base version and the workflow run number, then publishes
+# them with the "beta" tag. release-please does not run there.
 #
 # Publishing uses npm trusted publishing (OIDC), so there is no npm token secret.
 # Each package must have a trusted publisher configured on npmjs.com
@@ -110,6 +110,14 @@ jobs:
 
       - name: Enable corepack (Yarn 4)
         run: npm install -g corepack@latest && corepack enable
+
+      - name: Set beta versions
+        if: github.ref_name == 'beta'
+        run: |
+          for PKG in range-utils file-utils sequence-utils bio-parsers ui ove; do
+            V=$(npm pkg get version --prefix "packages/$PKG" | tr -d '"')
+            npm pkg set version="${V%%-*}-beta.${GITHUB_RUN_NUMBER}" --prefix "packages/$PKG"
+          done
 
       # Compare the checked-out versions with npm so a retry skips packages it already published.
       - name: Check for New Versions

@@ -56,7 +56,7 @@ To force a specific version, add a `Release-As: x.y.z` footer to the body of a c
 
 ## Publishing a beta version (for use when linking to a branch in another project)
 
-Bump the version and add a "-beta" suffix to the version. Push to the beta branch. The GitHub Action will publish it with the `beta` npm tag.
+Push to the beta branch. The GitHub Action publishes each package with a version based on its current version and the workflow run number (for example, `1.0.0-beta.42`), using the `beta` npm tag. Rerunning the same workflow keeps the same versions.
 
 # Running tests
 
