@@ -87,6 +87,9 @@ import {
   parseTracks
 } from "../utils/getAlignedAminoAcidSequenceProps";
 
+// the track name column can be dragged narrower, but never below this
+const MIN_NAME_DIV_WIDTH = 50;
+
 let charWidthInLinearViewDefault = 12;
 try {
   const newVal = JSON.parse(
@@ -192,6 +195,12 @@ export const AlignmentView = props => {
       verticalVisibleRange: { start: 0, end: 0 }
     })
   );
+  // the visible part of the tracks (used to render only what's in view) is
+  // everything right of the name column, so keep it in sync with both widths
+  useEffect(() => {
+    // width is 0 until the ResizeSensor reports the real size
+    easyStore.current.viewportWidth = width ? width - nameDivWidth : 400;
+  }, [width, nameDivWidth]);
 
   const [propertySidePanel, setPropertySidePanel] = useState({
     isOpen: false,
@@ -950,7 +959,9 @@ export const AlignmentView = props => {
           </div>
           <HorizontalPanelDragHandle
             onDrag={({ dx }) => {
-              setNameDivWidth(Math.min(nameDivWidth - dx, width - 20));
+              setNameDivWidth(w =>
+                Math.max(MIN_NAME_DIV_WIDTH, Math.min(w - dx, width - 20))
+              );
             }}
           />
         </div>
@@ -1063,7 +1074,6 @@ export const AlignmentView = props => {
   };
 
   const handleResize = throttle(([e]) => {
-    easyStore.current.viewportWidth = e.contentRect.width - nameDivWidth || 400;
     setWidth(e.contentRect.width);
   }, 200);
 

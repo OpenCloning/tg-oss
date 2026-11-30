@@ -53,6 +53,14 @@ declare namespace Cypress {
     closeToasts(): void;
 
     /**
+     * Waits for the open toast containing `text` and closes it by clicking its X.
+     * Toasts that are already closing (exit animation) are ignored.
+     * @example
+     * cy.closeToast("Selection Cut")
+     */
+    closeToast(text: string): void;
+
+    /**
      * Hides an open .bp3-menu or popover
      * @example
      * cy.hideMenu()

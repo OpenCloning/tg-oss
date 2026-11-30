@@ -853,7 +853,15 @@ function VectorInteractionHOC(Component /* options */) {
           () => {
             document.body.removeEventListener("cut", this.handleCut);
             document.body.removeEventListener("copy", this.handleCopy);
-            if (lastFocusedEl) {
+            // Blueprint calls onClose a frame after the menu item click, so the item's
+            // action may already have focused something (e.g. the insert/replace sequence
+            // input). Only restore focus if it was lost (body) or is still in the menu.
+            const active = document.activeElement;
+            const focusLostOrInMenu =
+              !active ||
+              active === document.body ||
+              active.closest(".bp3-overlay")?.querySelector(".bp3-menu");
+            if (lastFocusedEl && focusLostOrInMenu) {
               lastFocusedEl.focus();
             }
           },

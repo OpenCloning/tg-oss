@@ -350,3 +350,10 @@ Cypress.Commands.add("closeToasts", () => {
     win.__tgClearAllToasts();
   });
 });
+// A closed toast stays in the DOM during its exit animation, so only look at live ones.
+// Waits for the toast to appear, which also asserts its text.
+Cypress.Commands.add("closeToast", text => {
+  cy.contains(".bp3-toast:not(.bp3-toast-exit)", text)
+    .find(".bp3-icon-cross")
+    .click();
+});

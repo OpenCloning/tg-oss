@@ -124,10 +124,12 @@ describe("find tool", function () {
     cy.get(".veSearchLayerContainer").should("not.exist");
     cy.get(`[data-test="ve-find-tool-toggle"]`).click();
     cy.get(".veSearchLayerContainer").should("exist"); //test that the search didn't get cleared
-    cy.get(".veFindBar input")
-      .should("have.focus")
-      .type("gattac", { noPrevValue: true }); //this should override the existing search because the existing search should already be highlighted
-    cy.get(".veSearchLayerContainer").should("exist"); //asserts that there is at least 1 valid search found
+    cy.get(".veFindBar input").should("have.focus").type("gattac"); //this should override the existing search because the existing search should already be highlighted
+    // check the text was replaced (not appended) and still matches. Not checking
+    // .veSearchLayerContainer here: fast typing makes the row view scroll to earlier
+    // prefix matches, so whether the match row is rendered depends on timing.
+    cy.get(".veFindBar input").should("have.value", "gattac");
+    cy.get(".veFindBar").contains("1/1");
   });
 
   it(`-it starts with nothing selected
