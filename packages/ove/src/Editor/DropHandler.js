@@ -41,7 +41,7 @@ export default class DropHandler extends React.Component {
             {...getRootProps()}
             {...{
               style,
-              className: classNames(className, "tg-base-styles", {
+              className: classNames(className, {
                 isActive: isDragActive,
                 isRejected: isDragReject
               })
