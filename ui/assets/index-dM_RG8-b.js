@@ -4,6 +4,7 @@ var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
 var __getOwnPropSymbols = Object.getOwnPropertySymbols;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __knownSymbol = (name2, symbol) => (symbol = Symbol[name2]) ? symbol : Symbol.for("Symbol." + name2);
 var __pow = Math.pow;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __spreadValues = (a2, b2) => {
@@ -51,6 +52,21 @@ var __async = (__this, __arguments, generator) => {
     var step = (x2) => x2.done ? resolve(x2.value) : Promise.resolve(x2.value).then(fulfilled, rejected);
     step((generator = generator.apply(__this, __arguments)).next());
   });
+};
+var __await = function(promise, isYieldStar) {
+  this[0] = promise;
+  this[1] = isYieldStar;
+};
+var __asyncGenerator = (__this, __arguments, generator) => {
+  var resume = (k2, v2, yes, no) => {
+    try {
+      var x2 = generator[k2](v2), isAwait = (v2 = x2.value) instanceof __await, done = x2.done;
+      Promise.resolve(isAwait ? v2[0] : v2).then((y2) => isAwait ? resume(k2 === "return" ? k2 : "next", v2[1] ? { done: y2.done, value: y2.value } : y2, yes, no) : yes({ value: y2, done })).catch((e) => resume("throw", e, yes, no));
+    } catch (e) {
+      no(e);
+    }
+  }, method = (k2) => it[k2] = (x2) => new Promise((yes, no) => resume(k2, x2, yes, no)), it = {};
+  return generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it;
 };
 var _O;
 function _mergeNamespaces(n2, m2) {
@@ -9363,6 +9379,52 @@ function requireGetProto() {
   return getProto;
 }
 __name(requireGetProto, "requireGetProto");
+var asyncFunction;
+var hasRequiredAsyncFunction;
+function requireAsyncFunction() {
+  if (hasRequiredAsyncFunction) return asyncFunction;
+  hasRequiredAsyncFunction = 1;
+  const cached = (
+    /** @type {import('.').AsyncFunctionConstructor} */
+    function() {
+      return __async(this, null, function* () {
+      });
+    }.constructor
+  );
+  asyncFunction = /* @__PURE__ */ __name(() => cached, "asyncFunction");
+  return asyncFunction;
+}
+__name(requireAsyncFunction, "requireAsyncFunction");
+var generatorFunction;
+var hasRequiredGeneratorFunction;
+function requireGeneratorFunction() {
+  if (hasRequiredGeneratorFunction) return generatorFunction;
+  hasRequiredGeneratorFunction = 1;
+  const cached = (
+    /** @type {GeneratorFunctionConstructor} */
+    function* () {
+    }.constructor
+  );
+  generatorFunction = /* @__PURE__ */ __name(() => cached, "generatorFunction");
+  return generatorFunction;
+}
+__name(requireGeneratorFunction, "requireGeneratorFunction");
+var asyncGeneratorFunction;
+var hasRequiredAsyncGeneratorFunction;
+function requireAsyncGeneratorFunction() {
+  if (hasRequiredAsyncGeneratorFunction) return asyncGeneratorFunction;
+  hasRequiredAsyncGeneratorFunction = 1;
+  const cached = (
+    /** @type {import('.').AsyncGeneratorFunctionConstructor} */
+    function() {
+      return __asyncGenerator(this, null, function* () {
+      });
+    }.constructor
+  );
+  asyncGeneratorFunction = /* @__PURE__ */ __name(() => cached, "asyncGeneratorFunction");
+  return asyncGeneratorFunction;
+}
+__name(requireAsyncGeneratorFunction, "requireAsyncGeneratorFunction");
 var hasown;
 var hasRequiredHasown;
 function requireHasown() {
@@ -9396,13 +9458,6 @@ function requireGetIntrinsic() {
   var pow2 = /* @__PURE__ */ requirePow();
   var round2 = /* @__PURE__ */ requireRound();
   var sign2 = /* @__PURE__ */ requireSign();
-  var $Function = Function;
-  var getEvalledConstructor = /* @__PURE__ */ __name(function(expressionSyntax) {
-    try {
-      return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
-    } catch (e) {
-    }
-  }, "getEvalledConstructor");
   var $gOPD = /* @__PURE__ */ requireGopd();
   var $defineProperty = /* @__PURE__ */ requireEsDefineProperty();
   var throwTypeError = /* @__PURE__ */ __name(function() {
@@ -9458,7 +9513,7 @@ function requireGetIntrinsic() {
     "%Float32Array%": typeof Float32Array === "undefined" ? undefined$1 : Float32Array,
     "%Float64Array%": typeof Float64Array === "undefined" ? undefined$1 : Float64Array,
     "%FinalizationRegistry%": typeof FinalizationRegistry === "undefined" ? undefined$1 : FinalizationRegistry,
-    "%Function%": $Function,
+    "%Function%": Function,
     "%GeneratorFunction%": needsEval,
     "%Int8Array%": typeof Int8Array === "undefined" ? undefined$1 : Int8Array,
     "%Int16Array%": typeof Int16Array === "undefined" ? undefined$1 : Int16Array,
@@ -9520,14 +9575,17 @@ function requireGetIntrinsic() {
       INTRINSICS["%Error.prototype%"] = errorProto;
     }
   }
+  var getAsyncFunction = requireAsyncFunction();
+  var getGeneratorFunction = /* @__PURE__ */ requireGeneratorFunction();
+  var getAsyncGeneratorFunction = requireAsyncGeneratorFunction();
   var doEval = /* @__PURE__ */ __name(function doEval2(name2) {
     var value;
     if (name2 === "%AsyncFunction%") {
-      value = getEvalledConstructor("async function () {}");
+      value = getAsyncFunction() || void undefined$1;
     } else if (name2 === "%GeneratorFunction%") {
-      value = getEvalledConstructor("function* () {}");
+      value = getGeneratorFunction() || void undefined$1;
     } else if (name2 === "%AsyncGeneratorFunction%") {
-      value = getEvalledConstructor("async function* () {}");
+      value = getAsyncGeneratorFunction() || void undefined$1;
     } else if (name2 === "%AsyncGenerator%") {
       var fn4 = doEval2("%AsyncGeneratorFunction%");
       if (fn4) {
@@ -9833,38 +9891,42 @@ function requireSetFunctionLength() {
   return setFunctionLength;
 }
 __name(requireSetFunctionLength, "requireSetFunctionLength");
+var applyBind;
+var hasRequiredApplyBind;
+function requireApplyBind() {
+  if (hasRequiredApplyBind) return applyBind;
+  hasRequiredApplyBind = 1;
+  var bind = requireFunctionBind();
+  var $apply = requireFunctionApply();
+  var actualApply2 = requireActualApply();
+  applyBind = /* @__PURE__ */ __name(function applyBind2() {
+    return actualApply2(bind, $apply, arguments);
+  }, "applyBind");
+  return applyBind;
+}
+__name(requireApplyBind, "requireApplyBind");
 var hasRequiredCallBind;
 function requireCallBind() {
   if (hasRequiredCallBind) return callBind.exports;
   hasRequiredCallBind = 1;
   (function(module2) {
-    var bind = requireFunctionBind();
-    var GetIntrinsic = /* @__PURE__ */ requireGetIntrinsic();
     var setFunctionLength2 = /* @__PURE__ */ requireSetFunctionLength();
-    var $TypeError = /* @__PURE__ */ requireType();
-    var $apply = GetIntrinsic("%Function.prototype.apply%");
-    var $call = GetIntrinsic("%Function.prototype.call%");
-    var $reflectApply = GetIntrinsic("%Reflect.apply%", true) || bind.call($call, $apply);
     var $defineProperty = /* @__PURE__ */ requireEsDefineProperty();
-    var $max = GetIntrinsic("%Math.max%");
+    var callBindBasic = requireCallBindApplyHelpers();
+    var applyBind2 = requireApplyBind();
     module2.exports = /* @__PURE__ */ __name(function callBind2(originalFunction) {
-      if (typeof originalFunction !== "function") {
-        throw new $TypeError("a function is required");
-      }
-      var func = $reflectApply(bind, $call, arguments);
+      var func = callBindBasic(arguments);
+      var adjustedLength = 1 + originalFunction.length - (arguments.length - 1);
       return setFunctionLength2(
         func,
-        1 + $max(0, originalFunction.length - (arguments.length - 1)),
+        adjustedLength > 0 ? adjustedLength : 0,
         true
       );
     }, "callBind");
-    var applyBind = /* @__PURE__ */ __name(function applyBind2() {
-      return $reflectApply(bind, $apply, arguments);
-    }, "applyBind");
     if ($defineProperty) {
-      $defineProperty(module2.exports, "apply", { value: applyBind });
+      $defineProperty(module2.exports, "apply", { value: applyBind2 });
     } else {
-      module2.exports.apply = applyBind;
+      module2.exports.apply = applyBind2;
     }
   })(callBind);
   return callBind.exports;
@@ -10045,11 +10107,14 @@ function requireCallBound() {
   var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
   callBound = /* @__PURE__ */ __name(function callBoundIntrinsic(name2, allowMissing) {
     var intrinsic = (
-      /** @type {Parameters<typeof callBindBasic>[0][0]} */
+      /** @type {(this: unknown, ...args: unknown[]) => unknown} */
       GetIntrinsic(name2, !!allowMissing)
     );
     if (typeof intrinsic === "function" && $indexOf(name2, ".prototype.") > -1) {
-      return callBindBasic([intrinsic]);
+      return callBindBasic(
+        /** @type {const} */
+        [intrinsic]
+      );
     }
     return intrinsic;
   }, "callBoundIntrinsic");
@@ -10245,7 +10310,7 @@ function requirePolyfill() {
   polyfill2 = /* @__PURE__ */ __name(function getPolyfill() {
     if (supportsDescriptors && /a/mig.flags === "gim") {
       var descriptor = $gOPD(RegExp.prototype, "flags");
-      if (descriptor && typeof descriptor.get === "function" && typeof RegExp.prototype.dotAll === "boolean" && typeof RegExp.prototype.hasIndices === "boolean") {
+      if (descriptor && typeof descriptor.get === "function" && "dotAll" in RegExp.prototype && "hasIndices" in RegExp.prototype) {
         var calls = "";
         var o2 = {};
         Object.defineProperty(o2, "hasIndices", {
@@ -10258,6 +10323,7 @@ function requirePolyfill() {
             calls += "y";
           }, "get")
         });
+        descriptor.get.call(o2);
         if (calls === "dy") {
           return descriptor.get;
         }
@@ -10275,14 +10341,14 @@ function requireShim$1() {
   hasRequiredShim$1 = 1;
   var supportsDescriptors = requireDefineProperties().supportsDescriptors;
   var getPolyfill = requirePolyfill();
-  var gOPD2 = Object.getOwnPropertyDescriptor;
+  var gOPD2 = /* @__PURE__ */ requireGopd();
   var defineProperty3 = Object.defineProperty;
-  var TypeErr = TypeError;
-  var getProto2 = Object.getPrototypeOf;
+  var $TypeError = /* @__PURE__ */ requireEsErrors();
+  var getProto2 = requireGetProto();
   var regex = /a/;
   shim$1 = /* @__PURE__ */ __name(function shimFlags() {
     if (!supportsDescriptors || !getProto2) {
-      throw new TypeErr("RegExp.prototype.flags requires a true ES5 environment that supports property descriptors");
+      throw new $TypeError("RegExp.prototype.flags requires a true ES5 environment that supports property descriptors");
     }
     var polyfill3 = getPolyfill();
     var proto = getProto2(regex);
@@ -10324,23 +10390,24 @@ var hasRequiredIsDateObject;
 function requireIsDateObject() {
   if (hasRequiredIsDateObject) return isDateObject;
   hasRequiredIsDateObject = 1;
-  var getDay = Date.prototype.getDay;
+  var callBound2 = /* @__PURE__ */ requireCallBound();
+  var getDay = callBound2("Date.prototype.getDay");
   var tryDateObject = /* @__PURE__ */ __name(function tryDateGetDayCall(value) {
     try {
-      getDay.call(value);
+      getDay(value);
       return true;
     } catch (e) {
       return false;
     }
   }, "tryDateGetDayCall");
-  var toStr = Object.prototype.toString;
+  var toStr = callBound2("Object.prototype.toString");
   var dateClass = "[object Date]";
   var hasToStringTag = requireShams()();
   isDateObject = /* @__PURE__ */ __name(function isDateObject2(value) {
     if (typeof value !== "object" || value === null) {
       return false;
     }
-    return hasToStringTag ? tryDateObject(value) : toStr.call(value) === dateClass;
+    return hasToStringTag ? tryDateObject(value) : toStr(value) === dateClass;
   }, "isDateObject");
   return isDateObject;
 }
@@ -10355,7 +10422,7 @@ function requireDeepEqual() {
   var is2 = requireObjectIs();
   var isRegex2 = requireIsRegex();
   var flags = requireRegexp_prototype_flags();
-  var isDate = requireIsDateObject();
+  var isDate = /* @__PURE__ */ requireIsDateObject();
   var getTime = Date.prototype.getTime;
   function deepEqual3(actual, expected, options) {
     var opts = options || {};
@@ -62433,7 +62500,7 @@ function requireDayjs_min() {
     !function(t2, e) {
       module2.exports = e();
     }(dayjs_min, function() {
-      var t2 = 1e3, e = 6e4, n2 = 36e5, r2 = "millisecond", i2 = "second", s2 = "minute", u2 = "hour", a2 = "day", o2 = "week", c2 = "month", f2 = "quarter", h2 = "year", d2 = "date", l2 = "Invalid Date", $ = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, y2 = /\[([^\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, M2 = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: /* @__PURE__ */ __name(function(t3) {
+      var t2 = 1e3, e = 6e4, n2 = 36e5, r2 = "millisecond", i2 = "second", s2 = "minute", u2 = "hour", a2 = "day", o2 = "week", c2 = "month", f2 = "quarter", h2 = "year", d2 = "date", l2 = "Invalid Date", $ = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, y2 = /\[([^\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, M2 = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: /* @__PURE__ */ __name(function(t3) {
         var e2 = ["th", "st", "nd", "rd"], n3 = t3 % 100;
         return "[" + t3 + (e2[(n3 - 20) % 10] || e2[n3] || e2[0]) + "]";
       }, "ordinal") }, m2 = /* @__PURE__ */ __name(function(t3, e2, n3) {
@@ -62693,9 +62760,9 @@ function requireDayjs_min() {
         }, m3.toString = function() {
           return this.$d.toUTCString();
         }, M3;
-      }(), k2 = _2.prototype;
-      return O2.prototype = k2, [["$ms", r2], ["$s", i2], ["$m", s2], ["$H", u2], ["$W", a2], ["$M", c2], ["$y", h2], ["$D", d2]].forEach(function(t3) {
-        k2[t3[1]] = function(e2) {
+      }(), Y = _2.prototype;
+      return O2.prototype = Y, [["$ms", r2], ["$s", i2], ["$m", s2], ["$H", u2], ["$W", a2], ["$M", c2], ["$y", h2], ["$D", d2]].forEach(function(t3) {
+        Y[t3[1]] = function(e2) {
           return this.$g(e2, t3[0], t3[1]);
         };
       }), O2.extend = function(t3, e2) {
@@ -100267,7 +100334,7 @@ const _ResizableDraggableDialog = class _ResizableDraggableDialog extends React.
         ref: /* @__PURE__ */ __name((el) => {
           if (el) this.containerEl = el;
         }, "ref"),
-        className: "tg-bp3-dialog-resizable-draggable",
+        className: "tg-bp3-dialog-resizable-draggable tg-base-styles",
         style: { top: 0, left: 0, position: "fixed" }
       },
       /* @__PURE__ */ React.createElement(
@@ -112381,7 +112448,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-EqPJd4R-.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-NTbFSULM.js"), true ? [] : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C6gzFMMT.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B-F_tVV3.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-5z93fXeU.js"), true ? [] : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-wRz3Sib-.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
@@ -112491,7 +112558,7 @@ const DemoNav = /* @__PURE__ */ __name(({ demos: demos2, isOpen: isOpen2, setIsO
   return /* @__PURE__ */ React.createElement(
     "div",
     {
-      className: "demo-nav-container",
+      className: "demo-nav-container tg-base-styles",
       style: {
         width: isOpen2 ? 350 : 50,
         paddingLeft: isOpen2 ? 20 : void 0,
@@ -112642,7 +112709,7 @@ const DemoPage = /* @__PURE__ */ __name(({ moduleName, demos: demos2, showCompon
       /* @__PURE__ */ React.createElement(
         "div",
         {
-          className: "demo-header",
+          className: "demo-header tg-base-styles",
           style: {
             display: "flex",
             justifyContent: "space-between",
