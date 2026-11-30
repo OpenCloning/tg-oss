@@ -10,6 +10,31 @@ import * as chai from "chai";
 chai.use(require("chai-things"));
 chai.should();
 describe("genbank exporter/parser conversion", function () {
+  it("keeps BASE COUNT after the feature table and before ORIGIN", () => {
+    const input = fs.readFileSync(
+      path.join(__dirname, "testData/genbank/pBbS8c_RFP.gb"),
+      "utf8"
+    );
+    const [{ parsedSequence }] = parseGenbank(input);
+    const lines = jsonToGenbank(parsedSequence).split("\r\n");
+    const countLines = lines.filter(line => line.startsWith("BASE COUNT "));
+    const originIndex = lines.findIndex(line => line.startsWith("ORIGIN"));
+    const sourceIndex = lines.findIndex(line => line.startsWith("SOURCE"));
+    const featuresIndex = lines.findIndex(line => line.startsWith("FEATURES"));
+    const lastFeatureIndex = lines.findIndex(line =>
+      /^ {5}misc_marker\b/.test(line)
+    );
+
+    assert.deepStrictEqual(countLines, [
+      input.split(/\r?\n/).find(line => line.startsWith("BASE COUNT "))
+    ]);
+    assert.strictEqual(lines[originIndex - 1], countLines[0]);
+    assert(sourceIndex > 0 && sourceIndex < featuresIndex);
+    assert(
+      lastFeatureIndex > featuresIndex && lastFeatureIndex < originIndex - 1
+    );
+  });
+
   it(`should convert a protein sequence into a genpept`, () => {
     const proteinSequence = "MTCAGRRAYL";
     const sequence = "augacnugygcnggnmngmnggcnuayyun";
