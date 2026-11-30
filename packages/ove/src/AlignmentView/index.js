@@ -195,6 +195,12 @@ export const AlignmentView = props => {
       verticalVisibleRange: { start: 0, end: 0 }
     })
   );
+  // the visible part of the tracks (used to render only what's in view) is
+  // everything right of the name column, so keep it in sync with both widths
+  useEffect(() => {
+    // width is 0 until the ResizeSensor reports the real size
+    easyStore.current.viewportWidth = width ? width - nameDivWidth : 400;
+  }, [width, nameDivWidth]);
 
   const [propertySidePanel, setPropertySidePanel] = useState({
     isOpen: false,
@@ -1068,7 +1074,6 @@ export const AlignmentView = props => {
   };
 
   const handleResize = throttle(([e]) => {
-    easyStore.current.viewportWidth = e.contentRect.width - nameDivWidth || 400;
     setWidth(e.contentRect.width);
   }, 200);
 
