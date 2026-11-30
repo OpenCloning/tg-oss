@@ -7,6 +7,12 @@ permissions:
   contents: write # for deploying to gh-pages
   pull-requests: write # for commenting
 
+# A new push to the PR cancels the run still deploying the previous one, so two runs
+# of the same PR never push to gh-pages at the same time.
+concurrency:
+  group: pr-preview-${{ github.event.number }}
+  cancel-in-progress: true
+
 jobs:
   deploy-preview:
     runs-on: ubuntu-latest
@@ -33,13 +39,21 @@ jobs:
       - name: Build Demo
         run: yarn workspace @opencloning/tg-oss-${{ matrix.package_name }} build:demo
 
+      # Other workflows (master deploys, other PRs) also push to gh-pages. If one pushes
+      # while this step runs, the push is rejected; the retry fetches gh-pages again.
       - name: Deploy Preview 🚀
+        id: deploy
+        continue-on-error: true
         uses: JamesIves/github-pages-deploy-action@v4
-        with:
+        with: &deploy-preview
           branch: gh-pages
           folder: ./demo-dist/${{ matrix.package_name }}
           target-folder: pr-previews/${{ github.event.number }}/${{ matrix.package_name }}
           clean: true
+      - name: Deploy Preview (retry) 🚀
+        if: steps.deploy.outcome == 'failure'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with: *deploy-preview
 
   comment-preview:
     needs: deploy-preview

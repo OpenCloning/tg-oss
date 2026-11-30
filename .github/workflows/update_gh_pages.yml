@@ -8,6 +8,7 @@ permissions:
 jobs:
   update-gh-pages:
     strategy:
+      max-parallel: 1 # both packages deploy to gh-pages; in parallel their pushes collide
       matrix:
         package_name: [ove, ui]
     name: Update gh-pages
@@ -54,19 +55,33 @@ jobs:
       - run: yarn workspace @opencloning/tg-oss-${{ matrix.package_name }} build:demo
         if: steps.check.outputs.changed == 'true'
 
+      # PR previews also push to gh-pages. If one pushes while a deploy step runs, the push
+      # is rejected; each deploy is retried once, which fetches gh-pages again.
       - name: Deploy Version  🚀
+        id: deploy-version
         if: steps.check.outputs.changed == 'true'
+        continue-on-error: true
         uses: JamesIves/github-pages-deploy-action@v4.2.2
-        with:
+        with: &deploy-version
           branch: gh-pages # The branch the action should deploy to.
           folder: ./demo-dist/${{ matrix.package_name }} # The folder the action should deploy.
           target-folder: ${{ matrix.package_name }}/version/${{steps.check.outputs.version}}
-      - name: Deploy Main App  🚀
-        if: steps.check.outputs.changed == 'true'
+      - name: Deploy Version (retry)  🚀
+        if: steps.deploy-version.outcome == 'failure'
         uses: JamesIves/github-pages-deploy-action@v4.2.2
-        with:
+        with: *deploy-version
+      - name: Deploy Main App  🚀
+        id: deploy-main
+        if: steps.check.outputs.changed == 'true'
+        continue-on-error: true
+        uses: JamesIves/github-pages-deploy-action@v4.2.2
+        with: &deploy-main
           branch: gh-pages # The branch the action should deploy to.
           folder: ./demo-dist/${{ matrix.package_name }} # The folder the action should deploy.
           target-folder: ${{ matrix.package_name }}/
           clean: true # Automatically remove deleted files from the deploy branch
           clean-exclude: version
+      - name: Deploy Main App (retry)  🚀
+        if: steps.deploy-main.outcome == 'failure'
+        uses: JamesIves/github-pages-deploy-action@v4.2.2
+        with: *deploy-main
