@@ -106188,16 +106188,18 @@ function addSizeIdName(frag, sequenceLength) {
 __name(addSizeIdName, "addSizeIdName");
 function findApproxMatches(searchSeq, targetSeq, maxMismatches, circular2 = false) {
   const matches = [];
+  const searchLower = searchSeq.toLowerCase();
   const lenA = searchSeq.length;
   const lenB = targetSeq.length;
   const targetSeqExtended = circular2 ? targetSeq + targetSeq.slice(0, lenA - 1) : targetSeq;
   const limit = circular2 ? lenB : lenB - lenA + 1;
   for (let i2 = 0; i2 < limit; i2++) {
     const window2 = targetSeqExtended.slice(i2, i2 + lenA);
+    const windowLower = window2.toLowerCase();
     let mismatchCount = 0;
     const mismatchPositions = [];
     for (let j2 = 0; j2 < lenA; j2++) {
-      if (searchSeq[j2] !== window2[j2]) {
+      if (searchLower[j2] !== windowLower[j2]) {
         mismatchPositions.push(j2);
         mismatchCount++;
         if (mismatchCount > maxMismatches) break;
@@ -153147,9 +153149,12 @@ function VectorInteractionHOC(Component) {
             [this.commandEnhancer],
             e2,
             () => {
+              var _a3;
               document.body.removeEventListener("cut", this.handleCut);
               document.body.removeEventListener("copy", this.handleCopy);
-              if (lastFocusedEl) {
+              const active2 = document.activeElement;
+              const focusLostOrInMenu = !active2 || active2 === document.body || ((_a3 = active2.closest(".bp3-overlay")) == null ? void 0 : _a3.querySelector(".bp3-menu"));
+              if (lastFocusedEl && focusLostOrInMenu) {
                 lastFocusedEl.focus();
               }
             },
@@ -156576,8 +156581,8 @@ function AlignmentSearchBar(props) {
         let seqMatches = [];
         if (dnaOrAA === "DNA" && ambiguousOrLiteral === "LITERAL" && mismatchesAllowed > 0) {
           const approxMatches = findApproxMatches(
-            query.toLowerCase(),
-            rawSeq.toLowerCase(),
+            query,
+            rawSeq,
             mismatchesAllowed,
             false
           );
@@ -170937,6 +170942,9 @@ const AlignmentView = /* @__PURE__ */ __name((props) => {
       verticalVisibleRange: { start: 0, end: 0 }
     })
   );
+  reactExports.useEffect(() => {
+    easyStore2.current.viewportWidth = width ? width - nameDivWidth : 400;
+  }, [width, nameDivWidth]);
   const [propertySidePanel, setPropertySidePanel] = reactExports.useState({
     isOpen: false,
     selection: null,
@@ -171676,7 +171684,6 @@ ${seqDataToCopy}\r
     );
   }, "renderItem");
   const handleResize = throttle$1(([e2]) => {
-    easyStore2.current.viewportWidth = e2.contentRect.width - nameDivWidth || 400;
     setWidth(e2.contentRect.width);
   }, 200);
   const removeMinimapHighlightForMouseLeave = /* @__PURE__ */ __name(() => {
