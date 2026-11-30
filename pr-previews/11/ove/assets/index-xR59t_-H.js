@@ -176043,7 +176043,7 @@ const _DropHandler = class _DropHandler extends React$1.Component {
         "div",
         __spreadValues(__spreadValues({}, getRootProps()), {
           style: style2,
-          className: classNames$1(className, "tg-base-styles", {
+          className: classNames$1(className, {
             isActive: isDragActive,
             isRejected: isDragReject
           })
