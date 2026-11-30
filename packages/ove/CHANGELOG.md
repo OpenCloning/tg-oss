@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.2](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.1...tg-oss-ove-v2.0.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* ship TypeScript types, license and UMD bundle in published packages ([#13](https://github.com/OpenCloning/tg-oss/issues/13)) ([ff1deeb](https://github.com/OpenCloning/tg-oss/commit/ff1deeb18e167c45af1f908620e73b491e45f58d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-bio-parsers bumped to 1.0.2
+    * @opencloning/tg-oss-file-utils bumped to 1.0.1
+    * @opencloning/tg-oss-range-utils bumped to 1.0.1
+    * @opencloning/tg-oss-sequence-utils bumped to 1.0.1
+    * @opencloning/tg-oss-ui bumped to 1.0.2
+
 ## [2.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.0...tg-oss-ove-v2.0.1) (2026-11-30)
 
 
