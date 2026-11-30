@@ -44,20 +44,19 @@ This project welcomes contributions. Please have a look at the [CONTRIBUTING](./
 
 All code from this repository is placed under the [MIT License](./LICENSE).
 
-## Publishing (works the same for all packages)
+## Publishing
 
-Simply bump the version in the package.json file and push to master. The GitHub Actions will handle the rest (updating dependencies, building, and pushing to gh-pages)
+Packages are versioned and released independently with [release-please](https://github.com/googleapis/release-please) (see [release-please-config.json](./release-please-config.json) and [.github/workflows/publish.yml](./.github/workflows/publish.yml)). Don't bump versions or edit the CHANGELOG.md files by hand.
 
-Note you will need to manually add an entry to the CHANGELOG.md file for the package you are publishing.
-New entries should be in the format:
+1. PRs are squash-merged, and their title must follow [Conventional Commits](https://www.conventionalcommits.org/) (checked by CI): `feat: ...`, `fix: ...`, `perf: ...`, `deps: ...`, or `feat!: ...` for breaking changes. These trigger a release. `chore`, `docs`, `test`, `refactor`, `ci`, `build` and `style` don't.
+2. On every push to master, release-please opens or updates a single release PR. For each package, it looks at the commits that touched files in `packages/<package>` since its last release, and bumps the version and writes the CHANGELOG.md of only the packages that changed. Changes to a package's `demo` or `cypress` folders don't count. A package that depends on a bumped package gets a patch release too, because the published packages pin each other's exact versions.
+3. Merging the release PR tags each released package (e.g. `tg-oss-ove-v1.0.2`), creates the GitHub releases, and publishes the new versions to npm. The ove and ui demos are deployed to gh-pages when their version changes.
 
-## 0.1.0 (2025-01-05)
-
-- <description of change>
+To force a specific version, add a `Release-As: x.y.z` footer to the body of a commit that touches the package.
 
 ## Publishing a beta version (for use when linking to a branch in another project)
 
-Bump the version and add a "-beta" suffix to the version. Push to the beta branch. The GitHub Action will handle the rest.
+Bump the version and add a "-beta" suffix to the version. Push to the beta branch. The GitHub Action will publish it with the `beta` npm tag.
 
 # Running tests
 

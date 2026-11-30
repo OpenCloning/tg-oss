@@ -52,4 +52,4 @@ yarn test       # bun test
 
 ## How to Publish
 
-See the [README](./README.md)
+See the [README](./README.md#publishing). In short: use a [Conventional Commits](https://www.conventionalcommits.org/) PR title (e.g. `fix: ...`), and don't bump versions or edit CHANGELOG.md files, release-please does it.
