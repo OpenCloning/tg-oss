@@ -1,6 +1,17 @@
-# this workflow compares the version of each package in the monorepo to the version on npm
-# if a package has a new version, it will be published
-# if no packages have new versions, the workflow will exit successfully
+# Release process. Each package is versioned and released independently (see release-please-config.json).
+#
+# 1. Every push to master updates the release PR. release-please works out which packages changed
+#    from the files touched by each commit since that package's last release, and bumps only those
+#    (version + CHANGELOG.md), using the conventional-commit PR titles (see semantic-pr-title.yml).
+#    The node-workspace plugin also patch-bumps every package that depends on a bumped package,
+#    because the build pins workspace dependencies to exact versions (tools/scripts/updatePkgDeps.mjs):
+#    e.g. a fix in range-utils also releases sequence-utils, bio-parsers and ove.
+# 2. Merging the release PR tags each released package (e.g. tg-oss-ove-v1.0.2), creates the GitHub
+#    releases, and publishes the packages whose version is not on npm yet.
+#
+# Beta versions (for linking to a branch from another project): push to the beta branch.
+# CI derives versions from each package's base version and the workflow run number, then publishes
+# them with the "beta" tag. release-please does not run there.
 #
 # Publishing uses npm trusted publishing (OIDC), so there is no npm token secret.
 # Each package must have a trusted publisher configured on npmjs.com
@@ -9,29 +20,86 @@
 # exist, so a brand new package needs one manual first publish.
 # Provenance attestations are generated automatically with trusted publishing.
 
-name: Publish Packages
+name: Release
 on:
   push:
     branches:
       - master
       - beta
 
+# One release run at a time, queued in push order: overlapping runs could update the release PR
+# concurrently or publish twice. Never cancel: a cancelled run could stop a release halfway.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
-  # required for npm trusted publishing (OIDC)
-  id-token: write
 
 jobs:
-  publish:
+  release-please:
+    if: github.ref_name == 'master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+      # The manifest creates a single release PR, so its packages share a release commit.
+      release_sha: ${{ steps.release.outputs[format('{0}--sha', fromJSON(steps.release.outputs.paths_released || '[]')[0])] }}
+      recovery_sha: ${{ steps.recover.outputs.sha }}
+    steps:
+      - name: Run release-please
+        id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          # A PAT / app token, so that CI runs on the release PR (pushes made with GITHUB_TOKEN trigger no workflows)
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - name: Released packages
+        if: steps.release.outputs.releases_created == 'true'
+        run: echo "Released ${{ steps.release.outputs.paths_released }}"
+      - name: Find an existing release for this rerun
+        id: recover
+        if: github.run_attempt > 1 && steps.release.outputs.releases_created == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          released=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --slurp |
+            jq -r --arg sha "$GITHUB_SHA" 'any(.[][]; .target_commitish == $sha and
+              (.tag_name | startswith("tg-oss-")) and (.draft or .prerelease | not))')
+          if [[ "$released" == true ]]; then
+            echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: release-please
+    # On master: publish new releases or retry publishing from the original release commit.
+    # On beta: publish on every push, even though release-please is skipped.
+    if: >-
+      !cancelled() && (
+        github.ref_name == 'beta' ||
+        (needs.release-please.result == 'success' && (
+          needs.release-please.outputs.releases_created == 'true' ||
+          needs.release-please.outputs.recovery_sha != ''
+        ))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: ${{ github.ref_name == 'beta' && github.sha || needs.release-please.outputs.release_sha || needs.release-please.outputs.recovery_sha }}
       - uses: oven-sh/setup-bun@v2
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: "https://registry.npmjs.org"
@@ -43,23 +111,30 @@ jobs:
       - name: Enable corepack (Yarn 4)
         run: npm install -g corepack@latest && corepack enable
 
+      - name: Set beta versions
+        if: github.ref_name == 'beta'
+        run: |
+          for PKG in range-utils file-utils sequence-utils bio-parsers ui ove; do
+            V=$(npm pkg get version --prefix "packages/$PKG" | tr -d '"')
+            npm pkg set version="${V%%-*}-beta.${GITHUB_RUN_NUMBER}" --prefix "packages/$PKG"
+          done
+
+      # Compare the checked-out versions with npm so a retry skips packages it already published.
       - name: Check for New Versions
         id: check_versions
         run: |
-          # Define the list of packages to check
+          # Dependencies before dependents
           PACKAGES="range-utils file-utils sequence-utils bio-parsers ui ove"
           TO_PUBLISH=""
 
           for PKG in $PACKAGES; do
             PKG_DIR="packages/$PKG"
-            
-            # Get package name and version from package.json
+
             PKG_NAME=$(npm pkg get name --prefix "$PKG_DIR" | tr -d '"')
             LOCAL_VERSION=$(npm pkg get version --prefix "$PKG_DIR" | tr -d '"')
-            
+
             echo "Checking $PKG_NAME ($PKG)... Local: $LOCAL_VERSION"
-            
-            # Check if this version already exists on NPM
+
             # If npm view fails (package doesn't exist) or returns empty, we should publish
             if npm view "$PKG_NAME@$LOCAL_VERSION" version > /dev/null 2>&1; then
               echo "  - Version $LOCAL_VERSION already exists on NPM. Skipping."
@@ -69,7 +144,6 @@ jobs:
             fi
           done
 
-          # Clean up leading space and export
           TO_PUBLISH=$(echo $TO_PUBLISH | xargs)
           echo "packages_to_publish=$TO_PUBLISH" >> $GITHUB_OUTPUT
 
@@ -82,10 +156,13 @@ jobs:
       - name: Install Dependencies
         if: steps.check_versions.outputs.packages_to_publish != ''
         run: yarn install --immutable
+        env:
+          CYPRESS_INSTALL_BINARY: 0
 
       - name: Build and Publish
         if: steps.check_versions.outputs.packages_to_publish != ''
         run: |
+          set -euo pipefail
           PACKAGES="${{ steps.check_versions.outputs.packages_to_publish }}"
           # One --from per package to publish, e.g. --from @opencloning/tg-oss-ove
           FROM_ARGS=""
@@ -101,7 +178,6 @@ jobs:
           # UMD bundles, only ove and ui have a build:umd script (the others are skipped)
           yarn workspaces foreach --parallel $FROM_ARGS run build:umd || echo "build:umd failed for some packages, continuing..."
 
-          # Determine tag based on branch
           if [[ "${{ github.ref_name }}" == "beta" ]]; then
             TAG="beta"
           else
@@ -112,7 +188,6 @@ jobs:
 
           for PKG in $PACKAGES; do
             echo "Publishing $PKG..."
-            # Check widely for build output location
             if [ -d "dist/packages/$PKG" ]; then
                 CD_PATH="dist/packages/$PKG"
             elif [ -d "dist/$PKG" ]; then
@@ -121,8 +196,6 @@ jobs:
                 echo "Error: Could not find build output for $PKG"
                 exit 1
             fi
-            
-            cd "$CD_PATH"
-            npm publish --access public --tag "$TAG"
-            cd - > /dev/null
+
+            (cd "$CD_PATH" && npm publish --access public --tag "$TAG")
           done
