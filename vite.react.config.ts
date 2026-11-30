@@ -148,7 +148,9 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                 // Could also be a dictionary or array of multiple entry points.
                 entry: "src/index.js",
                 name,
-                fileName: format => `index.${format}.js`,
+                // The packages are "type": "module", so CommonJS needs the .cjs extension
+                fileName: format =>
+                  format === "cjs" ? "index.cjs" : `index.${format}.js`,
                 // Vite 6+ names the CSS after the package (tg-oss-ove.css) by default; keep style.css,
                 // which ui's package.json exports and the README / UMD demo point to
                 cssFileName: "style",

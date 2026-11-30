@@ -13,7 +13,7 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./index.es.js",
-      "require": "./index.cjs.js"
+      "require": "./index.cjs"
     },
     "./*": "./*"
   },
