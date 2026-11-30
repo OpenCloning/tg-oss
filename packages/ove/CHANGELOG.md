@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-11-30)
+
+- fix: dragging the track name column handle in the alignment view resizes the column correctly, with a minimum width of 50px, and clicking a base still puts the caret next to it ([OpenCloning#260](https://github.com/OpenCloning/OpenCloning/issues/260), [OpenCloning#261](https://github.com/OpenCloning/OpenCloning/issues/261))
+- fix: after narrowing the track name column in the alignment view, the sequence is rendered up to the right edge instead of leaving a blank area at some scroll positions
+- fix: the "Replace" / insert sequence input opened from the right-click menu keeps focus, so you can type straight away (closing the menu no longer moves focus back to the editor)
+
 ## 1.0.0 (2026-11-27)
 
 - BREAKING: package renamed from `@teselagen/ove` to `@opencloning/tg-oss-ove`. This is a fork of [TeselaGen/tg-oss](https://github.com/TeselaGen/tg-oss), which is no longer maintained by its original authors. Update your dependencies and imports, or keep existing imports with an npm alias: `"@teselagen/ove": "npm:@opencloning/tg-oss-ove@^1.0.0"`
