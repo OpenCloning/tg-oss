@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v1.0.1...tg-oss-ove-v2.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ove:** reapply React 18 root, ref, and portal updates ([#9](https://github.com/OpenCloning/tg-oss/issues/9))
+
+### Bug Fixes
+
+* **ove:** reapply React 18 root, ref, and portal updates ([#9](https://github.com/OpenCloning/tg-oss/issues/9)) ([fe7d904](https://github.com/OpenCloning/tg-oss/commit/fe7d904457843327c1568174ef2acde292ea99d6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-bio-parsers bumped to 1.0.1
+
 ## 1.0.1 (2026-11-30)
 
 - fix: dragging the track name column handle in the alignment view resizes the column correctly, with a minimum width of 50px, and clicking a base still puts the caret next to it ([OpenCloning#260](https://github.com/OpenCloning/OpenCloning/issues/260), [OpenCloning#261](https://github.com/OpenCloning/OpenCloning/issues/261))
