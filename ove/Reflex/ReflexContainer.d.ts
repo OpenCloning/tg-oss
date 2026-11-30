@@ -13,6 +13,8 @@ declare class ReflexContainer extends React.Component<any, any, any> {
     onSplitterResize(data: any): void;
     onElementSize(data: any): Promise<any>;
     children: any[];
+    childRefs: {};
+    containerRef: React.RefObject<any>;
     setPartialState(partialState: any): Promise<any>;
     componentDidMount(): void;
     componentWillUnmount(): void;
@@ -42,7 +44,6 @@ declare class ReflexContainer extends React.Component<any, any, any> {
     dispatchOffset(idx: any, offset: any): any[];
     emitElementsEvent(elements: any, event: any): void;
     computeFlexData(children?: any[]): any;
-    guid(format?: string): string;
     toArray(obj: any): any[];
     render(): import("react/jsx-runtime").JSX.Element;
 }

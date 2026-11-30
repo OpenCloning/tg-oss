@@ -33230,8 +33230,8 @@ an.createDraft.bind(an);
 an.finishDraft.bind(an);
 var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
 var freeSelf = typeof self == "object" && self && self.Object === Object && self;
-var root$4 = freeGlobal || freeSelf || Function("return this")();
-var Symbol$1 = root$4.Symbol;
+var root$6 = freeGlobal || freeSelf || Function("return this")();
+var Symbol$1 = root$6.Symbol;
 var objectProto$l = Object.prototype;
 var hasOwnProperty$l = objectProto$l.hasOwnProperty;
 var nativeObjectToString$2 = objectProto$l.toString;
@@ -33375,7 +33375,7 @@ function isFunction$1(value) {
   return tag == funcTag$2 || tag == genTag$1 || tag == asyncTag || tag == proxyTag;
 }
 __name(isFunction$1, "isFunction$1");
-var coreJsData = root$4["__core-js_shared__"];
+var coreJsData = root$6["__core-js_shared__"];
 var maskSrcKey = function() {
   var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || "");
   return uid ? "Symbol(src)_1." + uid : "";
@@ -33425,7 +33425,7 @@ function getNative(object3, key) {
   return baseIsNative(value) ? value : void 0;
 }
 __name(getNative, "getNative");
-var WeakMap$1 = getNative(root$4, "WeakMap");
+var WeakMap$1 = getNative(root$6, "WeakMap");
 var objectCreate = Object.create;
 var baseCreate = /* @__PURE__ */ function() {
   function object3() {
@@ -33702,7 +33702,7 @@ __name(stubFalse, "stubFalse");
 var freeExports$2 = typeof exports == "object" && exports && !exports.nodeType && exports;
 var freeModule$2 = freeExports$2 && typeof module == "object" && module && !module.nodeType && module;
 var moduleExports$2 = freeModule$2 && freeModule$2.exports === freeExports$2;
-var Buffer$2 = moduleExports$2 ? root$4.Buffer : void 0;
+var Buffer$2 = moduleExports$2 ? root$6.Buffer : void 0;
 var nativeIsBuffer = Buffer$2 ? Buffer$2.isBuffer : void 0;
 var isBuffer = nativeIsBuffer || stubFalse;
 var argsTag$2 = "[object Arguments]", arrayTag$2 = "[object Array]", boolTag$3 = "[object Boolean]", dateTag$3 = "[object Date]", errorTag$2 = "[object Error]", funcTag$1 = "[object Function]", mapTag$7 = "[object Map]", numberTag$4 = "[object Number]", objectTag$4 = "[object Object]", regexpTag$3 = "[object RegExp]", setTag$7 = "[object Set]", stringTag$4 = "[object String]", weakMapTag$2 = "[object WeakMap]";
@@ -33954,7 +33954,7 @@ ListCache.prototype["delete"] = listCacheDelete;
 ListCache.prototype.get = listCacheGet;
 ListCache.prototype.has = listCacheHas;
 ListCache.prototype.set = listCacheSet;
-var Map$1 = getNative(root$4, "Map");
+var Map$1 = getNative(root$6, "Map");
 function mapCacheClear() {
   this.size = 0;
   this.__data__ = {
@@ -34473,7 +34473,7 @@ var camelCase = createCompounder(function(result, word, index2) {
   word = word.toLowerCase();
   return result + (index2 ? capitalize$1(word) : word);
 });
-var nativeIsFinite = root$4.isFinite, nativeMin$3 = Math.min;
+var nativeIsFinite = root$6.isFinite, nativeMin$3 = Math.min;
 function createRound(methodName) {
   var func = Math[methodName];
   return function(number2, precision) {
@@ -34573,7 +34573,7 @@ __name(baseAssignIn, "baseAssignIn");
 var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
 var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
 var moduleExports = freeModule && freeModule.exports === freeExports;
-var Buffer$1 = moduleExports ? root$4.Buffer : void 0, allocUnsafe = Buffer$1 ? Buffer$1.allocUnsafe : void 0;
+var Buffer$1 = moduleExports ? root$6.Buffer : void 0, allocUnsafe = Buffer$1 ? Buffer$1.allocUnsafe : void 0;
 function cloneBuffer(buffer2, isDeep) {
   if (isDeep) {
     return buffer2.slice();
@@ -34640,9 +34640,9 @@ function getAllKeysIn(object3) {
   return baseGetAllKeys(object3, keysIn, getSymbolsIn);
 }
 __name(getAllKeysIn, "getAllKeysIn");
-var DataView$1 = getNative(root$4, "DataView");
-var Promise$1 = getNative(root$4, "Promise");
-var Set$1 = getNative(root$4, "Set");
+var DataView$1 = getNative(root$6, "DataView");
+var Promise$1 = getNative(root$6, "Promise");
+var Set$1 = getNative(root$6, "Set");
 var mapTag$6 = "[object Map]", objectTag$2 = "[object Object]", promiseTag = "[object Promise]", setTag$6 = "[object Set]", weakMapTag$1 = "[object WeakMap]";
 var dataViewTag$3 = "[object DataView]";
 var dataViewCtorString = toSource(DataView$1), mapCtorString = toSource(Map$1), promiseCtorString = toSource(Promise$1), setCtorString = toSource(Set$1), weakMapCtorString = toSource(WeakMap$1);
@@ -34678,7 +34678,7 @@ function initCloneArray(array2) {
   return result;
 }
 __name(initCloneArray, "initCloneArray");
-var Uint8Array$1 = root$4.Uint8Array;
+var Uint8Array$1 = root$6.Uint8Array;
 function cloneArrayBuffer(arrayBuffer) {
   var result = new arrayBuffer.constructor(arrayBuffer.byteLength);
   new Uint8Array$1(result).set(new Uint8Array$1(arrayBuffer));
@@ -35274,7 +35274,7 @@ var countBy = createAggregator(function(result, value, key) {
   }
 });
 var now = /* @__PURE__ */ __name(function() {
-  return root$4.Date.now();
+  return root$6.Date.now();
 }, "now");
 var FUNC_ERROR_TEXT$2 = "Expected a function";
 var nativeMax$3 = Math.max, nativeMin$2 = Math.min;
@@ -36087,6 +36087,11 @@ function padStart(string2, length, chars) {
   return length && strLength < length ? createPadding(length - strLength, chars) + string2 : string2;
 }
 __name(padStart, "padStart");
+var partition = createAggregator(function(result, value, key) {
+  result[key ? 0 : 1].push(value);
+}, function() {
+  return [[], []];
+});
 function basePick(object3, paths) {
   return basePickBy(object3, paths, function(value, path2) {
     return hasIn(object3, path2);
@@ -36401,19 +36406,19 @@ function symbolObservablePonyfill(root2) {
   return result;
 }
 __name(symbolObservablePonyfill, "symbolObservablePonyfill");
-var root$3;
+var root$5;
 if (typeof self !== "undefined") {
-  root$3 = self;
+  root$5 = self;
 } else if (typeof window !== "undefined") {
-  root$3 = window;
+  root$5 = window;
 } else if (typeof global !== "undefined") {
-  root$3 = global;
+  root$5 = global;
 } else if (typeof module !== "undefined") {
-  root$3 = module;
+  root$5 = module;
 } else {
-  root$3 = Function("return this")();
+  root$5 = Function("return this")();
 }
-symbolObservablePonyfill(root$3);
+symbolObservablePonyfill(root$5);
 var createFactory = /* @__PURE__ */ __name(function createFactory2(Type) {
   return reactExports.createElement.bind(null, Type);
 }, "createFactory2");
@@ -69684,7 +69689,7 @@ function one$1(state2, node2, key) {
     return mdxEsm(state2, node2);
   }
   if (node2.type === "root") {
-    return root$2(state2, node2, key);
+    return root$4(state2, node2, key);
   }
   if (node2.type === "text") {
     return text$5(state2, node2);
@@ -69755,12 +69760,12 @@ function mdxJsxElement(state2, node2, key) {
   return state2.create(node2, type2, props, key);
 }
 __name(mdxJsxElement, "mdxJsxElement");
-function root$2(state2, node2, key) {
+function root$4(state2, node2, key) {
   const props = {};
   addChildren(props, createChildren(state2, node2));
   return state2.create(node2, state2.Fragment, props, key);
 }
-__name(root$2, "root$2");
+__name(root$4, "root$4");
 function text$5(_2, node2) {
   return node2.value;
 }
@@ -75506,12 +75511,12 @@ function paragraph$1(state2, node2) {
   return state2.applyData(node2, result);
 }
 __name(paragraph$1, "paragraph$1");
-function root$1(state2, node2) {
+function root$3(state2, node2) {
   const result = { type: "root", children: state2.wrap(state2.all(node2)) };
   state2.patch(node2, result);
   return state2.applyData(node2, result);
 }
-__name(root$1, "root$1");
+__name(root$3, "root$3");
 function strong$1(state2, node2) {
   const result = {
     type: "element",
@@ -75679,7 +75684,7 @@ const handlers$1 = {
   list: list$1,
   paragraph: paragraph$1,
   // @ts-expect-error: root is different, but hard to type.
-  root: root$1,
+  root: root$3,
   strong: strong$1,
   table,
   tableCell,
@@ -79564,14 +79569,14 @@ const phrasing = (
     "textDirective"
   ])
 );
-function root(node2, _2, state2, info) {
+function root$2(node2, _2, state2, info) {
   const hasPhrasing = node2.children.some(function(d2) {
     return phrasing(d2);
   });
   const container = hasPhrasing ? state2.containerPhrasing : state2.containerFlow;
   return container.call(state2, node2, info);
 }
-__name(root, "root");
+__name(root$2, "root$2");
 function checkStrong(state2) {
   const marker = state2.options.strong || "*";
   if (marker !== "*" && marker !== "_") {
@@ -79657,7 +79662,7 @@ const handle = {
   list,
   listItem,
   paragraph,
-  root,
+  root: root$2,
   strong,
   text: text$1,
   thematicBreak
@@ -128175,9 +128180,11 @@ function jsonToGenbank(_serSeq, options) {
     if (serSeq.version) {
       lines.push("VERSION  " + serSeq.version);
     }
-    if (serSeq.extraLines) {
-      lines = lines.concat(serSeq.extraLines);
-    }
+    const [baseCountLines, headerLines] = partition(
+      [].concat(serSeq.extraLines || []),
+      (line) => /^BASE COUNT(?:[ \t]|$)/.test(line)
+    );
+    lines = lines.concat(headerLines);
     if (serSeq.comments) {
       serSeq.comments.forEach(function(comment) {
         lines.push("COMMENT             " + comment);
@@ -128228,7 +128235,7 @@ function jsonToGenbank(_serSeq, options) {
         }))
       );
     });
-    lines.push("ORIGIN      ");
+    lines = lines.concat(baseCountLines, "ORIGIN      ");
     for (let i2 = 0; i2 < serSeq.sequence.length; i2 = i2 + 60) {
       const line = [];
       const ind = StringUtil.lpad("" + (i2 + 1), " ", 9);
@@ -149541,7 +149548,7 @@ function showFileDialog({ multiple = false, onSelect }) {
 }
 __name(showFileDialog, "showFileDialog");
 const name = "@opencloning/tg-oss-ove";
-const version = "1.0.1";
+const version = "2.0.0";
 const main = "./src/index.js";
 const type = "module";
 const repository = "https://github.com/OpenCloning/tg-oss";
@@ -151631,6 +151638,7 @@ function moveCaret({
 }
 __name(moveCaret, "moveCaret");
 let div;
+let root$1;
 const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Component {
   constructor() {
     super(...arguments);
@@ -151640,11 +151648,8 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     });
     __publicField(this, "handleUnmountIfClickOustidePopup", /* @__PURE__ */ __name((e2) => {
       if (this.isUnmounted) return;
-      const n2 = reactDomExports.findDOMNode(this);
-      if (!n2) return;
-      const node2 = n2.parentNode;
-      if (!node2) return;
-      if (node2.contains(e2.target)) {
+      const node2 = this.props.popupContainer;
+      if (!node2 || node2.contains(e2.target)) {
         return;
       }
       this.handleUnmount();
@@ -151652,13 +151657,8 @@ const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Co
     __publicField(this, "handleUnmount", /* @__PURE__ */ __name(() => {
       setTimeout(() => {
         if (this.isUnmounted) return;
-        const n2 = reactDomExports.findDOMNode(this);
-        if (!n2) return;
-        const node2 = n2.parentNode;
-        if (!node2) return;
-        reactDomExports.unmountComponentAtNode(node2);
+        this.props.unmountPopup();
         this.props.nodeToReFocus && this.props.nodeToReFocus.focus();
-        document.getElementById("sequenceInputBubble").outerHTML = "";
       });
     }, "handleUnmount"));
   }
@@ -151799,26 +151799,50 @@ function createSequenceInputPopup(props) {
     window.toastr.warning("Can't insert new sequence while dragging");
     return;
   }
-  if (document.getElementById("sequenceInputBubble")) {
-    document.getElementById("sequenceInputBubble").outerHTML = "";
+  if (root$1) {
+    root$1.unmount();
+    root$1 = void 0;
   }
-  div = document.createElement("div");
-  div.style.zIndex = "400000";
-  div.id = "sequenceInputBubble";
-  document.body.appendChild(div);
-  const innerEl = /* @__PURE__ */ React$1.createElement(
-    SequenceInputNoHotkeys,
-    __spreadValues({
-      nodeToReFocus: caretEl.nodeToRefocus || getNodeToRefocus(caretEl)
-    }, props)
+  if (div) {
+    div.remove();
+    div = void 0;
+  }
+  const existingPopup = document.getElementById("sequenceInputBubble");
+  if (existingPopup) {
+    existingPopup.remove();
+  }
+  const popupDiv = document.createElement("div");
+  popupDiv.style.zIndex = "400000";
+  popupDiv.id = "sequenceInputBubble";
+  document.body.appendChild(popupDiv);
+  div = popupDiv;
+  const popupRoot = clientExports.createRoot(popupDiv);
+  root$1 = popupRoot;
+  let isUnmounted = false;
+  const unmountPopup = /* @__PURE__ */ __name(() => {
+    if (isUnmounted) return;
+    isUnmounted = true;
+    popupRoot.unmount();
+    popupDiv.remove();
+    if (root$1 === popupRoot) root$1 = void 0;
+    if (div === popupDiv) div = void 0;
+  }, "unmountPopup");
+  popupRoot.render(
+    /* @__PURE__ */ React$1.createElement(
+      SequenceInputNoHotkeys,
+      __spreadValues({
+        popupContainer: popupDiv,
+        unmountPopup,
+        nodeToReFocus: caretEl.nodeToRefocus || getNodeToRefocus(caretEl)
+      }, props)
+    )
   );
-  reactDomExports.render(innerEl, div);
   if (!caretEl) {
     return console.error(
       "there must be a caret element present in order to display the insertSequence popup"
     );
   }
-  new Popper$1(caretEl, div, {
+  new Popper$1(caretEl, popupDiv, {
     placement: "bottom",
     modifiers: {
       offset: { offset: "94" }
@@ -155343,6 +155367,7 @@ const __LinearView = class __LinearView extends React$1.Component {
   constructor() {
     super(...arguments);
     __publicField(this, "state", {});
+    __publicField(this, "linearViewRef", React$1.createRef());
     __publicField(this, "bindOutsideChangeHelper", {});
     __publicField(this, "getMaxLength", /* @__PURE__ */ __name(() => {
       const { sequenceData: sequenceData2 = { sequence: "" }, alignmentData } = this.props;
@@ -155400,7 +155425,7 @@ const __LinearView = class __LinearView extends React$1.Component {
     var _a2;
     const isProtein2 = (_a2 = this.props.sequenceData) == null ? void 0 : _a2.isProtein;
     let nearestCaretPos = 0;
-    let rowDomNode = this.linearView;
+    let rowDomNode = this.linearViewRef.current;
     rowDomNode = rowDomNode.querySelector(".veRowItem");
     const boundingRowRect = rowDomNode.getBoundingClientRect();
     const maxEnd = this.getMaxLength();
@@ -155542,6 +155567,7 @@ const __LinearView = class __LinearView extends React$1.Component {
     return /* @__PURE__ */ React$1.createElement(
       ReactDraggable,
       {
+        nodeRef: this.linearViewRef,
         enableUserSelectHack: false,
         bounds: { top: 0, left: 0, right: 0, bottom: 0 },
         onDrag: /* @__PURE__ */ __name((event) => {
@@ -155563,7 +155589,7 @@ const __LinearView = class __LinearView extends React$1.Component {
       /* @__PURE__ */ React$1.createElement(
         "div",
         {
-          ref: /* @__PURE__ */ __name((ref2) => this.linearView = ref2, "ref"),
+          ref: this.linearViewRef,
           className: classNames$1("veLinearView", className, {
             isLinViewZoomed
           }),
@@ -155637,7 +155663,9 @@ const __LinearView = class __LinearView extends React$1.Component {
             showAminoAcidUnitAsCodon,
             onScroll: /* @__PURE__ */ __name(() => {
               this.easyStore.viewportWidth = width;
-              const row = this.linearView.querySelector(".veRowItemWrapper");
+              const row = this.linearViewRef.current.querySelector(
+                ".veRowItemWrapper"
+              );
               const scrollPercentage = row.scrollLeft / (row.scrollWidth - row.clientWidth);
               this.easyStore.percentScrolled = scrollPercentage;
               updateLabelsForInViewFeatures();
@@ -156029,6 +156057,12 @@ __name(_Minimap, "Minimap");
 let Minimap = _Minimap;
 const YellowScrollHandle = view(
   (_N = class extends React$1.Component {
+    constructor() {
+      super(...arguments);
+      __publicField(this, "dragRef", React$1.createRef());
+      __publicField(this, "leftResizeRef", React$1.createRef());
+      __publicField(this, "rightResizeRef", React$1.createRef());
+    }
     render() {
       const {
         scrollHandleWidth,
@@ -156047,6 +156081,7 @@ const YellowScrollHandle = view(
       return /* @__PURE__ */ React$1.createElement(
         ReactDraggable,
         {
+          nodeRef: this.dragRef,
           bounds: "parent",
           zIndex: 105,
           handle: ".handle",
@@ -156059,6 +156094,7 @@ const YellowScrollHandle = view(
         /* @__PURE__ */ React$1.createElement(
           "div",
           {
+            ref: this.dragRef,
             style: {
               height: minimapTracksPartialHeight || 0,
               // height: "100%",
@@ -156071,6 +156107,7 @@ const YellowScrollHandle = view(
           /* @__PURE__ */ React$1.createElement(
             ReactDraggable,
             {
+              nodeRef: this.leftResizeRef,
               bounds: {
                 left: -xScroll,
                 right: scrollHandleWidth - minSliderSize
@@ -156094,6 +156131,7 @@ const YellowScrollHandle = view(
             /* @__PURE__ */ React$1.createElement(
               "div",
               {
+                ref: this.leftResizeRef,
                 style: {
                   height: minimapTracksPartialHeight || 0,
                   // height: "100%",
@@ -156143,6 +156181,7 @@ const YellowScrollHandle = view(
           /* @__PURE__ */ React$1.createElement(
             ReactDraggable,
             {
+              nodeRef: this.rightResizeRef,
               bounds: {
                 right: minSliderSize + width - xScroll,
                 left: minSliderSize
@@ -156163,6 +156202,7 @@ const YellowScrollHandle = view(
             /* @__PURE__ */ React$1.createElement(
               "div",
               {
+                ref: this.rightResizeRef,
                 style: {
                   height: minimapTracksPartialHeight || 0,
                   // height: "100%",
@@ -158319,6 +158359,7 @@ function getNearestCursorPositionToMouseEvent(event, {
   circRef,
   rotationRadians
 }, callback2) {
+  var _a2, _b2, _c2;
   const clientX = getClientX(event);
   const clientY = getClientY(event);
   if (!clientX) {
@@ -158336,6 +158377,7 @@ function getNearestCursorPositionToMouseEvent(event, {
   if (sequenceData2 && sequenceData2.isProtein) {
     nearestCaretPos = Math.round(nearestCaretPos / 3) * 3;
   }
+  const parent2 = event.target.parentNode;
   callback2({
     updateSelectionOrCaret: updateSelectionOrCaret2,
     caretPosition: caretPosition2,
@@ -158345,13 +158387,13 @@ function getNearestCursorPositionToMouseEvent(event, {
     sequenceLength,
     event,
     doNotWrapOrigin: !(sequenceData2 && sequenceData2.circular),
-    className: event.target.parentNode.className.animVal,
+    className: (_a2 = parent2 == null ? void 0 : parent2.className) == null ? void 0 : _a2.animVal,
     shiftHeld: event.shiftKey,
     nearestCaretPos,
-    selectionStartGrabbed: event.target.parentNode.classList.contains(
+    selectionStartGrabbed: (_b2 = parent2 == null ? void 0 : parent2.classList) == null ? void 0 : _b2.contains(
       draggableClassnames.selectionStart
     ),
-    selectionEndGrabbed: event.target.parentNode.classList.contains(
+    selectionEndGrabbed: (_c2 = parent2 == null ? void 0 : parent2.classList) == null ? void 0 : _c2.contains(
       draggableClassnames.selectionEnd
     )
   });
@@ -158860,6 +158902,7 @@ function CircularView(props) {
     ), /* @__PURE__ */ React$1.createElement("span", { title: bpTitle, style: { fontSize: 10 } }, bpTitle))
   );
   const target = React$1.useRef();
+  const draggableRef = React$1.useRef();
   usePinch(
     ({ delta: [d2], event }) => {
       if (d2 === 0) return;
@@ -158947,6 +158990,7 @@ function CircularView(props) {
     /* @__PURE__ */ React$1.createElement(
       ReactDraggable,
       {
+        nodeRef: draggableRef,
         bounds: { top: 0, left: 0, right: 0, bottom: 0 },
         onDrag: /* @__PURE__ */ __name((event) => {
           getNearestCursorPositionToMouseEvent(event, toPass, editorDragged);
@@ -158963,7 +159007,12 @@ function CircularView(props) {
       /* @__PURE__ */ React$1.createElement(
         "div",
         {
-          ref: withZoomCircularView && hasZoomableLength ? target : void 0
+          ref: /* @__PURE__ */ __name((node2) => {
+            draggableRef.current = node2;
+            if (withZoomCircularView && hasZoomableLength) {
+              target.current = node2;
+            }
+          }, "ref")
         },
         /* @__PURE__ */ React$1.createElement(
           "svg",
@@ -159109,15 +159158,14 @@ const _PrintDialog = class _PrintDialog extends React$1.Component {
         "Linear"
       ))),
       /* @__PURE__ */ React$1.createElement("br", null),
-      /* @__PURE__ */ React$1.createElement(
+      /* @__PURE__ */ React$1.createElement("div", { ref: /* @__PURE__ */ __name((el) => this.componentRef = el, "ref") }, /* @__PURE__ */ React$1.createElement(
         ComponentToPrint,
         {
           fullscreen: this.state && this.state.fullscreen,
           circular: isCirc,
-          editorName: editorName || "StandaloneEditor",
-          ref: /* @__PURE__ */ __name((el) => this.componentRef = el, "ref")
+          editorName: editorName || "StandaloneEditor"
         }
-      ),
+      )),
       /* @__PURE__ */ React$1.createElement("br", null),
       !hidePrintButton && /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", justifyContent: "flex-end" } }, /* @__PURE__ */ React$1.createElement(
         ReactToPrint,
@@ -159215,7 +159263,7 @@ const _ReactToPrint = class _ReactToPrint extends React$1.Component {
         closeButton.style.zIndex = 100000500;
         document.body.appendChild(closeButton);
       }
-      const contentNodes = reactDomExports.findDOMNode(contentEl);
+      const contentNodes = contentEl;
       const linkNodes = document.querySelectorAll('link[rel="stylesheet"]');
       this.linkTotal = linkNodes.length || 0;
       this.linkLoaded = 0;
@@ -163455,7 +163503,7 @@ function requireLodash() {
           return baseOrderBy2(collection, iteratees, orders);
         }
         __name(orderBy2, "orderBy");
-        var partition = createAggregator2(function(result2, value, key) {
+        var partition2 = createAggregator2(function(result2, value, key) {
           result2[key ? 0 : 1].push(value);
         }, function() {
           return [[], []];
@@ -165001,7 +165049,7 @@ function requireLodash() {
         lodash2.overSome = overSome;
         lodash2.partial = partial;
         lodash2.partialRight = partialRight;
-        lodash2.partition = partition;
+        lodash2.partition = partition2;
         lodash2.pick = pick3;
         lodash2.pickBy = pickBy2;
         lodash2.property = property2;
@@ -165604,6 +165652,7 @@ const bounds = { top: 0, left: 0, right: 0, bottom: 0 };
 const __RowView = class __RowView extends React$1.Component {
   constructor() {
     super(...arguments);
+    __publicField(this, "nodeRef", React$1.createRef());
     //this function gives a fairly rough height estimate for the rows so that the ReactList can give a good guess of how much space to leave for scrolling and where to jump to in the sequence
     __publicField(this, "estimateRowHeight", /* @__PURE__ */ __name((index2, cache2) => {
       const { annotationVisibility: annotationVisibility2, annotationLabelVisibility: annotationLabelVisibility2, sequenceData: sequenceData2 } = this.props;
@@ -165891,7 +165940,6 @@ const __RowView = class __RowView extends React$1.Component {
       this.dragging = false;
       editorDragStopped();
     }, "onStop"));
-    __publicField(this, "getRef", /* @__PURE__ */ __name((ref2) => this.node = ref2, "getRef"));
     __publicField(this, "onContextMenu", /* @__PURE__ */ __name((event) => {
       this.getNearestCursorPositionToMouseEvent(
         this.rowData,
@@ -165939,6 +165987,7 @@ const __RowView = class __RowView extends React$1.Component {
     return /* @__PURE__ */ React$1.createElement(
       ReactDraggable,
       {
+        nodeRef: this.nodeRef,
         bounds,
         onDrag: this.onDrag,
         onStart: this.onStart,
@@ -165947,7 +165996,7 @@ const __RowView = class __RowView extends React$1.Component {
       /* @__PURE__ */ React$1.createElement(
         "div",
         {
-          ref: this.getRef,
+          ref: this.nodeRef,
           className: classNames$1("veRowView", className),
           style: __spreadValues({
             overflowY: "auto",
@@ -171909,6 +171958,7 @@ ${seqDataToCopy}\r
           /* @__PURE__ */ React$1.createElement(
             ReactDraggable,
             {
+              nodeRef: veTracksAndAlignmentHolder,
               disabled: isTrackDragging,
               bounds: { top: 0, left: 0, right: 0, bottom: 0 },
               onDrag: noClickDragHandlers ? noop$8 : (event) => {
@@ -172065,9 +172115,8 @@ ${seqDataToCopy}\r
                 {
                   ref: /* @__PURE__ */ __name((c2) => {
                     InfiniteScroller.current = c2;
-                    const domNode = ReactDOM.findDOMNode(c2);
-                    if (domNode instanceof HTMLElement) {
-                      drop_provided.innerRef(domNode);
+                    if ((c2 == null ? void 0 : c2.el) instanceof HTMLElement) {
+                      drop_provided.innerRef(c2.el);
                     }
                   }, "ref"),
                   type: "variable",
@@ -172793,7 +172842,7 @@ const _ReflexSplitter = class _ReflexSplitter extends React$1.Component {
       });
       if (this.props.onResize) {
         this.props.onResize({
-          domElement: ReactDOM.findDOMNode(this),
+          domElement: this.domElement,
           component: this
         });
       }
@@ -172811,7 +172860,7 @@ const _ReflexSplitter = class _ReflexSplitter extends React$1.Component {
     });
     if (this.props.onStartResize) {
       if (this.props.onStartResize({
-        domElement: ReactDOM.findDOMNode(this),
+        domElement: this.domElement,
         component: this
       })) {
         return;
@@ -172833,7 +172882,7 @@ const _ReflexSplitter = class _ReflexSplitter extends React$1.Component {
       });
       if (this.props.onStopResize) {
         this.props.onStopResize({
-          domElement: ReactDOM.findDOMNode(this),
+          domElement: this.domElement,
           component: this
         });
       }
@@ -172858,6 +172907,10 @@ const _ReflexSplitter = class _ReflexSplitter extends React$1.Component {
     return /* @__PURE__ */ React$1.createElement(
       "div",
       {
+        ref: /* @__PURE__ */ __name((node2) => {
+          this.domElement = node2;
+          this.props.domRef && this.props.domRef(node2);
+        }, "ref"),
         className: classNames2.join(" "),
         onTouchStart: this.onMouseDown,
         onMouseDown: this.onMouseDown,
@@ -172974,6 +173027,8 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
     this.onSplitterResize = this.onSplitterResize.bind(this);
     this.onElementSize = this.onElementSize.bind(this);
     this.children = [];
+    this.childRefs = {};
+    this.containerRef = React$1.createRef();
   }
   /////////////////////////////////////////////////////////
   //
@@ -173051,8 +173106,7 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
   //
   /////////////////////////////////////////////////////////
   getSize(element2) {
-    const ref2 = element2.ref ? this.refs[element2.ref] : element2;
-    const domElement = ReactDOM.findDOMNode(ref2);
+    const domElement = this.childRefs[element2.props.index];
     switch (this.props.orientation) {
       case "horizontal":
         return domElement.offsetHeight;
@@ -173166,11 +173220,9 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
       this.hasCollapsed = false;
     }
     document.body.style.cursor = "auto";
-    const resizedRefs = this.elements.map((element2) => {
-      return element2.ref;
-    });
+    const resizedIndexes = this.elements.map((element2) => element2.props.index);
     const elements = this.children.filter((child) => {
-      return !this.isSplitterElement(child) && resizedRefs.includes(child.ref);
+      return !this.isSplitterElement(child) && resizedIndexes.includes(child.props.index);
     });
     this.emitElementsEvent(elements, "onStopResize");
   }
@@ -173303,7 +173355,7 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
   //
   /////////////////////////////////////////////////////////
   computePixelFlex() {
-    const domElement = ReactDOM.findDOMNode(this);
+    const domElement = this.containerRef.current;
     switch (this.props.orientation) {
       case "horizontal":
         if (domElement.offsetHeight === 0) {
@@ -173403,9 +173455,8 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
   emitElementsEvent(elements, event) {
     this.toArray(elements).forEach((element2) => {
       if (element2.props[event]) {
-        const ref2 = this.refs[element2.ref];
         element2.props[event]({
-          domElement: ReactDOM.findDOMNode(ref2),
+          domElement: this.childRefs[element2.props.index],
           component: element2
         });
       }
@@ -173442,7 +173493,6 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
         sizeFlex: (props.size || Number.MAX_VALUE) * pixelFlex,
         minFlex: (props.minSize || 1) * pixelFlex,
         constrained: props.flex !== void 0,
-        guid: props.ref || this.guid(),
         flex: props.flex || 0,
         type: child.type
       };
@@ -173472,21 +173522,8 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
     const flexData = computeFlexDataRec(flexDataInit);
     return flexData.map((entry) => {
       return {
-        flex: !this.isSplitterElement(entry) ? entry.flex : 0,
-        guid: entry.guid
+        flex: !this.isSplitterElement(entry) ? entry.flex : 0
       };
-    });
-  }
-  /////////////////////////////////////////////////////////
-  // Utility method that generates a new unique GUID
-  //
-  /////////////////////////////////////////////////////////
-  guid(format2 = "xxxx-xxxx") {
-    let d2 = (/* @__PURE__ */ new Date()).getTime();
-    return format2.replace(/[xy]/g, function(c2) {
-      const r2 = (d2 + Math.random() * 16) % 16 | 0;
-      d2 = Math.floor(d2 / 16);
-      return (c2 == "x" ? r2 : r2 & 7 | 8).toString(16);
     });
   }
   /////////////////////////////////////////////////////////
@@ -173523,14 +173560,28 @@ const _ReflexContainer = class _ReflexContainer extends React$1.Component {
           minSize: child.props.minSize || 1,
           events: this.events,
           flex: round(flexData.flex, 5),
-          // TODO: this rounding is necessary because flex was getting computed very slightly off (eg -1.423432e-17). This corrects for that
-          ref: flexData.guid,
+          // TODO: rounding corrects very small floating-point errors
+          domRef: /* @__PURE__ */ __name((node2) => {
+            if (node2) {
+              this.childRefs[idx] = node2;
+            } else {
+              delete this.childRefs[idx];
+            }
+          }, "domRef"),
           index: idx
         });
         return React$1.cloneElement(child, newProps);
       }
     );
-    return /* @__PURE__ */ React$1.createElement("div", { className: classNames2.join(" "), style: this.props.style }, this.children);
+    return /* @__PURE__ */ React$1.createElement(
+      "div",
+      {
+        ref: this.containerRef,
+        className: classNames2.join(" "),
+        style: this.props.style
+      },
+      this.children
+    );
   }
 };
 __name(_ReflexContainer, "ReflexContainer");
@@ -174311,6 +174362,17 @@ const _ReflexElement = class _ReflexElement extends React$1.Component {
   //
   //
   /////////////////////////////////////////////////////////
+  composeContainerRef(measureRef, domRef) {
+    if (this.containerMeasureRef !== measureRef || this.containerDomRef !== domRef) {
+      this.containerMeasureRef = measureRef;
+      this.containerDomRef = domRef;
+      this.containerRef = (node2) => {
+        domRef == null ? void 0 : domRef(node2);
+        measureRef(node2);
+      };
+    }
+    return this.containerRef;
+  }
   render() {
     const classNames2 = ["reflex-element", ...this.props.className.split(" ")];
     const className = classNames2.join(" ");
@@ -174329,7 +174391,15 @@ const _ReflexElement = class _ReflexElement extends React$1.Component {
       height: this.state.dimensions.height,
       width: this.state.dimensions.width
     };
-    return /* @__PURE__ */ React$1.createElement(Measure, { bounds: true, onResize: this.onResize }, ({ measureRef }) => /* @__PURE__ */ React$1.createElement("div", { ref: measureRef, className, style: outerStyle }, /* @__PURE__ */ React$1.createElement("div", { className: "tg-reflex-element-inner", style: innerStyle }, this.renderChildren())));
+    return /* @__PURE__ */ React$1.createElement(Measure, { bounds: true, onResize: this.onResize }, ({ measureRef }) => /* @__PURE__ */ React$1.createElement(
+      "div",
+      {
+        ref: this.composeContainerRef(measureRef, this.props.domRef),
+        className,
+        style: outerStyle
+      },
+      /* @__PURE__ */ React$1.createElement("div", { className: "tg-reflex-element-inner", style: innerStyle }, this.renderChildren())
+    ));
   }
 };
 __name(_ReflexElement, "ReflexElement");
@@ -177839,6 +177909,8 @@ const PCRTool$1 = compose(
   reduxForm({ form: "PCRTool" }),
   tgFormValues("forwardPrimer", "reversePrimer")
 )(PCRTool);
+const OVE_EDITOR_MOUNTED_CLASS = "tg-ove-editor-mounted";
+let mountedEditorCount = 0;
 const _panelMap = {
   circular: {
     comp: CircularView$1,
@@ -177985,9 +178057,6 @@ const _Editor = class _Editor extends React$1.Component {
       });
     }, "togglePreviewFullscreen"));
   }
-  getChildContext() {
-    return { blueprintPortalClassName: "ove-portal" };
-  }
   componentDidUpdate(prevProps) {
     if (this.props.initialAnnotationToEdit && !this.hasShownInitialAnnotationToEditDialog && !this.inPreviewMode) {
       ["part", "feature", "primer"].forEach((type2) => {
@@ -178011,6 +178080,8 @@ const _Editor = class _Editor extends React$1.Component {
   }
   componentDidMount() {
     var _a2, _b2;
+    mountedEditorCount += 1;
+    document.body.classList.add(OVE_EDITOR_MOUNTED_CLASS);
     if (isMobile()) {
       let firstActivePanelId;
       some2(this.getPanelsToShow()[0], (panel) => {
@@ -178054,6 +178125,10 @@ const _Editor = class _Editor extends React$1.Component {
   }
   componentWillUnmount() {
     window.removeEventListener("resize", this.updateDimensions);
+    mountedEditorCount = Math.max(0, mountedEditorCount - 1);
+    if (mountedEditorCount === 0) {
+      document.body.classList.remove(OVE_EDITOR_MOUNTED_CLASS);
+    }
   }
   render() {
     const { previewModeFullscreen: uncontrolledPreviewModeFullscreen } = this.state;
@@ -178642,9 +178717,6 @@ const _Editor = class _Editor extends React$1.Component {
 };
 __name(_Editor, "Editor");
 let Editor = _Editor;
-Editor.childContextTypes = {
-  blueprintPortalClassName: PropTypes.string
-};
 const Editor$1 = compose$1(
   connectToEditor(
     ({
@@ -180555,6 +180627,28 @@ __name(requireReactSizeme, "requireReactSizeme");
 var reactSizemeExports = requireReactSizeme();
 const sizeMe = /* @__PURE__ */ getDefaultExportFromCjs(reactSizemeExports);
 let store$1;
+const roots = /* @__PURE__ */ new WeakMap();
+function renderIntoNode(element2, node2) {
+  let root2 = roots.get(node2);
+  if (!root2) {
+    root2 = clientExports.createRoot(node2);
+    const unmount = root2.unmount.bind(root2);
+    root2.unmount = () => {
+      unmount();
+      if (roots.get(node2) === root2) roots.delete(node2);
+    };
+    roots.set(node2, root2);
+  }
+  root2.render(element2);
+  return root2;
+}
+__name(renderIntoNode, "renderIntoNode");
+function unmountNode(node2) {
+  const root2 = roots.get(node2);
+  if (!root2) return;
+  root2.unmount();
+}
+__name(unmountNode, "unmountNode");
 function StandaloneEditor(props) {
   if (!store$1) {
     store$1 = makeStore();
@@ -180593,12 +180687,12 @@ function createVectorEditor(_node, _W = {}) {
     node2 = _node;
   }
   const editor = {};
-  editor.renderResponse = reactDomExports.render(
+  editor.renderResponse = renderIntoNode(
     /* @__PURE__ */ React$1.createElement(StandaloneEditor, __spreadValues({}, __spreadValues({ editorName }, rest))),
     node2
   );
   editor.close = () => {
-    reactDomExports.unmountComponentAtNode(node2);
+    unmountNode(node2);
     node2.remove();
   };
   editor.updateEditor = (values3) => {
@@ -180619,7 +180713,7 @@ function createVersionHistoryView(node2, _Y = {}) {
     store$1 = makeStore();
   }
   const editor = {};
-  editor.renderResponse = reactDomExports.render(
+  editor.renderResponse = renderIntoNode(
     /* @__PURE__ */ React$1.createElement(StandaloneVersionHistoryView, __spreadValues({}, __spreadValues({ editorName }, rest))),
     node2
   );
@@ -180638,7 +180732,10 @@ function createAlignmentView(node2, props = {}) {
     store$1 = makeStore();
   }
   const editor = {};
-  editor.renderResponse = reactDomExports.render(/* @__PURE__ */ React$1.createElement(SizedStandaloneAlignment, __spreadValues({}, props)), node2);
+  editor.renderResponse = renderIntoNode(
+    /* @__PURE__ */ React$1.createElement(SizedStandaloneAlignment, __spreadValues({}, props)),
+    node2
+  );
   editor.updateAlignment = (values3) => {
     addAlignment(store$1, values3);
   };
@@ -180991,7 +181088,7 @@ const _StandaloneDemo = class _StandaloneDemo extends React$1.Component {
               }, "selectionLayerRightClicked")
             },
             // handleFullscreenClose: () => { //comment this function in to make the editor fullscreen by default
-            //   editor.close() //this calls reactDom.unmountComponent at the node you passed as the first arg
+            //   editor.close() //unmounts the editor and removes its node
             // },
             onRename: noop$8,
             //this option should be shown by default
@@ -187423,7 +187520,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-EqPJd4R-.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C6gzFMMT.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B-F_tVV3.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CegKEtj6.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BHr4g49y.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-BIbUTkJg.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-C6gzFMMT.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
@@ -187885,4 +187982,5 @@ const WrapSimpleDemo = /* @__PURE__ */ __name(({ children }) => {
   }, []);
   return children;
 }, "WrapSimpleDemo");
-reactDomExports.render(/* @__PURE__ */ React$1.createElement(Demo, null), document.querySelector("#demo"));
+const root = clientExports.createRoot(document.querySelector("#demo"));
+reactDomExports.flushSync(() => root.render(/* @__PURE__ */ React$1.createElement(Demo, null)));
