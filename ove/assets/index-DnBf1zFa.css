@@ -1,38 +1,4 @@
 @charset "UTF-8";
-html{
-  -webkit-box-sizing:border-box;
-          box-sizing:border-box; }
-
-*,
-*::before,
-*::after{
-  -webkit-box-sizing:inherit;
-          box-sizing:inherit; }
-
-body{
-  font-size:14px;
-  font-weight:400;
-  letter-spacing:0;
-  line-height:1.28581;
-  text-transform:none;
-  color:#182026;
-  font-family:-apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "Icons16", sans-serif; }
-
-p{
-  margin-bottom:10px;
-  margin-top:0; }
-
-small{
-  font-size:12px; }
-
-strong{
-  font-weight:600; }
-
-::-moz-selection{
-  background:rgba(125, 188, 255, 0.6); }
-
-::selection{
-  background:rgba(125, 188, 255, 0.6); }
 .bp3-heading{
   color:#182026;
   font-weight:600;
@@ -150,16 +116,8 @@ h6.bp3-heading, .bp3-running-text h6{
 
 .bp3-text-small{
   font-size:12px; }
-a{
-  color:#106ba3;
-  text-decoration:none; }
-  a:hover{
-    color:#106ba3;
-    cursor:pointer;
-    text-decoration:underline; }
   a .bp3-icon, a .bp3-icon-standard, a .bp3-icon-large{
     color:inherit; }
-  a code,
   .bp3-dark a code{
     color:inherit; }
   .bp3-dark a,
@@ -276,11 +234,6 @@ a{
 
 .bp3-dark{
   color:#f5f8fa; }
-
-:focus{
-  outline:rgba(19, 124, 189, 0.6) auto 2px;
-  outline-offset:2px;
-  -moz-outline-radius:6px; }
 
 .bp3-focus-disabled :focus{
   outline:none !important; }
@@ -3600,9 +3553,6 @@ label.bp3-label{
 
 .bp3-numeric-input.bp3-large .bp3-button-group.bp3-vertical > .bp3-button{
   width:40px; }
-
-form{
-  display:block; }
 .bp3-html-select select,
 .bp3-select select{
   display:-webkit-inline-box;
@@ -8823,6 +8773,130 @@ span.bp3-popover-target{
   --reversed: #293742;
 }
 
+/*
+  Base styles, for tg-oss-ui and OVE elements only.
+  Blueprint's blueprint.css sets the first ones on html, body and bare elements, which would restyle
+  the whole page that uses this package. The build removes those rules (tools/stripGlobalCss.ts),
+  and they apply here instead, with our own element styles, to:
+  - .tg-base-styles: the root elements of OVE's components and of tg-oss-ui components that render
+    in place, or any area of a page that renders tg-oss-ui components inline
+  - the containers of Blueprint's portals, overlays (dialogs, toasts, also when rendered without a
+    portal) and context menus, and of tippy's tooltips
+  :where() adds no specificity, so these lose to class rules as they did on html and body.
+*/
+:where(
+  .tg-base-styles,
+  .bp3-portal,
+  .bp3-overlay,
+  .bp3-context-menu,
+  [data-tippy-root]
+) {
+  /* from Blueprint (html, body) */
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.28581;
+  text-transform: none;
+  color: #182026;
+  font-family:
+    -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "Icons16", sans-serif;
+
+  /* what .bp3-dark on body gave them by inheritance */
+  :where(.bp3-dark) & {
+    color: #f5f8fa;
+  }
+
+  /* from Blueprint (*, p, small, strong, ::selection, a, :focus) */
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: inherit;
+  }
+  & p {
+    margin-bottom: 10px;
+    margin-top: 0;
+  }
+  & small {
+    font-size: 12px;
+  }
+  & strong {
+    font-weight: 600;
+  }
+  & ::selection,
+  &::selection {
+    background: rgba(125, 188, 255, 0.6);
+  }
+  & a {
+    color: #106ba3;
+    text-decoration: none;
+  }
+  & a:hover {
+    color: #106ba3;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  & a code {
+    color: inherit;
+  }
+  & :focus,
+  &:focus {
+    outline: rgba(19, 124, 189, 0.6) auto 2px;
+    outline-offset: 2px;
+  }
+
+  /* adding back in blueprint v2 default styling to all <h/> elements */
+  & h1 {
+    line-height: 40px;
+    font-size: 36px;
+  }
+  & h2 {
+    line-height: 32px;
+    font-size: 28px;
+  }
+  & h3 {
+    line-height: 25px;
+    font-size: 22px;
+  }
+  & h4 {
+    line-height: 21px;
+    font-size: 18px;
+  }
+  & h5 {
+    line-height: 19px;
+    font-size: 16px;
+  }
+  & h6 {
+    line-height: 16px;
+    font-size: 14px;
+  }
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    color: #182026;
+    font-weight: 300;
+    margin: 0 0 10px;
+    padding: 0;
+    line-height: normal;
+  }
+
+  & code {
+    display: block;
+    white-space: pre-wrap;
+  }
+
+  & button {
+    transition: all 0.2s ease-in-out;
+  }
+  & button:not(:disabled):active {
+    transform: translateY(1px);
+  }
+}
+
 body.bp3-dark {
   --base1: #393a3a;
   --base2: #293742;
@@ -8842,43 +8916,6 @@ body.bp3-dark {
   max-width: 100vw;
 }
 
-/* adding back in blueprint v2 default styling to all <h/> elements */
-h1 {
-  line-height: 40px;
-  font-size: 36px;
-}
-
-h2 {
-  line-height: 32px;
-  font-size: 28px;
-}
-
-h3 {
-  line-height: 25px;
-  font-size: 22px;
-}
-
-h4 {
-  line-height: 21px;
-  font-size: 18px;
-}
-
-h5 {
-  line-height: 19px;
-  font-size: 16px;
-}
-
-h6 {
-  line-height: 16px;
-  font-size: 14px;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 h1.bp3-heading,
 h2.bp3-heading,
 h3.bp3-heading,
@@ -8970,11 +9007,6 @@ span.bp3-popover-target {
   z-index: 100001;
 }
 
-code {
-  display: block;
-  white-space: pre-wrap;
-}
-
 .bp3-toast.no-close-button [aria-label="Close"] {
   display: none;
 }
@@ -9036,13 +9068,6 @@ code {
   font-family: Arial;
 }
 
-button {
-  transition: all 0.2s ease-in-out;
-}
-
-button:not(:disabled):active {
-  transform: translateY(1px);
-}
 .bp3-tabs.bp3-vertical > .bp3-tab-panel {
   min-width: 0px;
 }
@@ -12320,22 +12345,11 @@ tspan.vePart {
 .tg-ladder-selector .tg-select-value .bp3-button {
   display: none;
 }
-@font-face {
-  font-family: "Menlo";
-  src: url("./Menlo-DOBKUm_p.ttf");
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: "Monaco";
-  src: url("./Monaco-CI1J7d98.ttf");
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
+/* System fonts only: nothing is bundled. Sequence text is stretched to its grid with
+   SVG textLength, so glyph widths don't affect layout. */
 .ve-monospace-font {
-  font-family: Menlo, Monaco, monospace;
+  font-family:
+    Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   font-size: 10px;
 }
 .rowViewTextContainer text::selection {
@@ -12547,6 +12561,8 @@ h6 {
 }
 
 .demo-area-container {
+  /* it has width and height 100% and a padding (tg-oss-ui's CSS doesn't set border-box on the page) */
+  box-sizing: border-box;
   height: 100%;
   overflow: auto;
 }
