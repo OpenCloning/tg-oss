@@ -447,7 +447,10 @@ export class Editor extends React.Component {
     if (withPreviewMode && !previewModeFullscreen) {
       this.inPreviewMode = true;
       return (
-        <div style={{ ...style }} className="preview-mode-container">
+        <div
+          style={{ ...style }}
+          className="preview-mode-container tg-base-styles"
+        >
           <div style={{ position: "relative" }}>
             <div className="preview-mode-buttons">
               <ButtonGroup className="preview-mode-view-fullscreen">

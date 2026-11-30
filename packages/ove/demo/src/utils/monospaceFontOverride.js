@@ -42,7 +42,8 @@ export function getMonospaceFontOptions() {
 
 export function applyMonospaceFont(font) {
   let style = document.getElementById(STYLE_ID);
-  if (!font || font === DEFAULT_MONOSPACE_FONT) {
+  // the value can come from the URL: only accept the fonts on offer, as it goes into CSS
+  if (!fonts.includes(font) && font !== "monospace") {
     style?.remove();
     return;
   }

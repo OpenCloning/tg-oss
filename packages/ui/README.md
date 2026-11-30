@@ -28,6 +28,9 @@ components inline, add `tg-base-styles` to the element that contains them:
 </div>
 ```
 
+The CSS uses native CSS nesting, so it needs a browser from 2023 or later (Chrome and Edge 112,
+Firefox 117, Safari 16.5).
+
 ## Running locally
 
 ```

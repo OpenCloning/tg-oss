@@ -124,7 +124,7 @@ export default props => {
     annotationVisibility.reverseSequence = false;
     if (sequenceData.size === undefined) {
       return (
-        <div>
+        <div className="tg-base-styles">
           Error: No sequenceData.size detected when using noSequence flag{" "}
         </div>
       );

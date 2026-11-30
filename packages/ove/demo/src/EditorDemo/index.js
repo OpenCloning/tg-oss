@@ -16,6 +16,7 @@ import Editor from "../../../src/Editor";
 import renderToggle from "./../utils/renderToggle";
 import {
   applyMonospaceFont,
+  DEFAULT_MONOSPACE_FONT,
   getMonospaceFontOptions
 } from "./../utils/monospaceFontOverride";
 import { setupOptions, setParamsIfNecessary } from "./../utils/setupOptions";
@@ -141,8 +142,16 @@ export default class EditorDemo extends React.Component {
       sequenceData: exampleSequenceData
     });
   }
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
     setParamsIfNecessary({ that: this, defaultState });
+    // the select only applies it on mount and on change, not on "Reset Demo Defaults"
+    if (prevState.monospaceFont !== this.state.monospaceFont) {
+      applyMonospaceFont(this.state.monospaceFont);
+    }
+  }
+  componentWillUnmount() {
+    // don't leave the override on the other demo pages
+    applyMonospaceFont(DEFAULT_MONOSPACE_FONT);
   }
 
   changeFullscreenMode = e =>
