@@ -166197,7 +166197,7 @@ const SimpleCircularOrLinearView = /* @__PURE__ */ __name((props) => {
     annotationVisibility2.sequence = false;
     annotationVisibility2.reverseSequence = false;
     if (sequenceData2.size === void 0) {
-      return /* @__PURE__ */ React$1.createElement("div", null, "Error: No sequenceData.size detected when using noSequence flag", " ");
+      return /* @__PURE__ */ React$1.createElement("div", { className: "tg-base-styles" }, "Error: No sequenceData.size detected when using noSequence flag", " ");
     }
     sequenceData2 = __spreadProps(__spreadValues({}, sequenceData2), {
       sequence: {
@@ -172679,7 +172679,14 @@ const AlignmentView$1 = compose(
   branch(
     ({ noTracks }) => noTracks,
     renderComponent(() => {
-      return /* @__PURE__ */ React$1.createElement("div", { style: { minHeight: 30, minWidth: 150 } }, '"No Tracks Found"');
+      return /* @__PURE__ */ React$1.createElement(
+        "div",
+        {
+          className: "tg-base-styles",
+          style: { minHeight: 30, minWidth: 150 }
+        },
+        '"No Tracks Found"'
+      );
     })
   ),
   branch(
@@ -176036,7 +176043,7 @@ const _DropHandler = class _DropHandler extends React$1.Component {
         "div",
         __spreadValues(__spreadValues({}, getRootProps()), {
           style: style2,
-          className: classNames$1(className, {
+          className: classNames$1(className, "tg-base-styles", {
             isActive: isDragActive,
             isRejected: isDragReject
           })
@@ -178232,45 +178239,52 @@ const _Editor = class _Editor extends React$1.Component {
     }
     if (withPreviewMode && !previewModeFullscreen) {
       this.inPreviewMode = true;
-      return /* @__PURE__ */ React$1.createElement("div", { style: __spreadValues({}, style2), className: "preview-mode-container" }, /* @__PURE__ */ React$1.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React$1.createElement("div", { className: "preview-mode-buttons" }, /* @__PURE__ */ React$1.createElement(ButtonGroup, { className: "preview-mode-view-fullscreen" }, /* @__PURE__ */ React$1.createElement(
-        Button,
-        {
-          text: "Open Editor",
-          intent: Intent.PRIMARY,
-          onClick: this.togglePreviewFullscreen
-        }
-      ), previewModeButtonMenu && /* @__PURE__ */ React$1.createElement(
-        Button,
-        {
-          icon: "caret-down",
-          intent: Intent.PRIMARY,
-          onClick: this.onPreviewModeButtonContextMenu
-        }
-      ))), /* @__PURE__ */ React$1.createElement(
+      return /* @__PURE__ */ React$1.createElement(
         "div",
         {
-          style: { padding: 40 },
-          className: "preview-mode-simple-sequence-view"
+          style: __spreadValues({}, style2),
+          className: "preview-mode-container tg-base-styles"
         },
-        /* @__PURE__ */ React$1.createElement(
-          SimpleCircularOrLinearView,
+        /* @__PURE__ */ React$1.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React$1.createElement("div", { className: "preview-mode-buttons" }, /* @__PURE__ */ React$1.createElement(ButtonGroup, { className: "preview-mode-view-fullscreen" }, /* @__PURE__ */ React$1.createElement(
+          Button,
           {
-            sequenceData: sequenceData2,
-            hoveredId,
-            tabHeight,
-            selectionLayer: selectionLayer2,
-            editorName,
-            height: null,
-            isProtein: sequenceData2.isProtein,
-            annotationLabelVisibility: {
-              features: false,
-              parts: false,
-              cutsites: false,
-              primers: false
-            }
+            text: "Open Editor",
+            intent: Intent.PRIMARY,
+            onClick: this.togglePreviewFullscreen
           }
-        )
-      )));
+        ), previewModeButtonMenu && /* @__PURE__ */ React$1.createElement(
+          Button,
+          {
+            icon: "caret-down",
+            intent: Intent.PRIMARY,
+            onClick: this.onPreviewModeButtonContextMenu
+          }
+        ))), /* @__PURE__ */ React$1.createElement(
+          "div",
+          {
+            style: { padding: 40 },
+            className: "preview-mode-simple-sequence-view"
+          },
+          /* @__PURE__ */ React$1.createElement(
+            SimpleCircularOrLinearView,
+            {
+              sequenceData: sequenceData2,
+              hoveredId,
+              tabHeight,
+              selectionLayer: selectionLayer2,
+              editorName,
+              height: null,
+              isProtein: sequenceData2.isProtein,
+              annotationLabelVisibility: {
+                features: false,
+                parts: false,
+                cutsites: false,
+                primers: false
+              }
+            }
+          )
+        ))
+      );
     } else {
       this.inPreviewMode = false;
     }
@@ -183636,7 +183650,7 @@ function getMonospaceFontOptions() {
 __name(getMonospaceFontOptions, "getMonospaceFontOptions");
 function applyMonospaceFont(font) {
   let style2 = document.getElementById(STYLE_ID);
-  if (!font || font === DEFAULT_MONOSPACE_FONT) {
+  if (!fonts.includes(font) && font !== "monospace") {
     style2 == null ? void 0 : style2.remove();
     return;
   }
@@ -185091,8 +185105,14 @@ const _EditorDemo = class _EditorDemo extends React$1.Component {
       sequenceData: exampleSequenceData
     });
   }
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
     setParamsIfNecessary({ that: this, defaultState });
+    if (prevState.monospaceFont !== this.state.monospaceFont) {
+      applyMonospaceFont(this.state.monospaceFont);
+    }
+  }
+  componentWillUnmount() {
+    applyMonospaceFont(DEFAULT_MONOSPACE_FONT);
   }
   render() {
     const {
