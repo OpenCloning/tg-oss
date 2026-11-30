@@ -33230,8 +33230,8 @@ an.createDraft.bind(an);
 an.finishDraft.bind(an);
 var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
 var freeSelf = typeof self == "object" && self && self.Object === Object && self;
-var root$5 = freeGlobal || freeSelf || Function("return this")();
-var Symbol$1 = root$5.Symbol;
+var root$6 = freeGlobal || freeSelf || Function("return this")();
+var Symbol$1 = root$6.Symbol;
 var objectProto$l = Object.prototype;
 var hasOwnProperty$l = objectProto$l.hasOwnProperty;
 var nativeObjectToString$2 = objectProto$l.toString;
@@ -33375,7 +33375,7 @@ function isFunction$1(value) {
   return tag == funcTag$2 || tag == genTag$1 || tag == asyncTag || tag == proxyTag;
 }
 __name(isFunction$1, "isFunction$1");
-var coreJsData = root$5["__core-js_shared__"];
+var coreJsData = root$6["__core-js_shared__"];
 var maskSrcKey = function() {
   var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || "");
   return uid ? "Symbol(src)_1." + uid : "";
@@ -33425,7 +33425,7 @@ function getNative(object3, key) {
   return baseIsNative(value) ? value : void 0;
 }
 __name(getNative, "getNative");
-var WeakMap$1 = getNative(root$5, "WeakMap");
+var WeakMap$1 = getNative(root$6, "WeakMap");
 var objectCreate = Object.create;
 var baseCreate = /* @__PURE__ */ function() {
   function object3() {
@@ -33702,7 +33702,7 @@ __name(stubFalse, "stubFalse");
 var freeExports$2 = typeof exports == "object" && exports && !exports.nodeType && exports;
 var freeModule$2 = freeExports$2 && typeof module == "object" && module && !module.nodeType && module;
 var moduleExports$2 = freeModule$2 && freeModule$2.exports === freeExports$2;
-var Buffer$2 = moduleExports$2 ? root$5.Buffer : void 0;
+var Buffer$2 = moduleExports$2 ? root$6.Buffer : void 0;
 var nativeIsBuffer = Buffer$2 ? Buffer$2.isBuffer : void 0;
 var isBuffer = nativeIsBuffer || stubFalse;
 var argsTag$2 = "[object Arguments]", arrayTag$2 = "[object Array]", boolTag$3 = "[object Boolean]", dateTag$3 = "[object Date]", errorTag$2 = "[object Error]", funcTag$1 = "[object Function]", mapTag$7 = "[object Map]", numberTag$4 = "[object Number]", objectTag$4 = "[object Object]", regexpTag$3 = "[object RegExp]", setTag$7 = "[object Set]", stringTag$4 = "[object String]", weakMapTag$2 = "[object WeakMap]";
@@ -33954,7 +33954,7 @@ ListCache.prototype["delete"] = listCacheDelete;
 ListCache.prototype.get = listCacheGet;
 ListCache.prototype.has = listCacheHas;
 ListCache.prototype.set = listCacheSet;
-var Map$1 = getNative(root$5, "Map");
+var Map$1 = getNative(root$6, "Map");
 function mapCacheClear() {
   this.size = 0;
   this.__data__ = {
@@ -34473,7 +34473,7 @@ var camelCase = createCompounder(function(result, word, index2) {
   word = word.toLowerCase();
   return result + (index2 ? capitalize$1(word) : word);
 });
-var nativeIsFinite = root$5.isFinite, nativeMin$3 = Math.min;
+var nativeIsFinite = root$6.isFinite, nativeMin$3 = Math.min;
 function createRound(methodName) {
   var func = Math[methodName];
   return function(number2, precision) {
@@ -34573,7 +34573,7 @@ __name(baseAssignIn, "baseAssignIn");
 var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
 var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
 var moduleExports = freeModule && freeModule.exports === freeExports;
-var Buffer$1 = moduleExports ? root$5.Buffer : void 0, allocUnsafe = Buffer$1 ? Buffer$1.allocUnsafe : void 0;
+var Buffer$1 = moduleExports ? root$6.Buffer : void 0, allocUnsafe = Buffer$1 ? Buffer$1.allocUnsafe : void 0;
 function cloneBuffer(buffer2, isDeep) {
   if (isDeep) {
     return buffer2.slice();
@@ -34640,9 +34640,9 @@ function getAllKeysIn(object3) {
   return baseGetAllKeys(object3, keysIn, getSymbolsIn);
 }
 __name(getAllKeysIn, "getAllKeysIn");
-var DataView$1 = getNative(root$5, "DataView");
-var Promise$1 = getNative(root$5, "Promise");
-var Set$1 = getNative(root$5, "Set");
+var DataView$1 = getNative(root$6, "DataView");
+var Promise$1 = getNative(root$6, "Promise");
+var Set$1 = getNative(root$6, "Set");
 var mapTag$6 = "[object Map]", objectTag$2 = "[object Object]", promiseTag = "[object Promise]", setTag$6 = "[object Set]", weakMapTag$1 = "[object WeakMap]";
 var dataViewTag$3 = "[object DataView]";
 var dataViewCtorString = toSource(DataView$1), mapCtorString = toSource(Map$1), promiseCtorString = toSource(Promise$1), setCtorString = toSource(Set$1), weakMapCtorString = toSource(WeakMap$1);
@@ -34678,7 +34678,7 @@ function initCloneArray(array2) {
   return result;
 }
 __name(initCloneArray, "initCloneArray");
-var Uint8Array$1 = root$5.Uint8Array;
+var Uint8Array$1 = root$6.Uint8Array;
 function cloneArrayBuffer(arrayBuffer) {
   var result = new arrayBuffer.constructor(arrayBuffer.byteLength);
   new Uint8Array$1(result).set(new Uint8Array$1(arrayBuffer));
@@ -35274,7 +35274,7 @@ var countBy = createAggregator(function(result, value, key) {
   }
 });
 var now = /* @__PURE__ */ __name(function() {
-  return root$5.Date.now();
+  return root$6.Date.now();
 }, "now");
 var FUNC_ERROR_TEXT$2 = "Expected a function";
 var nativeMax$3 = Math.max, nativeMin$2 = Math.min;
@@ -36406,19 +36406,19 @@ function symbolObservablePonyfill(root2) {
   return result;
 }
 __name(symbolObservablePonyfill, "symbolObservablePonyfill");
-var root$4;
+var root$5;
 if (typeof self !== "undefined") {
-  root$4 = self;
+  root$5 = self;
 } else if (typeof window !== "undefined") {
-  root$4 = window;
+  root$5 = window;
 } else if (typeof global !== "undefined") {
-  root$4 = global;
+  root$5 = global;
 } else if (typeof module !== "undefined") {
-  root$4 = module;
+  root$5 = module;
 } else {
-  root$4 = Function("return this")();
+  root$5 = Function("return this")();
 }
-symbolObservablePonyfill(root$4);
+symbolObservablePonyfill(root$5);
 var createFactory = /* @__PURE__ */ __name(function createFactory2(Type) {
   return reactExports.createElement.bind(null, Type);
 }, "createFactory2");
@@ -69689,7 +69689,7 @@ function one$1(state2, node2, key) {
     return mdxEsm(state2, node2);
   }
   if (node2.type === "root") {
-    return root$3(state2, node2, key);
+    return root$4(state2, node2, key);
   }
   if (node2.type === "text") {
     return text$5(state2, node2);
@@ -69760,12 +69760,12 @@ function mdxJsxElement(state2, node2, key) {
   return state2.create(node2, type2, props, key);
 }
 __name(mdxJsxElement, "mdxJsxElement");
-function root$3(state2, node2, key) {
+function root$4(state2, node2, key) {
   const props = {};
   addChildren(props, createChildren(state2, node2));
   return state2.create(node2, state2.Fragment, props, key);
 }
-__name(root$3, "root$3");
+__name(root$4, "root$4");
 function text$5(_2, node2) {
   return node2.value;
 }
@@ -75511,12 +75511,12 @@ function paragraph$1(state2, node2) {
   return state2.applyData(node2, result);
 }
 __name(paragraph$1, "paragraph$1");
-function root$2(state2, node2) {
+function root$3(state2, node2) {
   const result = { type: "root", children: state2.wrap(state2.all(node2)) };
   state2.patch(node2, result);
   return state2.applyData(node2, result);
 }
-__name(root$2, "root$2");
+__name(root$3, "root$3");
 function strong$1(state2, node2) {
   const result = {
     type: "element",
@@ -75684,7 +75684,7 @@ const handlers$1 = {
   list: list$1,
   paragraph: paragraph$1,
   // @ts-expect-error: root is different, but hard to type.
-  root: root$2,
+  root: root$3,
   strong: strong$1,
   table,
   tableCell,
@@ -79569,14 +79569,14 @@ const phrasing = (
     "textDirective"
   ])
 );
-function root$1(node2, _2, state2, info) {
+function root$2(node2, _2, state2, info) {
   const hasPhrasing = node2.children.some(function(d2) {
     return phrasing(d2);
   });
   const container = hasPhrasing ? state2.containerPhrasing : state2.containerFlow;
   return container.call(state2, node2, info);
 }
-__name(root$1, "root$1");
+__name(root$2, "root$2");
 function checkStrong(state2) {
   const marker = state2.options.strong || "*";
   if (marker !== "*" && marker !== "_") {
@@ -79662,7 +79662,7 @@ const handle = {
   list,
   listItem,
   paragraph,
-  root: root$1,
+  root: root$2,
   strong,
   text: text$1,
   thematicBreak
@@ -151638,7 +151638,7 @@ function moveCaret({
 }
 __name(moveCaret, "moveCaret");
 let div;
-let root;
+let root$1;
 const _SequenceInputNoHotkeys = class _SequenceInputNoHotkeys extends React$1.Component {
   constructor() {
     super(...arguments);
@@ -151799,9 +151799,9 @@ function createSequenceInputPopup(props) {
     window.toastr.warning("Can't insert new sequence while dragging");
     return;
   }
-  if (root) {
-    root.unmount();
-    root = void 0;
+  if (root$1) {
+    root$1.unmount();
+    root$1 = void 0;
   }
   if (div) {
     div.remove();
@@ -151817,14 +151817,14 @@ function createSequenceInputPopup(props) {
   document.body.appendChild(popupDiv);
   div = popupDiv;
   const popupRoot = clientExports.createRoot(popupDiv);
-  root = popupRoot;
+  root$1 = popupRoot;
   let isUnmounted = false;
   const unmountPopup = /* @__PURE__ */ __name(() => {
     if (isUnmounted) return;
     isUnmounted = true;
     popupRoot.unmount();
     popupDiv.remove();
-    if (root === popupRoot) root = void 0;
+    if (root$1 === popupRoot) root$1 = void 0;
     if (div === popupDiv) div = void 0;
   }, "unmountPopup");
   popupRoot.render(
@@ -158359,6 +158359,7 @@ function getNearestCursorPositionToMouseEvent(event, {
   circRef,
   rotationRadians
 }, callback2) {
+  var _a2, _b2, _c2;
   const clientX = getClientX(event);
   const clientY = getClientY(event);
   if (!clientX) {
@@ -158376,6 +158377,7 @@ function getNearestCursorPositionToMouseEvent(event, {
   if (sequenceData2 && sequenceData2.isProtein) {
     nearestCaretPos = Math.round(nearestCaretPos / 3) * 3;
   }
+  const parent2 = event.target.parentNode;
   callback2({
     updateSelectionOrCaret: updateSelectionOrCaret2,
     caretPosition: caretPosition2,
@@ -158385,13 +158387,13 @@ function getNearestCursorPositionToMouseEvent(event, {
     sequenceLength,
     event,
     doNotWrapOrigin: !(sequenceData2 && sequenceData2.circular),
-    className: event.target.parentNode.className.animVal,
+    className: (_a2 = parent2 == null ? void 0 : parent2.className) == null ? void 0 : _a2.animVal,
     shiftHeld: event.shiftKey,
     nearestCaretPos,
-    selectionStartGrabbed: event.target.parentNode.classList.contains(
+    selectionStartGrabbed: (_b2 = parent2 == null ? void 0 : parent2.classList) == null ? void 0 : _b2.contains(
       draggableClassnames.selectionStart
     ),
-    selectionEndGrabbed: event.target.parentNode.classList.contains(
+    selectionEndGrabbed: (_c2 = parent2 == null ? void 0 : parent2.classList) == null ? void 0 : _c2.contains(
       draggableClassnames.selectionEnd
     )
   });
@@ -174360,6 +174362,17 @@ const _ReflexElement = class _ReflexElement extends React$1.Component {
   //
   //
   /////////////////////////////////////////////////////////
+  composeContainerRef(measureRef, domRef) {
+    if (this.containerMeasureRef !== measureRef || this.containerDomRef !== domRef) {
+      this.containerMeasureRef = measureRef;
+      this.containerDomRef = domRef;
+      this.containerRef = (node2) => {
+        domRef == null ? void 0 : domRef(node2);
+        measureRef(node2);
+      };
+    }
+    return this.containerRef;
+  }
   render() {
     const classNames2 = ["reflex-element", ...this.props.className.split(" ")];
     const className = classNames2.join(" ");
@@ -174381,10 +174394,7 @@ const _ReflexElement = class _ReflexElement extends React$1.Component {
     return /* @__PURE__ */ React$1.createElement(Measure, { bounds: true, onResize: this.onResize }, ({ measureRef }) => /* @__PURE__ */ React$1.createElement(
       "div",
       {
-        ref: /* @__PURE__ */ __name((node2) => {
-          measureRef(node2);
-          this.props.domRef && this.props.domRef(node2);
-        }, "ref"),
+        ref: this.composeContainerRef(measureRef, this.props.domRef),
         className,
         style: outerStyle
       },
@@ -180622,6 +180632,11 @@ function renderIntoNode(element2, node2) {
   let root2 = roots.get(node2);
   if (!root2) {
     root2 = clientExports.createRoot(node2);
+    const unmount = root2.unmount.bind(root2);
+    root2.unmount = () => {
+      unmount();
+      if (roots.get(node2) === root2) roots.delete(node2);
+    };
     roots.set(node2, root2);
   }
   root2.render(element2);
@@ -180632,7 +180647,6 @@ function unmountNode(node2) {
   const root2 = roots.get(node2);
   if (!root2) return;
   root2.unmount();
-  roots.delete(node2);
 }
 __name(unmountNode, "unmountNode");
 function StandaloneEditor(props) {
@@ -187968,4 +187982,5 @@ const WrapSimpleDemo = /* @__PURE__ */ __name(({ children }) => {
   }, []);
   return children;
 }, "WrapSimpleDemo");
-clientExports.createRoot(document.querySelector("#demo")).render(/* @__PURE__ */ React$1.createElement(Demo, null));
+const root = clientExports.createRoot(document.querySelector("#demo"));
+reactDomExports.flushSync(() => root.render(/* @__PURE__ */ React$1.createElement(Demo, null)));

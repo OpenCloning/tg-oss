@@ -29,5 +29,9 @@ export default class ReflexElement extends React.Component<any, any, any> {
     UNSAFE_componentWillReceiveProps(props: any): Promise<void>;
     toArray(obj: any): any[];
     renderChildren(): any;
+    composeContainerRef(measureRef: any, domRef: any): ((node: any) => void) | undefined;
+    containerMeasureRef: any;
+    containerDomRef: any;
+    containerRef: ((node: any) => void) | undefined;
     render(): import("react/jsx-runtime").JSX.Element;
 }
