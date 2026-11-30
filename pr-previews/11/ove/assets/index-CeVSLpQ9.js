@@ -8162,11 +8162,11 @@ function finalPropsSelectorFactory(dispatch, _ref) {
     initMapStateToProps,
     initMapDispatchToProps,
     initMergeProps
-  } = _ref, options = _objectWithoutPropertiesLoose$3(_ref, _excluded$4);
-  const mapStateToProps2 = initMapStateToProps(dispatch, options);
-  const mapDispatchToProps2 = initMapDispatchToProps(dispatch, options);
-  const mergeProps = initMergeProps(dispatch, options);
-  return pureFinalPropsSelectorFactory(mapStateToProps2, mapDispatchToProps2, mergeProps, dispatch, options);
+  } = _ref, options2 = _objectWithoutPropertiesLoose$3(_ref, _excluded$4);
+  const mapStateToProps2 = initMapStateToProps(dispatch, options2);
+  const mapDispatchToProps2 = initMapDispatchToProps(dispatch, options2);
+  const mergeProps = initMergeProps(dispatch, options2);
+  return pureFinalPropsSelectorFactory(mapStateToProps2, mapDispatchToProps2, mergeProps, dispatch, options2);
 }
 __name(finalPropsSelectorFactory, "finalPropsSelectorFactory");
 function bindActionCreators$1(actionCreators, dispatch) {
@@ -8220,8 +8220,8 @@ function wrapMapToPropsFunc(mapToProps, methodName) {
 }
 __name(wrapMapToPropsFunc, "wrapMapToPropsFunc");
 function createInvalidArgFactory(arg, name2) {
-  return (dispatch, options) => {
-    throw new Error(`Invalid value of type ${typeof arg} for ${name2} argument when connecting component ${options.wrappedComponentName}.`);
+  return (dispatch, options2) => {
+    throw new Error(`Invalid value of type ${typeof arg} for ${name2} argument when connecting component ${options2.wrappedComponentName}.`);
   };
 }
 __name(createInvalidArgFactory, "createInvalidArgFactory");
@@ -11963,8 +11963,8 @@ function requireDeepEqual() {
   var flags = requireRegexp_prototype_flags();
   var isDate = /* @__PURE__ */ requireIsDateObject();
   var getTime = Date.prototype.getTime;
-  function deepEqual3(actual, expected, options) {
-    var opts2 = options || {};
+  function deepEqual3(actual, expected, options2) {
+    var opts2 = options2 || {};
     if (opts2.strict ? is2(actual, expected) : actual === expected) {
       return true;
     }
@@ -12705,7 +12705,7 @@ function attachToScrollParents(scrollParent, event, callback2, scrollParents) {
   scrollParents.push(target);
 }
 __name(attachToScrollParents, "attachToScrollParents");
-function setupEventListeners(reference2, options, state2, updateBound) {
+function setupEventListeners(reference2, options2, state2, updateBound) {
   state2.updateBound = updateBound;
   getWindow$2(reference2).addEventListener("resize", state2.updateBound, { passive: true });
   var scrollElement = getScrollParent$1(reference2);
@@ -12774,12 +12774,12 @@ function applyStyle(data) {
   return data;
 }
 __name(applyStyle, "applyStyle");
-function applyStyleOnLoad(reference2, popper2, options, modifierOptions, state2) {
-  var referenceOffsets = getReferenceOffsets(state2, popper2, reference2, options.positionFixed);
-  var placement = computeAutoPlacement$1(options.placement, referenceOffsets, popper2, reference2, options.modifiers.flip.boundariesElement, options.modifiers.flip.padding);
+function applyStyleOnLoad(reference2, popper2, options2, modifierOptions, state2) {
+  var referenceOffsets = getReferenceOffsets(state2, popper2, reference2, options2.positionFixed);
+  var placement = computeAutoPlacement$1(options2.placement, referenceOffsets, popper2, reference2, options2.modifiers.flip.boundariesElement, options2.modifiers.flip.padding);
   popper2.setAttribute("x-placement", placement);
-  setStyles(popper2, { position: options.positionFixed ? "fixed" : "absolute" });
-  return options;
+  setStyles(popper2, { position: options2.positionFixed ? "fixed" : "absolute" });
+  return options2;
 }
 __name(applyStyleOnLoad, "applyStyleOnLoad");
 function getRoundedOffsets(data, shouldRound) {
@@ -12805,8 +12805,8 @@ function getRoundedOffsets(data, shouldRound) {
 }
 __name(getRoundedOffsets, "getRoundedOffsets");
 var isFirefox = isBrowser$4 && /Firefox/i.test(navigator.userAgent);
-function computeStyle(data, options) {
-  var x2 = options.x, y2 = options.y;
+function computeStyle(data, options2) {
+  var x2 = options2.x, y2 = options2.y;
   var popper2 = data.offsets.popper;
   var legacyGpuAccelerationOption = find$3(data.instance.modifiers, function(modifier) {
     return modifier.name === "applyStyle";
@@ -12814,7 +12814,7 @@ function computeStyle(data, options) {
   if (legacyGpuAccelerationOption !== void 0) {
     console.warn("WARNING: `gpuAcceleration` option moved to `computeStyle` modifier and will not be supported in future versions of Popper.js!");
   }
-  var gpuAcceleration = legacyGpuAccelerationOption !== void 0 ? legacyGpuAccelerationOption : options.gpuAcceleration;
+  var gpuAcceleration = legacyGpuAccelerationOption !== void 0 ? legacyGpuAccelerationOption : options2.gpuAcceleration;
   var offsetParent = getOffsetParent$1(data.instance.popper);
   var offsetParentRect = getBoundingClientRect$1(offsetParent);
   var styles2 = {
@@ -12880,12 +12880,12 @@ function isModifierRequired(modifiers2, requestingName, requestedName) {
   return isRequired;
 }
 __name(isModifierRequired, "isModifierRequired");
-function arrow$2(data, options) {
+function arrow$2(data, options2) {
   var _data$offsets$arrow;
   if (!isModifierRequired(data.instance.modifiers, "arrow", "keepTogether")) {
     return data;
   }
-  var arrowElement = options.element;
+  var arrowElement = options2.element;
   if (typeof arrowElement === "string") {
     arrowElement = data.instance.popper.querySelector(arrowElement);
     if (!arrowElement) {
@@ -12947,19 +12947,19 @@ var BEHAVIORS = {
   CLOCKWISE: "clockwise",
   COUNTERCLOCKWISE: "counterclockwise"
 };
-function flip$3(data, options) {
+function flip$3(data, options2) {
   if (isModifierEnabled(data.instance.modifiers, "inner")) {
     return data;
   }
   if (data.flipped && data.placement === data.originalPlacement) {
     return data;
   }
-  var boundaries = getBoundaries(data.instance.popper, data.instance.reference, options.padding, options.boundariesElement, data.positionFixed);
+  var boundaries = getBoundaries(data.instance.popper, data.instance.reference, options2.padding, options2.boundariesElement, data.positionFixed);
   var placement = data.placement.split("-")[0];
   var placementOpposite = getOppositePlacement$1(placement);
   var variation = data.placement.split("-")[1] || "";
   var flipOrder = [];
-  switch (options.behavior) {
+  switch (options2.behavior) {
     case BEHAVIORS.FLIP:
       flipOrder = [placement, placementOpposite];
       break;
@@ -12970,7 +12970,7 @@ function flip$3(data, options) {
       flipOrder = clockwise(placement, true);
       break;
     default:
-      flipOrder = options.behavior;
+      flipOrder = options2.behavior;
   }
   flipOrder.forEach(function(step, index2) {
     if (placement !== step || flipOrder.length === index2 + 1) {
@@ -12988,8 +12988,8 @@ function flip$3(data, options) {
     var overflowsBottom = floor2(popperOffsets2.bottom) > floor2(boundaries.bottom);
     var overflowsBoundaries = placement === "left" && overflowsLeft || placement === "right" && overflowsRight || placement === "top" && overflowsTop || placement === "bottom" && overflowsBottom;
     var isVertical = ["top", "bottom"].indexOf(placement) !== -1;
-    var flippedVariationByRef = !!options.flipVariations && (isVertical && variation === "start" && overflowsLeft || isVertical && variation === "end" && overflowsRight || !isVertical && variation === "start" && overflowsTop || !isVertical && variation === "end" && overflowsBottom);
-    var flippedVariationByContent = !!options.flipVariationsByContent && (isVertical && variation === "start" && overflowsRight || isVertical && variation === "end" && overflowsLeft || !isVertical && variation === "start" && overflowsBottom || !isVertical && variation === "end" && overflowsTop);
+    var flippedVariationByRef = !!options2.flipVariations && (isVertical && variation === "start" && overflowsLeft || isVertical && variation === "end" && overflowsRight || !isVertical && variation === "start" && overflowsTop || !isVertical && variation === "end" && overflowsBottom);
+    var flippedVariationByContent = !!options2.flipVariationsByContent && (isVertical && variation === "start" && overflowsRight || isVertical && variation === "end" && overflowsLeft || !isVertical && variation === "start" && overflowsBottom || !isVertical && variation === "end" && overflowsTop);
     var flippedVariation = flippedVariationByRef || flippedVariationByContent;
     if (overlapsRef || overflowsBoundaries || flippedVariation) {
       data.flipped = true;
@@ -13127,8 +13127,8 @@ function offset$3(data, _ref) {
   return data;
 }
 __name(offset$3, "offset$3");
-function preventOverflow$2(data, options) {
-  var boundariesElement = options.boundariesElement || getOffsetParent$1(data.instance.popper);
+function preventOverflow$2(data, options2) {
+  var boundariesElement = options2.boundariesElement || getOffsetParent$1(data.instance.popper);
   if (data.instance.reference === boundariesElement) {
     boundariesElement = getOffsetParent$1(boundariesElement);
   }
@@ -13138,17 +13138,17 @@ function preventOverflow$2(data, options) {
   popperStyles.top = "";
   popperStyles.left = "";
   popperStyles[transformProp] = "";
-  var boundaries = getBoundaries(data.instance.popper, data.instance.reference, options.padding, boundariesElement, data.positionFixed);
+  var boundaries = getBoundaries(data.instance.popper, data.instance.reference, options2.padding, boundariesElement, data.positionFixed);
   popperStyles.top = top2;
   popperStyles.left = left2;
   popperStyles[transformProp] = transform2;
-  options.boundaries = boundaries;
-  var order2 = options.priority;
+  options2.boundaries = boundaries;
+  var order2 = options2.priority;
   var popper2 = data.offsets.popper;
   var check2 = {
     primary: /* @__PURE__ */ __name(function primary(placement) {
       var value = popper2[placement];
-      if (popper2[placement] < boundaries[placement] && !options.escapeWithReference) {
+      if (popper2[placement] < boundaries[placement] && !options2.escapeWithReference) {
         value = Math.max(popper2[placement], boundaries[placement]);
       }
       return defineProperty$3({}, placement, value);
@@ -13156,7 +13156,7 @@ function preventOverflow$2(data, options) {
     secondary: /* @__PURE__ */ __name(function secondary(placement) {
       var mainSide = placement === "right" ? "left" : "top";
       var value = popper2[mainSide];
-      if (popper2[placement] > boundaries[placement] && !options.escapeWithReference) {
+      if (popper2[placement] > boundaries[placement] && !options2.escapeWithReference) {
         value = Math.min(popper2[mainSide], boundaries[placement] - (placement === "right" ? popper2.width : popper2.height));
       }
       return defineProperty$3({}, mainSide, value);
@@ -13583,13 +13583,13 @@ var Defaults = {
 var Popper$1 = function() {
   function Popper2(reference2, popper2) {
     var _this = this;
-    var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
+    var options2 = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
     classCallCheck(this, Popper2);
     this.scheduleUpdate = function() {
       return requestAnimationFrame(_this.update);
     };
     this.update = debounce$3(this.update.bind(this));
-    this.options = _extends$g({}, Popper2.Defaults, options);
+    this.options = _extends$g({}, Popper2.Defaults, options2);
     this.state = {
       isDestroyed: false,
       isCreated: false,
@@ -13598,8 +13598,8 @@ var Popper$1 = function() {
     this.reference = reference2 && reference2.jquery ? reference2[0] : reference2;
     this.popper = popper2 && popper2.jquery ? popper2[0] : popper2;
     this.options.modifiers = {};
-    Object.keys(_extends$g({}, Popper2.Defaults.modifiers, options.modifiers)).forEach(function(name2) {
-      _this.options.modifiers[name2] = _extends$g({}, Popper2.Defaults.modifiers[name2] || {}, options.modifiers ? options.modifiers[name2] : {});
+    Object.keys(_extends$g({}, Popper2.Defaults.modifiers, options2.modifiers)).forEach(function(name2) {
+      _this.options.modifiers[name2] = _extends$g({}, Popper2.Defaults.modifiers[name2] || {}, options2.modifiers ? options2.modifiers[name2] : {});
     });
     this.modifiers = Object.keys(this.options.modifiers).map(function(name2) {
       return _extends$g({
@@ -16069,12 +16069,12 @@ var ResizeObserverController$1 = function() {
     var detail = new ResizeObserverDetail(resizeObserver, callback2);
     observerMap.set(resizeObserver, detail);
   };
-  ResizeObserverController2.observe = function(resizeObserver, target, options) {
+  ResizeObserverController2.observe = function(resizeObserver, target, options2) {
     var detail = observerMap.get(resizeObserver);
     var firstObservation = detail.observationTargets.length === 0;
     if (getObservationIndex(detail.observationTargets, target) < 0) {
       firstObservation && resizeObservers.push(detail);
-      detail.observationTargets.push(new ResizeObservation$1(target, options && options.box));
+      detail.observationTargets.push(new ResizeObservation$1(target, options2 && options2.box));
       updateCount(1);
       scheduler$1.schedule();
     }
@@ -16110,14 +16110,14 @@ var ResizeObserver$2 = function() {
     ResizeObserverController$1.connect(this, callback2);
   }
   __name(ResizeObserver2, "ResizeObserver");
-  ResizeObserver2.prototype.observe = function(target, options) {
+  ResizeObserver2.prototype.observe = function(target, options2) {
     if (arguments.length === 0) {
       throw new TypeError("Failed to execute 'observe' on 'ResizeObserver': 1 argument required, but only 0 present.");
     }
     if (!isElement$3(target)) {
       throw new TypeError("Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element");
     }
-    ResizeObserverController$1.observe(this, target, options);
+    ResizeObserverController$1.observe(this, target, options2);
   };
   ResizeObserver2.prototype.unobserve = function(target) {
     if (arguments.length === 0) {
@@ -19863,9 +19863,9 @@ var HTMLSelect = (
     __name(HTMLSelect2, "HTMLSelect");
     HTMLSelect2.prototype.render = function() {
       var _a2;
-      var _b2 = this.props, className = _b2.className, disabled = _b2.disabled, elementRef = _b2.elementRef, fill = _b2.fill, iconProps = _b2.iconProps, large = _b2.large, minimal = _b2.minimal, _c2 = _b2.options, options = _c2 === void 0 ? [] : _c2, htmlProps = __rest$2(_b2, ["className", "disabled", "elementRef", "fill", "iconProps", "large", "minimal", "options"]);
+      var _b2 = this.props, className = _b2.className, disabled = _b2.disabled, elementRef = _b2.elementRef, fill = _b2.fill, iconProps = _b2.iconProps, large = _b2.large, minimal = _b2.minimal, _c2 = _b2.options, options2 = _c2 === void 0 ? [] : _c2, htmlProps = __rest$2(_b2, ["className", "disabled", "elementRef", "fill", "iconProps", "large", "minimal", "options"]);
       var classes = classNames$1(HTML_SELECT, (_a2 = {}, _a2[DISABLED] = disabled, _a2[FILL] = fill, _a2[LARGE] = large, _a2[MINIMAL] = minimal, _a2), className);
-      var optionChildren = options.map(function(option) {
+      var optionChildren = options2.map(function(option) {
         var props = typeof option === "object" ? option : { value: option };
         return reactExports.createElement("option", __assign$6({}, props, { key: props.value, children: props.label || props.value }));
       });
@@ -20134,11 +20134,11 @@ var noOpDispatch = /* @__PURE__ */ __name(function() {
   return null;
 }, "noOpDispatch");
 var HotkeysContext = (_a$2 = reactExports.createContext) === null || _a$2 === void 0 ? void 0 : _a$2.call(React$2, [initialHotkeysState, noOpDispatch]);
-function useHotkeys(keys3, options) {
-  if (options === void 0) {
-    options = {};
+function useHotkeys(keys3, options2) {
+  if (options2 === void 0) {
+    options2 = {};
   }
-  var _a2 = options.document, document2 = _a2 === void 0 ? getDefaultDocument() : _a2, _b2 = options.showDialogKeyCombo, showDialogKeyCombo = _b2 === void 0 ? "?" : _b2;
+  var _a2 = options2.document, document2 = _a2 === void 0 ? getDefaultDocument() : _a2, _b2 = options2.showDialogKeyCombo, showDialogKeyCombo = _b2 === void 0 ? "?" : _b2;
   var localKeys = reactExports.useMemo(function() {
     return keys3.filter(function(k2) {
       return !k2.global;
@@ -21449,23 +21449,23 @@ var Toaster = (
       if (this.props.maxToasts) {
         this.dismissIfAtLimit();
       }
-      var options = this.createToastOptions(props, key);
+      var options2 = this.createToastOptions(props, key);
       if (key === void 0 || this.isNewToastKey(key)) {
         this.setState(function(prevState) {
           return {
-            toasts: __spreadArray$1([options], prevState.toasts, true)
+            toasts: __spreadArray$1([options2], prevState.toasts, true)
           };
         });
       } else {
         this.setState(function(prevState) {
           return {
             toasts: prevState.toasts.map(function(t2) {
-              return t2.key === key ? options : t2;
+              return t2.key === key ? options2 : t2;
             })
           };
         });
       }
-      return options.key;
+      return options2.key;
     };
     Toaster2.prototype.dismiss = function(key, timeoutExpired) {
       if (timeoutExpired === void 0) {
@@ -21895,7 +21895,7 @@ var toPaddingObject = /* @__PURE__ */ __name(function toPaddingObject2(padding, 
 }, "toPaddingObject");
 function arrow(_ref) {
   var _state$modifiersData$;
-  var state2 = _ref.state, name2 = _ref.name, options = _ref.options;
+  var state2 = _ref.state, name2 = _ref.name, options2 = _ref.options;
   var arrowElement = state2.elements.arrow;
   var popperOffsets2 = state2.modifiersData.popperOffsets;
   var basePlacement = getBasePlacement$1(state2.placement);
@@ -21905,7 +21905,7 @@ function arrow(_ref) {
   if (!arrowElement || !popperOffsets2) {
     return;
   }
-  var paddingObject = toPaddingObject(options.padding, state2);
+  var paddingObject = toPaddingObject(options2.padding, state2);
   var arrowRect = getLayoutRect(arrowElement);
   var minProp = axis === "y" ? top : left;
   var maxProp = axis === "y" ? bottom : right;
@@ -21923,8 +21923,8 @@ function arrow(_ref) {
 }
 __name(arrow, "arrow");
 function effect$1(_ref2) {
-  var state2 = _ref2.state, options = _ref2.options;
-  var _options$element = options.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
+  var state2 = _ref2.state, options2 = _ref2.options;
+  var _options$element = options2.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
   if (arrowElement == null) {
     return;
   }
@@ -22037,8 +22037,8 @@ function mapToStyles(_ref2) {
 }
 __name(mapToStyles, "mapToStyles");
 function computeStyles(_ref5) {
-  var state2 = _ref5.state, options = _ref5.options;
-  var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
+  var state2 = _ref5.state, options2 = _ref5.options;
+  var _options$gpuAccelerat = options2.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options2.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options2.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
   var commonStyles = {
     placement: getBasePlacement$1(state2.placement),
     variation: getVariation(state2.placement),
@@ -22079,8 +22079,8 @@ var passive = {
   passive: true
 };
 function effect(_ref) {
-  var state2 = _ref.state, instance = _ref.instance, options = _ref.options;
-  var _options$scroll = options.scroll, scroll2 = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options.resize, resize = _options$resize === void 0 ? true : _options$resize;
+  var state2 = _ref.state, instance = _ref.instance, options2 = _ref.options;
+  var _options$scroll = options2.scroll, scroll2 = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options2.resize, resize = _options$resize === void 0 ? true : _options$resize;
   var window2 = getWindow$1(state2.elements.popper);
   var scrollParents = [].concat(state2.scrollParents.reference, state2.scrollParents.popper);
   if (scroll2) {
@@ -22334,11 +22334,11 @@ function computeOffsets(_ref) {
   return offsets;
 }
 __name(computeOffsets, "computeOffsets");
-function detectOverflow(state2, options) {
-  if (options === void 0) {
-    options = {};
+function detectOverflow(state2, options2) {
+  if (options2 === void 0) {
+    options2 = {};
   }
-  var _options = options, _options$placement = _options.placement, placement = _options$placement === void 0 ? state2.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state2.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
+  var _options = options2, _options$placement = _options.placement, placement = _options$placement === void 0 ? state2.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state2.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
   var paddingObject = mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
   var altContext = elementContext === popper ? reference : popper;
   var popperRect = state2.rects.popper;
@@ -22370,11 +22370,11 @@ function detectOverflow(state2, options) {
   return overflowOffsets;
 }
 __name(detectOverflow, "detectOverflow");
-function computeAutoPlacement(state2, options) {
-  if (options === void 0) {
-    options = {};
+function computeAutoPlacement(state2, options2) {
+  if (options2 === void 0) {
+    options2 = {};
   }
-  var _options = options, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
+  var _options = options2, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
   var variation = getVariation(placement);
   var placements$12 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function(placement2) {
     return getVariation(placement2) === variation;
@@ -22408,11 +22408,11 @@ function getExpandedFallbackPlacements(placement) {
 }
 __name(getExpandedFallbackPlacements, "getExpandedFallbackPlacements");
 function flip$1(_ref) {
-  var state2 = _ref.state, options = _ref.options, name2 = _ref.name;
+  var state2 = _ref.state, options2 = _ref.options, name2 = _ref.name;
   if (state2.modifiersData[name2]._skip) {
     return;
   }
-  var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options.fallbackPlacements, padding = options.padding, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, _options$flipVariatio = options.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options.allowedAutoPlacements;
+  var _options$mainAxis = options2.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options2.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options2.fallbackPlacements, padding = options2.padding, boundary = options2.boundary, rootBoundary = options2.rootBoundary, altBoundary = options2.altBoundary, _options$flipVariatio = options2.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options2.allowedAutoPlacements;
   var preferredPlacement = state2.options.placement;
   var basePlacement = getBasePlacement$1(preferredPlacement);
   var isBasePlacement = basePlacement === preferredPlacement;
@@ -22577,8 +22577,8 @@ function distanceAndSkiddingToXY(placement, rects, offset3) {
 }
 __name(distanceAndSkiddingToXY, "distanceAndSkiddingToXY");
 function offset$1(_ref2) {
-  var state2 = _ref2.state, options = _ref2.options, name2 = _ref2.name;
-  var _options$offset = options.offset, offset3 = _options$offset === void 0 ? [0, 0] : _options$offset;
+  var state2 = _ref2.state, options2 = _ref2.options, name2 = _ref2.name;
+  var _options$offset = options2.offset, offset3 = _options$offset === void 0 ? [0, 0] : _options$offset;
   var data = placements.reduce(function(acc, placement) {
     acc[placement] = distanceAndSkiddingToXY(placement, state2.rects, offset3);
     return acc;
@@ -22619,8 +22619,8 @@ function getAltAxis(axis) {
 }
 __name(getAltAxis, "getAltAxis");
 function preventOverflow(_ref) {
-  var state2 = _ref.state, options = _ref.options, name2 = _ref.name;
-  var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
+  var state2 = _ref.state, options2 = _ref.options, name2 = _ref.name;
+  var _options$mainAxis = options2.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options2.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options2.boundary, rootBoundary = options2.rootBoundary, altBoundary = options2.altBoundary, padding = options2.padding, _options$tether = options2.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options2.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
   var overflow = detectOverflow(state2, {
     boundary,
     rootBoundary,
@@ -22855,9 +22855,9 @@ function popperGenerator(generatorOptions) {
     generatorOptions = {};
   }
   var _generatorOptions = generatorOptions, _generatorOptions$def = _generatorOptions.defaultModifiers, defaultModifiers2 = _generatorOptions$def === void 0 ? [] : _generatorOptions$def, _generatorOptions$def2 = _generatorOptions.defaultOptions, defaultOptions2 = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
-  return /* @__PURE__ */ __name(function createPopper2(reference2, popper2, options) {
-    if (options === void 0) {
-      options = defaultOptions2;
+  return /* @__PURE__ */ __name(function createPopper2(reference2, popper2, options2) {
+    if (options2 === void 0) {
+      options2 = defaultOptions2;
     }
     var state2 = {
       placement: "bottom",
@@ -22876,9 +22876,9 @@ function popperGenerator(generatorOptions) {
     var instance = {
       state: state2,
       setOptions: /* @__PURE__ */ __name(function setOptions(setOptionsAction) {
-        var options2 = typeof setOptionsAction === "function" ? setOptionsAction(state2.options) : setOptionsAction;
+        var options3 = typeof setOptionsAction === "function" ? setOptionsAction(state2.options) : setOptionsAction;
         cleanupModifierEffects();
-        state2.options = Object.assign({}, defaultOptions2, state2.options, options2);
+        state2.options = Object.assign({}, defaultOptions2, state2.options, options3);
         state2.scrollParents = {
           reference: isElement$2(reference2) ? listScrollParents(reference2) : reference2.contextElement ? listScrollParents(reference2.contextElement) : [],
           popper: listScrollParents(popper2)
@@ -22945,20 +22945,20 @@ function popperGenerator(generatorOptions) {
     if (!areValidElements(reference2, popper2)) {
       return instance;
     }
-    instance.setOptions(options).then(function(state3) {
-      if (!isDestroyed && options.onFirstUpdate) {
-        options.onFirstUpdate(state3);
+    instance.setOptions(options2).then(function(state3) {
+      if (!isDestroyed && options2.onFirstUpdate) {
+        options2.onFirstUpdate(state3);
       }
     });
     function runModifierEffects() {
       state2.orderedModifiers.forEach(function(_ref) {
-        var name2 = _ref.name, _ref$options = _ref.options, options2 = _ref$options === void 0 ? {} : _ref$options, effect3 = _ref.effect;
+        var name2 = _ref.name, _ref$options = _ref.options, options3 = _ref$options === void 0 ? {} : _ref$options, effect3 = _ref.effect;
         if (typeof effect3 === "function") {
           var cleanupFn = effect3({
             state: state2,
             name: name2,
             instance,
-            options: options2
+            options: options3
           });
           var noopFn = /* @__PURE__ */ __name(function noopFn2() {
           }, "noopFn");
@@ -23707,18 +23707,18 @@ function createTippy(reference2, passedProps) {
     currentTransitionEndListener = listener;
   }
   __name(onTransitionEnd, "onTransitionEnd");
-  function on2(eventType, handler, options) {
-    if (options === void 0) {
-      options = false;
+  function on2(eventType, handler, options2) {
+    if (options2 === void 0) {
+      options2 = false;
     }
     var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
     nodes.forEach(function(node2) {
-      node2.addEventListener(eventType, handler, options);
+      node2.addEventListener(eventType, handler, options2);
       listeners.push({
         node: node2,
         eventType,
         handler,
-        options
+        options: options2
       });
     });
   }
@@ -23753,8 +23753,8 @@ function createTippy(reference2, passedProps) {
   __name(addListeners, "addListeners");
   function removeListeners() {
     listeners.forEach(function(_ref) {
-      var node2 = _ref.node, eventType = _ref.eventType, handler = _ref.handler, options = _ref.options;
-      node2.removeEventListener(eventType, handler, options);
+      var node2 = _ref.node, eventType = _ref.eventType, handler = _ref.handler, options2 = _ref.options;
+      node2.removeEventListener(eventType, handler, options2);
     });
     listeners = [];
   }
@@ -25610,8 +25610,8 @@ var initialState = {
   fileRejections: []
 };
 function useDropzone() {
-  var options = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-  var _defaultProps$options = _objectSpread$1(_objectSpread$1({}, defaultProps$2), options), accept = _defaultProps$options.accept, disabled = _defaultProps$options.disabled, getFilesFromEvent = _defaultProps$options.getFilesFromEvent, maxSize = _defaultProps$options.maxSize, minSize = _defaultProps$options.minSize, multiple = _defaultProps$options.multiple, maxFiles = _defaultProps$options.maxFiles, onDragEnter = _defaultProps$options.onDragEnter, onDragLeave = _defaultProps$options.onDragLeave, onDragOver = _defaultProps$options.onDragOver, onDrop = _defaultProps$options.onDrop, onDropAccepted = _defaultProps$options.onDropAccepted, onDropRejected = _defaultProps$options.onDropRejected, onFileDialogCancel = _defaultProps$options.onFileDialogCancel, onFileDialogOpen = _defaultProps$options.onFileDialogOpen, useFsAccessApi = _defaultProps$options.useFsAccessApi, preventDropOnDocument = _defaultProps$options.preventDropOnDocument, noClick = _defaultProps$options.noClick, noKeyboard = _defaultProps$options.noKeyboard, noDrag = _defaultProps$options.noDrag, noDragEventsBubbling = _defaultProps$options.noDragEventsBubbling, validator = _defaultProps$options.validator;
+  var options2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+  var _defaultProps$options = _objectSpread$1(_objectSpread$1({}, defaultProps$2), options2), accept = _defaultProps$options.accept, disabled = _defaultProps$options.disabled, getFilesFromEvent = _defaultProps$options.getFilesFromEvent, maxSize = _defaultProps$options.maxSize, minSize = _defaultProps$options.minSize, multiple = _defaultProps$options.multiple, maxFiles = _defaultProps$options.maxFiles, onDragEnter = _defaultProps$options.onDragEnter, onDragLeave = _defaultProps$options.onDragLeave, onDragOver = _defaultProps$options.onDragOver, onDrop = _defaultProps$options.onDrop, onDropAccepted = _defaultProps$options.onDropAccepted, onDropRejected = _defaultProps$options.onDropRejected, onFileDialogCancel = _defaultProps$options.onFileDialogCancel, onFileDialogOpen = _defaultProps$options.onFileDialogOpen, useFsAccessApi = _defaultProps$options.useFsAccessApi, preventDropOnDocument = _defaultProps$options.preventDropOnDocument, noClick = _defaultProps$options.noClick, noKeyboard = _defaultProps$options.noKeyboard, noDrag = _defaultProps$options.noDrag, noDragEventsBubbling = _defaultProps$options.noDragEventsBubbling, validator = _defaultProps$options.validator;
   var onFileDialogOpenCb = reactExports.useMemo(function() {
     return typeof onFileDialogOpen === "function" ? onFileDialogOpen : noop$9;
   }, [onFileDialogOpen]);
@@ -27396,11 +27396,11 @@ __name(createFieldProps, "createFieldProps");
 var isEvent = /* @__PURE__ */ __name(function isEvent2(candidate) {
   return !!(candidate && candidate.stopPropagation && candidate.preventDefault);
 }, "isEvent");
-var getSelectedValues = /* @__PURE__ */ __name(function getSelectedValues2(options) {
+var getSelectedValues = /* @__PURE__ */ __name(function getSelectedValues2(options2) {
   var result = [];
-  if (options) {
-    for (var index2 = 0; index2 < options.length; index2++) {
-      var option = options[index2];
+  if (options2) {
+    for (var index2 = 0; index2 < options2.length; index2++) {
+      var option = options2[index2];
       if (option.selected) {
         result.push(option.value);
       }
@@ -31676,19 +31676,19 @@ function createReduxForm(structure$1) {
               }
             }
           };
-          _this.getFieldList = function(options) {
+          _this.getFieldList = function(options2) {
             var registeredFields = _this.props.registeredFields;
             if (!registeredFields) {
               return [];
             }
             var keySeq = keys3(registeredFields);
-            if (options) {
-              if (options.excludeFieldArray) {
+            if (options2) {
+              if (options2.excludeFieldArray) {
                 keySeq = keySeq.filter(function(name2) {
                   return getIn3(registeredFields, "['" + name2 + "'].type") !== "FieldArray";
                 });
               }
-              if (options.excludeUnregistered) {
+              if (options2.excludeUnregistered) {
                 keySeq = keySeq.filter(function(name2) {
                   return getIn3(registeredFields, "['" + name2 + "'].count") !== 0;
                 });
@@ -35278,17 +35278,17 @@ var now = /* @__PURE__ */ __name(function() {
 }, "now");
 var FUNC_ERROR_TEXT$2 = "Expected a function";
 var nativeMax$3 = Math.max, nativeMin$2 = Math.min;
-function debounce(func, wait, options) {
+function debounce(func, wait, options2) {
   var lastArgs, lastThis, maxWait, result, timerId, lastCallTime, lastInvokeTime = 0, leading = false, maxing = false, trailing = true;
   if (typeof func != "function") {
     throw new TypeError(FUNC_ERROR_TEXT$2);
   }
   wait = toNumber$1(wait) || 0;
-  if (isObject$2(options)) {
-    leading = !!options.leading;
-    maxing = "maxWait" in options;
-    maxWait = maxing ? nativeMax$3(toNumber$1(options.maxWait) || 0, wait) : maxWait;
-    trailing = "trailing" in options ? !!options.trailing : trailing;
+  if (isObject$2(options2)) {
+    leading = !!options2.leading;
+    maxing = "maxWait" in options2;
+    maxWait = maxing ? nativeMax$3(toNumber$1(options2.maxWait) || 0, wait) : maxWait;
+    trailing = "trailing" in options2 ? !!options2.trailing : trailing;
   }
   function invokeFunc(time2) {
     var args = lastArgs, thisArg = lastThis;
@@ -36230,14 +36230,14 @@ function take(array2, n2, guard2) {
 }
 __name(take, "take");
 var FUNC_ERROR_TEXT = "Expected a function";
-function throttle$1(func, wait, options) {
+function throttle$1(func, wait, options2) {
   var leading = true, trailing = true;
   if (typeof func != "function") {
     throw new TypeError(FUNC_ERROR_TEXT);
   }
-  if (isObject$2(options)) {
-    leading = "leading" in options ? !!options.leading : leading;
-    trailing = "trailing" in options ? !!options.trailing : trailing;
+  if (isObject$2(options2)) {
+    leading = "leading" in options2 ? !!options2.leading : leading;
+    trailing = "trailing" in options2 ? !!options2.trailing : trailing;
   }
   return debounce(func, wait, {
     "leading": leading,
@@ -37381,14 +37381,14 @@ var Action;
 function noop$7() {
 }
 __name(noop$7, "noop$7");
-function useSensor(sensor, options) {
+function useSensor(sensor, options2) {
   return reactExports.useMemo(
     () => ({
       sensor,
-      options: options != null ? options : {}
+      options: options2 != null ? options2 : {}
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sensor, options]
+    [sensor, options2]
   );
 }
 __name(useSensor, "useSensor");
@@ -37551,12 +37551,12 @@ __name(inverseTransform, "inverseTransform");
 const defaultOptions$2 = {
   ignoreTransform: false
 };
-function getClientRect(element2, options) {
-  if (options === void 0) {
-    options = defaultOptions$2;
+function getClientRect(element2, options2) {
+  if (options2 === void 0) {
+    options2 = defaultOptions$2;
   }
   let rect = element2.getBoundingClientRect();
-  if (options.ignoreTransform) {
+  if (options2.ignoreTransform) {
     const {
       transform: transform2,
       transformOrigin
@@ -37920,10 +37920,10 @@ const _Listeners = class _Listeners {
     };
     this.target = target;
   }
-  add(eventName, handler, options) {
+  add(eventName, handler, options2) {
     var _this$target2;
-    (_this$target2 = this.target) == null ? void 0 : _this$target2.addEventListener(eventName, handler, options);
-    this.listeners.push([eventName, handler, options]);
+    (_this$target2 = this.target) == null ? void 0 : _this$target2.addEventListener(eventName, handler, options2);
+    this.listeners.push([eventName, handler, options2]);
   }
 };
 __name(_Listeners, "Listeners");
@@ -38052,13 +38052,13 @@ const _KeyboardSensor = class _KeyboardSensor {
       const {
         active: active2,
         context: context2,
-        options
+        options: options2
       } = this.props;
       const {
         keyboardCodes = defaultKeyboardCodes,
         coordinateGetter = defaultKeyboardCoordinateGetter,
         scrollBehavior = "smooth"
-      } = options;
+      } = options2;
       const {
         code: code2
       } = event;
@@ -39654,7 +39654,7 @@ const DndContext = /* @__PURE__ */ reactExports.memo(/* @__PURE__ */ __name(func
     (event, _ref2) => {
       let {
         sensor: Sensor,
-        options
+        options: options2
       } = _ref2;
       if (activeRef.current == null) {
         return;
@@ -39668,7 +39668,7 @@ const DndContext = /* @__PURE__ */ reactExports.memo(/* @__PURE__ */ __name(func
         active: activeRef.current,
         activeNode: activeNode2,
         event: activatorEvent2,
-        options,
+        options: options2,
         // Sensors need to be instantiated with refs for arguments that change over time
         // otherwise they are frozen in time with the stale arguments
         context: sensorContext,
@@ -40854,19 +40854,19 @@ var CONTENT_INDEX = -1;
 var PADDING_INDEX = 2;
 var BORDER_INDEX = 1;
 var MARGIN_INDEX = 0;
-function swap(elem, options, callback2) {
+function swap(elem, options2, callback2) {
   var old = {};
   var style2 = elem.style;
   var name2;
-  for (name2 in options) {
-    if (options.hasOwnProperty(name2)) {
+  for (name2 in options2) {
+    if (options2.hasOwnProperty(name2)) {
       old[name2] = style2[name2];
-      style2[name2] = options[name2];
+      style2[name2] = options2[name2];
     }
   }
   callback2.call(elem);
-  for (name2 in options) {
-    if (options.hasOwnProperty(name2)) {
+  for (name2 in options2) {
+    if (options2.hasOwnProperty(name2)) {
       style2[name2] = old[name2];
     }
   }
@@ -44675,12 +44675,12 @@ function requireCopyToClipboard() {
     return message.replace(/#{\s*key\s*}/g, copyKey);
   }
   __name(format2, "format");
-  function copy(text2, options) {
+  function copy(text2, options2) {
     var debug, message, reselectPrevious, range2, selection, mark2, success = false;
-    if (!options) {
-      options = {};
+    if (!options2) {
+      options2 = {};
     }
-    debug = options.debug || false;
+    debug = options2.debug || false;
     try {
       reselectPrevious = deselectCurrent();
       range2 = document.createRange();
@@ -44699,22 +44699,22 @@ function requireCopyToClipboard() {
       mark2.style.userSelect = "text";
       mark2.addEventListener("copy", function(e2) {
         e2.stopPropagation();
-        if (options.format) {
+        if (options2.format) {
           e2.preventDefault();
           if (typeof e2.clipboardData === "undefined") {
             debug && console.warn("unable to use e.clipboardData");
             debug && console.warn("trying IE specific stuff");
             window.clipboardData.clearData();
-            var format3 = clipboardToIE11Formatting[options.format] || clipboardToIE11Formatting["default"];
+            var format3 = clipboardToIE11Formatting[options2.format] || clipboardToIE11Formatting["default"];
             window.clipboardData.setData(format3, text2);
           } else {
             e2.clipboardData.clearData();
-            e2.clipboardData.setData(options.format, text2);
+            e2.clipboardData.setData(options2.format, text2);
           }
         }
-        if (options.onCopy) {
+        if (options2.onCopy) {
           e2.preventDefault();
-          options.onCopy(e2.clipboardData);
+          options2.onCopy(e2.clipboardData);
         }
       });
       document.body.appendChild(mark2);
@@ -44729,13 +44729,13 @@ function requireCopyToClipboard() {
       debug && console.error("unable to copy using execCommand: ", err2);
       debug && console.warn("trying IE specific stuff");
       try {
-        window.clipboardData.setData(options.format || "text", text2);
-        options.onCopy && options.onCopy(window.clipboardData);
+        window.clipboardData.setData(options2.format || "text", text2);
+        options2.onCopy && options2.onCopy(window.clipboardData);
         success = true;
       } catch (err3) {
         debug && console.error("unable to copy using clipboardData: ", err3);
         debug && console.error("falling back to prompt");
-        message = format2("message" in options ? options.message : defaultMessage);
+        message = format2("message" in options2 ? options2.message : defaultMessage);
         window.prompt(message, text2);
       }
     } finally {
@@ -45303,8 +45303,8 @@ function requireObjectInspect() {
     "double": /(["\\])/g,
     single: /(['\\])/g
   };
-  objectInspect = /* @__PURE__ */ __name(function inspect_(obj, options, depth, seen2, breakState) {
-    var opts2 = options || {};
+  objectInspect = /* @__PURE__ */ __name(function inspect_(obj, options2, depth, seen2, breakState) {
+    var opts2 = options2 || {};
     if (has4(opts2, "quoteStyle") && !has4(quotes, opts2.quoteStyle)) {
       throw new TypeError('option "quoteStyle" must be "single" or "double"');
     }
@@ -46395,8 +46395,8 @@ function requireUtils$1() {
       }
     }
   }, "compactQueue");
-  var arrayToObject2 = /* @__PURE__ */ __name(function arrayToObject3(source, options) {
-    var obj = options && options.plainObjects ? { __proto__: null } : {};
+  var arrayToObject2 = /* @__PURE__ */ __name(function arrayToObject3(source, options2) {
+    var obj = options2 && options2.plainObjects ? { __proto__: null } : {};
     for (var i2 = 0; i2 < source.length; ++i2) {
       if (typeof source[i2] !== "undefined") {
         obj[i2] = source[i2];
@@ -46436,28 +46436,28 @@ function requireUtils$1() {
     }
     return count2;
   }, "countElements");
-  var limitedPair = /* @__PURE__ */ __name(function limitedPair2(first, second, options) {
+  var limitedPair = /* @__PURE__ */ __name(function limitedPair2(first, second, options2) {
     var pair = [first, second];
-    if (options && typeof options.arrayLimit === "number" && pair.length > options.arrayLimit) {
-      if (options.throwOnLimitExceeded) {
-        throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+    if (options2 && typeof options2.arrayLimit === "number" && pair.length > options2.arrayLimit) {
+      if (options2.throwOnLimitExceeded) {
+        throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
       }
-      return markOverflow(arrayToObject2(pair, options), 1);
+      return markOverflow(arrayToObject2(pair, options2), 1);
     }
     return pair;
   }, "limitedPair");
-  var merge2 = /* @__PURE__ */ __name(function merge3(target, source, options) {
+  var merge2 = /* @__PURE__ */ __name(function merge3(target, source, options2) {
     if (!source) {
       return target;
     }
     if (typeof source !== "object" && typeof source !== "function") {
       if (isArray2(target)) {
         var nextIndex = target.length;
-        if (options && typeof options.arrayLimit === "number" && countElements(target) >= options.arrayLimit) {
-          if (options.throwOnLimitExceeded) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+        if (options2 && typeof options2.arrayLimit === "number" && countElements(target) >= options2.arrayLimit) {
+          if (options2.throwOnLimitExceeded) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           }
-          return markOverflow(arrayToObject2(target.concat(source), options), nextIndex);
+          return markOverflow(arrayToObject2(target.concat(source), options2), nextIndex);
         }
         target[nextIndex] = source;
       } else if (target && typeof target === "object") {
@@ -46465,28 +46465,28 @@ function requireUtils$1() {
           var newIndex = getMaxIndex(target) + 1;
           target[newIndex] = source;
           setMaxIndex(target, newIndex);
-        } else if (options && options.strictMerge && isConflict(target)) {
+        } else if (options2 && options2.strictMerge && isConflict(target)) {
           var nextConflict = getConflictIndex(target) + 1;
-          if (options.throwOnLimitExceeded && typeof options.arrayLimit === "number" && nextConflict >= options.arrayLimit) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+          if (options2.throwOnLimitExceeded && typeof options2.arrayLimit === "number" && nextConflict >= options2.arrayLimit) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           }
           target[nextConflict] = source;
           markConflict(target, nextConflict);
-        } else if (options && options.strictMerge) {
-          var conflict = limitedPair(target, source, options);
+        } else if (options2 && options2.strictMerge) {
+          var conflict = limitedPair(target, source, options2);
           return isArray2(conflict) ? markConflict(conflict, 1) : conflict;
-        } else if (options && (options.plainObjects || options.allowPrototypes) || !has4.call(Object.prototype, source)) {
+        } else if (options2 && (options2.plainObjects || options2.allowPrototypes) || !has4.call(Object.prototype, source)) {
           target[source] = true;
         }
       } else {
-        return limitedPair(target, source, options);
+        return limitedPair(target, source, options2);
       }
       return target;
     }
     if (!target || typeof target !== "object") {
       if (isOverflow(source)) {
         var sourceKeys = Object.keys(source);
-        var result = options && options.plainObjects ? { __proto__: null, 0: target } : { 0: target };
+        var result = options2 && options2.plainObjects ? { __proto__: null, 0: target } : { 0: target };
         for (var m2 = 0; m2 < sourceKeys.length; m2++) {
           var oldKey = parseInt(sourceKeys[m2], 10);
           result[oldKey + 1] = source[sourceKeys[m2]];
@@ -46494,17 +46494,17 @@ function requireUtils$1() {
         return markOverflow(result, getMaxIndex(source) + 1);
       }
       var combined = [target].concat(source);
-      if (options && typeof options.arrayLimit === "number" && combined.length > options.arrayLimit) {
-        if (options.throwOnLimitExceeded) {
-          throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+      if (options2 && typeof options2.arrayLimit === "number" && combined.length > options2.arrayLimit) {
+        if (options2.throwOnLimitExceeded) {
+          throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
         }
-        return markOverflow(arrayToObject2(combined, options), combined.length - 1);
+        return markOverflow(arrayToObject2(combined, options2), combined.length - 1);
       }
       return combined;
     }
     var mergeTarget = target;
     if (isArray2(target) && !isArray2(source)) {
-      mergeTarget = arrayToObject2(target, options);
+      mergeTarget = arrayToObject2(target, options2);
       if (isConflict(target)) {
         markConflict(mergeTarget, target.length - 1);
       }
@@ -46514,7 +46514,7 @@ function requireUtils$1() {
         if (has4.call(target, i2)) {
           var targetItem = target[i2];
           if (targetItem && typeof targetItem === "object" && item && typeof item === "object") {
-            target[i2] = merge3(targetItem, item, options);
+            target[i2] = merge3(targetItem, item, options2);
           } else {
             target[target.length] = item;
           }
@@ -46522,18 +46522,18 @@ function requireUtils$1() {
           target[i2] = item;
         }
       });
-      if (options && typeof options.arrayLimit === "number" && countElements(target) > options.arrayLimit) {
-        if (options.throwOnLimitExceeded) {
-          throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+      if (options2 && typeof options2.arrayLimit === "number" && countElements(target) > options2.arrayLimit) {
+        if (options2.throwOnLimitExceeded) {
+          throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
         }
-        return markOverflow(arrayToObject2(target, options), target.length - 1);
+        return markOverflow(arrayToObject2(target, options2), target.length - 1);
       }
       return target;
     }
     return Object.keys(source).reduce(function(acc, key) {
       var value = source[key];
       if (has4.call(acc, key)) {
-        setProperty(acc, key, merge3(acc[key], value, options));
+        setProperty(acc, key, merge3(acc[key], value, options2));
       } else {
         setProperty(acc, key, value);
       }
@@ -46987,27 +46987,27 @@ function requireStringify() {
   }, "normalizeStringifyOptions");
   stringify_1 = /* @__PURE__ */ __name(function(object3, opts2) {
     var obj = object3;
-    var options = normalizeStringifyOptions(opts2);
+    var options2 = normalizeStringifyOptions(opts2);
     var objKeys;
     var filter2;
-    if (typeof options.filter === "function") {
-      filter2 = options.filter;
+    if (typeof options2.filter === "function") {
+      filter2 = options2.filter;
       obj = filter2("", obj);
-    } else if (isArray2(options.filter)) {
-      filter2 = options.filter.slice();
+    } else if (isArray2(options2.filter)) {
+      filter2 = options2.filter.slice();
       objKeys = filter2;
     }
     var keys3 = [];
     if (typeof obj !== "object" || obj === null) {
       return "";
     }
-    var generateArrayPrefix = arrayPrefixGenerators[options.arrayFormat];
-    var commaRoundTrip = generateArrayPrefix === "comma" && options.commaRoundTrip;
+    var generateArrayPrefix = arrayPrefixGenerators[options2.arrayFormat];
+    var commaRoundTrip = generateArrayPrefix === "comma" && options2.commaRoundTrip;
     if (!objKeys) {
       objKeys = Object.keys(obj);
     }
-    if (options.sort) {
-      objKeys.sort(options.sort);
+    if (options2.sort) {
+      objKeys.sort(options2.sort);
     }
     var sideChannel2 = getSideChannel();
     for (var i2 = 0; i2 < objKeys.length; ++i2) {
@@ -47016,40 +47016,40 @@ function requireStringify() {
         continue;
       }
       var value = obj[key];
-      if (options.skipNulls && value === null) {
+      if (options2.skipNulls && value === null) {
         continue;
       }
-      var encodedKey = options.encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
+      var encodedKey = options2.encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
       pushToArray(keys3, stringify2(
         value,
         encodedKey,
         generateArrayPrefix,
         commaRoundTrip,
-        options.allowEmptyArrays,
-        options.strictNullHandling,
-        options.skipNulls,
-        options.encodeDotInKeys,
-        options.encode ? options.encoder : null,
+        options2.allowEmptyArrays,
+        options2.strictNullHandling,
+        options2.skipNulls,
+        options2.encodeDotInKeys,
+        options2.encode ? options2.encoder : null,
         filter2,
-        options.sort,
-        options.allowDots,
-        options.serializeDate,
-        options.format,
-        options.formatter,
-        options.encodeValuesOnly,
-        options.charset,
+        options2.sort,
+        options2.allowDots,
+        options2.serializeDate,
+        options2.format,
+        options2.formatter,
+        options2.encodeValuesOnly,
+        options2.charset,
         sideChannel2,
-        options.depth,
+        options2.depth,
         0
       ));
     }
-    var joined = keys3.join(options.delimiter);
-    var prefix2 = options.addQueryPrefix === true ? "?" : "";
-    if (options.charsetSentinel) {
-      if (options.charset === "iso-8859-1") {
-        prefix2 += "utf8=%26%2310003%3B" + options.delimiter;
+    var joined = keys3.join(options2.delimiter);
+    var prefix2 = options2.addQueryPrefix === true ? "?" : "";
+    if (options2.charsetSentinel) {
+      if (options2.charset === "iso-8859-1") {
+        prefix2 += "utf8=%26%2310003%3B" + options2.delimiter;
       } else {
-        prefix2 += "utf8=%E2%9C%93" + options.delimiter;
+        prefix2 += "utf8=%E2%9C%93" + options2.delimiter;
       }
     }
     return joined.length > 0 ? prefix2 + joined : "";
@@ -47144,44 +47144,44 @@ function requireParse() {
       return fromCharCode(c2);
     });
   }, "interpretNumericEntities");
-  var parseArrayValue = /* @__PURE__ */ __name(function(val, options, currentArrayLength) {
-    if (val && typeof val === "string" && options.comma && val.indexOf(",") > -1) {
-      if (options.throwOnLimitExceeded) {
+  var parseArrayValue = /* @__PURE__ */ __name(function(val, options2, currentArrayLength) {
+    if (val && typeof val === "string" && options2.comma && val.indexOf(",") > -1) {
+      if (options2.throwOnLimitExceeded) {
         var commaCount = 0;
         var commaIndex = val.indexOf(",");
         while (commaIndex > -1) {
           commaCount += 1;
-          if (commaCount >= options.arrayLimit) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+          if (commaCount >= options2.arrayLimit) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           }
           commaIndex = val.indexOf(",", commaIndex + 1);
         }
       }
       return val.split(",");
     }
-    if (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit && currentArrayLength > 0) {
-      throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+    if (options2.throwOnLimitExceeded && currentArrayLength >= options2.arrayLimit && currentArrayLength > 0) {
+      throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
     }
     return val;
   }, "parseArrayValue");
   var isoSentinel = "utf8=%26%2310003%3B";
   var charsetSentinel = "utf8=%E2%9C%93";
-  var parseValues = /* @__PURE__ */ __name(function parseQueryStringValues(str, options) {
+  var parseValues = /* @__PURE__ */ __name(function parseQueryStringValues(str, options2) {
     var obj = { __proto__: null };
-    var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, "") : str;
+    var cleanStr = options2.ignoreQueryPrefix ? str.replace(/^\?/, "") : str;
     cleanStr = cleanStr.replace(/%5B/gi, "[").replace(/%5D/gi, "]");
-    var limit = options.parameterLimit === Infinity ? void 0 : options.parameterLimit;
+    var limit = options2.parameterLimit === Infinity ? void 0 : options2.parameterLimit;
     var parts2 = cleanStr.split(
-      options.delimiter,
-      options.throwOnLimitExceeded && typeof limit !== "undefined" ? limit + 1 : limit
+      options2.delimiter,
+      options2.throwOnLimitExceeded && typeof limit !== "undefined" ? limit + 1 : limit
     );
-    if (options.throwOnLimitExceeded && typeof limit !== "undefined" && parts2.length > limit) {
+    if (options2.throwOnLimitExceeded && typeof limit !== "undefined" && parts2.length > limit) {
       throw new RangeError("Parameter limit exceeded. Only " + limit + " parameter" + (limit === 1 ? "" : "s") + " allowed.");
     }
     var skipIndex = -1;
     var i2;
-    var charset = options.charset;
-    if (options.charsetSentinel) {
+    var charset = options2.charset;
+    if (options2.charsetSentinel) {
       for (i2 = 0; i2 < parts2.length; ++i2) {
         if (parts2[i2].indexOf("utf8=") === 0) {
           if (parts2[i2] === charsetSentinel) {
@@ -47205,24 +47205,24 @@ function requireParse() {
       var key;
       var val;
       if (pos === -1) {
-        key = options.decoder(part, defaults2.decoder, charset, "key");
-        val = options.strictNullHandling ? null : "";
+        key = options2.decoder(part, defaults2.decoder, charset, "key");
+        val = options2.strictNullHandling ? null : "";
       } else {
-        key = options.decoder(part.slice(0, pos), defaults2.decoder, charset, "key");
+        key = options2.decoder(part.slice(0, pos), defaults2.decoder, charset, "key");
         if (key !== null) {
           val = utils2.maybeMap(
             parseArrayValue(
               part.slice(pos + 1),
-              options,
-              isArray2(obj[key]) && (options.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
+              options2,
+              isArray2(obj[key]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
             ),
             function(encodedVal) {
-              return options.decoder(encodedVal, defaults2.decoder, charset, "value");
+              return options2.decoder(encodedVal, defaults2.decoder, charset, "value");
             }
           );
         }
       }
-      if (val && options.interpretNumericEntities && charset === "iso-8859-1") {
+      if (val && options2.interpretNumericEntities && charset === "iso-8859-1") {
         val = utils2.maybeMap(val, function(value) {
           return value ? interpretNumericEntities(String(value)) : value;
         });
@@ -47230,20 +47230,20 @@ function requireParse() {
       if (isEmptyBracketKey) {
         val = isArray2(val) ? [val] : val;
       }
-      if (options.comma && isArray2(val) && val.length > options.arrayLimit) {
-        val = utils2.combine([], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+      if (options2.comma && isArray2(val) && val.length > options2.arrayLimit) {
+        val = utils2.combine([], val, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
       }
       if (key !== null) {
         var existing = has4.call(obj, key);
-        if (existing && (options.duplicates === "combine" || isEmptyBracketKey)) {
+        if (existing && (options2.duplicates === "combine" || isEmptyBracketKey)) {
           obj[key] = utils2.combine(
             obj[key],
             val,
-            options.arrayLimit,
-            options.plainObjects,
-            options.throwOnLimitExceeded
+            options2.arrayLimit,
+            options2.plainObjects,
+            options2.throwOnLimitExceeded
           );
-        } else if (!existing || options.duplicates === "last") {
+        } else if (!existing || options2.duplicates === "last") {
           obj[key] = val;
         }
       }
@@ -47253,41 +47253,41 @@ function requireParse() {
   var stripWrappingBrackets = /* @__PURE__ */ __name(function stripWrappingBrackets2(key) {
     return key.charAt(0) === "[" && key.charAt(key.length - 1) === "]" ? key.slice(1, -1) : key;
   }, "stripWrappingBrackets");
-  var parseObject = /* @__PURE__ */ __name(function(chain2, val, options, valuesParsed) {
+  var parseObject = /* @__PURE__ */ __name(function(chain2, val, options2, valuesParsed) {
     var currentArrayLength = 0;
     if (chain2.length > 0 && chain2[chain2.length - 1] === "[]") {
       var parentKey = chain2.slice(0, -1).join("");
       currentArrayLength = Array.isArray(val) && val[parentKey] ? val[parentKey].length : 0;
     }
-    var leaf = valuesParsed ? val : parseArrayValue(val, options, currentArrayLength);
+    var leaf = valuesParsed ? val : parseArrayValue(val, options2, currentArrayLength);
     for (var i2 = chain2.length - 1; i2 >= 0; --i2) {
       var obj;
       var root2 = chain2[i2];
-      if (root2 === "[]" && options.parseArrays) {
+      if (root2 === "[]" && options2.parseArrays) {
         if (utils2.isOverflow(leaf)) {
           obj = leaf;
         } else {
-          obj = options.allowEmptyArrays && (leaf === "" || options.strictNullHandling && leaf === null) ? [] : utils2.combine(
+          obj = options2.allowEmptyArrays && (leaf === "" || options2.strictNullHandling && leaf === null) ? [] : utils2.combine(
             [],
             leaf,
-            options.arrayLimit,
-            options.plainObjects,
-            options.throwOnLimitExceeded
+            options2.arrayLimit,
+            options2.plainObjects,
+            options2.throwOnLimitExceeded
           );
         }
       } else {
-        obj = options.plainObjects ? { __proto__: null } : {};
+        obj = options2.plainObjects ? { __proto__: null } : {};
         var cleanRoot = stripWrappingBrackets(root2);
-        var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, ".") : cleanRoot;
+        var decodedRoot = options2.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, ".") : cleanRoot;
         var index2 = parseInt(decodedRoot, 10);
-        var isValidArrayIndex = !isNaN(index2) && root2 !== decodedRoot && String(index2) === decodedRoot && index2 >= 0 && options.parseArrays;
-        if (!options.parseArrays && decodedRoot === "") {
+        var isValidArrayIndex = !isNaN(index2) && root2 !== decodedRoot && String(index2) === decodedRoot && index2 >= 0 && options2.parseArrays;
+        if (!options2.parseArrays && decodedRoot === "") {
           obj[0] = leaf;
-        } else if (isValidArrayIndex && index2 < options.arrayLimit) {
+        } else if (isValidArrayIndex && index2 < options2.arrayLimit) {
           obj = [];
           obj[index2] = leaf;
-        } else if (isValidArrayIndex && options.throwOnLimitExceeded) {
-          throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+        } else if (isValidArrayIndex && options2.throwOnLimitExceeded) {
+          throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
         } else if (isValidArrayIndex) {
           obj[index2] = leaf;
           utils2.markOverflow(obj, index2);
@@ -47326,11 +47326,11 @@ function requireParse() {
     }
     return result;
   }, "topLevelDotsToBrackets");
-  var splitKeyIntoSegments = /* @__PURE__ */ __name(function splitKeyIntoSegments2(originalKey, options) {
-    var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
-    if (options.depth <= 0) {
-      if (!options.plainObjects && has4.call(Object.prototype, stripWrappingBrackets(key))) {
-        if (!options.allowPrototypes) {
+  var splitKeyIntoSegments = /* @__PURE__ */ __name(function splitKeyIntoSegments2(originalKey, options2) {
+    var key = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
+    if (options2.depth <= 0) {
+      if (!options2.plainObjects && has4.call(Object.prototype, stripWrappingBrackets(key))) {
+        if (!options2.allowPrototypes) {
           return;
         }
       }
@@ -47340,8 +47340,8 @@ function requireParse() {
     var first = key.indexOf("[");
     var parent2 = first >= 0 ? key.slice(0, first) : key;
     if (parent2) {
-      if (!options.plainObjects && has4.call(Object.prototype, parent2)) {
-        if (!options.allowPrototypes) {
+      if (!options2.plainObjects && has4.call(Object.prototype, parent2)) {
+        if (!options2.allowPrototypes) {
           return;
         }
       }
@@ -47350,7 +47350,7 @@ function requireParse() {
     var n2 = key.length;
     var open2 = first;
     var collected = 0;
-    while (open2 >= 0 && collected < options.depth) {
+    while (open2 >= 0 && collected < options2.depth) {
       var level = 1;
       var i2 = open2 + 1;
       var close = -1;
@@ -47372,7 +47372,7 @@ function requireParse() {
       }
       var seg = key.slice(open2, close + 1);
       var content2 = seg.slice(1, -1);
-      if (!options.plainObjects && has4.call(Object.prototype, content2) && !options.allowPrototypes) {
+      if (!options2.plainObjects && has4.call(Object.prototype, content2) && !options2.allowPrototypes) {
         return;
       }
       segments[segments.length] = seg;
@@ -47380,22 +47380,22 @@ function requireParse() {
       open2 = key.indexOf("[", close + 1);
     }
     if (open2 >= 0) {
-      if (options.strictDepth === true) {
-        throw new RangeError("Input depth exceeded depth option of " + options.depth + " and strictDepth is true");
+      if (options2.strictDepth === true) {
+        throw new RangeError("Input depth exceeded depth option of " + options2.depth + " and strictDepth is true");
       }
       segments[segments.length] = "[" + key.slice(open2) + "]";
     }
     return segments;
   }, "splitKeyIntoSegments");
-  var parseKeys = /* @__PURE__ */ __name(function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
+  var parseKeys = /* @__PURE__ */ __name(function parseQueryStringKeys(givenKey, val, options2, valuesParsed) {
     if (!givenKey) {
       return;
     }
-    var keys3 = splitKeyIntoSegments(givenKey, options);
+    var keys3 = splitKeyIntoSegments(givenKey, options2);
     if (!keys3) {
       return;
     }
-    return parseObject(keys3, val, options, valuesParsed);
+    return parseObject(keys3, val, options2, valuesParsed);
   }, "parseQueryStringKeys");
   var normalizeParseOptions = /* @__PURE__ */ __name(function normalizeParseOptions2(opts2) {
     if (!opts2) {
@@ -47449,19 +47449,19 @@ function requireParse() {
     };
   }, "normalizeParseOptions");
   parse$4 = /* @__PURE__ */ __name(function(str, opts2) {
-    var options = normalizeParseOptions(opts2);
+    var options2 = normalizeParseOptions(opts2);
     if (str === "" || str === null || typeof str === "undefined") {
-      return options.plainObjects ? { __proto__: null } : {};
+      return options2.plainObjects ? { __proto__: null } : {};
     }
-    var tempObj = typeof str === "string" ? parseValues(str, options) : copyInput(str);
-    var obj = options.plainObjects ? { __proto__: null } : {};
+    var tempObj = typeof str === "string" ? parseValues(str, options2) : copyInput(str);
+    var obj = options2.plainObjects ? { __proto__: null } : {};
     var keys3 = Object.keys(tempObj);
     for (var i2 = 0; i2 < keys3.length; ++i2) {
       var key = keys3[i2];
-      var newObj = parseKeys(key, tempObj[key], options, typeof str === "string");
-      obj = utils2.merge(obj, newObj, options);
+      var newObj = parseKeys(key, tempObj[key], options2, typeof str === "string");
+      obj = utils2.merge(obj, newObj, options2);
     }
-    if (options.allowSparse === true) {
+    if (options2.allowSparse === true) {
       return obj;
     }
     return utils2.compact(obj);
@@ -48487,9 +48487,9 @@ const PagingTool = /* @__PURE__ */ __name(({
   const backEnabled = page - 1 > 0;
   const forwardEnabled = page * pageSize < total;
   const lastPage = Math.ceil(total / pageSize);
-  const options = [...window.tgPageSizes || defaultPageSizes];
-  if (!options.includes(pageSize)) {
-    options.push(pageSize);
+  const options2 = [...window.tgPageSizes || defaultPageSizes];
+  if (!options2.includes(pageSize)) {
+    options2.push(pageSize);
   }
   return /* @__PURE__ */ React$1.createElement("div", { className: "paging-toolbar-container" }, onRefresh && /* @__PURE__ */ React$1.createElement(
     Button,
@@ -48517,7 +48517,7 @@ const PagingTool = /* @__PURE__ */ __name(({
       },
       [
         /* @__PURE__ */ React$1.createElement("option", { key: "page-size-placeholder", disabled: true, value: "fake" }, "Size"),
-        ...options.map((size3) => {
+        ...options2.map((size3) => {
           return /* @__PURE__ */ React$1.createElement("option", { key: size3, value: size3 }, size3);
         })
       ]
@@ -61318,8 +61318,8 @@ function requireFuzzysearch() {
 __name(requireFuzzysearch, "requireFuzzysearch");
 var fuzzysearchExports = requireFuzzysearch();
 const fuzzysearch = /* @__PURE__ */ getDefaultExportFromCjs(fuzzysearchExports);
-function getTextFromEl(el, options = {}) {
-  const { lowerCase: lowerCase2 } = options;
+function getTextFromEl(el, options2 = {}) {
+  const { lowerCase: lowerCase2 } = options2;
   if (React$1.isValidElement(el)) {
     return el && el.props && el.props.children ? (el.props.children.reduce ? el.props.children : [el.props.children]).reduce((acc, child) => {
       if (child && child.props && child.props.children) {
@@ -63379,7 +63379,7 @@ const _TgSelect = class _TgSelect extends React$1.Component {
     let _a2 = this.props, {
       multi,
       asTag,
-      options,
+      options: options2,
       unfilteredOptions,
       value,
       creatable,
@@ -63482,8 +63482,8 @@ const _TgSelect = class _TgSelect extends React$1.Component {
         onActiveItemChange: this.handleActiveItemChange,
         closeOnSelect: !multi,
         resetOnSelect,
-        items: options || [],
-        activeItem: this.state.activeItem || options && options.filter((opt) => !selectedItems.includes(opt))[0] || null,
+        items: options2 || [],
+        activeItem: this.state.activeItem || options2 && options2.filter((opt) => !selectedItems.includes(opt))[0] || null,
         itemDisabled,
         query: this.state.query,
         popoverProps: __spreadValues({
@@ -63528,7 +63528,7 @@ const _TgSelect = class _TgSelect extends React$1.Component {
             e2.persist();
             if ((e2.metaKey || e2.ctrlKey) && which === ENTER$1) {
               e2.preventDefault();
-              const items = options || [];
+              const items = options2 || [];
               let activeItem = this.state.activeItem;
               if (!activeItem) {
                 activeItem = items.find((opt) => !itemDisabled(opt));
@@ -63576,14 +63576,14 @@ __publicField(_TgSelect, "defaultProps", {
 });
 let TgSelect = _TgSelect;
 const withAsyncOptions = /* @__PURE__ */ __name((Component) => (props) => {
-  const _a2 = props, { loadOptions, options } = _a2, rest = __objRest(_a2, ["loadOptions", "options"]);
+  const _a2 = props, { loadOptions, options: options2 } = _a2, rest = __objRest(_a2, ["loadOptions", "options"]);
   const [asyncOptions, setAsyncOptions] = reactExports.useState([]);
   const [isLoading, setLoading] = reactExports.useState(false);
   reactExports.useEffect(() => {
     if (loadOptions) {
       setLoading(true);
-      loadOptions().then((options2) => {
-        setAsyncOptions(options2);
+      loadOptions().then((options22) => {
+        setAsyncOptions(options22);
         setLoading(false);
       });
     }
@@ -63592,18 +63592,18 @@ const withAsyncOptions = /* @__PURE__ */ __name((Component) => (props) => {
     Component,
     __spreadProps(__spreadValues({}, rest), {
       isLoading: isLoading || rest.isLoading,
-      options: loadOptions ? asyncOptions : options
+      options: loadOptions ? asyncOptions : options2
     })
   );
 }, "withAsyncOptions");
 const TgSelect$1 = compose$1(
   withAsyncOptions,
   withProps((props) => {
-    const { multi, value, options = [] } = props;
-    let optionsToRet = options;
+    const { multi, value, options: options2 = [] } = props;
+    let optionsToRet = options2;
     if (multi && value) {
       const valArray = getValueArray(value);
-      optionsToRet = options.filter((op) => {
+      optionsToRet = options2.filter((op) => {
         const isOptionSelected = valArray.some((val) => {
           if (!val) return false;
           const matching = isEqual$3(val.value, op.value);
@@ -63614,7 +63614,7 @@ const TgSelect$1 = compose$1(
     }
     return {
       // unfilteredOptions is needed for finding selected items
-      unfilteredOptions: options,
+      unfilteredOptions: options2,
       options: optionsToRet
     };
   })
@@ -64735,7 +64735,7 @@ const renderReactSelect = /* @__PURE__ */ __name((props) => {
     input: { value, onChange },
     hideValue,
     intent,
-    options,
+    options: options2,
     onFieldSubmit,
     beforeOnChange
   } = _a2, rest = __objRest(_a2, [
@@ -64747,7 +64747,7 @@ const renderReactSelect = /* @__PURE__ */ __name((props) => {
     "onFieldSubmit",
     "beforeOnChange"
   ]);
-  const optionsPassed = options;
+  const optionsPassed = options2;
   const optsToUse = getOptions$1(optionsPassed);
   let valueToUse;
   if (!Array.isArray(value) && typeof value === "object") {
@@ -64840,7 +64840,7 @@ const renderSelect = /* @__PURE__ */ __name((_s) => {
     className,
     placeholder,
     onFieldSubmit,
-    options,
+    options: options2,
     hidePlaceHolder,
     minimal,
     disabled
@@ -64871,7 +64871,7 @@ const renderSelect = /* @__PURE__ */ __name((_s) => {
           let val = e2.target.value;
           try {
             const maybeNewValue = JSON.parse(e2.target.value);
-            const hasMatchInOriginalOptions = options.find(
+            const hasMatchInOriginalOptions = options2.find(
               (opt) => opt === maybeNewValue || opt.value === maybeNewValue
             );
             if (hasMatchInOriginalOptions || isPlainObject$2(maybeNewValue)) {
@@ -64884,7 +64884,7 @@ const renderSelect = /* @__PURE__ */ __name((_s) => {
         }, "onChange")
       }),
       placeholder && /* @__PURE__ */ React$1.createElement("option", { value: "__placeholder__", disabled: true, hidden: hidePlaceHolder }, placeholder),
-      options.map(function(opt, index2) {
+      options2.map(function(opt, index2) {
         let label, value2;
         if (typeof opt === "string") {
           label = opt;
@@ -64967,15 +64967,15 @@ const renderBlueprintNumericInput = /* @__PURE__ */ __name((_u) => {
 const renderBlueprintRadioGroup = /* @__PURE__ */ __name((_w) => {
   var _x = _w, {
     input,
-    options,
+    options: options2,
     onFieldSubmit
   } = _x, rest = __objRest(_x, [
     "input",
     "options",
     "onFieldSubmit"
   ]);
-  const optionsToUse = getOptions$1(options);
-  if (options.some((opt) => {
+  const optionsToUse = getOptions$1(options2);
+  if (options2.some((opt) => {
     if (opt.value === "true") {
       return true;
     }
@@ -65211,8 +65211,8 @@ const RadioGroupField = generateField(renderBlueprintRadioGroup, {
   noFillField: true
 });
 const ReactSelectField = generateField(renderReactSelect);
-function getOptions$1(options) {
-  return options && options.map(function(opt) {
+function getOptions$1(options2) {
+  return options2 && options2.map(function(opt) {
     if (typeof opt === "string") {
       return { label: opt, value: opt };
     } else if (isNumber$2(opt)) return { label: opt.toString(), value: opt };
@@ -66497,12 +66497,12 @@ function requirePathToRegexp() {
     // "/*"            => ["/", undefined, undefined, undefined, undefined, "*"]
     "([\\/.])?(?:(?:\\:(\\w+)(?:\\(((?:\\\\.|[^\\\\()])+)\\))?|\\(((?:\\\\.|[^\\\\()])+)\\))([+*?])?|(\\*))"
   ].join("|"), "g");
-  function parse3(str, options) {
+  function parse3(str, options2) {
     var tokens = [];
     var key = 0;
     var index2 = 0;
     var path2 = "";
-    var defaultDelimiter = options && options.delimiter || "/";
+    var defaultDelimiter = options2 && options2.delimiter || "/";
     var res;
     while ((res = PATH_REGEXP.exec(str)) != null) {
       var m2 = res[0];
@@ -66558,8 +66558,8 @@ function requirePathToRegexp() {
     return escapeString(prevText) + "|(?:(?!" + escapeString(prevText) + ")[^" + escapeString(delimiter) + "])+?";
   }
   __name(restrictBacktrack, "restrictBacktrack");
-  function compile(str, options) {
-    return tokensToFunction(parse3(str, options), options);
+  function compile(str, options2) {
+    return tokensToFunction(parse3(str, options2), options2);
   }
   __name(compile, "compile");
   function encodeURIComponentPretty(str) {
@@ -66574,18 +66574,18 @@ function requirePathToRegexp() {
     });
   }
   __name(encodeAsterisk, "encodeAsterisk");
-  function tokensToFunction(tokens, options) {
+  function tokensToFunction(tokens, options2) {
     var matches = new Array(tokens.length);
     for (var i2 = 0; i2 < tokens.length; i2++) {
       if (typeof tokens[i2] === "object") {
-        matches[i2] = new RegExp("^(?:" + tokens[i2].pattern + ")$", flags(options));
+        matches[i2] = new RegExp("^(?:" + tokens[i2].pattern + ")$", flags(options2));
       }
     }
     return function(obj, opts2) {
       var path2 = "";
       var data = obj || {};
-      var options2 = opts2 || {};
-      var encode = options2.pretty ? encodeURIComponentPretty : encodeURIComponent;
+      var options3 = opts2 || {};
+      var encode = options3.pretty ? encodeURIComponentPretty : encodeURIComponent;
       for (var i3 = 0; i3 < tokens.length; i3++) {
         var token = tokens[i3];
         if (typeof token === "string") {
@@ -66647,8 +66647,8 @@ function requirePathToRegexp() {
     return re2;
   }
   __name(attachKeys, "attachKeys");
-  function flags(options) {
-    return options && options.sensitive ? "" : "i";
+  function flags(options2) {
+    return options2 && options2.sensitive ? "" : "i";
   }
   __name(flags, "flags");
   function regexpToRegexp(path2, keys3) {
@@ -66670,28 +66670,28 @@ function requirePathToRegexp() {
     return attachKeys(path2, keys3);
   }
   __name(regexpToRegexp, "regexpToRegexp");
-  function arrayToRegexp(path2, keys3, options) {
+  function arrayToRegexp(path2, keys3, options2) {
     var parts2 = [];
     for (var i2 = 0; i2 < path2.length; i2++) {
-      parts2.push(pathToRegexp2(path2[i2], keys3, options).source);
+      parts2.push(pathToRegexp2(path2[i2], keys3, options2).source);
     }
-    var regexp = new RegExp("(?:" + parts2.join("|") + ")", flags(options));
+    var regexp = new RegExp("(?:" + parts2.join("|") + ")", flags(options2));
     return attachKeys(regexp, keys3);
   }
   __name(arrayToRegexp, "arrayToRegexp");
-  function stringToRegexp(path2, keys3, options) {
-    return tokensToRegExp(parse3(path2, options), keys3, options);
+  function stringToRegexp(path2, keys3, options2) {
+    return tokensToRegExp(parse3(path2, options2), keys3, options2);
   }
   __name(stringToRegexp, "stringToRegexp");
-  function tokensToRegExp(tokens, keys3, options) {
+  function tokensToRegExp(tokens, keys3, options2) {
     if (!isarray2(keys3)) {
-      options = /** @type {!Object} */
-      keys3 || options;
+      options2 = /** @type {!Object} */
+      keys3 || options2;
       keys3 = [];
     }
-    options = options || {};
-    var strict = options.strict;
-    var end2 = options.end !== false;
+    options2 = options2 || {};
+    var strict = options2.strict;
+    var end2 = options2.end !== false;
     var route2 = "";
     for (var i2 = 0; i2 < tokens.length; i2++) {
       var token = tokens[i2];
@@ -66716,7 +66716,7 @@ function requirePathToRegexp() {
         route2 += capture;
       }
     }
-    var delimiter = escapeString(options.delimiter || "/");
+    var delimiter = escapeString(options2.delimiter || "/");
     var endsWithDelimiter = route2.slice(-delimiter.length) === delimiter;
     if (!strict) {
       route2 = (endsWithDelimiter ? route2.slice(0, -delimiter.length) : route2) + "(?:" + delimiter + "(?=$))?";
@@ -66726,16 +66726,16 @@ function requirePathToRegexp() {
     } else {
       route2 += strict && endsWithDelimiter ? "" : "(?=" + delimiter + "|$)";
     }
-    return attachKeys(new RegExp("^" + route2, flags(options)), keys3);
+    return attachKeys(new RegExp("^" + route2, flags(options2)), keys3);
   }
   __name(tokensToRegExp, "tokensToRegExp");
-  function pathToRegexp2(path2, keys3, options) {
+  function pathToRegexp2(path2, keys3, options2) {
     if (!isarray2(keys3)) {
-      options = /** @type {!Object} */
-      keys3 || options;
+      options2 = /** @type {!Object} */
+      keys3 || options2;
       keys3 = [];
     }
-    options = options || {};
+    options2 = options2 || {};
     if (path2 instanceof RegExp) {
       return regexpToRegexp(
         path2,
@@ -66749,7 +66749,7 @@ function requirePathToRegexp() {
         path2,
         /** @type {!Array} */
         keys3,
-        options
+        options2
       );
     }
     return stringToRegexp(
@@ -66757,7 +66757,7 @@ function requirePathToRegexp() {
       path2,
       /** @type {!Array} */
       keys3,
-      options
+      options2
     );
   }
   __name(pathToRegexp2, "pathToRegexp");
@@ -67090,12 +67090,12 @@ __name(Redirect, "Redirect");
 var cache$1$1 = {};
 var cacheLimit$1 = 1e4;
 var cacheCount$1 = 0;
-function compilePath$1(path2, options) {
-  var cacheKey = "" + options.end + options.strict + options.sensitive;
+function compilePath$1(path2, options2) {
+  var cacheKey = "" + options2.end + options2.strict + options2.sensitive;
   var pathCache = cache$1$1[cacheKey] || (cache$1$1[cacheKey] = {});
   if (pathCache[path2]) return pathCache[path2];
   var keys3 = [];
-  var regexp = pathToRegexp(path2, keys3, options);
+  var regexp = pathToRegexp(path2, keys3, options2);
   var result = {
     regexp,
     keys: keys3
@@ -67107,16 +67107,16 @@ function compilePath$1(path2, options) {
   return result;
 }
 __name(compilePath$1, "compilePath$1");
-function matchPath(pathname, options) {
-  if (options === void 0) {
-    options = {};
+function matchPath(pathname, options2) {
+  if (options2 === void 0) {
+    options2 = {};
   }
-  if (typeof options === "string" || Array.isArray(options)) {
-    options = {
-      path: options
+  if (typeof options2 === "string" || Array.isArray(options2)) {
+    options2 = {
+      path: options2
     };
   }
-  var _options = options, path2 = _options.path, _options$exact = _options.exact, exact = _options$exact === void 0 ? false : _options$exact, _options$strict = _options.strict, strict = _options$strict === void 0 ? false : _options$strict, _options$sensitive = _options.sensitive, sensitive = _options$sensitive === void 0 ? false : _options$sensitive;
+  var _options = options2, path2 = _options.path, _options$exact = _options.exact, exact = _options$exact === void 0 ? false : _options$exact, _options$strict = _options.strict, strict = _options$strict === void 0 ? false : _options$strict, _options$sensitive = _options.sensitive, sensitive = _options$sensitive === void 0 ? false : _options$sensitive;
   var paths = [].concat(path2);
   return paths.reduce(function(matched, path22) {
     if (!path22 && path22 !== "") return null;
@@ -67495,11 +67495,11 @@ window.__tgClearAllToasts = () => {
   BottomToaster.clear();
 };
 let counter = 5e3;
-const generateToast = /* @__PURE__ */ __name((intent) => (message, options) => {
-  options = options || {};
-  const toastToUse = options.bottom ? BottomToaster : TopToaster;
+const generateToast = /* @__PURE__ */ __name((intent) => (message, options2) => {
+  options2 = options2 || {};
+  const toastToUse = options2.bottom ? BottomToaster : TopToaster;
   let updatedTimeout;
-  if (options.updateTimeout) {
+  if (options2.updateTimeout) {
     if (counter > 5500) {
       updatedTimeout = --counter;
     } else {
@@ -67542,19 +67542,19 @@ const generateToast = /* @__PURE__ */ __name((intent) => (message, options) => {
       intent,
       message,
       onDismiss: /* @__PURE__ */ __name(() => {
-        if (options.onDismiss) {
-          options.onDismiss();
+        if (options2.onDismiss) {
+          options2.onDismiss();
         }
         setTimeout(() => {
           maybeAddClearAll();
         }, 0);
       }, "onDismiss"),
-      timeout: options.timeout || updatedTimeout || (!window.Cypress && (intent === Intent.DANGER || intent === Intent.WARNING) ? 6e4 : void 0),
-      action: options.action,
-      icon: options.icon,
-      className: classNames$1("preserve-newline", options.className)
+      timeout: options2.timeout || updatedTimeout || (!window.Cypress && (intent === Intent.DANGER || intent === Intent.WARNING) ? 6e4 : void 0),
+      action: options2.action,
+      icon: options2.icon,
+      className: classNames$1("preserve-newline", options2.className)
     },
-    options.key
+    options2.key
   );
   setTimeout(() => {
     maybeAddClearAll();
@@ -67571,15 +67571,15 @@ const generateToast = /* @__PURE__ */ __name((intent) => (message, options) => {
 }, "generateToast");
 function preventDuplicates(func) {
   const previousToasts = {};
-  return (message, options = {}) => {
-    const clearToast = func(message, options);
-    if (!options.key) {
-      if (!options.key && previousToasts[message]) {
+  return (message, options2 = {}) => {
+    const clearToast = func(message, options2);
+    if (!options2.key) {
+      if (!options2.key && previousToasts[message]) {
         previousToasts[message]();
       }
       setTimeout(() => {
         delete previousToasts[message];
-      }, options.timeout || 5e3);
+      }, options2.timeout || 5e3);
       previousToasts[message] = clearToast;
     }
     return clearToast;
@@ -68006,7 +68006,7 @@ __name(ok$1, "ok$1");
 function unreachable() {
 }
 __name(unreachable, "unreachable");
-function stringify$1(values3, options) {
+function stringify$1(values3, options2) {
   const settings = {};
   const input = values3[values3.length - 1] === "" ? [...values3, ""] : values3;
   return input.join(
@@ -68017,7 +68017,7 @@ __name(stringify$1, "stringify$1");
 const nameRe = /^[$_\p{ID_Start}][$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
 const nameReJsx = /^[$_\p{ID_Start}][-$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
 const emptyOptions$3 = {};
-function name$2(name2, options) {
+function name$2(name2, options2) {
   const settings = emptyOptions$3;
   const re2 = settings.jsx ? nameReJsx : nameRe;
   return re2.test(name2);
@@ -69261,12 +69261,12 @@ function requireInlineStyleParser() {
   var EMPTY_STRING = "";
   var TYPE_COMMENT = "comment";
   var TYPE_DECLARATION = "declaration";
-  inlineStyleParser = /* @__PURE__ */ __name(function(style2, options) {
+  inlineStyleParser = /* @__PURE__ */ __name(function(style2, options2) {
     if (typeof style2 !== "string") {
       throw new TypeError("First argument must be a string");
     }
     if (!style2) return [];
-    options = options || {};
+    options2 = options2 || {};
     var lineno = 1;
     var column = 1;
     function updatePosition(str) {
@@ -69288,20 +69288,20 @@ function requireInlineStyleParser() {
     function Position2(start2) {
       this.start = start2;
       this.end = { line: lineno, column };
-      this.source = options.source;
+      this.source = options2.source;
     }
     __name(Position2, "Position");
     Position2.prototype.content = style2;
     function error(msg2) {
       var err2 = new Error(
-        options.source + ":" + lineno + ":" + column + ": " + msg2
+        options2.source + ":" + lineno + ":" + column + ": " + msg2
       );
       err2.reason = msg2;
-      err2.filename = options.source;
+      err2.filename = options2.source;
       err2.line = lineno;
       err2.column = column;
       err2.source = style2;
-      if (options.silent) ;
+      if (options2.silent) ;
       else {
         throw err2;
       }
@@ -69546,58 +69546,58 @@ const _VFileMessage = class _VFileMessage extends Error {
       optionsOrParentOrPlace = void 0;
     }
     let reason = "";
-    let options = {};
+    let options2 = {};
     let legacyCause = false;
     if (optionsOrParentOrPlace) {
       if ("line" in optionsOrParentOrPlace && "column" in optionsOrParentOrPlace) {
-        options = { place: optionsOrParentOrPlace };
+        options2 = { place: optionsOrParentOrPlace };
       } else if ("start" in optionsOrParentOrPlace && "end" in optionsOrParentOrPlace) {
-        options = { place: optionsOrParentOrPlace };
+        options2 = { place: optionsOrParentOrPlace };
       } else if ("type" in optionsOrParentOrPlace) {
-        options = {
+        options2 = {
           ancestors: [optionsOrParentOrPlace],
           place: optionsOrParentOrPlace.position
         };
       } else {
-        options = __spreadValues({}, optionsOrParentOrPlace);
+        options2 = __spreadValues({}, optionsOrParentOrPlace);
       }
     }
     if (typeof causeOrReason === "string") {
       reason = causeOrReason;
-    } else if (!options.cause && causeOrReason) {
+    } else if (!options2.cause && causeOrReason) {
       legacyCause = true;
       reason = causeOrReason.message;
-      options.cause = causeOrReason;
+      options2.cause = causeOrReason;
     }
-    if (!options.ruleId && !options.source && typeof origin2 === "string") {
+    if (!options2.ruleId && !options2.source && typeof origin2 === "string") {
       const index2 = origin2.indexOf(":");
       if (index2 === -1) {
-        options.ruleId = origin2;
+        options2.ruleId = origin2;
       } else {
-        options.source = origin2.slice(0, index2);
-        options.ruleId = origin2.slice(index2 + 1);
+        options2.source = origin2.slice(0, index2);
+        options2.ruleId = origin2.slice(index2 + 1);
       }
     }
-    if (!options.place && options.ancestors && options.ancestors) {
-      const parent2 = options.ancestors[options.ancestors.length - 1];
+    if (!options2.place && options2.ancestors && options2.ancestors) {
+      const parent2 = options2.ancestors[options2.ancestors.length - 1];
       if (parent2) {
-        options.place = parent2.position;
+        options2.place = parent2.position;
       }
     }
-    const start2 = options.place && "start" in options.place ? options.place.start : options.place;
-    this.ancestors = options.ancestors || void 0;
-    this.cause = options.cause || void 0;
+    const start2 = options2.place && "start" in options2.place ? options2.place.start : options2.place;
+    this.ancestors = options2.ancestors || void 0;
+    this.cause = options2.cause || void 0;
     this.column = start2 ? start2.column : void 0;
     this.fatal = void 0;
     this.file;
     this.message = reason;
     this.line = start2 ? start2.line : void 0;
-    this.name = stringifyPosition(options.place) || "1:1";
-    this.place = options.place || void 0;
+    this.name = stringifyPosition(options2.place) || "1:1";
+    this.place = options2.place || void 0;
     this.reason = this.message;
-    this.ruleId = options.ruleId || void 0;
-    this.source = options.source || void 0;
-    this.stack = legacyCause && options.cause && typeof options.cause.stack === "string" ? options.cause.stack : "";
+    this.ruleId = options2.ruleId || void 0;
+    this.source = options2.source || void 0;
+    this.stack = legacyCause && options2.cause && typeof options2.cause.stack === "string" ? options2.cause.stack : "";
     this.actual;
     this.expected;
     this.note;
@@ -69626,42 +69626,42 @@ const dashSomething = /-([a-z])/g;
 const tableElements = /* @__PURE__ */ new Set(["table", "tbody", "thead", "tfoot", "tr"]);
 const tableCellElement = /* @__PURE__ */ new Set(["td", "th"]);
 const docs = "https://github.com/syntax-tree/hast-util-to-jsx-runtime";
-function toJsxRuntime(tree, options) {
-  if (!options || options.Fragment === void 0) {
+function toJsxRuntime(tree, options2) {
+  if (!options2 || options2.Fragment === void 0) {
     throw new TypeError("Expected `Fragment` in options");
   }
-  const filePath = options.filePath || void 0;
+  const filePath = options2.filePath || void 0;
   let create2;
-  if (options.development) {
-    if (typeof options.jsxDEV !== "function") {
+  if (options2.development) {
+    if (typeof options2.jsxDEV !== "function") {
       throw new TypeError(
         "Expected `jsxDEV` in options when `development: true`"
       );
     }
-    create2 = developmentCreate(filePath, options.jsxDEV);
+    create2 = developmentCreate(filePath, options2.jsxDEV);
   } else {
-    if (typeof options.jsx !== "function") {
+    if (typeof options2.jsx !== "function") {
       throw new TypeError("Expected `jsx` in production options");
     }
-    if (typeof options.jsxs !== "function") {
+    if (typeof options2.jsxs !== "function") {
       throw new TypeError("Expected `jsxs` in production options");
     }
-    create2 = productionCreate(filePath, options.jsx, options.jsxs);
+    create2 = productionCreate(filePath, options2.jsx, options2.jsxs);
   }
   const state2 = {
-    Fragment: options.Fragment,
+    Fragment: options2.Fragment,
     ancestors: [],
-    components: options.components || {},
+    components: options2.components || {},
     create: create2,
-    elementAttributeNameCase: options.elementAttributeNameCase || "react",
-    evaluater: options.createEvaluater ? options.createEvaluater() : void 0,
+    elementAttributeNameCase: options2.elementAttributeNameCase || "react",
+    evaluater: options2.createEvaluater ? options2.createEvaluater() : void 0,
     filePath,
-    ignoreInvalidStyle: options.ignoreInvalidStyle || false,
-    passKeys: options.passKeys !== false,
-    passNode: options.passNode || false,
-    schema: options.space === "svg" ? svg : html$2,
-    stylePropertyNameCase: options.stylePropertyNameCase || "dom",
-    tableCellAlignToStyle: options.tableCellAlignToStyle !== false
+    ignoreInvalidStyle: options2.ignoreInvalidStyle || false,
+    passKeys: options2.passKeys !== false,
+    passNode: options2.passNode || false,
+    schema: options2.space === "svg" ? svg : html$2,
+    stylePropertyNameCase: options2.stylePropertyNameCase || "dom",
+    tableCellAlignToStyle: options2.tableCellAlignToStyle !== false
   };
   const result = one$1(state2, tree, void 0);
   if (result && typeof result !== "string") {
@@ -70101,7 +70101,7 @@ function requireJsxRuntime() {
 __name(requireJsxRuntime, "requireJsxRuntime");
 var jsxRuntimeExports = requireJsxRuntime();
 const emptyOptions$2 = {};
-function toString$3(value, options) {
+function toString$3(value, options2) {
   const settings = emptyOptions$2;
   const includeImageAlt = typeof settings.includeImageAlt === "boolean" ? settings.includeImageAlt : true;
   const includeHtml = typeof settings.includeHtml === "boolean" ? settings.includeHtml : true;
@@ -74267,8 +74267,8 @@ function serializeChunks(chunks, expandTabs) {
   return result.join("");
 }
 __name(serializeChunks, "serializeChunks");
-function parse$3(options) {
-  const settings = options || {};
+function parse$3(options2) {
+  const settings = options2 || {};
   const constructs2 = (
     /** @type {FullNormalizedExtension} */
     combineExtensions([defaultConstructs, ...settings.extensions || []])
@@ -74398,15 +74398,15 @@ function decode($0, $1, $2) {
 }
 __name(decode, "decode");
 const own$2 = {}.hasOwnProperty;
-function fromMarkdown(value, encoding, options) {
+function fromMarkdown(value, encoding, options2) {
   if (typeof encoding !== "string") {
-    options = encoding;
+    options2 = encoding;
     encoding = void 0;
   }
-  return compiler(options)(postprocess(parse$3(options).document().write(preprocess()(value, encoding, true))));
+  return compiler(options2)(postprocess(parse$3(options2).document().write(preprocess()(value, encoding, true))));
 }
 __name(fromMarkdown, "fromMarkdown");
-function compiler(options) {
+function compiler(options2) {
   const config = {
     transforms: [],
     canContainEols: ["emphasis", "fragment", "heading", "paragraph", "strong"],
@@ -74505,7 +74505,7 @@ function compiler(options) {
       thematicBreak: closer()
     }
   };
-  configure(config, (options || {}).mdastExtensions || []);
+  configure(config, (options2 || {}).mdastExtensions || []);
   const data = {};
   return compile;
   function compile(events2) {
@@ -75171,11 +75171,11 @@ function defaultOnError(left2, right2) {
   }
 }
 __name(defaultOnError, "defaultOnError");
-function remarkParse(options) {
+function remarkParse(options2) {
   const self2 = this;
   self2.parser = parser;
   function parser(doc) {
-    return fromMarkdown(doc, __spreadProps(__spreadValues(__spreadValues({}, self2.data("settings")), options), {
+    return fromMarkdown(doc, __spreadProps(__spreadValues(__spreadValues({}, self2.data("settings")), options2), {
       // Note: these options are not in the readme.
       // The goal is for them to be set by plugins on `data` instead of being
       // passed by users.
@@ -75937,8 +75937,8 @@ const serialize$1 = /* @__PURE__ */ __name((value, { json, lossy } = {}) => {
 }, "serialize$1");
 const structuredClone$1 = typeof structuredClone === "function" ? (
   /* c8 ignore start */
-  (any, options) => options && ("json" in options || "lossy" in options) ? deserialize(serialize$1(any, options)) : structuredClone(any)
-) : (any, options) => deserialize(serialize$1(any, options));
+  (any, options2) => options2 && ("json" in options2 || "lossy" in options2) ? deserialize(serialize$1(any, options2)) : structuredClone(any)
+) : (any, options2) => deserialize(serialize$1(any, options2));
 function defaultFootnoteBackContent(_2, rereferenceIndex) {
   const result = [{ type: "text", value: "↩" }];
   if (rereferenceIndex > 1) {
@@ -76266,8 +76266,8 @@ function visit(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
 __name(visit, "visit");
 const own$1 = {}.hasOwnProperty;
 const emptyOptions$1 = {};
-function createState(tree, options) {
-  const settings = options || emptyOptions$1;
+function createState(tree, options2) {
+  const settings = options2 || emptyOptions$1;
   const definitionById = /* @__PURE__ */ new Map();
   const footnoteById = /* @__PURE__ */ new Map();
   const footnoteCounts = /* @__PURE__ */ new Map();
@@ -76411,8 +76411,8 @@ function trimMarkdownSpaceStart(value) {
   return value.slice(index2);
 }
 __name(trimMarkdownSpaceStart, "trimMarkdownSpaceStart");
-function toHast(tree, options) {
-  const state2 = createState(tree, options);
+function toHast(tree, options2) {
+  const state2 = createState(tree, options2);
   const node2 = state2.one(tree, void 0);
   const foot = footer(state2);
   const result = Array.isArray(node2) ? { type: "root", children: node2 } : node2 || { type: "root", children: [] };
@@ -76422,13 +76422,13 @@ function toHast(tree, options) {
   return result;
 }
 __name(toHast, "toHast");
-function remarkRehype(destination, options) {
+function remarkRehype(destination, options2) {
   if (destination && "run" in destination) {
     return function(tree, file) {
       return __async(this, null, function* () {
         const hastTree = (
           /** @type {HastRoot} */
-          toHast(tree, __spreadValues({ file }, options))
+          toHast(tree, __spreadValues({ file }, options2))
         );
         yield destination.run(hastTree, file);
       });
@@ -76437,7 +76437,7 @@ function remarkRehype(destination, options) {
   return function(tree, file) {
     return (
       /** @type {HastRoot} */
-      toHast(tree, __spreadValues({ file }, destination || options))
+      toHast(tree, __spreadValues({ file }, destination || options2))
     );
   };
 }
@@ -76477,16 +76477,16 @@ function requireExtend() {
     }
     return typeof key === "undefined" || hasOwn2.call(obj, key);
   }, "isPlainObject");
-  var setProperty = /* @__PURE__ */ __name(function setProperty2(target, options) {
-    if (defineProperty3 && options.name === "__proto__") {
-      defineProperty3(target, options.name, {
+  var setProperty = /* @__PURE__ */ __name(function setProperty2(target, options2) {
+    if (defineProperty3 && options2.name === "__proto__") {
+      defineProperty3(target, options2.name, {
         enumerable: true,
         configurable: true,
-        value: options.newValue,
+        value: options2.newValue,
         writable: true
       });
     } else {
-      target[options.name] = options.newValue;
+      target[options2.name] = options2.newValue;
     }
   }, "setProperty");
   var getProperty = /* @__PURE__ */ __name(function getProperty2(obj, name2) {
@@ -76500,7 +76500,7 @@ function requireExtend() {
     return obj[name2];
   }, "getProperty");
   extend$1 = /* @__PURE__ */ __name(function extend2() {
-    var options, name2, src2, copy, copyIsArray, clone4;
+    var options2, name2, src2, copy, copyIsArray, clone4;
     var target = arguments[0];
     var i2 = 1;
     var length = arguments.length;
@@ -76514,11 +76514,11 @@ function requireExtend() {
       target = {};
     }
     for (; i2 < length; ++i2) {
-      options = arguments[i2];
-      if (options != null) {
-        for (name2 in options) {
+      options2 = arguments[i2];
+      if (options2 != null) {
+        for (name2 in options2) {
           src2 = getProperty(target, name2);
-          copy = getProperty(options, name2);
+          copy = getProperty(options2, name2);
           if (target !== copy) {
             if (deep && copy && (isPlainObject2(copy) || (copyIsArray = isArray2(copy)))) {
               if (copyIsArray) {
@@ -76948,17 +76948,17 @@ const _VFile = class _VFile {
    *   New instance.
    */
   constructor(value) {
-    let options;
+    let options2;
     if (!value) {
-      options = {};
+      options2 = {};
     } else if (isUrl(value)) {
-      options = { path: value };
+      options2 = { path: value };
     } else if (typeof value === "string" || isUint8Array$1(value)) {
-      options = { value };
+      options2 = { value };
     } else {
-      options = value;
+      options2 = value;
     }
-    this.cwd = "cwd" in options ? "" : minproc.cwd();
+    this.cwd = "cwd" in options2 ? "" : minproc.cwd();
     this.data = {};
     this.history = [];
     this.messages = [];
@@ -76969,14 +76969,14 @@ const _VFile = class _VFile {
     let index2 = -1;
     while (++index2 < order.length) {
       const field2 = order[index2];
-      if (field2 in options && options[field2] !== void 0 && options[field2] !== null) {
-        this[field2] = field2 === "history" ? [...options[field2]] : options[field2];
+      if (field2 in options2 && options2[field2] !== void 0 && options2[field2] !== null) {
+        this[field2] = field2 === "history" ? [...options2[field2]] : options2[field2];
       }
     }
     let field;
-    for (field in options) {
+    for (field in options2) {
       if (!order.includes(field)) {
-        this[field] = options[field];
+        this[field] = options2[field];
       }
     }
   }
@@ -77543,14 +77543,14 @@ const _Processor = class _Processor extends CallableInstance {
       this
     );
     while (++this.freezeIndex < this.attachers.length) {
-      const [attacher, ...options] = this.attachers[this.freezeIndex];
-      if (options[0] === false) {
+      const [attacher, ...options2] = this.attachers[this.freezeIndex];
+      if (options2[0] === false) {
         continue;
       }
-      if (options[0] === true) {
-        options[0] = void 0;
+      if (options2[0] === true) {
+        options2[0] = void 0;
       }
-      const transformer = attacher.call(self2, ...options);
+      const transformer = attacher.call(self2, ...options2);
       if (typeof transformer === "function") {
         this.transformers.use(transformer);
       }
@@ -78084,26 +78084,26 @@ const deprecations = [
   { from: "transformImageUri", id: "#add-urltransform", to: "urlTransform" },
   { from: "transformLinkUri", id: "#add-urltransform", to: "urlTransform" }
 ];
-function Markdown(options) {
-  const allowedElements = options.allowedElements;
-  const allowElement = options.allowElement;
-  const children = options.children || "";
-  const className = options.className;
-  const components = options.components;
-  const disallowedElements = options.disallowedElements;
-  const rehypePlugins = options.rehypePlugins || emptyPlugins;
-  const remarkPlugins = options.remarkPlugins || emptyPlugins;
-  const remarkRehypeOptions = options.remarkRehypeOptions ? __spreadValues(__spreadValues({}, options.remarkRehypeOptions), emptyRemarkRehypeOptions) : emptyRemarkRehypeOptions;
-  const skipHtml = options.skipHtml;
-  const unwrapDisallowed = options.unwrapDisallowed;
-  const urlTransform = options.urlTransform || defaultUrlTransform;
+function Markdown(options2) {
+  const allowedElements = options2.allowedElements;
+  const allowElement = options2.allowElement;
+  const children = options2.children || "";
+  const className = options2.className;
+  const components = options2.components;
+  const disallowedElements = options2.disallowedElements;
+  const rehypePlugins = options2.rehypePlugins || emptyPlugins;
+  const remarkPlugins = options2.remarkPlugins || emptyPlugins;
+  const remarkRehypeOptions = options2.remarkRehypeOptions ? __spreadValues(__spreadValues({}, options2.remarkRehypeOptions), emptyRemarkRehypeOptions) : emptyRemarkRehypeOptions;
+  const skipHtml = options2.skipHtml;
+  const unwrapDisallowed = options2.unwrapDisallowed;
+  const urlTransform = options2.urlTransform || defaultUrlTransform;
   const processor = unified().use(remarkParse).use(remarkPlugins).use(remarkRehype, remarkRehypeOptions).use(rehypePlugins);
   const file = new VFile();
   if (typeof children === "string") {
     file.value = children;
   }
   for (const deprecation of deprecations) {
-    if (Object.hasOwn(options, deprecation.from)) {
+    if (Object.hasOwn(options2, deprecation.from)) {
       unreachable(
         "Unexpected `" + deprecation.from + "` prop, " + (deprecation.to ? "use `" + deprecation.to + "` instead" : "remove it") + " (see <" + changelog + "#" + deprecation.id + "> for more info)"
       );
@@ -78209,8 +78209,8 @@ function escapeStringRegexp(string2) {
   return string2.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }
 __name(escapeStringRegexp, "escapeStringRegexp");
-function findAndReplace(tree, list2, options) {
-  const settings = options || {};
+function findAndReplace(tree, list2, options2) {
+  const settings = options2 || {};
   const ignored = convert(settings.ignore || []);
   const pairs = toPairs(list2);
   let pairIndex = -1;
@@ -78659,9 +78659,9 @@ function peekDelete() {
   return "~";
 }
 __name(peekDelete, "peekDelete");
-function markdownTable(table2, options = {}) {
-  const align = (options.align || []).concat();
-  const stringLength = options.stringLength || defaultStringLength;
+function markdownTable(table2, options2 = {}) {
+  const align = (options2.align || []).concat();
+  const stringLength = options2.stringLength || defaultStringLength;
   const alignments2 = [];
   const cellMatrix = [];
   const sizeMatrix = [];
@@ -78677,7 +78677,7 @@ function markdownTable(table2, options = {}) {
     }
     while (++columnIndex2 < table2[rowIndex].length) {
       const cell = serialize(table2[rowIndex][columnIndex2]);
-      if (options.alignDelimiters !== false) {
+      if (options2.alignDelimiters !== false) {
         const size3 = stringLength(cell);
         sizes2[columnIndex2] = size3;
         if (longestCellByColumn[columnIndex2] === void 0 || size3 > longestCellByColumn[columnIndex2]) {
@@ -78715,12 +78715,12 @@ function markdownTable(table2, options = {}) {
     } else if (code2 === 114) {
       after = ":";
     }
-    let size3 = options.alignDelimiters === false ? 1 : Math.max(
+    let size3 = options2.alignDelimiters === false ? 1 : Math.max(
       1,
       longestCellByColumn[columnIndex] - before.length - after.length
     );
     const cell = before + "-".repeat(size3) + after;
-    if (options.alignDelimiters !== false) {
+    if (options2.alignDelimiters !== false) {
       size3 = before.length + size3 + after.length;
       if (size3 > longestCellByColumn[columnIndex]) {
         longestCellByColumn[columnIndex] = size3;
@@ -78742,7 +78742,7 @@ function markdownTable(table2, options = {}) {
       const cell = row2[columnIndex] || "";
       let before = "";
       let after = "";
-      if (options.alignDelimiters !== false) {
+      if (options2.alignDelimiters !== false) {
         const size3 = longestCellByColumn[columnIndex] - (sizes2[columnIndex] || 0);
         const code2 = alignments2[columnIndex];
         if (code2 === 114) {
@@ -78759,30 +78759,30 @@ function markdownTable(table2, options = {}) {
           after = " ".repeat(size3);
         }
       }
-      if (options.delimiterStart !== false && !columnIndex) {
+      if (options2.delimiterStart !== false && !columnIndex) {
         line.push("|");
       }
-      if (options.padding !== false && // Don’t add the opening space if we’re not aligning and the cell is
+      if (options2.padding !== false && // Don’t add the opening space if we’re not aligning and the cell is
       // empty: there will be a closing space.
-      !(options.alignDelimiters === false && cell === "") && (options.delimiterStart !== false || columnIndex)) {
+      !(options2.alignDelimiters === false && cell === "") && (options2.delimiterStart !== false || columnIndex)) {
         line.push(" ");
       }
-      if (options.alignDelimiters !== false) {
+      if (options2.alignDelimiters !== false) {
         line.push(before);
       }
       line.push(cell);
-      if (options.alignDelimiters !== false) {
+      if (options2.alignDelimiters !== false) {
         line.push(after);
       }
-      if (options.padding !== false) {
+      if (options2.padding !== false) {
         line.push(" ");
       }
-      if (options.delimiterEnd !== false || columnIndex !== mostCellsPerRow - 1) {
+      if (options2.delimiterEnd !== false || columnIndex !== mostCellsPerRow - 1) {
         line.push("|");
       }
     }
     lines.push(
-      options.delimiterEnd === false ? line.join("").replace(/ +$/, "") : line.join("")
+      options2.delimiterEnd === false ? line.join("").replace(/ +$/, "") : line.join("")
     );
   }
   return lines.join("\n");
@@ -79732,8 +79732,8 @@ function replace($0, $1) {
   return $1 === "|" ? $1 : $0;
 }
 __name(replace, "replace");
-function gfmTableToMarkdown(options) {
-  const settings = options || {};
+function gfmTableToMarkdown(options2) {
+  const settings = options2 || {};
   const padding = settings.tableCellPadding;
   const alignDelimiters = settings.tablePipeAlign;
   const stringLength = settings.stringLength;
@@ -79916,13 +79916,13 @@ function gfmFromMarkdown() {
   ];
 }
 __name(gfmFromMarkdown, "gfmFromMarkdown");
-function gfmToMarkdown(options) {
+function gfmToMarkdown(options2) {
   return {
     extensions: [
       gfmAutolinkLiteralToMarkdown(),
       gfmFootnoteToMarkdown(),
       gfmStrikethroughToMarkdown(),
-      gfmTableToMarkdown(options),
+      gfmTableToMarkdown(options2),
       gfmTaskListItemToMarkdown()
     ]
   };
@@ -80599,8 +80599,8 @@ function tokenizeIndent(effects, ok2, nok) {
   __name(afterPrefix, "afterPrefix");
 }
 __name(tokenizeIndent, "tokenizeIndent");
-function gfmStrikethrough(options) {
-  const options_ = options || {};
+function gfmStrikethrough(options2) {
+  const options_ = options2 || {};
   let single = options_.singleTilde;
   const tokenizer = {
     name: "strikethrough",
@@ -81289,23 +81289,23 @@ function spaceThenNonSpace(effects, ok2, nok) {
   __name(after, "after");
 }
 __name(spaceThenNonSpace, "spaceThenNonSpace");
-function gfm(options) {
+function gfm(options2) {
   return combineExtensions([
     gfmAutolinkLiteral(),
     gfmFootnote(),
-    gfmStrikethrough(options),
+    gfmStrikethrough(options2),
     gfmTable(),
     gfmTaskListItem()
   ]);
 }
 __name(gfm, "gfm");
 const emptyOptions = {};
-function remarkGfm(options) {
+function remarkGfm(options2) {
   const self2 = (
     /** @type {Processor} */
     this
   );
-  const settings = options || emptyOptions;
+  const settings = options2 || emptyOptions;
   const data = self2.data();
   const micromarkExtensions = data.micromarkExtensions || (data.micromarkExtensions = []);
   const fromMarkdownExtensions = data.fromMarkdownExtensions || (data.fromMarkdownExtensions = []);
@@ -81757,7 +81757,7 @@ const ColumnFilterMenu = /* @__PURE__ */ __name(({
   );
 }, "ColumnFilterMenu");
 const DropdownCell = /* @__PURE__ */ __name(({
-  options,
+  options: options2,
   isMulti,
   initialValue,
   finishEdit,
@@ -81804,7 +81804,7 @@ const DropdownCell = /* @__PURE__ */ __name(({
             }
           }, "onClose")
         },
-        options: options.map((value) => ({ label: value, value }))
+        options: options2.map((value) => ({ label: value, value }))
       })
     )
   );
@@ -83779,10 +83779,10 @@ function isOverride(annotation) {
   return annotation.annotationType_ === OVERRIDE;
 }
 __name(isOverride, "isOverride");
-function createActionAnnotation(name2, options) {
+function createActionAnnotation(name2, options2) {
   return {
     annotationType_: name2,
-    options_: options,
+    options_: options2,
     make_: make_$1,
     extend_: extend_$1,
     decorate_20223_: decorate_20223_$1
@@ -83876,10 +83876,10 @@ function createActionDescriptor(adm, annotation, key, descriptor, safeDescriptor
   };
 }
 __name(createActionDescriptor, "createActionDescriptor");
-function createFlowAnnotation(name2, options) {
+function createFlowAnnotation(name2, options2) {
   return {
     annotationType_: name2,
-    options_: options,
+    options_: options2,
     make_: make_$2,
     extend_: extend_$2,
     decorate_20223_: decorate_20223_$2
@@ -83959,10 +83959,10 @@ function createFlowDescriptor(adm, annotation, key, descriptor, bound, safeDescr
   };
 }
 __name(createFlowDescriptor, "createFlowDescriptor");
-function createComputedAnnotation(name2, options) {
+function createComputedAnnotation(name2, options2) {
   return {
     annotationType_: name2,
-    options_: options,
+    options_: options2,
     make_: make_$3,
     extend_: extend_$3,
     decorate_20223_: decorate_20223_$3
@@ -83986,12 +83986,12 @@ function decorate_20223_$3(get42, context2) {
   var key = context2.name, addInitializer = context2.addInitializer;
   addInitializer(function() {
     var adm = asObservableObject(this)[$mobx];
-    var options = _extends$1({}, ann.options_, {
+    var options2 = _extends$1({}, ann.options_, {
       get: get42,
       context: this
     });
-    options.name || (options.name = "ObservableObject." + key.toString());
-    adm.values_.set(key, new ComputedValue(options));
+    options2.name || (options2.name = "ObservableObject." + key.toString());
+    adm.values_.set(key, new ComputedValue(options2));
   });
   return function() {
     return this[$mobx].getObservablePropValue_(key);
@@ -84003,10 +84003,10 @@ function assertComputedDescriptor(adm, _ref, key, _ref2) {
   _ref2.get;
 }
 __name(assertComputedDescriptor, "assertComputedDescriptor");
-function createObservableAnnotation(name2, options) {
+function createObservableAnnotation(name2, options2) {
   return {
     annotationType_: name2,
-    options_: options,
+    options_: options2,
     make_: make_$4,
     extend_: extend_$4,
     decorate_20223_: decorate_20223_$4
@@ -84066,10 +84066,10 @@ function assertObservableDescriptor(adm, _ref, key, descriptor) {
 __name(assertObservableDescriptor, "assertObservableDescriptor");
 var AUTO = "true";
 var autoAnnotation = /* @__PURE__ */ createAutoAnnotation();
-function createAutoAnnotation(options) {
+function createAutoAnnotation(options2) {
   return {
     annotationType_: AUTO,
-    options_: options,
+    options_: options2,
     make_: make_$5,
     extend_: extend_$5,
     decorate_20223_: decorate_20223_$5
@@ -84162,13 +84162,13 @@ var observableStructAnnotation = /* @__PURE__ */ createObservableAnnotation(OBSE
   enhancer: refStructEnhancer
 });
 var observableDecoratorAnnotation = /* @__PURE__ */ createDecoratorAnnotation(observableAnnotation);
-function getEnhancerFromOptions(options) {
-  return options.deep === true ? deepEnhancer : options.deep === false ? referenceEnhancer : getEnhancerFromAnnotation(options.defaultDecorator);
+function getEnhancerFromOptions(options2) {
+  return options2.deep === true ? deepEnhancer : options2.deep === false ? referenceEnhancer : getEnhancerFromAnnotation(options2.defaultDecorator);
 }
 __name(getEnhancerFromOptions, "getEnhancerFromOptions");
-function getAnnotationFromOptions(options) {
+function getAnnotationFromOptions(options2) {
   var _options$defaultDecor;
-  return options ? (_options$defaultDecor = options.defaultDecorator) != null ? _options$defaultDecor : createAutoAnnotation(options) : void 0;
+  return options2 ? (_options$defaultDecor = options2.defaultDecorator) != null ? _options$defaultDecor : createAutoAnnotation(options2) : void 0;
 }
 __name(getAnnotationFromOptions, "getAnnotationFromOptions");
 function getEnhancerFromAnnotation(annotation) {
@@ -84207,25 +84207,25 @@ function createObservable$1(v2, arg2, arg3) {
 __name(createObservable$1, "createObservable$1");
 assign$1(createObservable$1, observableDecoratorAnnotation);
 var observableFactories = {
-  box: /* @__PURE__ */ __name(function box(value, options) {
-    var o2 = asCreateObservableOptions(options);
+  box: /* @__PURE__ */ __name(function box(value, options2) {
+    var o2 = asCreateObservableOptions(options2);
     return new ObservableValue(value, getEnhancerFromOptions(o2), o2.name, true, o2.equals);
   }, "box"),
-  array: /* @__PURE__ */ __name(function array(initialValues2, options) {
-    var o2 = asCreateObservableOptions(options);
+  array: /* @__PURE__ */ __name(function array(initialValues2, options2) {
+    var o2 = asCreateObservableOptions(options2);
     return (globalState.useProxies === false || o2.proxy === false ? createLegacyArray : createObservableArray)(initialValues2, getEnhancerFromOptions(o2), o2.name);
   }, "array"),
-  map: /* @__PURE__ */ __name(function map2(initialValues2, options) {
-    var o2 = asCreateObservableOptions(options);
+  map: /* @__PURE__ */ __name(function map2(initialValues2, options2) {
+    var o2 = asCreateObservableOptions(options2);
     return new ObservableMap(initialValues2, getEnhancerFromOptions(o2), o2.name);
   }, "map"),
-  set: /* @__PURE__ */ __name(function set(initialValues2, options) {
-    var o2 = asCreateObservableOptions(options);
+  set: /* @__PURE__ */ __name(function set(initialValues2, options2) {
+    var o2 = asCreateObservableOptions(options2);
     return new ObservableSet(initialValues2, getEnhancerFromOptions(o2), o2.name);
   }, "set"),
-  object: /* @__PURE__ */ __name(function object(props, decorators, options) {
+  object: /* @__PURE__ */ __name(function object(props, decorators, options2) {
     return initObservable(function() {
-      return extendObservable(globalState.useProxies === false || (options == null ? void 0 : options.proxy) === false ? asObservableObject({}, options) : asDynamicObservableObject({}, options), props, decorators);
+      return extendObservable(globalState.useProxies === false || (options2 == null ? void 0 : options2.proxy) === false ? asObservableObject({}, options2) : asDynamicObservableObject({}, options2), props, decorators);
     });
   }, "object"),
   ref: /* @__PURE__ */ createDecoratorAnnotation(observableRefAnnotation),
@@ -84463,7 +84463,7 @@ var isObservableValue = /* @__PURE__ */ createInstanceofPredicate("ObservableVal
 var _Symbol$toPrimitive$1;
 _Symbol$toPrimitive$1 = Symbol.toPrimitive;
 var ComputedValue = /* @__PURE__ */ function() {
-  function ComputedValue2(options) {
+  function ComputedValue2(options2) {
     this.dependenciesState_ = IDerivationState_.NOT_TRACKING_;
     this.observing_ = [];
     this.newObserving_ = null;
@@ -84489,18 +84489,18 @@ var ComputedValue = /* @__PURE__ */ function() {
     this.keepAlive_ = void 0;
     this.onBOL = void 0;
     this.onBUOL = void 0;
-    if (!options.get) {
+    if (!options2.get) {
       die(31);
     }
-    this.derivation = options.get;
-    this.name_ = options.name || "ComputedValue";
-    if (options.set) {
-      this.setter_ = createAction$1("ComputedValue-setter", options.set);
+    this.derivation = options2.get;
+    this.name_ = options2.name || "ComputedValue";
+    if (options2.set) {
+      this.setter_ = createAction$1("ComputedValue-setter", options2.set);
     }
-    this.equals_ = options.equals || (options.compareStructural || options.struct ? comparer.structural : comparer["default"]);
-    this.scope_ = options.context;
-    this.requiresReaction_ = options.requiresReaction;
-    this.keepAlive_ = !!options.keepAlive;
+    this.equals_ = options2.equals || (options2.compareStructural || options2.struct ? comparer.structural : comparer["default"]);
+    this.scope_ = options2.context;
+    this.requiresReaction_ = options2.requiresReaction;
+    this.keepAlive_ = !!options2.keepAlive;
   }
   __name(ComputedValue2, "ComputedValue2");
   var _proto = ComputedValue2.prototype;
@@ -85295,10 +85295,10 @@ function interceptHook(hook, thing, arg2, arg3) {
   };
 }
 __name(interceptHook, "interceptHook");
-function extendObservable(target, properties2, annotations, options) {
+function extendObservable(target, properties2, annotations, options2) {
   var descriptors = getOwnPropertyDescriptors(properties2);
   initObservable(function() {
-    var adm = asObservableObject(target, options)[$mobx];
+    var adm = asObservableObject(target, options2)[$mobx];
     ownKeys$4(descriptors).forEach(function(key) {
       adm.extend_(
         key,
@@ -85470,7 +85470,7 @@ function toJSHelper(source, __alreadySeen) {
   }
 }
 __name(toJSHelper, "toJSHelper");
-function toJS2(source, options) {
+function toJS2(source, options2) {
   return toJSHelper(source, /* @__PURE__ */ new Map());
 }
 __name(toJS2, "toJS");
@@ -85522,10 +85522,10 @@ var objectProxyTraps = {
     die(13);
   }, "preventExtensions")
 };
-function asDynamicObservableObject(target, options) {
+function asDynamicObservableObject(target, options2) {
   var _target$$mobx, _target$$mobx$proxy_;
   assertProxies();
-  target = asObservableObject(target, options);
+  target = asObservableObject(target, options2);
   return (_target$$mobx$proxy_ = (_target$$mobx = target[$mobx]).proxy_) != null ? _target$$mobx$proxy_ : _target$$mobx.proxy_ = new Proxy(target, objectProxyTraps);
 }
 __name(asDynamicObservableObject, "asDynamicObservableObject");
@@ -86848,7 +86848,7 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
     }
     return true;
   }, "defineObservableProperty_");
-  _proto.defineComputedProperty_ = /* @__PURE__ */ __name(function defineComputedProperty_(key, options, proxyTrap) {
+  _proto.defineComputedProperty_ = /* @__PURE__ */ __name(function defineComputedProperty_(key, options2, proxyTrap) {
     if (proxyTrap === void 0) {
       proxyTrap = false;
     }
@@ -86870,8 +86870,8 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
           return null;
         }
       }
-      options.name || (options.name = false ? this.name_ + "." + key.toString() : "ObservableObject.key");
-      options.context = this.proxy_ || this.target_;
+      options2.name || (options2.name = false ? this.name_ + "." + key.toString() : "ObservableObject.key");
+      options2.context = this.proxy_ || this.target_;
       var cachedDescriptor = getCachedObservablePropDescriptor(key);
       var descriptor = {
         configurable: globalState.safeDescriptors ? this.isPlainObject_ : true,
@@ -86886,7 +86886,7 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
       } else {
         defineProperty(this.target_, key, descriptor);
       }
-      this.values_.set(key, new ComputedValue(options));
+      this.values_.set(key, new ComputedValue(options2));
       this.notifyPropertyAddition_(key, void 0);
     } finally {
       endBatch();
@@ -86995,13 +86995,13 @@ var ObservableObjectAdministration = /* @__PURE__ */ function() {
   }, "keys_");
   return ObservableObjectAdministration2;
 }();
-function asObservableObject(target, options) {
+function asObservableObject(target, options2) {
   var _options$name;
   if (hasProp(target, $mobx)) {
     return target;
   }
-  var name2 = (_options$name = options == null ? void 0 : options.name) != null ? _options$name : "ObservableObject";
-  var adm = new ObservableObjectAdministration(target, /* @__PURE__ */ new Map(), String(name2), getAnnotationFromOptions(options));
+  var name2 = (_options$name = options2 == null ? void 0 : options2.name) != null ? _options$name : "ObservableObject";
+  var adm = new ObservableObjectAdministration(target, /* @__PURE__ */ new Map(), String(name2), getAnnotationFromOptions(options2));
   addHiddenProp(target, $mobx, adm);
   return target;
 }
@@ -91542,7 +91542,7 @@ const searchers = [
 const searchersLen = searchers.length;
 const SPACE_RE = / +(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)/;
 const OR_TOKEN = "|";
-function parseQuery(pattern, options = {}) {
+function parseQuery(pattern, options2 = {}) {
   return pattern.split(OR_TOKEN).map((item) => {
     let query = item.trim().split(SPACE_RE).filter((item2) => item2 && !!item2.trim());
     let results = [];
@@ -91554,7 +91554,7 @@ function parseQuery(pattern, options = {}) {
         const searcher = searchers[idx];
         let token = searcher.isMultiMatch(queryItem);
         if (token) {
-          results.push(new searcher(token, options));
+          results.push(new searcher(token, options2));
           found = true;
         }
       }
@@ -91566,7 +91566,7 @@ function parseQuery(pattern, options = {}) {
         const searcher = searchers[idx];
         let token = searcher.isSingleMatch(queryItem);
         if (token) {
-          results.push(new searcher(token, options));
+          results.push(new searcher(token, options2));
           break;
         }
       }
@@ -91601,8 +91601,8 @@ const _ExtendedSearch = class _ExtendedSearch {
     this.pattern = isCaseSensitive ? pattern : pattern.toLowerCase();
     this.query = parseQuery(this.pattern, this.options);
   }
-  static condition(_2, options) {
-    return options.useExtendedSearch;
+  static condition(_2, options2) {
+    return options2.useExtendedSearch;
   }
   searchIn(text2) {
     const query = this.query;
@@ -91666,14 +91666,14 @@ function register(...args) {
   registeredSearchers.push(...args);
 }
 __name(register, "register");
-function createSearcher(pattern, options) {
+function createSearcher(pattern, options2) {
   for (let i2 = 0, len = registeredSearchers.length; i2 < len; i2 += 1) {
     let searcherClass = registeredSearchers[i2];
-    if (searcherClass.condition(pattern, options)) {
-      return new searcherClass(pattern, options);
+    if (searcherClass.condition(pattern, options2)) {
+      return new searcherClass(pattern, options2);
     }
   }
-  return new BitapSearch(pattern, options);
+  return new BitapSearch(pattern, options2);
 }
 __name(createSearcher, "createSearcher");
 const LogicalOperator = {
@@ -91692,7 +91692,7 @@ const convertToExplicit = /* @__PURE__ */ __name((query) => ({
     [key]: query[key]
   }))
 }), "convertToExplicit");
-function parse$2(query, options, { auto: auto2 = true } = {}) {
+function parse$2(query, options2, { auto: auto2 = true } = {}) {
   const next = /* @__PURE__ */ __name((query2) => {
     let keys3 = Object.keys(query2);
     const isQueryPath = isPath(query2);
@@ -91710,7 +91710,7 @@ function parse$2(query, options, { auto: auto2 = true } = {}) {
         pattern
       };
       if (auto2) {
-        obj.searcher = createSearcher(pattern, options);
+        obj.searcher = createSearcher(pattern, options2);
       }
       return obj;
     }
@@ -91800,8 +91800,8 @@ function format(results, docs2, {
 }
 __name(format, "format");
 const _Fuse = class _Fuse {
-  constructor(docs2, options = {}, index2) {
-    this.options = __spreadValues(__spreadValues({}, Config), options);
+  constructor(docs2, options2 = {}, index2) {
+    this.options = __spreadValues(__spreadValues({}, Config), options2);
     if (this.options.useExtendedSearch && false) ;
     this._keyStore = new KeyStore(this.options.keys);
     this.setCollection(docs2, index2);
@@ -92065,12 +92065,12 @@ function tryToMatchSchemas(_0) {
 __name(tryToMatchSchemas, "tryToMatchSchemas");
 function matchSchemas(_0) {
   return __async(this, arguments, function* ({ userSchema, officialSchema }) {
-    const options = {
+    const options2 = {
       includeScore: true,
       keys: ["path", "displayName"]
     };
     let csvValidationIssue = false;
-    const fuse = new Fuse(userSchema.fields, options);
+    const fuse = new Fuse(userSchema.fields, options2);
     const matchedAltPaths = [];
     officialSchema.fields.forEach((h2) => {
       let hasMatch = false;
@@ -96279,13 +96279,13 @@ function initStyles(_ref) {
   var formatsIndex = {};
   var styles2 = [];
   var stylesIndex = {};
-  var fonts = [];
+  var fonts2 = [];
   var fontsIndex = {};
   var fills = [];
   var fillsIndex = {};
   var borders = [];
   var bordersIndex = {};
-  fonts.push({
+  fonts2.push({
     size: defaultFontSize,
     family: defaultFontFamily,
     custom: customFont
@@ -96326,8 +96326,8 @@ function initStyles(_ref) {
     if (fontFamily || fontSize || fontWeight || fontStyle || color2) {
       fontId = fontsIndex[fontKey];
       if (fontId === void 0) {
-        fontId = fontsIndex[fontKey] = String(fonts.length);
-        fonts.push({
+        fontId = fontsIndex[fontKey] = String(fonts2.length);
+        fonts2.push({
           custom: true,
           size: fontSize || defaultFontSize,
           family: fontFamily || defaultFontFamily,
@@ -96391,7 +96391,7 @@ function initStyles(_ref) {
       return generateXml$1({
         formats: formats2,
         styles: styles2,
-        fonts,
+        fonts: fonts2,
         fills,
         borders
       });
@@ -96401,7 +96401,7 @@ function initStyles(_ref) {
 }
 __name(initStyles, "initStyles");
 function generateXml$1(_ref4) {
-  var formats2 = _ref4.formats, styles2 = _ref4.styles, fonts = _ref4.fonts, fills = _ref4.fills, borders = _ref4.borders;
+  var formats2 = _ref4.formats, styles2 = _ref4.styles, fonts2 = _ref4.fonts, fills = _ref4.fills, borders = _ref4.borders;
   var xml2 = '<?xml version="1.0" ?>';
   xml2 += '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
   if (formats2.length > 0) {
@@ -96411,8 +96411,8 @@ function generateXml$1(_ref4) {
     }
     xml2 += "</numFmts>";
   }
-  xml2 += '<fonts count="'.concat(fonts.length, '">');
-  for (var _iterator = _createForOfIteratorHelperLoose$3(fonts), _step; !(_step = _iterator()).done; ) {
+  xml2 += '<fonts count="'.concat(fonts2.length, '">');
+  for (var _iterator = _createForOfIteratorHelperLoose$3(fonts2), _step; !(_step = _iterator()).done; ) {
     var font = _step.value;
     var size3 = font.size, family = font.family, color2 = font.color, weight = font.weight, style2 = font.style, custom = font.custom;
     xml2 += "<font>";
@@ -98269,11 +98269,11 @@ function requireDomFns() {
   __name(matchesSelectorAndParentsTo, "matchesSelectorAndParentsTo");
   function addEvent(el, event, handler, inputOptions) {
     if (!el) return;
-    var options = _objectSpread3({
+    var options2 = _objectSpread3({
       capture: true
     }, inputOptions);
     if (el.addEventListener) {
-      el.addEventListener(event, handler, options);
+      el.addEventListener(event, handler, options2);
     } else if (el.attachEvent) {
       el.attachEvent("on" + event, handler);
     } else {
@@ -98283,11 +98283,11 @@ function requireDomFns() {
   __name(addEvent, "addEvent");
   function removeEvent(el, event, handler, inputOptions) {
     if (!el) return;
-    var options = _objectSpread3({
+    var options2 = _objectSpread3({
       capture: true
     }, inputOptions);
     if (el.removeEventListener) {
-      el.removeEventListener(event, handler, options);
+      el.removeEventListener(event, handler, options2);
     } else if (el.detachEvent) {
       el.detachEvent("on" + event, handler);
     } else {
@@ -99855,10 +99855,10 @@ var hasRequiredSrc;
 function requireSrc() {
   if (hasRequiredSrc) return src.exports;
   hasRequiredSrc = 1;
-  function memoize2(fn4, options) {
-    var cache2 = options && options.cache ? options.cache : cacheDefault;
-    var serializer2 = options && options.serializer ? options.serializer : serializerDefault;
-    var strategy = options && options.strategy ? options.strategy : strategyDefault;
+  function memoize2(fn4, options2) {
+    var cache2 = options2 && options2.cache ? options2.cache : cacheDefault;
+    var serializer2 = options2 && options2.serializer ? options2.serializer : serializerDefault;
+    var strategy = options2 && options2.strategy ? options2.strategy : strategyDefault;
     return strategy(fn4, {
       cache: cache2,
       serializer: serializer2
@@ -99899,36 +99899,36 @@ function requireSrc() {
     );
   }
   __name(assemble, "assemble");
-  function strategyDefault(fn4, options) {
+  function strategyDefault(fn4, options2) {
     var strategy = fn4.length === 1 ? monadic : variadic;
     return assemble(
       fn4,
       this,
       strategy,
-      options.cache.create(),
-      options.serializer
+      options2.cache.create(),
+      options2.serializer
     );
   }
   __name(strategyDefault, "strategyDefault");
-  function strategyVariadic(fn4, options) {
+  function strategyVariadic(fn4, options2) {
     var strategy = variadic;
     return assemble(
       fn4,
       this,
       strategy,
-      options.cache.create(),
-      options.serializer
+      options2.cache.create(),
+      options2.serializer
     );
   }
   __name(strategyVariadic, "strategyVariadic");
-  function strategyMonadic(fn4, options) {
+  function strategyMonadic(fn4, options2) {
     var strategy = monadic;
     return assemble(
       fn4,
       this,
       strategy,
-      options.cache.create(),
-      options.serializer
+      options2.cache.create(),
+      options2.serializer
     );
   }
   __name(strategyMonadic, "strategyMonadic");
@@ -102498,7 +102498,7 @@ function createReducer() {
     has: has4,
     on: on2,
     off,
-    options
+    options: options2
   });
   function has4(typeOrActionCreator) {
     return !!handlers2[normalizeType(typeOrActionCreator)];
@@ -102524,13 +102524,13 @@ function createReducer() {
     return reducer2;
   }
   __name(off, "off");
-  function options(newOpts) {
+  function options2(newOpts) {
     Object.keys(newOpts).forEach(function(name2) {
       return opts2[name2] = newOpts[name2];
     });
     return reducer2;
   }
-  __name(options, "options");
+  __name(options2, "options");
   if (typeof handlers2 === "function") {
     var factory = handlers2;
     handlers2 = {};
@@ -103857,22 +103857,22 @@ __name(convertRangeTo1Based, "convertRangeTo1Based");
 function provideInclusiveOptions(funToWrap) {
   return function() {
     const args = Array.prototype.slice.call(arguments);
-    const options = args[args.length - 1];
-    if (options && (options.inclusive1BasedEnd || options.inclusive1BasedStart)) {
+    const options2 = args[args.length - 1];
+    if (options2 && (options2.inclusive1BasedEnd || options2.inclusive1BasedStart)) {
       args.forEach(function(arg, index2) {
-        if (arg && arg.start > -1 && options.inclusive1BasedStart) {
+        if (arg && arg.start > -1 && options2.inclusive1BasedStart) {
           args[index2] = assign$2(arg, { start: arg.start - 1 });
         }
-        if (arg && arg.end > -1 && options.inclusive1BasedEnd) {
+        if (arg && arg.end > -1 && options2.inclusive1BasedEnd) {
           args[index2] = assign$2(arg, { end: arg.end - 1 });
         }
       });
     }
     let returnVal = funToWrap.apply(this, args);
-    if (returnVal && returnVal.start > -1 && options && options.inclusive1BasedStart) {
+    if (returnVal && returnVal.start > -1 && options2 && options2.inclusive1BasedStart) {
       returnVal = assign$2(returnVal, { start: returnVal.start + 1 });
     }
-    if (returnVal && returnVal.end > -1 && options && options.inclusive1BasedEnd) {
+    if (returnVal && returnVal.end > -1 && options2 && options2.inclusive1BasedEnd) {
       returnVal = assign$2(returnVal, { end: returnVal.end + 1 });
     }
     return returnVal;
@@ -105904,7 +105904,7 @@ function getAminoAcidStringFromSequenceString(sequenceString, { doNotExcludeAste
   return aaString;
 }
 __name(getAminoAcidStringFromSequenceString, "getAminoAcidStringFromSequenceString");
-function tidyUpSequenceData(pSeqData, options = {}) {
+function tidyUpSequenceData(pSeqData, options2 = {}) {
   const {
     annotationsAsObjects,
     logMessages,
@@ -105917,7 +105917,7 @@ function tidyUpSequenceData(pSeqData, options = {}) {
     convertAnnotationsFromAAIndices,
     getAcceptedInsertChars,
     topLevelSeqData
-  } = options;
+  } = options2;
   let seqData = cloneDeep$1(pSeqData);
   const response = {
     messages: []
@@ -105998,7 +105998,7 @@ function tidyUpSequenceData(pSeqData, options = {}) {
       }
     }
     seqData[annotationType] = seqData[annotationType].filter((annotation) => {
-      return tidyUpAnnotation(annotation, __spreadProps(__spreadValues({}, options), {
+      return tidyUpAnnotation(annotation, __spreadProps(__spreadValues({}, options2), {
         featureTypes,
         sequenceData: seqData,
         convertAnnotationsFromAAIndices,
@@ -106591,10 +106591,10 @@ function arrayRotate(arr, count2) {
   return arr;
 }
 __name(arrayRotate, "arrayRotate");
-function rotateSequenceDataToPosition(sequenceData2, caretPosition2, options) {
+function rotateSequenceDataToPosition(sequenceData2, caretPosition2, options2) {
   const newSequenceData = tidyUpSequenceData(sequenceData2, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
   newSequenceData.sequence = rotateBpsToPosition(
     newSequenceData.sequence,
     caretPosition2
@@ -106629,14 +106629,14 @@ function adjustAnnotationsToInsert(annotationsToBeAdjusted, insertStart, insertL
   });
 }
 __name(adjustAnnotationsToInsert, "adjustAnnotationsToInsert");
-function insertSequenceDataAtPositionOrRange(_sequenceDataToInsert, _existingSequenceData, caretPositionOrRange, options = {}) {
-  const { maintainOriginSplit } = options;
+function insertSequenceDataAtPositionOrRange(_sequenceDataToInsert, _existingSequenceData, caretPositionOrRange, options2 = {}) {
+  const { maintainOriginSplit } = options2;
   let existingSequenceData = tidyUpSequenceData(_existingSequenceData, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
   const sequenceDataToInsert = tidyUpSequenceData(_sequenceDataToInsert, __spreadValues({
     topLevelSeqData: existingSequenceData
-  }, options));
+  }, options2));
   const newSequenceData = cloneDeep$1(existingSequenceData);
   const insertLength = sequenceDataToInsert.isProtein && sequenceDataToInsert.proteinSequence ? sequenceDataToInsert.proteinSequence.length * 3 : sequenceDataToInsert.sequence.length;
   let caretPosition2 = caretPositionOrRange;
@@ -106654,7 +106654,7 @@ function insertSequenceDataAtPositionOrRange(_sequenceDataToInsert, _existingSeq
         proteinSequence: "",
         chromatogramData: void 0
       }),
-      options
+      options2
     );
     newSequenceData.chromatogramData = void 0;
   } else if (newSequenceData.chromatogramData && newSequenceData.chromatogramData.baseTraces) {
@@ -114506,12 +114506,12 @@ function generateSequence(m2 = 9, isProtein2) {
   return s2;
 }
 __name(generateSequence, "generateSequence");
-function getOrfsFromSequence(options) {
-  let sequence2 = options.sequence;
-  const minimumOrfSize2 = options.minimumOrfSize;
-  const forward = options.forward;
-  const circular2 = options.circular;
-  const useAdditionalOrfStartCodons2 = options.useAdditionalOrfStartCodons;
+function getOrfsFromSequence(options2) {
+  let sequence2 = options2.sequence;
+  const minimumOrfSize2 = options2.minimumOrfSize;
+  const forward = options2.forward;
+  const circular2 = options2.circular;
+  const useAdditionalOrfStartCodons2 = options2.useAdditionalOrfStartCodons;
   const originalSequenceLength = sequence2.length;
   if (!forward) {
     sequence2 = getReverseComplementSequenceString(sequence2);
@@ -114605,16 +114605,16 @@ function findOrfsInPlasmid(sequence2, circular2, minimumOrfSize2, useAdditionalO
   return forwardOrfs.concat(reverseOrfs);
 }
 __name(findOrfsInPlasmid, "findOrfsInPlasmid");
-function findSequenceMatches(sequence2, searchString, options = {}) {
-  let matches = findSequenceMatchesTopStrand(sequence2, searchString, options);
-  const { searchReverseStrand } = options;
+function findSequenceMatches(sequence2, searchString, options2 = {}) {
+  let matches = findSequenceMatchesTopStrand(sequence2, searchString, options2);
+  const { searchReverseStrand } = options2;
   if (searchReverseStrand) {
     const sequenceLength = sequence2.length;
     const reverseSeq = getReverseComplementSequenceString(sequence2);
     const reverseMatches = findSequenceMatchesTopStrand(
       reverseSeq,
       searchString,
-      options
+      options2
     );
     const flippedReverseMatches = reverseMatches.map((range2) => {
       return __spreadProps(__spreadValues({}, flipRelativeRange(
@@ -114630,8 +114630,8 @@ function findSequenceMatches(sequence2, searchString, options = {}) {
   return matches;
 }
 __name(findSequenceMatches, "findSequenceMatches");
-function findSequenceMatchesTopStrand(sequence2, searchString, options = {}) {
-  const { isCircular, isAmbiguous, isProteinSequence, isProteinSearch } = options;
+function findSequenceMatchesTopStrand(sequence2, searchString, options2 = {}) {
+  const { isCircular, isAmbiguous, isProteinSequence, isProteinSearch } = options2;
   let searchStringToUse = escapeStringRegexp(searchString);
   if (isAmbiguous) {
     if (isProteinSearch || isProteinSequence) {
@@ -114731,12 +114731,12 @@ function getComplementSequenceString(sequence2, isRna2) {
   return complementSeqString;
 }
 __name(getComplementSequenceString, "getComplementSequenceString");
-function getSequenceDataBetweenRange(seqData, range2, options = {}) {
+function getSequenceDataBetweenRange(seqData, range2, options2 = {}) {
   if (!range2) return seqData;
-  const { exclude = {}, excludePartial = {} } = options;
+  const { exclude = {}, excludePartial = {} } = options2;
   const seqDataToUse = tidyUpSequenceData(seqData, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
   annotationTypes.forEach((type2) => {
     delete seqDataToUse[`filtered${startCase(type2)}`];
   });
@@ -114777,7 +114777,7 @@ function getSequenceDataBetweenRange(seqData, range2, options = {}) {
         start: range2.end + 1,
         end: range2.end
       },
-      options
+      options2
     );
     annotationTypes.forEach((type2) => {
       forEach$1(toRet[type2], (ann) => {
@@ -114789,11 +114789,11 @@ function getSequenceDataBetweenRange(seqData, range2, options = {}) {
     });
     return tidyUpSequenceData(toRet, __spreadValues({
       doNotRemoveInvalidChars: true
-    }, options));
+    }, options2));
   }
   return tidyUpSequenceData(seqDataToReturn, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
 }
 __name(getSequenceDataBetweenRange, "getSequenceDataBetweenRange");
 function getAnnotationsBetweenRange(annotationsToBeAdjusted, range2, maxLength, shouldExcludePartial) {
@@ -114839,17 +114839,17 @@ function getAnnotationsBetweenRange(annotationsToBeAdjusted, range2, maxLength, 
   });
 }
 __name(getAnnotationsBetweenRange, "getAnnotationsBetweenRange");
-function getComplementSequenceAndAnnotations(pSeqObj, options = {}) {
+function getComplementSequenceAndAnnotations(pSeqObj, options2 = {}) {
   const seqObj = tidyUpSequenceData(
-    getSequenceDataBetweenRange(pSeqObj, options.range),
-    options
+    getSequenceDataBetweenRange(pSeqObj, options2.range),
+    options2
   );
   const newSeqObj = Object.assign({}, seqObj, {
     sequence: getComplementSequenceString(seqObj.sequence, seqObj.isRna)
   });
   return tidyUpSequenceData(newSeqObj, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
 }
 __name(getComplementSequenceAndAnnotations, "getComplementSequenceAndAnnotations");
 function getCutsiteType(restrictionEnzyme) {
@@ -114901,10 +114901,10 @@ function getReverseComplementAnnotation(annotation, sequenceLength) {
   }));
 }
 __name(getReverseComplementAnnotation, "getReverseComplementAnnotation");
-function getReverseComplementSequenceAndAnnoations(pSeqObj, options = {}) {
+function getReverseComplementSequenceAndAnnoations(pSeqObj, options2 = {}) {
   const seqObj = tidyUpSequenceData(
-    getSequenceDataBetweenRange(pSeqObj, options.range),
-    __spreadValues({ doNotRemoveInvalidChars: true }, options)
+    getSequenceDataBetweenRange(pSeqObj, options2.range),
+    __spreadValues({ doNotRemoveInvalidChars: true }, options2)
   );
   const newSeqObj = Object.assign(
     {},
@@ -114926,12 +114926,12 @@ function getReverseComplementSequenceAndAnnoations(pSeqObj, options = {}) {
   );
   return tidyUpSequenceData(newSeqObj, __spreadValues({
     doNotRemoveInvalidChars: true
-  }, options));
+  }, options2));
 }
 __name(getReverseComplementSequenceAndAnnoations, "getReverseComplementSequenceAndAnnoations");
-function guessIfSequenceIsDnaAndNotProtein(seq, options = {}) {
-  const { threshold = 0.9, loose } = options;
-  const dnaLetters = options.dnaLetters || loose ? [...ambiguous_dna_letters.split(""), "U"] : ["G", "A", "T", "C", "U"];
+function guessIfSequenceIsDnaAndNotProtein(seq, options2 = {}) {
+  const { threshold = 0.9, loose } = options2;
+  const dnaLetters = options2.dnaLetters || loose ? [...ambiguous_dna_letters.split(""), "U"] : ["G", "A", "T", "C", "U"];
   const dnaLetterMap = dnaLetters.reduce((acc, letter) => {
     acc[letter.toUpperCase()] = true;
     return acc;
@@ -115468,14 +115468,14 @@ const gbDivisions = {
   CON: true
   //- sequence assembly instructions on how to construct contigs from multiple GenBank records.
 };
-function createInitialSequence(options) {
-  options = options || {};
+function createInitialSequence(options2) {
+  options2 = options2 || {};
   return {
     messages: [],
     success: true,
     parsedSequence: {
       features: [],
-      name: options.fileName && options.fileName.replace(/\.[^/.]+$/, "") || untitledSequenceName,
+      name: options2.fileName && options2.fileName.replace(/\.[^/.]+$/, "") || untitledSequenceName,
       sequence: ""
     }
   };
@@ -115643,7 +115643,7 @@ __name(mangleOrStripUrls, "mangleOrStripUrls");
 const reformatName = /* @__PURE__ */ __name(function(pName) {
   return pName.toString().replace(/ /g, "_");
 }, "reformatName");
-function validateSequence(sequence2, options = {}) {
+function validateSequence(sequence2, options2 = {}) {
   const {
     guessIfProtein,
     guessIfProteinOptions,
@@ -115653,7 +115653,7 @@ function validateSequence(sequence2, options = {}) {
     additionalValidChars,
     allowOverflowAnnotations,
     coerceFeatureTypes
-  } = options;
+  } = options2;
   [
     "isDNA",
     "isOligo",
@@ -115663,8 +115663,8 @@ function validateSequence(sequence2, options = {}) {
     "isDoubleStrandedRNA",
     "isProtein"
   ].forEach((k2) => {
-    if (options[k2] !== void 0 && sequence2[k2] === void 0) {
-      sequence2[k2] = options[k2];
+    if (options2[k2] !== void 0 && sequence2[k2] === void 0) {
+      sequence2[k2] = options2[k2];
     }
   });
   const response = {
@@ -115875,7 +115875,7 @@ function validateSequence(sequence2, options = {}) {
       }
     });
     for (const { pragma, type: type2 } of pragmasAndTypes) {
-      if (options[`accept${upperFirst(type2)}`] !== false && //acceptParts, acceptWarnings,
+      if (options2[`accept${upperFirst(type2)}`] !== false && //acceptParts, acceptWarnings,
       feature.notes.pragma && some2(feature.notes.pragma, (p2) => p2 === pragma)) {
         if (!sequence2[type2]) {
           sequence2[type2] = [];
@@ -115899,14 +115899,14 @@ function validateSequence(sequence2, options = {}) {
   return response;
 }
 __name(validateSequence, "validateSequence");
-function validateSequenceArray(parsingResultArray, options) {
+function validateSequenceArray(parsingResultArray, options2) {
   if (parsingResultArray) {
     if (!Array.isArray(parsingResultArray)) {
       parsingResultArray = [parsingResultArray];
     }
     parsingResultArray.forEach(function(parsingResult) {
       if (parsingResult.success) {
-        const res = validateSequence(parsingResult.parsedSequence, options);
+        const res = validateSequence(parsingResult.parsedSequence, options2);
         parsingResult.messages = parsingResult.messages.concat(res.messages);
         parsingResult.parsedSequence = res.validatedAndCleanedSequence;
       }
@@ -115915,10 +115915,10 @@ function validateSequenceArray(parsingResultArray, options) {
   return parsingResultArray;
 }
 __name(validateSequenceArray, "validateSequenceArray");
-function fastaToJson(fileString, options = {}) {
-  const ext = extractFileExtension(options.fileName);
+function fastaToJson(fileString, options2 = {}) {
+  const ext = extractFileExtension(options2.fileName);
   if (/^(faa)$/.test(ext)) {
-    options.isProtein = true;
+    options2.isProtein = true;
   }
   let resultArray = [];
   let result = null;
@@ -115941,35 +115941,35 @@ function fastaToJson(fileString, options = {}) {
       }
     ];
   }
-  return validateSequenceArray(resultArray, options);
+  return validateSequenceArray(resultArray, options2);
   function parseLine(line) {
     line = line.trim();
     if (";" === line[0]) {
       if (result) {
         return;
       }
-      result = createInitialSequence(options);
+      result = createInitialSequence(options2);
       parseTitle(line);
     } else if (">" === line[0]) {
       if (result) {
         resultArray.push(result);
         result = null;
       }
-      result = createInitialSequence(options);
+      result = createInitialSequence(options2);
       parseTitle(line);
     } else {
       if (!result) {
-        result = createInitialSequence(options);
+        result = createInitialSequence(options2);
       }
       parseSequenceLine(line);
     }
-    if (options && options.parseFastaAsCircular) {
+    if (options2 && options2.parseFastaAsCircular) {
       result.parsedSequence.circular = true;
     }
   }
   __name(parseLine, "parseLine");
   function parseTitle(line) {
-    if (options && "parseName" in options && !options.parseName) {
+    if (options2 && "parseName" in options2 && !options2.parseName) {
       result.parsedSequence.name = line.slice(1);
       return;
     }
@@ -116100,7 +116100,7 @@ function parseFeatureLocation(locStr, isProtein2, inclusive1BasedStart, inclusiv
   }
 }
 __name(parseFeatureLocation, "parseFeatureLocation");
-function genbankToJson(string2, options = {}) {
+function genbankToJson(string2, options2 = {}) {
   const {
     inclusive1BasedStart,
     inclusive1BasedEnd
@@ -116108,18 +116108,18 @@ function genbankToJson(string2, options = {}) {
     // primersAsFeatures,
     // sequenceTypeFromLocus,
     // isProtein,
-  } = options;
+  } = options2;
   const resultsArray = [];
   let result;
   let currentFeatureNote;
   const initialMolTypeFlags = {
-    sequenceTypeFromLocus: options.sequenceTypeFromLocus,
-    isProtein: options.isProtein,
-    isDNA: options.isDNA,
-    isDoubleStrandedDNA: options.isDoubleStrandedDNA,
-    isSingleStrandedDNA: options.isSingleStrandedDNA,
-    isRna: options.isRna,
-    isDoubleStrandedRNA: options.isDoubleStrandedRNA
+    sequenceTypeFromLocus: options2.sequenceTypeFromLocus,
+    isProtein: options2.isProtein,
+    isDNA: options2.isDNA,
+    isDoubleStrandedDNA: options2.isDoubleStrandedDNA,
+    isSingleStrandedDNA: options2.isSingleStrandedDNA,
+    isRna: options2.isRna,
+    isDoubleStrandedRNA: options2.isDoubleStrandedRNA
   };
   let molType = __spreadValues({}, initialMolTypeFlags);
   const genbankAnnotationKey = {
@@ -116288,8 +116288,8 @@ function genbankToJson(string2, options = {}) {
     endSeq();
   }
   const results = validateSequenceArray(
-    flattenSequenceArray(resultsArray, options),
-    options
+    flattenSequenceArray(resultsArray, options2),
+    options2
   );
   results.forEach((result2) => {
     if (result2.success) {
@@ -116299,7 +116299,7 @@ function genbankToJson(string2, options = {}) {
           feat.type = "primer_bind";
         }
       });
-      if (!options.primersAsFeatures) {
+      if (!options2.primersAsFeatures) {
         sequence2.primers = sequence2.features.filter(
           (feat) => feat.type === "primer_bind"
         );
@@ -116332,7 +116332,7 @@ function genbankToJson(string2, options = {}) {
         result.parsedSequence.features[i2] = postProcessGenbankFeature(
           result.parsedSequence.features[i2],
           result.parsedSequence,
-          options
+          options2
         );
       }
     }
@@ -116346,7 +116346,7 @@ function genbankToJson(string2, options = {}) {
   }
   __name(parseOrigin, "parseOrigin");
   function parseLocus(line) {
-    result = createInitialSequence(options);
+    result = createInitialSequence(options2);
     molType = __spreadValues({}, initialMolTypeFlags);
     let circular2;
     let gbDivision;
@@ -116581,7 +116581,7 @@ function genbankToJson(string2, options = {}) {
     return runon;
   }
   __name(isKeywordRunon, "isKeywordRunon");
-  function postProcessGenbankFeature(feat, parsedSequence, options2) {
+  function postProcessGenbankFeature(feat, parsedSequence, options22) {
     if (feat.notes.label) {
       feat.name = feat.notes.label[0];
     } else if (feat.notes.gene) {
@@ -116624,7 +116624,7 @@ function genbankToJson(string2, options = {}) {
       }
     }
     if (parsedSequence.circular) {
-      const { inclusive1BasedStart: inclusive1BasedStart2, inclusive1BasedEnd: inclusive1BasedEnd2 } = options2;
+      const { inclusive1BasedStart: inclusive1BasedStart2, inclusive1BasedEnd: inclusive1BasedEnd2 } = options22;
       feat.locations = wrapOriginSpanningFeatures(
         feat.locations,
         parsedSequence.sequence.length,
@@ -116779,8 +116779,8 @@ const defaultOptions$1 = {
   //A tag can have attributes without any value
   unpairedTags: []
 };
-function validate$2(xmlData, options) {
-  options = Object.assign({}, defaultOptions$1, options);
+function validate$2(xmlData, options2) {
+  options2 = Object.assign({}, defaultOptions$1, options2);
   const tags = [];
   let tagFound = false;
   let reachedRoot = false;
@@ -116831,7 +116831,7 @@ function validate$2(xmlData, options) {
         if (attrStr[attrStr.length - 1] === "/") {
           const attrStrStart = i2 - attrStr.length;
           attrStr = attrStr.substring(0, attrStr.length - 1);
-          const isValid2 = validateAttributeString(attrStr, options);
+          const isValid2 = validateAttributeString(attrStr, options2);
           if (isValid2 === true) {
             tagFound = true;
           } else {
@@ -116859,13 +116859,13 @@ function validate$2(xmlData, options) {
             }
           }
         } else {
-          const isValid2 = validateAttributeString(attrStr, options);
+          const isValid2 = validateAttributeString(attrStr, options2);
           if (isValid2 !== true) {
             return getErrorObject(isValid2.err.code, isValid2.err.msg, getLineNumberForPosition(xmlData, i2 - attrStr.length + isValid2.err.line));
           }
           if (reachedRoot === true) {
             return getErrorObject("InvalidXml", "Multiple possible root nodes found.", getLineNumberForPosition(xmlData, i2));
-          } else if (options.unpairedTags.indexOf(tagName) !== -1) ;
+          } else if (options2.unpairedTags.indexOf(tagName) !== -1) ;
           else {
             tags.push({ tagName, tagStartPos });
           }
@@ -117048,7 +117048,7 @@ function scanAttributeTokens(attrStr) {
   return tokens;
 }
 __name(scanAttributeTokens, "scanAttributeTokens");
-function validateAttributeString(attrStr, options) {
+function validateAttributeString(attrStr, options2) {
   const matches = scanAttributeTokens(attrStr);
   const attrNames = {};
   for (let i2 = 0; i2 < matches.length; i2++) {
@@ -117056,7 +117056,7 @@ function validateAttributeString(attrStr, options) {
       return getErrorObject("InvalidAttr", "Attribute '" + matches[i2][2] + "' has no space in starting.", getPositionFromMatch(matches[i2]));
     } else if (matches[i2][3] !== void 0 && matches[i2][4] === void 0) {
       return getErrorObject("InvalidAttr", "Attribute '" + matches[i2][2] + "' is without value.", getPositionFromMatch(matches[i2]));
-    } else if (matches[i2][3] === void 0 && !options.allowBooleanAttributes) {
+    } else if (matches[i2][3] === void 0 && !options2.allowBooleanAttributes) {
       return getErrorObject("InvalidAttr", "boolean attribute '" + matches[i2][2] + "' is not allowed.", getPositionFromMatch(matches[i2]));
     }
     const attrName = matches[i2][2];
@@ -117285,27 +117285,27 @@ const _EntityDecoder = class _EntityDecoder {
    *   `ENTITY_ACTION.ALLOW` to accept, `ENTITY_ACTION.BLOCK` to silently skip, or
    *   `ENTITY_ACTION.THROW` to abort with an error.
    */
-  constructor(options = {}) {
+  constructor(options2 = {}) {
     var _a2, _b2;
-    this._limit = options.limit || {};
+    this._limit = options2.limit || {};
     this._maxTotalExpansions = this._limit.maxTotalExpansions || 0;
     this._maxExpandedLength = this._limit.maxExpandedLength || 0;
-    this._postCheck = typeof options.postCheck === "function" ? options.postCheck : (r2) => r2;
+    this._postCheck = typeof options2.postCheck === "function" ? options2.postCheck : (r2) => r2;
     this._limitTiers = parseLimitTiers((_a2 = this._limit.applyLimitsTo) != null ? _a2 : LIMIT_TIER_EXTERNAL);
-    this._numericAllowed = (_b2 = options.numericAllowed) != null ? _b2 : true;
-    this._baseMap = mergeEntityMaps(XML, options.namedEntities || null);
+    this._numericAllowed = (_b2 = options2.numericAllowed) != null ? _b2 : true;
+    this._baseMap = mergeEntityMaps(XML, options2.namedEntities || null);
     this._externalMap = /* @__PURE__ */ Object.create(null);
     this._inputMap = /* @__PURE__ */ Object.create(null);
     this._totalExpansions = 0;
     this._expandedLength = 0;
-    this._removeSet = new Set(options.remove && Array.isArray(options.remove) ? options.remove : []);
-    this._leaveSet = new Set(options.leave && Array.isArray(options.leave) ? options.leave : []);
-    const ncrCfg = parseNCRConfig(options.ncr);
+    this._removeSet = new Set(options2.remove && Array.isArray(options2.remove) ? options2.remove : []);
+    this._leaveSet = new Set(options2.leave && Array.isArray(options2.leave) ? options2.leave : []);
+    const ncrCfg = parseNCRConfig(options2.ncr);
     this._ncrXmlVersion = ncrCfg.xmlVersion;
     this._ncrOnLevel = ncrCfg.onLevel;
     this._ncrNullLevel = ncrCfg.nullLevel;
-    this._onExternalEntity = typeof options.onExternalEntity === "function" ? options.onExternalEntity : null;
-    this._onInputEntity = typeof options.onInputEntity === "function" ? options.onInputEntity : null;
+    this._onExternalEntity = typeof options2.onExternalEntity === "function" ? options2.onExternalEntity : null;
+    this._onInputEntity = typeof options2.onInputEntity === "function" ? options2.onInputEntity : null;
   }
   // -------------------------------------------------------------------------
   // Private: registration hook dispatch
@@ -117741,8 +117741,8 @@ function normalizeProcessEntities(value, htmlEntities) {
   return normalizeProcessEntities(true);
 }
 __name(normalizeProcessEntities, "normalizeProcessEntities");
-const buildOptions = /* @__PURE__ */ __name(function(options) {
-  const built = Object.assign({}, defaultOptions, options);
+const buildOptions = /* @__PURE__ */ __name(function(options2) {
+  const built = Object.assign({}, defaultOptions, options2);
   const propertyNameOptions = [
     { value: built.attributeNamePrefix, name: "attributeNamePrefix" },
     { value: built.attributesGroupName, name: "attributesGroupName" },
@@ -117840,9 +117840,9 @@ const getRegexes = /* @__PURE__ */ __name((xmlVersion = "1.0", asciiOnly = false
 }, "getRegexes");
 const qName = /* @__PURE__ */ __name((str, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str), "qName");
 const _DocTypeReader = class _DocTypeReader {
-  constructor(options, xmlVersion) {
-    this.suppressValidationErr = !options;
-    this.options = options;
+  constructor(options2, xmlVersion) {
+    this.suppressValidationErr = !options2;
+    this.options = options2;
     this.xmlVersion = xmlVersion || 1;
   }
   setXmlVersion(xmlVersion = 1) {
@@ -118372,29 +118372,29 @@ const consider = {
   // "null", "infinity" (Infinity type), "string" ("Infinity" (the string literal))
   unicode: false
 };
-function toNumber(str, options = {}) {
-  options = Object.assign({}, consider, options);
+function toNumber(str, options2 = {}) {
+  options2 = Object.assign({}, consider, options2);
   if (!str || typeof str !== "string") return str;
   let trimmedStr = str.trim();
   if (trimmedStr.length === 0) return str;
-  else if (options.skipLike !== void 0 && options.skipLike.test(trimmedStr)) return str;
+  else if (options2.skipLike !== void 0 && options2.skipLike.test(trimmedStr)) return str;
   else if (trimmedStr === "0") return 0;
-  if (options.unicode) {
+  if (options2.unicode) {
     trimmedStr = anynum(trimmedStr);
     if (trimmedStr === "0") return 0;
   }
-  if (options.hex && hexRegex.test(trimmedStr)) {
+  if (options2.hex && hexRegex.test(trimmedStr)) {
     return parse_int(trimmedStr, 16);
-  } else if (options.binary && binRegex.test(trimmedStr)) {
+  } else if (options2.binary && binRegex.test(trimmedStr)) {
     return parse_int(trimmedStr, 2);
-  } else if (options.octal && octRegex.test(trimmedStr)) {
+  } else if (options2.octal && octRegex.test(trimmedStr)) {
     return parse_int(trimmedStr, 8);
   } else if (!isFinite(trimmedStr)) {
     const num = Number(trimmedStr);
     if (Number.isNaN(num)) return str;
-    return handleInfinity(str, num, options);
+    return handleInfinity(str, num, options2);
   } else if (trimmedStr.includes("e") || trimmedStr.includes("E")) {
-    return resolveEnotation(str, trimmedStr, options);
+    return resolveEnotation(str, trimmedStr, options2);
   } else {
     const match = numRegex.exec(trimmedStr);
     if (match) {
@@ -118405,14 +118405,14 @@ function toNumber(str, options = {}) {
         // 0., -00., 000.
         trimmedStr[leadingZeros.length + 1] === "."
       ) : trimmedStr[leadingZeros.length] === ".";
-      if (!options.leadingZeros && (leadingZeros.length > 1 || leadingZeros.length === 1 && !decimalAdjacentToLeadingZeros)) {
+      if (!options2.leadingZeros && (leadingZeros.length > 1 || leadingZeros.length === 1 && !decimalAdjacentToLeadingZeros)) {
         return str;
       } else {
         const num = Number(trimmedStr);
         const parsedStr = String(num);
         if (num === 0) return num;
         if (parsedStr.search(/[eE]/) !== -1) {
-          if (options.eNotation) return num;
+          if (options2.eNotation) return num;
           else return str;
         } else if (trimmedStr.indexOf(".") !== -1) {
           if (parsedStr === "0") return num;
@@ -118434,8 +118434,8 @@ function toNumber(str, options = {}) {
 }
 __name(toNumber, "toNumber");
 const eNotationRegx = /^([-+])?(0*)(\d*(\.\d*)?[eE][-\+]?\d+)$/;
-function resolveEnotation(str, trimmedStr, options) {
-  if (!options.eNotation) return str;
+function resolveEnotation(str, trimmedStr, options2) {
+  if (!options2.eNotation) return str;
   const notation = trimmedStr.match(eNotationRegx);
   if (notation) {
     let sign2 = notation[1] || "";
@@ -118449,7 +118449,7 @@ function resolveEnotation(str, trimmedStr, options) {
     else if (leadingZeros.length === 1 && (notation[3].startsWith(`.${eChar}`) || notation[3][0] === eChar)) {
       return Number(trimmedStr);
     } else if (leadingZeros.length > 0) {
-      if (options.leadingZeros && !eAdjacentToLeadingZeros) {
+      if (options2.leadingZeros && !eAdjacentToLeadingZeros) {
         return Number(trimmedStr);
       } else return str;
     } else {
@@ -118482,9 +118482,9 @@ function parse_int(numStr, base) {
   else throw new Error("parseInt, Number.parseInt, window.parseInt are not supported");
 }
 __name(parse_int, "parse_int");
-function handleInfinity(str, num, options) {
+function handleInfinity(str, num, options2) {
   const isPositive = num === Infinity;
-  switch (options.infinity.toLowerCase()) {
+  switch (options2.infinity.toLowerCase()) {
     case "null":
       return null;
     case "infinity":
@@ -118524,9 +118524,9 @@ const _Expression = class _Expression {
    * @param {Object} options - Configuration options
    * @param {string} options.separator - Path separator (default: '.')
    */
-  constructor(pattern, options = {}, data) {
+  constructor(pattern, options2 = {}, data) {
     this.pattern = pattern;
-    this.separator = options.separator || ".";
+    this.separator = options2.separator || ".";
     this.segments = this._parse(pattern);
     this.data = data;
     this._hasDeepWildcard = this.segments.some((seg) => seg.type === "deep-wildcard");
@@ -118995,8 +118995,8 @@ const _Matcher = class _Matcher {
    * @param {Object} [options={}]
    * @param {string} [options.separator='.'] - Default path separator
    */
-  constructor(options = {}) {
-    this.separator = options.separator || ".";
+  constructor(options2 = {}) {
+    this.separator = options2.separator || ".";
     this.path = [];
     this.siblingStacks = [];
     this._pathStringCache = null;
@@ -119011,7 +119011,7 @@ const _Matcher = class _Matcher {
    * @param {Object|null} [options=null]
    * @param {string[]} [options.keep] - Names of attributes (from attrValues)
    */
-  push(tagName, attrValues = null, namespace = null, options = null) {
+  push(tagName, attrValues = null, namespace = null, options2 = null) {
     this._pathStringCache = null;
     if (this.path.length > 0) {
       this.path[this.path.length - 1].values = void 0;
@@ -119040,7 +119040,7 @@ const _Matcher = class _Matcher {
     }
     this.path.push(node2);
     const depth = this.path.length;
-    const keep = options !== null ? options.keep : null;
+    const keep = options2 !== null ? options2.keep : null;
     if (keep !== null && keep !== void 0 && keep.length > 0 && attrValues) {
       for (let i2 = 0; i2 < keep.length; i2++) {
         const name2 = keep[i2];
@@ -120090,14 +120090,14 @@ function isUnsafe(value, context2) {
   return false;
 }
 __name(isUnsafe, "isUnsafe");
-function extractRawAttributes(prefixedAttrs, options) {
+function extractRawAttributes(prefixedAttrs, options2) {
   if (!prefixedAttrs) return {};
-  const attrs = options.attributesGroupName ? prefixedAttrs[options.attributesGroupName] : prefixedAttrs;
+  const attrs = options2.attributesGroupName ? prefixedAttrs[options2.attributesGroupName] : prefixedAttrs;
   if (!attrs) return {};
   const rawAttrs = {};
   for (const key in attrs) {
-    if (key.startsWith(options.attributeNamePrefix)) {
-      const rawName = key.substring(options.attributeNamePrefix.length);
+    if (key.startsWith(options2.attributeNamePrefix)) {
+      const rawName = key.substring(options2.attributeNamePrefix.length);
       rawAttrs[rawName] = attrs[key];
     } else {
       rawAttrs[key] = attrs[key];
@@ -120119,8 +120119,8 @@ function extractNamespace(rawTagName) {
 }
 __name(extractNamespace, "extractNamespace");
 const _OrderedObjParser = class _OrderedObjParser {
-  constructor(options, externalEntities) {
-    this.options = options;
+  constructor(options2, externalEntities) {
+    this.options = options2;
     this.currentNode = null;
     this.tagsNodeStack = [];
     this.parseXml = parseXml;
@@ -120179,25 +120179,25 @@ const _OrderedObjParser = class _OrderedObjParser {
 __name(_OrderedObjParser, "OrderedObjParser");
 let OrderedObjParser = _OrderedObjParser;
 function parseTextData(val, tagName, jPath, dontTrim, hasAttributes, isLeafNode, escapeEntities) {
-  const options = this.options;
+  const options2 = this.options;
   if (val !== void 0) {
-    if (options.trimValues && !dontTrim) {
+    if (options2.trimValues && !dontTrim) {
       val = val.trim();
     }
     if (val.length > 0) {
       if (!escapeEntities) val = this.replaceEntitiesValue(val, tagName, jPath);
-      const jPathOrMatcher = options.jPath ? jPath.toString() : jPath;
-      const newval = options.tagValueProcessor(tagName, val, jPathOrMatcher, hasAttributes, isLeafNode);
+      const jPathOrMatcher = options2.jPath ? jPath.toString() : jPath;
+      const newval = options2.tagValueProcessor(tagName, val, jPathOrMatcher, hasAttributes, isLeafNode);
       if (newval === null || newval === void 0) {
         return val;
       } else if (typeof newval !== typeof val || newval !== val) {
         return newval;
-      } else if (options.trimValues) {
-        return parseValue(val, options.parseTagValue, options.numberParseOptions);
+      } else if (options2.trimValues) {
+        return parseValue(val, options2.parseTagValue, options2.numberParseOptions);
       } else {
         const trimmedVal = val.trim();
         if (trimmedVal === val) {
-          return parseValue(val, options.parseTagValue, options.numberParseOptions);
+          return parseValue(val, options2.parseTagValue, options2.numberParseOptions);
         } else {
           return val;
         }
@@ -120226,8 +120226,8 @@ function attrValue(match) {
 }
 __name(attrValue, "attrValue");
 function buildAttributesMap(attrStr, jPath, tagName, force = false) {
-  const options = this.options;
-  if (force === true || options.ignoreAttributes !== true && typeof attrStr === "string") {
+  const options2 = this.options;
+  if (force === true || options2.ignoreAttributes !== true && typeof attrStr === "string") {
     const matches = getAllMatches(attrStr, attrsRegx);
     const len = matches.length;
     const attrs = {};
@@ -120239,7 +120239,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
       const oldVal = attrValue(matches[i2]);
       if (attrName.length && oldVal !== void 0) {
         let val = oldVal;
-        if (options.trimValues) val = val.trim();
+        if (options2.trimValues) val = val.trim();
         val = this.replaceEntitiesValue(val, tagName, this.readonlyMatcher);
         processedVals[i2] = val;
         rawAttrsForMatcher[attrName] = val;
@@ -120249,38 +120249,38 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
     if (hasRawAttrs && typeof jPath === "object" && jPath.updateCurrent) {
       jPath.updateCurrent(rawAttrsForMatcher);
     }
-    const jPathStr = options.jPath ? jPath.toString() : this.readonlyMatcher;
+    const jPathStr = options2.jPath ? jPath.toString() : this.readonlyMatcher;
     let hasAttrs = false;
     for (let i2 = 0; i2 < len; i2++) {
       const attrName = this.resolveNameSpace(matches[i2][1]);
       if (this.ignoreAttributesFn(attrName, jPathStr)) continue;
-      let aName = options.attributeNamePrefix + attrName;
+      let aName = options2.attributeNamePrefix + attrName;
       if (attrName.length) {
-        if (options.transformAttributeName) {
-          aName = options.transformAttributeName(aName);
+        if (options2.transformAttributeName) {
+          aName = options2.transformAttributeName(aName);
         }
-        aName = sanitizeName(aName, options);
+        aName = sanitizeName(aName, options2);
         if (attrValue(matches[i2]) !== void 0) {
           const oldVal = processedVals[i2];
-          const newVal2 = options.attributeValueProcessor(attrName, oldVal, jPathStr);
+          const newVal2 = options2.attributeValueProcessor(attrName, oldVal, jPathStr);
           if (newVal2 === null || newVal2 === void 0) {
             attrs[aName] = oldVal;
           } else if (typeof newVal2 !== typeof oldVal || newVal2 !== oldVal) {
             attrs[aName] = newVal2;
           } else {
-            attrs[aName] = parseValue(oldVal, options.parseAttributeValue, options.numberParseOptions);
+            attrs[aName] = parseValue(oldVal, options2.parseAttributeValue, options2.numberParseOptions);
           }
           hasAttrs = true;
-        } else if (options.allowBooleanAttributes) {
+        } else if (options2.allowBooleanAttributes) {
           attrs[aName] = true;
           hasAttrs = true;
         }
       }
     }
     if (!hasAttrs) return;
-    if (options.attributesGroupName && !options.preserveOrder) {
+    if (options2.attributesGroupName && !options2.preserveOrder) {
       const attrCollection = {};
-      attrCollection[options.attributesGroupName] = attrs;
+      attrCollection[options2.attributesGroupName] = attrs;
       return attrCollection;
     }
     return attrs;
@@ -120288,9 +120288,9 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
 }
 __name(buildAttributesMap, "buildAttributesMap");
 const parseXml = /* @__PURE__ */ __name(function(xmlData) {
-  const options = this.options;
-  const crlfPositions = options.captureMetaData ? [] : void 0;
-  xmlData = xmlData.replace(/\r\n?/g, options.captureMetaData ? (newline, index2) => {
+  const options2 = this.options;
+  const crlfPositions = options2.captureMetaData ? [] : void 0;
+  xmlData = xmlData.replace(/\r\n?/g, options2.captureMetaData ? (newline, index2) => {
     if (newline.length === 2) {
       crlfPositions.push(index2 - crlfPositions.length);
     }
@@ -120304,7 +120304,7 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
   this.entityExpansionCount = 0;
   this.currentExpandedLength = 0;
   this.doctypefound = false;
-  const docTypeReader = new DocTypeReader(options.processEntities);
+  const docTypeReader = new DocTypeReader(options2.processEntities);
   const xmlLen = xmlData.length;
   for (let i2 = 0; i2 < xmlLen; i2++) {
     const ch = xmlData[i2];
@@ -120313,28 +120313,28 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
       if (c1 === 47) {
         const closeIndex = findClosingIndex(xmlData, ">", i2, "Closing Tag is not closed.");
         let tagName = xmlData.substring(i2 + 2, closeIndex).trim();
-        if (options.removeNSPrefix) {
+        if (options2.removeNSPrefix) {
           const colonIndex = tagName.indexOf(":");
           if (colonIndex !== -1) {
             tagName = tagName.substr(colonIndex + 1);
           }
         }
-        tagName = transformTagName(options.transformTagName, tagName, "", options).tagName;
+        tagName = transformTagName(options2.transformTagName, tagName, "", options2).tagName;
         if (currentNode) {
           textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
         }
         const lastTagName = this.matcher.getCurrentTag();
-        if (tagName && options.unpairedTagsSet.has(tagName)) {
+        if (tagName && options2.unpairedTagsSet.has(tagName)) {
           throw new Error(`Unpaired tag can not be used as closing tag: </${tagName}>`);
         }
-        if (lastTagName && options.unpairedTagsSet.has(lastTagName)) {
+        if (lastTagName && options2.unpairedTagsSet.has(lastTagName)) {
           this.matcher.pop();
           this.tagsNodeStack.pop();
         }
         this.matcher.pop();
         this.isCurrentNodeStopNode = false;
         currentNode = this.tagsNodeStack.pop() || xmlObj;
-        if (options.captureMetaData && currentNode) {
+        if (options2.captureMetaData && currentNode) {
           currentNode.addEndIndex(getOriginalIndex(closeIndex + 1, crlfPositions));
         }
         textData = "";
@@ -120349,26 +120349,26 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
           this.entityDecoder.setXmlVersion(Number(ver) || 1);
           docTypeReader.setXmlVersion(Number(ver) || 1);
         }
-        if (options.ignoreDeclaration && tagData.tagName === "?xml" || options.ignorePiTags) ;
+        if (options2.ignoreDeclaration && tagData.tagName === "?xml" || options2.ignorePiTags) ;
         else {
           const childNode = new XmlNode(tagData.tagName);
-          childNode.add(options.textNodeName, "");
-          if (tagData.tagName !== tagData.tagExp && tagData.attrExpPresent && options.ignoreAttributes !== true) {
+          childNode.add(options2.textNodeName, "");
+          if (tagData.tagName !== tagData.tagExp && tagData.attrExpPresent && options2.ignoreAttributes !== true) {
             childNode[":@"] = attsMap;
           }
-          const startIndex = options.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
+          const startIndex = options2.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
           this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
-          if (options.captureMetaData) {
+          if (options2.captureMetaData) {
             currentNode.addEndIndex(getOriginalIndex(tagData.closeIndex + 2, crlfPositions));
           }
         }
         i2 = tagData.closeIndex + 1;
       } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 45 && xmlData.charCodeAt(i2 + 3) === 45) {
         const endIndex = findClosingIndex(xmlData, "-->", i2 + 4, "Comment is not closed.");
-        if (options.commentPropName) {
+        if (options2.commentPropName) {
           const comment = xmlData.substring(i2 + 4, endIndex - 2);
           textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
-          currentNode.add(options.commentPropName, [{ [options.textNodeName]: comment }]);
+          currentNode.add(options2.commentPropName, [{ [options2.textNodeName]: comment }]);
         }
         i2 = endIndex;
       } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 68) {
@@ -120383,14 +120383,14 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
         textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
         let val = this.parseTextData(tagExp, currentNode.tagname, this.readonlyMatcher, true, false, true, true);
         if (val == void 0) val = "";
-        if (options.cdataPropName) {
-          currentNode.add(options.cdataPropName, [{ [options.textNodeName]: tagExp }]);
+        if (options2.cdataPropName) {
+          currentNode.add(options2.cdataPropName, [{ [options2.textNodeName]: tagExp }]);
         } else {
-          currentNode.add(options.textNodeName, val);
+          currentNode.add(options2.textNodeName, val);
         }
         i2 = closeIndex + 2;
       } else {
-        let result = readTagExp(xmlData, i2, options.removeNSPrefix);
+        let result = readTagExp(xmlData, i2, options2.removeNSPrefix);
         if (!result) {
           const context2 = xmlData.substring(Math.max(0, i2 - 50), Math.min(xmlLen, i2 + 50));
           throw new Error(`readTagExp returned undefined at position ${i2}. Context: "${context2}"`);
@@ -120400,8 +120400,8 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
         let tagExp = result.tagExp;
         let attrExpPresent = result.attrExpPresent;
         let closeIndex = result.closeIndex;
-        ({ tagName, tagExp } = transformTagName(options.transformTagName, tagName, tagExp, options));
-        if (options.strictReservedNames && (tagName === options.commentPropName || tagName === options.cdataPropName || tagName === options.textNodeName || tagName === options.attributesGroupName)) {
+        ({ tagName, tagExp } = transformTagName(options2.transformTagName, tagName, tagExp, options2));
+        if (options2.strictReservedNames && (tagName === options2.commentPropName || tagName === options2.cdataPropName || tagName === options2.textNodeName || tagName === options2.attributesGroupName)) {
           throw new Error(`Invalid tag name: ${tagName}`);
         }
         if (currentNode && textData) {
@@ -120410,7 +120410,7 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
           }
         }
         const lastTag = currentNode;
-        if (lastTag && options.unpairedTagsSet.has(lastTag.tagname)) {
+        if (lastTag && options2.unpairedTagsSet.has(lastTag.tagname)) {
           currentNode = this.tagsNodeStack.pop();
           this.matcher.pop();
         }
@@ -120434,18 +120434,18 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
         if (tagName !== tagExp && attrExpPresent) {
           prefixedAttrs = this.buildAttributesMap(tagExp, this.matcher, tagName);
           if (prefixedAttrs) {
-            extractRawAttributes(prefixedAttrs, options);
+            extractRawAttributes(prefixedAttrs, options2);
           }
         }
         if (tagName !== xmlObj.tagname) {
           this.isCurrentNodeStopNode = this.isItStopNode();
         }
-        const startIndex = options.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
+        const startIndex = options2.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
         if (this.isCurrentNodeStopNode) {
           let tagContent = "";
           if (isSelfClosing) {
             i2 = result.closeIndex;
-          } else if (options.unpairedTagsSet.has(tagName)) {
+          } else if (options2.unpairedTagsSet.has(tagName)) {
             i2 = result.closeIndex;
           } else {
             const result2 = this.readStopNodeData(xmlData, rawTagName, closeIndex + 1);
@@ -120457,33 +120457,33 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
           if (prefixedAttrs) {
             childNode[":@"] = prefixedAttrs;
           }
-          childNode.add(options.textNodeName, tagContent);
+          childNode.add(options2.textNodeName, tagContent);
           this.matcher.pop();
           this.isCurrentNodeStopNode = false;
           this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
-          if (options.captureMetaData) {
+          if (options2.captureMetaData) {
             currentNode.addEndIndex(getOriginalIndex(i2 + 1, crlfPositions));
           }
         } else {
           if (isSelfClosing) {
-            ({ tagName, tagExp } = transformTagName(options.transformTagName, tagName, tagExp, options));
+            ({ tagName, tagExp } = transformTagName(options2.transformTagName, tagName, tagExp, options2));
             const childNode = new XmlNode(tagName);
             if (prefixedAttrs) {
               childNode[":@"] = prefixedAttrs;
             }
             this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
-            if (options.captureMetaData) {
+            if (options2.captureMetaData) {
               currentNode.addEndIndex(getOriginalIndex(closeIndex + 1, crlfPositions));
             }
             this.matcher.pop();
             this.isCurrentNodeStopNode = false;
-          } else if (options.unpairedTagsSet.has(tagName)) {
+          } else if (options2.unpairedTagsSet.has(tagName)) {
             const childNode = new XmlNode(tagName);
             if (prefixedAttrs) {
               childNode[":@"] = prefixedAttrs;
             }
             this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
-            if (options.captureMetaData) {
+            if (options2.captureMetaData) {
               currentNode.addEndIndex(getOriginalIndex(result.closeIndex + 1, crlfPositions));
             }
             this.matcher.pop();
@@ -120492,7 +120492,7 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
             continue;
           } else {
             const childNode = new XmlNode(tagName);
-            if (this.tagsNodeStack.length > options.maxNestedTags) {
+            if (this.tagsNodeStack.length > options2.maxNestedTags) {
               throw new Error("Maximum nested tags exceeded");
             }
             this.tagsNodeStack.push(currentNode);
@@ -120711,12 +120711,12 @@ function readStopNodeData(xmlData, tagName, i2) {
   }
 }
 __name(readStopNodeData, "readStopNodeData");
-function parseValue(val, shouldParse, options) {
+function parseValue(val, shouldParse, options2) {
   if (shouldParse && typeof val === "string") {
     const newval = val.trim();
     if (newval === "true") return true;
     else if (newval === "false") return false;
-    else return toNumber(val, options);
+    else return toNumber(val, options2);
   } else {
     if (isExist(val)) {
       return val;
@@ -120726,7 +120726,7 @@ function parseValue(val, shouldParse, options) {
   }
 }
 __name(parseValue, "parseValue");
-function transformTagName(fn4, tagName, tagExp, options) {
+function transformTagName(fn4, tagName, tagExp, options2) {
   if (fn4) {
     const newTagName = fn4(tagName);
     if (tagExp === tagName) {
@@ -120734,15 +120734,15 @@ function transformTagName(fn4, tagName, tagExp, options) {
     }
     tagName = newTagName;
   }
-  tagName = sanitizeName(tagName, options);
+  tagName = sanitizeName(tagName, options2);
   return { tagName, tagExp };
 }
 __name(transformTagName, "transformTagName");
-function sanitizeName(name2, options) {
+function sanitizeName(name2, options2) {
   if (criticalProperties.includes(name2)) {
     throw new Error(`[SECURITY] Invalid name: "${name2}" is a reserved JavaScript keyword that could cause prototype pollution`);
   } else if (DANGEROUS_PROPERTY_NAMES.includes(name2)) {
-    return options.onDangerousProperty(name2);
+    return options2.onDangerousProperty(name2);
   }
   return name2;
 }
@@ -120763,40 +120763,40 @@ function stripAttributePrefix(attrs, prefix2) {
   return rawAttrs;
 }
 __name(stripAttributePrefix, "stripAttributePrefix");
-function prettify(node2, options, matcher, readonlyMatcher) {
-  return compress(node2, options, matcher, readonlyMatcher);
+function prettify(node2, options2, matcher, readonlyMatcher) {
+  return compress(node2, options2, matcher, readonlyMatcher);
 }
 __name(prettify, "prettify");
-function compress(arr, options, matcher, readonlyMatcher) {
+function compress(arr, options2, matcher, readonlyMatcher) {
   let text2;
   const compressedObj = {};
   for (let i2 = 0; i2 < arr.length; i2++) {
     const tagObj = arr[i2];
     const property2 = propName(tagObj);
-    if (property2 !== void 0 && property2 !== options.textNodeName) {
+    if (property2 !== void 0 && property2 !== options2.textNodeName) {
       const rawAttrs = stripAttributePrefix(
         tagObj[":@"] || {},
-        options.attributeNamePrefix
+        options2.attributeNamePrefix
       );
       matcher.push(property2, rawAttrs);
     }
-    if (property2 === options.textNodeName) {
+    if (property2 === options2.textNodeName) {
       if (text2 === void 0) text2 = tagObj[property2];
       else text2 += "" + tagObj[property2];
     } else if (property2 === void 0) {
       continue;
     } else if (tagObj[property2]) {
-      let val = compress(tagObj[property2], options, matcher, readonlyMatcher);
-      const isLeaf2 = isLeafTag(val, options);
-      if (Object.keys(val).length === 0 && options.alwaysCreateTextNode) {
-        val[options.textNodeName] = "";
+      let val = compress(tagObj[property2], options2, matcher, readonlyMatcher);
+      const isLeaf2 = isLeafTag(val, options2);
+      if (Object.keys(val).length === 0 && options2.alwaysCreateTextNode) {
+        val[options2.textNodeName] = "";
       }
       if (tagObj[":@"]) {
-        assignAttributes(val, tagObj[":@"], readonlyMatcher, options);
-      } else if (Object.keys(val).length === 1 && val[options.textNodeName] !== void 0 && !options.alwaysCreateTextNode) {
-        val = val[options.textNodeName];
+        assignAttributes(val, tagObj[":@"], readonlyMatcher, options2);
+      } else if (Object.keys(val).length === 1 && val[options2.textNodeName] !== void 0 && !options2.alwaysCreateTextNode) {
+        val = val[options2.textNodeName];
       } else if (Object.keys(val).length === 0) {
-        if (options.alwaysCreateTextNode) val[options.textNodeName] = "";
+        if (options2.alwaysCreateTextNode) val[options2.textNodeName] = "";
         else val = "";
       }
       if (tagObj[METADATA_SYMBOL] !== void 0 && typeof val === "object" && val !== null) {
@@ -120808,21 +120808,21 @@ function compress(arr, options, matcher, readonlyMatcher) {
         }
         compressedObj[property2].push(val);
       } else {
-        const jPathOrMatcher = options.jPath ? readonlyMatcher.toString() : readonlyMatcher;
-        if (options.isArray(property2, jPathOrMatcher, isLeaf2)) {
+        const jPathOrMatcher = options2.jPath ? readonlyMatcher.toString() : readonlyMatcher;
+        if (options2.isArray(property2, jPathOrMatcher, isLeaf2)) {
           compressedObj[property2] = [val];
         } else {
           compressedObj[property2] = val;
         }
       }
-      if (property2 !== void 0 && property2 !== options.textNodeName) {
+      if (property2 !== void 0 && property2 !== options2.textNodeName) {
         matcher.pop();
       }
     }
   }
   if (typeof text2 === "string") {
-    if (text2.length > 0) compressedObj[options.textNodeName] = text2;
-  } else if (text2 !== void 0) compressedObj[options.textNodeName] = text2;
+    if (text2.length > 0) compressedObj[options2.textNodeName] = text2;
+  } else if (text2 !== void 0) compressedObj[options2.textNodeName] = text2;
   return compressedObj;
 }
 __name(compress, "compress");
@@ -120834,15 +120834,15 @@ function propName(obj) {
   }
 }
 __name(propName, "propName");
-function assignAttributes(obj, attrMap, readonlyMatcher, options) {
+function assignAttributes(obj, attrMap, readonlyMatcher, options2) {
   if (attrMap) {
     const keys3 = Object.keys(attrMap);
     const len = keys3.length;
     for (let i2 = 0; i2 < len; i2++) {
       const atrrName = keys3[i2];
-      const rawAttrName = atrrName.startsWith(options.attributeNamePrefix) ? atrrName.substring(options.attributeNamePrefix.length) : atrrName;
-      const jPathOrMatcher = options.jPath ? readonlyMatcher.toString() + "." + rawAttrName : readonlyMatcher;
-      if (options.isArray(atrrName, jPathOrMatcher, true, true)) {
+      const rawAttrName = atrrName.startsWith(options2.attributeNamePrefix) ? atrrName.substring(options2.attributeNamePrefix.length) : atrrName;
+      const jPathOrMatcher = options2.jPath ? readonlyMatcher.toString() + "." + rawAttrName : readonlyMatcher;
+      if (options2.isArray(atrrName, jPathOrMatcher, true, true)) {
         obj[atrrName] = [attrMap[atrrName]];
       } else {
         obj[atrrName] = attrMap[atrrName];
@@ -120851,8 +120851,8 @@ function assignAttributes(obj, attrMap, readonlyMatcher, options) {
   }
 }
 __name(assignAttributes, "assignAttributes");
-function isLeafTag(obj, options) {
-  const { textNodeName } = options;
+function isLeafTag(obj, options2) {
+  const { textNodeName } = options2;
   const propCount = Object.keys(obj).length;
   if (propCount === 0) {
     return true;
@@ -120864,9 +120864,9 @@ function isLeafTag(obj, options) {
 }
 __name(isLeafTag, "isLeafTag");
 const _XMLParser = class _XMLParser {
-  constructor(options) {
+  constructor(options2) {
     this.externalEntities = {};
-    this.options = buildOptions(options);
+    this.options = buildOptions(options2);
   }
   /**
    * Parse XML dats to JS object 
@@ -120927,11 +120927,11 @@ const _XMLParser = class _XMLParser {
 };
 __name(_XMLParser, "XMLParser");
 let XMLParser = _XMLParser;
-function sbolXmlToJson(string2, options) {
+function sbolXmlToJson(string2, options2) {
   return __async(this, null, function* () {
-    options = options || {};
+    options2 = options2 || {};
     const onFileParsed = /* @__PURE__ */ __name(function(sequences) {
-      return validateSequenceArray(sequences, options);
+      return validateSequenceArray(sequences, options2);
     }, "onFileParsed");
     let response = {
       parsedSequence: null,
@@ -120955,7 +120955,7 @@ function sbolXmlToJson(string2, options) {
             };
             response.parsedSequence = parseSbolJson(
               sbolJsonMatches[0].value[i2],
-              options
+              options2
             );
           } catch (e2) {
             console.error("error:", e2);
@@ -120988,7 +120988,7 @@ function sbolXmlToJson(string2, options) {
   });
 }
 __name(sbolXmlToJson, "sbolXmlToJson");
-function parseSbolJson(sbolJson, options) {
+function parseSbolJson(sbolJson, options2) {
   let name2;
   if (get$4(sbolJson, "name[0]")) {
     name2 = get$4(sbolJson, "name[0]");
@@ -121024,10 +121024,10 @@ function parseSbolJson(sbolJson, options) {
           // type: feature['seq:label'], //tnrtodo: figure out if an annotation type is passed
           // id: feature['seq:label'],
           start: parseInt(
-            get$4(feature, "bioStart[0]") - (options.inclusive1BasedStart ? 0 : 1)
+            get$4(feature, "bioStart[0]") - (options2.inclusive1BasedStart ? 0 : 1)
           ),
           end: parseInt(
-            get$4(feature, "bioEnd[0]") - (options.inclusive1BasedEnd ? 0 : 1)
+            get$4(feature, "bioEnd[0]") - (options2.inclusive1BasedEnd ? 0 : 1)
           ),
           strand: get$4(feature, "strand[0]")
           //+ or -
@@ -123294,7 +123294,7 @@ function toArrayBuffer(buffer2) {
 }
 __name(toArrayBuffer, "toArrayBuffer");
 function snapgeneToJson(_0) {
-  return __async(this, arguments, function* (fileObj, options = {}) {
+  return __async(this, arguments, function* (fileObj, options2 = {}) {
     try {
       let read2 = /* @__PURE__ */ __name(function(size3, fmt) {
         const buffer2 = bufferExports.Buffer.from(arrayBuffer.slice(offset3, size3 + offset3));
@@ -123307,13 +123307,13 @@ function snapgeneToJson(_0) {
           return buffer2;
         }
       }, "read");
-      const returnVal = createInitialSequence(options);
+      const returnVal = createInitialSequence(options2);
       const arrayBuffer = yield getArrayBufferFromFile(fileObj);
-      const ext = extractFileExtension(options.fileName);
-      let isProtein2 = options.isProtein;
+      const ext = extractFileExtension(options2.fileName);
+      let isProtein2 = options2.isProtein;
       if (ext && /^(prot)$/.test(ext)) {
         isProtein2 = true;
-        options.isProtein = true;
+        options2.isProtein = true;
       }
       let offset3 = 0;
       function unpack(size3, mode) {
@@ -123421,8 +123421,8 @@ function snapgeneToJson(_0) {
       }
       returnVal.parsedSequence = data;
       return validateSequenceArray(
-        flattenSequenceArray([returnVal], options),
-        options
+        flattenSequenceArray([returnVal], options2),
+        options2
       );
     } catch (e2) {
       console.error("Error trying to parse file as snapgene:", e2);
@@ -123470,12 +123470,12 @@ function isFirstBitA1(num) {
 }
 __name(isFirstBitA1, "isFirstBitA1");
 function ab1ToJson(_0) {
-  return __async(this, arguments, function* (fileObj, options = {}) {
+  return __async(this, arguments, function* (fileObj, options2 = {}) {
     const arrayBuffer = yield getArrayBufferFromFile(fileObj);
     const dataview = new DataView(arrayBuffer);
     const converter = new abConverter(dataview);
     const chromatogramData = converter.getTraceData();
-    const returnVal = createInitialSequence(options);
+    const returnVal = createInitialSequence(options2);
     returnVal.parsedSequence = __spreadProps(__spreadValues({}, returnVal.parsedSequence), {
       sequence: chromatogramData.baseCalls.join(""),
       chromatogramData
@@ -124274,8 +124274,8 @@ function requireBuffer_list() {
       // Make sure the linked list only shows the minimal necessary information.
     }, {
       key: custom,
-      value: /* @__PURE__ */ __name(function value(_2, options) {
-        return inspect(this, _objectSpread3(_objectSpread3({}, options), {}, {
+      value: /* @__PURE__ */ __name(function value(_2, options2) {
+        return inspect(this, _objectSpread3(_objectSpread3({}, options2), {}, {
           // Only inspect one level.
           depth: 0,
           // It should not recurse.
@@ -124508,12 +124508,12 @@ function requireState() {
   if (hasRequiredState) return state;
   hasRequiredState = 1;
   var ERR_INVALID_OPT_VALUE = requireErrorsBrowser().codes.ERR_INVALID_OPT_VALUE;
-  function highWaterMarkFrom(options, isDuplex, duplexKey) {
-    return options.highWaterMark != null ? options.highWaterMark : isDuplex ? options[duplexKey] : null;
+  function highWaterMarkFrom(options2, isDuplex, duplexKey) {
+    return options2.highWaterMark != null ? options2.highWaterMark : isDuplex ? options2[duplexKey] : null;
   }
   __name(highWaterMarkFrom, "highWaterMarkFrom");
-  function getHighWaterMark(state2, options, duplexKey, isDuplex) {
-    var hwm = highWaterMarkFrom(options, isDuplex, duplexKey);
+  function getHighWaterMark(state2, options2, duplexKey, isDuplex) {
+    var hwm = highWaterMarkFrom(options2, isDuplex, duplexKey);
     if (hwm != null) {
       if (!(isFinite(hwm) && Math.floor(hwm) === hwm) || hwm < 0) {
         var name2 = isDuplex ? duplexKey : "highWaterMark";
@@ -124612,22 +124612,22 @@ function require_stream_writable() {
   function nop() {
   }
   __name(nop, "nop");
-  function WritableState(options, stream, isDuplex) {
+  function WritableState(options2, stream, isDuplex) {
     Duplex = Duplex || require_stream_duplex();
-    options = options || {};
+    options2 = options2 || {};
     if (typeof isDuplex !== "boolean") isDuplex = stream instanceof Duplex;
-    this.objectMode = !!options.objectMode;
-    if (isDuplex) this.objectMode = this.objectMode || !!options.writableObjectMode;
-    this.highWaterMark = getHighWaterMark(this, options, "writableHighWaterMark", isDuplex);
+    this.objectMode = !!options2.objectMode;
+    if (isDuplex) this.objectMode = this.objectMode || !!options2.writableObjectMode;
+    this.highWaterMark = getHighWaterMark(this, options2, "writableHighWaterMark", isDuplex);
     this.finalCalled = false;
     this.needDrain = false;
     this.ending = false;
     this.ended = false;
     this.finished = false;
     this.destroyed = false;
-    var noDecode = options.decodeStrings === false;
+    var noDecode = options2.decodeStrings === false;
     this.decodeStrings = !noDecode;
-    this.defaultEncoding = options.defaultEncoding || "utf8";
+    this.defaultEncoding = options2.defaultEncoding || "utf8";
     this.length = 0;
     this.writing = false;
     this.corked = 0;
@@ -124643,8 +124643,8 @@ function require_stream_writable() {
     this.pendingcb = 0;
     this.prefinished = false;
     this.errorEmitted = false;
-    this.emitClose = options.emitClose !== false;
-    this.autoDestroy = !!options.autoDestroy;
+    this.emitClose = options2.emitClose !== false;
+    this.autoDestroy = !!options2.autoDestroy;
     this.bufferedRequestCount = 0;
     this.corkedRequestsFree = new CorkedRequest(this);
   }
@@ -124683,17 +124683,17 @@ function require_stream_writable() {
       return object3 instanceof this;
     }, "realHasInstance");
   }
-  function Writable(options) {
+  function Writable(options2) {
     Duplex = Duplex || require_stream_duplex();
     var isDuplex = this instanceof Duplex;
-    if (!isDuplex && !realHasInstance.call(Writable, this)) return new Writable(options);
-    this._writableState = new WritableState(options, this, isDuplex);
+    if (!isDuplex && !realHasInstance.call(Writable, this)) return new Writable(options2);
+    this._writableState = new WritableState(options2, this, isDuplex);
     this.writable = true;
-    if (options) {
-      if (typeof options.write === "function") this._write = options.write;
-      if (typeof options.writev === "function") this._writev = options.writev;
-      if (typeof options.destroy === "function") this._destroy = options.destroy;
-      if (typeof options.final === "function") this._final = options.final;
+    if (options2) {
+      if (typeof options2.write === "function") this._write = options2.write;
+      if (typeof options2.writev === "function") this._writev = options2.writev;
+      if (typeof options2.destroy === "function") this._destroy = options2.destroy;
+      if (typeof options2.final === "function") this._final = options2.final;
     }
     Stream.call(this);
   }
@@ -125079,15 +125079,15 @@ function require_stream_duplex() {
       if (!Duplex.prototype[method]) Duplex.prototype[method] = Writable.prototype[method];
     }
   }
-  function Duplex(options) {
-    if (!(this instanceof Duplex)) return new Duplex(options);
-    Readable.call(this, options);
-    Writable.call(this, options);
+  function Duplex(options2) {
+    if (!(this instanceof Duplex)) return new Duplex(options2);
+    Readable.call(this, options2);
+    Writable.call(this, options2);
     this.allowHalfOpen = true;
-    if (options) {
-      if (options.readable === false) this.readable = false;
-      if (options.writable === false) this.writable = false;
-      if (options.allowHalfOpen === false) {
+    if (options2) {
+      if (options2.readable === false) this.readable = false;
+      if (options2.writable === false) this.writable = false;
+      if (options2.allowHalfOpen === false) {
         this.allowHalfOpen = false;
         this.once("end", onend);
       }
@@ -125497,13 +125497,13 @@ function require_stream_readable() {
     else emitter._events[event] = [fn4, emitter._events[event]];
   }
   __name(prependListener, "prependListener");
-  function ReadableState(options, stream, isDuplex) {
+  function ReadableState(options2, stream, isDuplex) {
     Duplex = Duplex || require_stream_duplex();
-    options = options || {};
+    options2 = options2 || {};
     if (typeof isDuplex !== "boolean") isDuplex = stream instanceof Duplex;
-    this.objectMode = !!options.objectMode;
-    if (isDuplex) this.objectMode = this.objectMode || !!options.readableObjectMode;
-    this.highWaterMark = getHighWaterMark(this, options, "readableHighWaterMark", isDuplex);
+    this.objectMode = !!options2.objectMode;
+    if (isDuplex) this.objectMode = this.objectMode || !!options2.readableObjectMode;
+    this.highWaterMark = getHighWaterMark(this, options2, "readableHighWaterMark", isDuplex);
     this.buffer = new BufferList();
     this.length = 0;
     this.pipes = null;
@@ -125518,30 +125518,30 @@ function require_stream_readable() {
     this.readableListening = false;
     this.resumeScheduled = false;
     this.paused = true;
-    this.emitClose = options.emitClose !== false;
-    this.autoDestroy = !!options.autoDestroy;
+    this.emitClose = options2.emitClose !== false;
+    this.autoDestroy = !!options2.autoDestroy;
     this.destroyed = false;
-    this.defaultEncoding = options.defaultEncoding || "utf8";
+    this.defaultEncoding = options2.defaultEncoding || "utf8";
     this.awaitDrain = 0;
     this.readingMore = false;
     this.decoder = null;
     this.encoding = null;
-    if (options.encoding) {
+    if (options2.encoding) {
       if (!StringDecoder) StringDecoder = requireString_decoder().StringDecoder;
-      this.decoder = new StringDecoder(options.encoding);
-      this.encoding = options.encoding;
+      this.decoder = new StringDecoder(options2.encoding);
+      this.encoding = options2.encoding;
     }
   }
   __name(ReadableState, "ReadableState");
-  function Readable(options) {
+  function Readable(options2) {
     Duplex = Duplex || require_stream_duplex();
-    if (!(this instanceof Readable)) return new Readable(options);
+    if (!(this instanceof Readable)) return new Readable(options2);
     var isDuplex = this instanceof Duplex;
-    this._readableState = new ReadableState(options, this, isDuplex);
+    this._readableState = new ReadableState(options2, this, isDuplex);
     this.readable = true;
-    if (options) {
-      if (typeof options.read === "function") this._read = options.read;
-      if (typeof options.destroy === "function") this._destroy = options.destroy;
+    if (options2) {
+      if (typeof options2.read === "function") this._read = options2.read;
+      if (typeof options2.destroy === "function") this._destroy = options2.destroy;
     }
     Stream.call(this);
   }
@@ -126238,9 +126238,9 @@ function require_stream_transform() {
     }
   }
   __name(afterTransform, "afterTransform");
-  function Transform(options) {
-    if (!(this instanceof Transform)) return new Transform(options);
-    Duplex.call(this, options);
+  function Transform(options2) {
+    if (!(this instanceof Transform)) return new Transform(options2);
+    Duplex.call(this, options2);
     this._transformState = {
       afterTransform: afterTransform.bind(this),
       needTransform: false,
@@ -126251,9 +126251,9 @@ function require_stream_transform() {
     };
     this._readableState.needReadable = true;
     this._readableState.sync = false;
-    if (options) {
-      if (typeof options.transform === "function") this._transform = options.transform;
-      if (typeof options.flush === "function") this._flush = options.flush;
+    if (options2) {
+      if (typeof options2.transform === "function") this._transform = options2.transform;
+      if (typeof options2.flush === "function") this._flush = options2.flush;
     }
     this.on("prefinish", prefinish);
   }
@@ -126320,9 +126320,9 @@ function require_stream_passthrough() {
   _stream_passthrough = PassThrough;
   var Transform = require_stream_transform();
   requireInherits_browser()(PassThrough, Transform);
-  function PassThrough(options) {
-    if (!(this instanceof PassThrough)) return new PassThrough(options);
-    Transform.call(this, options);
+  function PassThrough(options2) {
+    if (!(this instanceof PassThrough)) return new PassThrough(options2);
+    Transform.call(this, options2);
   }
   __name(PassThrough, "PassThrough");
   PassThrough.prototype._transform = function(chunk, encoding, cb) {
@@ -126444,7 +126444,7 @@ function requireStreamBrowserify() {
     EE.call(this);
   }
   __name(Stream, "Stream");
-  Stream.prototype.pipe = function(dest, options) {
+  Stream.prototype.pipe = function(dest, options2) {
     var source = this;
     function ondata(chunk) {
       if (dest.writable) {
@@ -126462,7 +126462,7 @@ function requireStreamBrowserify() {
     }
     __name(ondrain, "ondrain");
     dest.on("drain", ondrain);
-    if (!dest._isStdio && (!options || options.end !== false)) {
+    if (!dest._isStdio && (!options2 || options2.end !== false)) {
       source.on("end", onend);
       source.on("close", onclose);
     }
@@ -126968,7 +126968,7 @@ function _callback(callback2) {
     callback2();
 }
 __name(_callback, "_callback");
-function _processParseOptions(options) {
+function _processParseOptions(options2) {
   const out = __spreadValues({
     encoding: "utf8",
     parseFeatures: true,
@@ -126977,8 +126977,8 @@ function _processParseOptions(options) {
     parseComments: false,
     bufferSize: 1e3,
     disableDerivesFromReferences: false
-  }, options);
-  if (options.parseAll) {
+  }, options2);
+  if (options2.parseAll) {
     out.parseFeatures = true;
     out.parseDirectives = true;
     out.parseComments = true;
@@ -126991,18 +126991,18 @@ const _GFFTransform = class _GFFTransform extends streamBrowserifyExports.Transf
   constructor(inputOptions = {}) {
     super({ objectMode: true });
     this.textBuffer = "";
-    const options = _processParseOptions(inputOptions);
+    const options2 = _processParseOptions(inputOptions);
     this.encoding = inputOptions.encoding || "utf8";
     this.decoder = new string_decoderExports.StringDecoder();
     const push3 = this.push.bind(this);
     this.parser = new Parser({
-      featureCallback: options.parseFeatures ? push3 : void 0,
-      directiveCallback: options.parseDirectives ? push3 : void 0,
-      commentCallback: options.parseComments ? push3 : void 0,
-      sequenceCallback: options.parseSequences ? push3 : void 0,
+      featureCallback: options2.parseFeatures ? push3 : void 0,
+      directiveCallback: options2.parseDirectives ? push3 : void 0,
+      commentCallback: options2.parseComments ? push3 : void 0,
+      sequenceCallback: options2.parseSequences ? push3 : void 0,
       errorCallback: /* @__PURE__ */ __name((err2) => this.emit("error", err2), "errorCallback"),
-      bufferSize: options.bufferSize,
-      disableDerivesFromReferences: options.disableDerivesFromReferences
+      bufferSize: options2.bufferSize,
+      disableDerivesFromReferences: options2.disableDerivesFromReferences
     });
   }
   _addLine(data) {
@@ -127030,22 +127030,22 @@ const _GFFTransform = class _GFFTransform extends streamBrowserifyExports.Transf
 };
 __name(_GFFTransform, "GFFTransform");
 let GFFTransform = _GFFTransform;
-function parseStream(options = {}) {
-  return new GFFTransform(options);
+function parseStream(options2 = {}) {
+  return new GFFTransform(options2);
 }
 __name(parseStream, "parseStream");
 function parseStringSync(str, inputOptions = {}) {
   if (!str)
     return [];
-  const options = _processParseOptions(inputOptions);
+  const options2 = _processParseOptions(inputOptions);
   const items = [];
   const push3 = items.push.bind(items);
   const parser = new Parser({
-    featureCallback: options.parseFeatures ? push3 : void 0,
-    directiveCallback: options.parseDirectives ? push3 : void 0,
-    commentCallback: options.parseComments ? push3 : void 0,
-    sequenceCallback: options.parseSequences ? push3 : void 0,
-    disableDerivesFromReferences: options.disableDerivesFromReferences || false,
+    featureCallback: options2.parseFeatures ? push3 : void 0,
+    directiveCallback: options2.parseDirectives ? push3 : void 0,
+    commentCallback: options2.parseComments ? push3 : void 0,
+    sequenceCallback: options2.parseSequences ? push3 : void 0,
+    disableDerivesFromReferences: options2.disableDerivesFromReferences || false,
     bufferSize: Infinity,
     errorCallback: /* @__PURE__ */ __name((err2) => {
       throw err2;
@@ -127074,13 +127074,13 @@ function formatSync(items) {
 }
 __name(formatSync, "formatSync");
 const _FormattingTransform = class _FormattingTransform extends streamBrowserifyExports.Transform {
-  constructor(options = {}) {
-    super(Object.assign(options, { objectMode: true }));
+  constructor(options2 = {}) {
+    super(Object.assign(options2, { objectMode: true }));
     this.linesSinceLastSyncMark = 0;
     this.haveWeEmittedData = false;
     this.fastaMode = false;
-    this.minLinesBetweenSyncMarks = options.minSyncLines || 100;
-    this.insertVersionDirective = options.insertVersionDirective || false;
+    this.minLinesBetweenSyncMarks = options2.minSyncLines || 100;
+    this.insertVersionDirective = options2.insertVersionDirective || false;
   }
   _transform(chunk, _encoding, callback2) {
     let str;
@@ -127118,14 +127118,14 @@ const _FormattingTransform = class _FormattingTransform extends streamBrowserify
 };
 __name(_FormattingTransform, "FormattingTransform");
 let FormattingTransform = _FormattingTransform;
-function formatStream(options = {}) {
-  return new FormattingTransform(options);
+function formatStream(options2 = {}) {
+  return new FormattingTransform(options2);
 }
 __name(formatStream, "formatStream");
-function formatFile(stream, writeStream, options = {}) {
+function formatFile(stream, writeStream, options2 = {}) {
   const newOptions = __spreadValues({
     insertVersionDirective: true
-  }, options);
+  }, options2);
   return new Promise((resolve, reject) => {
     stream.pipe(new FormattingTransform(newOptions)).on("end", () => resolve(null)).on("error", reject).pipe(writeStream);
   });
@@ -127178,11 +127178,11 @@ function gffToJson(string2) {
   return results;
 }
 __name(gffToJson, "gffToJson");
-function geneiousXmlToJson(string2, options) {
+function geneiousXmlToJson(string2, options2) {
   return __async(this, null, function* () {
-    options = options || {};
+    options2 = options2 || {};
     const onFileParsed = /* @__PURE__ */ __name(function(sequences) {
-      return validateSequenceArray(sequences, options);
+      return validateSequenceArray(sequences, options2);
     }, "onFileParsed");
     try {
       const result = new XMLParser({
@@ -127206,7 +127206,7 @@ function geneiousXmlToJson(string2, options) {
           success: true
         };
         try {
-          response.parsedSequence = parseGeneiousJson(geneiousJson, options);
+          response.parsedSequence = parseGeneiousJson(geneiousJson, options2);
           resultArray.push(response);
         } catch (e2) {
           console.error("error:", e2);
@@ -127292,11 +127292,11 @@ function parseGeneiousJson(geneiousJson) {
   };
 }
 __name(parseGeneiousJson, "parseGeneiousJson");
-function jbeiXmlToJson(string2, options) {
+function jbeiXmlToJson(string2, options2) {
   return __async(this, null, function* () {
-    options = options || {};
+    options2 = options2 || {};
     const onFileParsed = /* @__PURE__ */ __name(function(sequences) {
-      return validateSequenceArray(sequences, options);
+      return validateSequenceArray(sequences, options2);
     }, "onFileParsed");
     try {
       const res = new XMLParser({}).parse(string2);
@@ -127314,7 +127314,7 @@ function jbeiXmlToJson(string2, options) {
         success: true
       };
       try {
-        response.parsedSequence = parseJbeiXml(jbeiSeq, options);
+        response.parsedSequence = parseJbeiXml(jbeiSeq, options2);
         resultArray.push(response);
       } catch (e2) {
         console.error("error:", e2);
@@ -127858,8 +127858,8 @@ function validateFastqSet(header, sequence2, plusSign, quality) {
   }
 }
 __name(validateFastqSet, "validateFastqSet");
-function fastqToJson(fileString, options = {}) {
-  options.isProtein = false;
+function fastqToJson(fileString, options2 = {}) {
+  options2.isProtein = false;
   const lines = splitStringIntoLines(fileString);
   const resultArray = [];
   for (let i2 = 0; i2 + 3 < lines.length; i2 += 4) {
@@ -127896,28 +127896,28 @@ function fastqToJson(fileString, options = {}) {
     };
     resultArray.push(result);
   }
-  return validateSequenceArray(resultArray, options);
+  return validateSequenceArray(resultArray, options2);
 }
 __name(fastqToJson, "fastqToJson");
-function anyToJson(fileContentStringOrFileObj, options) {
+function anyToJson(fileContentStringOrFileObj, options2) {
   return __async(this, null, function* () {
     let fileContentString;
-    options = options || {};
-    let fileName = options.fileName || "";
+    options2 = options2 || {};
+    let fileName = options2.fileName || "";
     if (!fileName && typeof fileContentStringOrFileObj !== "string") {
       fileName = fileContentStringOrFileObj.name;
-      options.fileName = fileName;
+      options2.fileName = fileName;
     }
     const ext = extractFileExtension(fileName);
     if (typeof fileContentStringOrFileObj === "string") {
       fileContentString = fileContentStringOrFileObj;
     } else {
       if (/^(ab1)$/.test(ext)) {
-        return ab1ToJson(fileContentStringOrFileObj, options);
+        return ab1ToJson(fileContentStringOrFileObj, options2);
       } else if (/^(prot)$/.test(ext)) {
-        return snapgeneToJson(fileContentStringOrFileObj, options);
+        return snapgeneToJson(fileContentStringOrFileObj, options2);
       } else if (/^(dna)$/.test(ext)) {
-        return snapgeneToJson(fileContentStringOrFileObj, options);
+        return snapgeneToJson(fileContentStringOrFileObj, options2);
       } else if (/^(geneious)$/.test(ext)) {
         const a2 = yield getUint8ArrayFromFile(fileContentStringOrFileObj);
         let d2;
@@ -127931,22 +127931,22 @@ function anyToJson(fileContentStringOrFileObj, options) {
           const c2 = Object.values(b3)[0];
           d2 = new TextDecoder().decode(c2, { stream: false });
         }
-        return geneiousXmlToJson(d2, options);
+        return geneiousXmlToJson(d2, options2);
       } else {
         fileContentString = yield getUtf8StringFromFile(
           fileContentStringOrFileObj,
-          options
+          options2
         );
       }
     }
     if (/^(fasta|fas|fa|fna|ffn|faa)$/.test(ext)) {
-      return fastaToJson(fileContentString, options);
+      return fastaToJson(fileContentString, options2);
     } else if (/^(fastq)$/.test(ext)) {
-      return fastqToJson(fileContentString, options);
+      return fastqToJson(fileContentString, options2);
     } else if (/^(gb|gbk)$/.test(ext)) {
-      return genbankToJson(fileContentString, options);
+      return genbankToJson(fileContentString, options2);
     } else if (/^(seq)$/.test(ext) || /^(xml)$/.test(ext) && fileContentString.includes("seq:seq") && fileContentString.includes("jbei")) {
-      return jbeiXmlToJson(fileContentString, options);
+      return jbeiXmlToJson(fileContentString, options2);
     } else if (/^(json)$/.test(ext)) {
       const failure = {
         messages: [`Unable to parse JSON file ${fileName}`],
@@ -127955,7 +127955,7 @@ function anyToJson(fileContentStringOrFileObj, options) {
       try {
         const cleaned = tidyUpSequenceData(
           JSON.parse(fileContentString),
-          options
+          options2
         );
         if (!cleaned.sequence.length) return [failure];
         return [{ parsedSequence: cleaned, success: true }];
@@ -127964,11 +127964,11 @@ function anyToJson(fileContentStringOrFileObj, options) {
         return [failure];
       }
     } else if (/^(gp|genpep)$/.test(ext)) {
-      return genbankToJson(fileContentString, __spreadProps(__spreadValues({}, options), { isProtein: true }));
+      return genbankToJson(fileContentString, __spreadProps(__spreadValues({}, options2), { isProtein: true }));
     } else if (/^(xml|rdf)$/.test(ext)) {
       return sbolXmlToJson(
         fileContentString || fileContentStringOrFileObj,
-        options
+        options2
       );
     } else if (/^(gff|gff3)$/.test(ext)) {
       return gffToJson(fileContentStringOrFileObj);
@@ -127996,7 +127996,7 @@ function anyToJson(fileContentStringOrFileObj, options) {
         });
       }
       for (const parser of parsersToTry) {
-        const toReturn = yield parser.fn(fileContentString, options);
+        const toReturn = yield parser.fn(fileContentString, options2);
         if (successfulParsing(toReturn)) {
           toReturn.forEach(function(result) {
             result.messages.push("Parsed using " + parser.name + ".");
@@ -128121,8 +128121,8 @@ function cutUpStr(val, start2, end2) {
   return val.slice(start2, end2);
 }
 __name(cutUpStr, "cutUpStr");
-function featureToGenbankLocationString(feat, options) {
-  const { inclusive1BasedStart, inclusive1BasedEnd, isProtein: isProtein2 } = options;
+function featureToGenbankLocationString(feat, options2) {
+  const { inclusive1BasedStart, inclusive1BasedEnd, isProtein: isProtein2 } = options2;
   let locStr = "";
   if (feat.locations && feat.locations.length > 1) {
     feat.locations.forEach((loc, i2) => {
@@ -128153,25 +128153,25 @@ function featureToGenbankLocationString(feat, options) {
   return locStr;
 }
 __name(featureToGenbankLocationString, "featureToGenbankLocationString");
-function jsonToGenbank(_serSeq, options) {
-  options = options || {};
-  options.reformatSeqName = options.reformatSeqName !== false;
+function jsonToGenbank(_serSeq, options2) {
+  options2 = options2 || {};
+  options2.reformatSeqName = options2.reformatSeqName !== false;
   const serSeq = cloneDeep$1(_serSeq);
   if (!serSeq) return false;
   try {
     if (serSeq.isProtein || serSeq.type === "protein" || serSeq.type === "AA") {
       serSeq.isProtein = true;
       serSeq.sequence = serSeq.proteinSequence || serSeq.sequence;
-      options.isProtein = true;
+      options2.isProtein = true;
     }
     let content2 = null;
     const cutUp = typeof serSeq.sequence === "string" ? cutUpStr : cutUpArray;
     if (!serSeq.sequence) serSeq.sequence = "";
     let lines = [];
-    lines.push(createGenbankLocus(serSeq, options));
+    lines.push(createGenbankLocus(serSeq, options2));
     if (serSeq.definition || serSeq.description) {
       lines.push(
-        "DEFINITION  " + mangleOrStripUrls(serSeq.definition || serSeq.description, options)
+        "DEFINITION  " + mangleOrStripUrls(serSeq.definition || serSeq.description, options2)
       );
     }
     if (serSeq.accession) {
@@ -128230,7 +128230,7 @@ function jsonToGenbank(_serSeq, options) {
         lines.push("FEATURES             Location/Qualifiers");
       }
       lines.push(
-        featureToGenbankString(feat, __spreadProps(__spreadValues({}, options), {
+        featureToGenbankString(feat, __spreadProps(__spreadValues({}, options2), {
           featurePadLength: longestFeatureTypeLength + 1
         }))
       );
@@ -128256,7 +128256,7 @@ function jsonToGenbank(_serSeq, options) {
   }
 }
 __name(jsonToGenbank, "jsonToGenbank");
-function createGenbankLocus(serSeq, options) {
+function createGenbankLocus(serSeq, options2) {
   var _a2, _b2;
   if (serSeq.sequence.symbols) {
     serSeq.sequence = serSeq.sequence.symbols.split("");
@@ -128272,7 +128272,7 @@ function createGenbankLocus(serSeq, options) {
   const date = getCurrentDateString();
   let line = StringUtil.rpad("LOCUS", " ", 12);
   let nameToUse = serSeq.name || "Untitled_Sequence";
-  nameToUse = options.reformatSeqName ? reformatName(nameToUse) : nameToUse;
+  nameToUse = options2.reformatSeqName ? reformatName(nameToUse) : nameToUse;
   line += StringUtil.rpad(nameToUse, " ", 16);
   line += " ";
   line += StringUtil.lpad(String(serSeq.sequence.length), " ", 11);
@@ -128303,8 +128303,8 @@ function getCurrentDateString() {
 }
 __name(getCurrentDateString, "getCurrentDateString");
 const standardLineLength = 79;
-function featureNoteInDataToGenbankString(name2, value, options) {
-  const valueString = mangleOrStripUrls(value, options);
+function featureNoteInDataToGenbankString(name2, value, options2) {
+  const valueString = mangleOrStripUrls(value, options2);
   if (valueString.length > standardLineLength - 25 - name2.length) {
     const lines = [];
     let currentIndex = 0;
@@ -128340,22 +128340,22 @@ function featureNoteInDataToGenbankString(name2, value, options) {
     }
     return lines.join("\r\n");
   }
-  return StringUtil.lpad("/", " ", 22) + name2 + '="' + mangleOrStripUrls(value, options) + '"';
+  return StringUtil.lpad("/", " ", 22) + name2 + '="' + mangleOrStripUrls(value, options2) + '"';
 }
 __name(featureNoteInDataToGenbankString, "featureNoteInDataToGenbankString");
-function featureToGenbankString(feat, options) {
+function featureToGenbankString(feat, options2) {
   const lines = [];
   if (feat.type === "primer") {
     feat.type = "primer_bind";
   }
-  const line = "     " + StringUtil.rpad(feat.type || "misc_feature", " ", options.featurePadLength);
-  const locStr = featureToGenbankLocationString(feat, options);
+  const line = "     " + StringUtil.rpad(feat.type || "misc_feature", " ", options2.featurePadLength);
+  const locStr = featureToGenbankLocationString(feat, options2);
   lines.push(line + locStr);
   lines.push(
     featureNoteInDataToGenbankString(
       "label",
       feat.name || "Untitled Feature",
-      options
+      options2
     )
   );
   if (feat.bases && feat.bases.length && feat.type === "primer_bind") {
@@ -128386,7 +128386,7 @@ function featureToGenbankString(feat, options) {
         if (key === "color" || key === "labelColor") return;
         if (notes[key] instanceof Array) {
           notes[key].forEach(function(value) {
-            lines.push(featureNoteInDataToGenbankString(key, value, options));
+            lines.push(featureNoteInDataToGenbankString(key, value, options2));
           });
         } else {
           console.warn("Warning: Note object expected array values");
@@ -128400,11 +128400,11 @@ function featureToGenbankString(feat, options) {
   feat.color = feat.notes && feat.notes.color || feat.color;
   feat.labelColor = feat.notes && feat.notes.labelColor || feat.labelColor;
   if (feat.color && Color.rgb(feat.color).string() !== Color.rgb(getFeatureToColorMap({ includeHidden: true })[feat.type]).string()) {
-    lines.push(featureNoteInDataToGenbankString("color", feat.color, options));
+    lines.push(featureNoteInDataToGenbankString("color", feat.color, options2));
   }
   if (feat.labelColor) {
     lines.push(
-      featureNoteInDataToGenbankString("labelColor", feat.labelColor, options)
+      featureNoteInDataToGenbankString("labelColor", feat.labelColor, options2)
     );
   }
   return lines.join("\r\n");
@@ -128438,7 +128438,7 @@ function addDigestPartFieldsToNotes(ann) {
   );
 }
 __name(addDigestPartFieldsToNotes, "addDigestPartFieldsToNotes");
-function jsonToFasta(jsonSequence, options) {
+function jsonToFasta(jsonSequence, options2) {
   const cleanedData = tidyUpSequenceData(jsonSequence);
   const {
     name: name2,
@@ -128450,16 +128450,16 @@ function jsonToFasta(jsonSequence, options) {
     proteinSize,
     proteinSequence
   } = cleanedData;
-  options = __spreadValues({
+  options2 = __spreadValues({
     sequence: isProtein2 && proteinSequence ? proteinSequence : sequence2,
     size: isProtein2 && proteinSequence ? proteinSize : size3
-  }, options);
-  const seqToUse = options.sequence;
-  const sizeToUse = options.size;
+  }, options2);
+  const seqToUse = options2.sequence;
+  const sizeToUse = options2.size;
   let fastaString = "";
   fastaString += `>${name2 || "Untitled Sequence"}|`;
   fastaString += "|" + sizeToUse;
-  fastaString += description2 ? "|" + mangleOrStripUrls(description2, options) : "";
+  fastaString += description2 ? "|" + mangleOrStripUrls(description2, options2) : "";
   fastaString += "|" + (circular2 ? "circular" : "linear");
   fastaString += "\n";
   fastaString += (seqToUse.match(/.{1,80}/g) || []).join("\n");
@@ -131141,33 +131141,33 @@ function requireDomToImage() {
         }
       };
       module2.exports = domtoimage2;
-      function toSvg(node2, options) {
-        options = options || {};
-        copyOptions2(options);
+      function toSvg(node2, options2) {
+        options2 = options2 || {};
+        copyOptions2(options2);
         return Promise.resolve(node2).then(function(node22) {
-          return cloneNode(node22, options.filter, true);
+          return cloneNode(node22, options2.filter, true);
         }).then(embedFonts).then(inlineImages).then(applyOptions).then(function(clone4) {
           return makeSvgDataUri(
             clone4,
-            options.width || util2.width(node2),
-            options.height || util2.height(node2)
+            options2.width || util2.width(node2),
+            options2.height || util2.height(node2)
           );
         });
         function applyOptions(clone4) {
-          if (options.bgcolor) clone4.style.backgroundColor = options.bgcolor;
-          if (options.width) clone4.style.width = options.width + "px";
-          if (options.height) clone4.style.height = options.height + "px";
-          if (options.style)
-            Object.keys(options.style).forEach(function(property2) {
-              clone4.style[property2] = options.style[property2];
+          if (options2.bgcolor) clone4.style.backgroundColor = options2.bgcolor;
+          if (options2.width) clone4.style.width = options2.width + "px";
+          if (options2.height) clone4.style.height = options2.height + "px";
+          if (options2.style)
+            Object.keys(options2.style).forEach(function(property2) {
+              clone4.style[property2] = options2.style[property2];
             });
           return clone4;
         }
         __name(applyOptions, "applyOptions");
       }
       __name(toSvg, "toSvg");
-      function toPixelData(node2, options) {
-        return draw(node2, options || {}).then(function(canvas) {
+      function toPixelData(node2, options2) {
+        return draw(node2, options2 || {}).then(function(canvas) {
           return canvas.getContext("2d").getImageData(
             0,
             0,
@@ -131177,49 +131177,49 @@ function requireDomToImage() {
         });
       }
       __name(toPixelData, "toPixelData");
-      function toPng(node2, options) {
-        return draw(node2, options || {}).then(function(canvas) {
+      function toPng(node2, options2) {
+        return draw(node2, options2 || {}).then(function(canvas) {
           return canvas.toDataURL();
         });
       }
       __name(toPng, "toPng");
-      function toJpeg(node2, options) {
-        options = options || {};
-        return draw(node2, options).then(function(canvas) {
-          return canvas.toDataURL("image/jpeg", options.quality || 1);
+      function toJpeg(node2, options2) {
+        options2 = options2 || {};
+        return draw(node2, options2).then(function(canvas) {
+          return canvas.toDataURL("image/jpeg", options2.quality || 1);
         });
       }
       __name(toJpeg, "toJpeg");
-      function toBlob(node2, options) {
-        return draw(node2, options || {}).then(util2.canvasToBlob);
+      function toBlob(node2, options2) {
+        return draw(node2, options2 || {}).then(util2.canvasToBlob);
       }
       __name(toBlob, "toBlob");
-      function copyOptions2(options) {
-        if (typeof options.imagePlaceholder === "undefined") {
+      function copyOptions2(options2) {
+        if (typeof options2.imagePlaceholder === "undefined") {
           domtoimage2.impl.options.imagePlaceholder = defaultOptions2.imagePlaceholder;
         } else {
-          domtoimage2.impl.options.imagePlaceholder = options.imagePlaceholder;
+          domtoimage2.impl.options.imagePlaceholder = options2.imagePlaceholder;
         }
-        if (typeof options.cacheBust === "undefined") {
+        if (typeof options2.cacheBust === "undefined") {
           domtoimage2.impl.options.cacheBust = defaultOptions2.cacheBust;
         } else {
-          domtoimage2.impl.options.cacheBust = options.cacheBust;
+          domtoimage2.impl.options.cacheBust = options2.cacheBust;
         }
       }
       __name(copyOptions2, "copyOptions");
-      function draw(domNode, options) {
-        return toSvg(domNode, options).then(util2.makeImage).then(util2.delay(100)).then(function(image2) {
+      function draw(domNode, options2) {
+        return toSvg(domNode, options2).then(util2.makeImage).then(util2.delay(100)).then(function(image2) {
           var canvas = newCanvas(domNode);
           canvas.getContext("2d").drawImage(image2, 0, 0);
           return canvas;
         });
         function newCanvas(domNode2) {
           var canvas = document.createElement("canvas");
-          canvas.width = options.width || util2.width(domNode2);
-          canvas.height = options.height || util2.height(domNode2);
-          if (options.bgcolor) {
+          canvas.width = options2.width || util2.width(domNode2);
+          canvas.height = options2.height || util2.height(domNode2);
+          if (options2.bgcolor) {
             var ctx = canvas.getContext("2d");
-            ctx.fillStyle = options.bgcolor;
+            ctx.fillStyle = options2.bgcolor;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
           return canvas;
@@ -132202,7 +132202,7 @@ const importSequenceFromFile = /* @__PURE__ */ __name((props) => (_0, ..._1) => 
   }
   __name(finishDisplayingSeq, "finishDisplayingSeq");
 }), "importSequenceFromFile");
-const exportSequenceToFile = /* @__PURE__ */ __name((props) => (format2, options) => {
+const exportSequenceToFile = /* @__PURE__ */ __name((props) => (format2, options2) => {
   const { sequenceData: sequenceData2 } = props;
   let convert2, fileExt;
   if (format2 === "genbank") {
@@ -132221,7 +132221,7 @@ const exportSequenceToFile = /* @__PURE__ */ __name((props) => (format2, options
     console.error(`Invalid export format: '${format2}'`);
     return;
   }
-  const blob = new Blob([convert2(sequenceData2, options)], {
+  const blob = new Blob([convert2(sequenceData2, options2)], {
     type: "text/plain"
   });
   const filename = `${sequenceData2.name || "Untitled_Sequence"}.${fileExt}`;
@@ -132270,7 +132270,7 @@ const withEditorProps = compose(
           sequenceDataToInsert,
           existingSequenceData,
           caretPositionOrRange,
-          options
+          options: options2
         } = props.beforeSequenceInsertOrDelete ? (yield props.beforeSequenceInsertOrDelete(
           tidyUpSequenceData(_sequenceDataToInsert, {
             getAcceptedInsertChars: props.getAcceptedInsertChars
@@ -132286,9 +132286,9 @@ const withEditorProps = compose(
             sequenceDataToInsert || _sequenceDataToInsert,
             existingSequenceData || _existingSequenceData,
             caretPositionOrRange || _caretPositionOrRange,
-            options || _options
+            options2 || _options
           ),
-          options || _options || {}
+          options2 || _options || {}
         ];
       });
     }, "wrappedInsertSequenceDataAtPositionOrRange"),
@@ -132711,8 +132711,8 @@ function getShowGCContent(state2, ownProps) {
   return toRet;
 }
 __name(getShowGCContent, "getShowGCContent");
-function jsonToJson(incomingJson, options) {
-  const { getAcceptedInsertChars } = options || {};
+function jsonToJson(incomingJson, options2) {
+  const { getAcceptedInsertChars } = options2 || {};
   return JSON.stringify(
     omit$1(
       cleanUpTeselagenJsonForExport(
@@ -133353,10 +133353,10 @@ function getOptions(shared2, fromBinding) {
 __name(getOptions, "getOptions");
 function bindEvents(el, bindings, sharedOptions) {
   const unbindings = bindings.map((binding) => {
-    const options = getOptions(sharedOptions, binding.options);
-    el.addEventListener(binding.eventName, binding.fn, options);
+    const options2 = getOptions(sharedOptions, binding.options);
+    el.addEventListener(binding.eventName, binding.fn, options2);
     return /* @__PURE__ */ __name(function unbind2() {
-      el.removeEventListener(binding.eventName, binding.fn, options);
+      el.removeEventListener(binding.eventName, binding.fn, options2);
     }, "unbind");
   });
   return /* @__PURE__ */ __name(function unbindAll() {
@@ -133910,12 +133910,12 @@ function getDisplacementGroups(_ref) {
   });
 }
 __name(getDisplacementGroups, "getDisplacementGroups");
-function getIndexOfLastItem(draggables, options) {
+function getIndexOfLastItem(draggables, options2) {
   if (!draggables.length) {
     return 0;
   }
   const indexOfLastItem = draggables[draggables.length - 1].descriptor.index;
-  return options.inHomeList ? indexOfLastItem : indexOfLastItem + 1;
+  return options2.inHomeList ? indexOfLastItem : indexOfLastItem + 1;
 }
 __name(getIndexOfLastItem, "getIndexOfLastItem");
 function goAtEnd(_ref) {
@@ -137895,19 +137895,19 @@ let count$1 = 0;
 const defaults = {
   separator: "::"
 };
-function useDeprecatedUniqueId(prefix2, options) {
-  if (options === void 0) {
-    options = defaults;
+function useDeprecatedUniqueId(prefix2, options2) {
+  if (options2 === void 0) {
+    options2 = defaults;
   }
-  return useMemo(() => `${prefix2}${options.separator}${count$1++}`, [options.separator, prefix2]);
+  return useMemo(() => `${prefix2}${options2.separator}${count$1++}`, [options2.separator, prefix2]);
 }
 __name(useDeprecatedUniqueId, "useDeprecatedUniqueId");
-function useUniqueId(prefix2, options) {
-  if (options === void 0) {
-    options = defaults;
+function useUniqueId(prefix2, options2) {
+  if (options2 === void 0) {
+    options2 = defaults;
   }
   const id2 = React$1.useId();
-  return useMemo(() => `${prefix2}${options.separator}${id2}`, [options.separator, prefix2, id2]);
+  return useMemo(() => `${prefix2}${options2.separator}${id2}`, [options2.separator, prefix2, id2]);
 }
 __name(useUniqueId, "useUniqueId");
 var useUniqueId$1 = "useId" in React$1 ? useUniqueId : useDeprecatedUniqueId;
@@ -138211,11 +138211,11 @@ function useMouseSensor(api) {
       if (!id2) {
         return;
       }
-      const options = api.findOptionsForDraggable(id2);
-      if (!options) {
+      const options2 = api.findOptionsForDraggable(id2);
+      if (!options2) {
         return;
       }
-      if (options.shouldRespectForcePress) {
+      if (options2.shouldRespectForcePress) {
         return;
       }
       if (!api.canGetLock(id2)) {
@@ -138225,11 +138225,11 @@ function useMouseSensor(api) {
     }, "fn")
   }), [api]);
   const listenForCapture = useCallback(/* @__PURE__ */ __name(function listenForCapture2() {
-    const options = {
+    const options2 = {
       passive: false,
       capture: true
     };
-    unbindEventsRef.current = bindEvents(window, [preventForcePressBinding, startCaptureBinding], options);
+    unbindEventsRef.current = bindEvents(window, [preventForcePressBinding, startCaptureBinding], options2);
   }, "listenForCapture2"), [preventForcePressBinding, startCaptureBinding]);
   const stop = useCallback(() => {
     const current = phaseRef.current;
@@ -138253,7 +138253,7 @@ function useMouseSensor(api) {
     }
   }, [stop]);
   const bindCapturingEvents = useCallback(/* @__PURE__ */ __name(function bindCapturingEvents2() {
-    const options = {
+    const options2 = {
       capture: true,
       passive: false
     };
@@ -138265,7 +138265,7 @@ function useMouseSensor(api) {
         phaseRef.current = phase;
       }, "setPhase")
     });
-    unbindEventsRef.current = bindEvents(window, bindings, options);
+    unbindEventsRef.current = bindEvents(window, bindings, options2);
   }, "bindCapturingEvents2"), [cancel, stop]);
   const startPendingDrag = useCallback(/* @__PURE__ */ __name(function startPendingDrag2(actions2, point2) {
     !(phaseRef.current.type === "IDLE") ? invariant() : void 0;
@@ -138425,11 +138425,11 @@ function useKeyboardSensor(api) {
     [api]
   );
   const listenForCapture = useCallback(/* @__PURE__ */ __name(function tryStartCapture() {
-    const options = {
+    const options2 = {
       passive: false,
       capture: true
     };
-    unbindEventsRef.current = bindEvents(window, [startCaptureBinding], options);
+    unbindEventsRef.current = bindEvents(window, [startCaptureBinding], options2);
   }, "tryStartCapture"), [startCaptureBinding]);
   useLayoutEffect(/* @__PURE__ */ __name(function mount() {
     listenForCapture();
@@ -138625,11 +138625,11 @@ function useTouchSensor(api) {
     [api]
   );
   const listenForCapture = useCallback(/* @__PURE__ */ __name(function listenForCapture2() {
-    const options = {
+    const options2 = {
       capture: true,
       passive: false
     };
-    unbindEventsRef.current = bindEvents(window, [startCaptureBinding], options);
+    unbindEventsRef.current = bindEvents(window, [startCaptureBinding], options2);
   }, "listenForCapture2"), [startCaptureBinding]);
   const stop = useCallback(() => {
     const current = phaseRef.current;
@@ -138656,7 +138656,7 @@ function useTouchSensor(api) {
     }
   }, [stop]);
   const bindCapturingEvents = useCallback(/* @__PURE__ */ __name(function bindCapturingEvents2() {
-    const options = {
+    const options2 = {
       capture: true,
       passive: false
     };
@@ -138665,8 +138665,8 @@ function useTouchSensor(api) {
       completed: stop,
       getPhase
     };
-    const unbindTarget = bindEvents(window, getHandleBindings(args), options);
-    const unbindWindow = bindEvents(window, getWindowBindings(args), options);
+    const unbindTarget = bindEvents(window, getHandleBindings(args), options2);
+    const unbindWindow = bindEvents(window, getWindowBindings(args), options2);
     unbindEventsRef.current = /* @__PURE__ */ __name(function unbindAll() {
       unbindTarget();
       unbindWindow();
@@ -138923,14 +138923,14 @@ function tryStart(_ref3) {
     }
     store2.dispatch(lift$1(args.liftActionArgs));
     phase = "DRAGGING";
-    function finish2(reason, options) {
-      if (options === void 0) {
-        options = {
+    function finish2(reason, options2) {
+      if (options2 === void 0) {
+        options2 = {
           shouldBlockNextClick: false
         };
       }
       args.cleanup();
-      if (options.shouldBlockNextClick) {
+      if (options2.shouldBlockNextClick) {
         const unbind2 = bindEvents(window, [{
           eventName: "click",
           fn: preventDefault$1,
@@ -138956,8 +138956,8 @@ function tryStart(_ref3) {
         shouldWarn: false
       }), "isActive"),
       shouldRespectForcePress: getShouldRespectForcePress,
-      drop: /* @__PURE__ */ __name((options) => finish2("DROP", options), "drop"),
-      cancel: /* @__PURE__ */ __name((options) => finish2("CANCEL", options), "cancel")
+      drop: /* @__PURE__ */ __name((options2) => finish2("DROP", options2), "drop"),
+      cancel: /* @__PURE__ */ __name((options2) => finish2("CANCEL", options2), "cancel")
     }, args.actions);
   }
   __name(lift2, "lift2");
@@ -139064,14 +139064,14 @@ function useSensorMarshal(_ref4) {
       draggableId
     });
   }, [lockAPI, registry, store2]);
-  const tryGetLock = useCallback((draggableId, forceStop, options) => tryStart({
+  const tryGetLock = useCallback((draggableId, forceStop, options2) => tryStart({
     lockAPI,
     registry,
     contextId,
     store: store2,
     draggableId,
     forceSensorStop: forceStop || null,
-    sourceEvent: options && options.sourceEvent ? options.sourceEvent : null
+    sourceEvent: options2 && options2.sourceEvent ? options2.sourceEvent : null
   }), [contextId, lockAPI, registry, store2]);
   const findClosestDraggableId = useCallback((event) => tryGetClosestDraggableIdFromEvent(contextId, event), [contextId]);
   const findOptionsForDraggable = useCallback((id2) => {
@@ -139361,7 +139361,7 @@ function useDraggablePublisher(args) {
     shouldRespectForcePress,
     isEnabled
   } = args;
-  const options = useMemo(() => ({
+  const options2 = useMemo(() => ({
     canDragInteractiveElements,
     shouldRespectForcePress,
     isEnabled
@@ -139374,9 +139374,9 @@ function useDraggablePublisher(args) {
   const entry = useMemo(() => ({
     uniqueId: uniqueId2,
     descriptor,
-    options,
+    options: options2,
     getDimension: getDimension2
-  }), [descriptor, getDimension2, options, uniqueId2]);
+  }), [descriptor, getDimension2, options2, uniqueId2]);
   const publishedRef = reactExports.useRef(entry);
   const isFirstPublishRef = reactExports.useRef(true);
   useLayoutEffect(() => {
@@ -139943,7 +139943,7 @@ const immediate = {
 const delayed = {
   passive: true
 };
-var getListenerOptions = /* @__PURE__ */ __name((options) => options.shouldPublishImmediately ? immediate : delayed, "getListenerOptions");
+var getListenerOptions = /* @__PURE__ */ __name((options2) => options2.shouldPublishImmediately ? immediate : delayed, "getListenerOptions");
 const getClosestScrollableFromDrag = /* @__PURE__ */ __name((dragging) => dragging && dragging.env.closestScrollable || null, "getClosestScrollableFromDrag");
 function useDroppablePublisher(args) {
   const whileDraggingRef = reactExports.useRef(null);
@@ -139984,14 +139984,14 @@ function useDroppablePublisher(args) {
     const dragging = whileDraggingRef.current;
     const closest2 = getClosestScrollableFromDrag(dragging);
     !(dragging && closest2) ? invariant() : void 0;
-    const options = dragging.scrollOptions;
-    if (options.shouldPublishImmediately) {
+    const options2 = dragging.scrollOptions;
+    if (options2.shouldPublishImmediately) {
       updateScroll();
       return;
     }
     scheduleScrollUpdate();
   }, [scheduleScrollUpdate, updateScroll]);
-  const getDimensionAndWatchScroll = useCallback((windowScroll, options) => {
+  const getDimensionAndWatchScroll = useCallback((windowScroll, options2) => {
     !!whileDraggingRef.current ? invariant() : void 0;
     const previous2 = previousRef.current;
     const ref2 = previous2.getDroppableRef();
@@ -140001,7 +140001,7 @@ function useDroppablePublisher(args) {
       ref: ref2,
       descriptor,
       env: env2,
-      scrollOptions: options
+      scrollOptions: options2
     };
     whileDraggingRef.current = dragging;
     const dimension = getDimension({
@@ -140618,15 +140618,15 @@ function hasRunningReaction() {
 }
 __name(hasRunningReaction, "hasRunningReaction");
 var IS_REACTION = Symbol("is reaction");
-function observe(fn4, options) {
-  if (options === void 0) options = {};
+function observe(fn4, options2) {
+  if (options2 === void 0) options2 = {};
   var reaction = fn4[IS_REACTION] ? fn4 : /* @__PURE__ */ __name(function reaction2() {
     return runAsReaction(reaction2, fn4, this, arguments);
   }, "reaction");
-  reaction.scheduler = options.scheduler;
-  reaction.debugger = options.debugger;
+  reaction.scheduler = options2.scheduler;
+  reaction.debugger = options2.debugger;
   reaction[IS_REACTION] = true;
-  if (!options.lazy) {
+  if (!options2.lazy) {
     reaction();
   }
   return reaction;
@@ -144243,13 +144243,13 @@ function Orfs(props) {
 __name(Orfs, "Orfs");
 const storage = {
   data: /* @__PURE__ */ new Map(),
-  get(key, defaultValue2, options) {
+  get(key, defaultValue2, options2) {
     try {
       if (this.data.has(key)) {
         return this.data.get(key);
       } else {
         const item = localStorage.getItem(key);
-        if ((options === null || options === void 0 ? void 0 : options.isSimpleString) === true) {
+        if ((options2 === null || options2 === void 0 ? void 0 : options2.isSimpleString) === true) {
           return item;
         } else {
           return parseJSON(item);
@@ -144260,9 +144260,9 @@ const storage = {
       return defaultValue2;
     }
   },
-  set(key, value, options) {
+  set(key, value, options2) {
     try {
-      localStorage.setItem(key, typeof value !== "string" || !((options === null || options === void 0 ? void 0 : options.isSimpleString) === true) ? JSON.stringify(value) : value);
+      localStorage.setItem(key, typeof value !== "string" || !((options2 === null || options2 === void 0 ? void 0 : options2.isSimpleString) === true) ? JSON.stringify(value) : value);
       this.data.delete(key);
     } catch (err2) {
       console.warn(`use-local-storage-state - Error setting stored value, using data.set instead:`, err2, value);
@@ -144323,28 +144323,28 @@ Storage.prototype.clear = new Proxy(Storage.prototype.clear, {
     return Reflect.apply(target, thisArg, argumentList);
   }
 });
-function useLocalStorageState(key, options) {
+function useLocalStorageState(key, options2) {
   if (typeof window === "undefined") {
     return [
-      options === null || options === void 0 ? void 0 : options.defaultValue,
+      options2 === null || options2 === void 0 ? void 0 : options2.defaultValue,
       () => {
       },
       { isPersistent: true, removeItem: /* @__PURE__ */ __name(() => {
       }, "removeItem") }
     ];
   }
-  return useClientLocalStorageState(key, options);
+  return useClientLocalStorageState(key, options2);
 }
 __name(useLocalStorageState, "useLocalStorageState");
-function useClientLocalStorageState(key, options) {
+function useClientLocalStorageState(key, options2) {
   const isFirstRender = reactExports.useRef(true);
-  const defaultValue2 = reactExports.useRef(options === null || options === void 0 ? void 0 : options.defaultValue).current;
+  const defaultValue2 = reactExports.useRef(options2 === null || options2 === void 0 ? void 0 : options2.defaultValue).current;
   const [id2, forceUpdate] = reactExports.useReducer((number2) => number2 + 1, 0);
   const setState = reactExports.useCallback(
     (newValue) => {
       const isCallable = /* @__PURE__ */ __name((value) => typeof value === "function", "isCallable");
-      const newUnwrappedValue = isCallable(newValue) ? newValue(storage.get(key, defaultValue2, options)) : newValue;
-      storage.set(key, newUnwrappedValue, options);
+      const newUnwrappedValue = isCallable(newValue) ? newValue(storage.get(key, defaultValue2, options2)) : newValue;
+      storage.set(key, newUnwrappedValue, options2);
       reactDomExports.unstable_batchedUpdates(() => {
         for (const update2 of activeHooks) {
           if (update2.key === key) {
@@ -144386,16 +144386,16 @@ function useClientLocalStorageState(key, options) {
     };
   }, [key]);
   if (defaultValue2 !== void 0 && !storage.data.has(key) && localStorage.getItem(key) === null) {
-    storage.set(key, defaultValue2, options);
+    storage.set(key, defaultValue2, options2);
   }
-  const isFirstSsrRender = reactExports.useRef(options === null || options === void 0 ? void 0 : options.ssr).current === true && isFirstRender.current;
-  if (isFirstSsrRender && (storage.data.has(key) || defaultValue2 !== storage.get(key, defaultValue2, options))) {
+  const isFirstSsrRender = reactExports.useRef(options2 === null || options2 === void 0 ? void 0 : options2.ssr).current === true && isFirstRender.current;
+  if (isFirstSsrRender && (storage.data.has(key) || defaultValue2 !== storage.get(key, defaultValue2, options2))) {
     forceUpdate();
     isFirstRender.current = false;
   }
   return reactExports.useMemo(
     () => [
-      isFirstSsrRender ? defaultValue2 : storage.get(key, defaultValue2, options),
+      isFirstSsrRender ? defaultValue2 : storage.get(key, defaultValue2, options2),
       setState,
       {
         isPersistent: isFirstSsrRender || !storage.data.has(key),
@@ -146428,7 +146428,7 @@ const DrawLabelGroup = withHover(function({
     content2
   );
 });
-function LabelLine(pointArray, options) {
+function LabelLine(pointArray, options2) {
   let points = "";
   pointArray.forEach(function({ x: x2, y: y2 }) {
     if (!x2 && x2 !== 0) return;
@@ -146444,7 +146444,7 @@ function LabelLine(pointArray, options) {
       fill: "none",
       strokeWidth: 1,
       className: "veLabelLine"
-    }, options))
+    }, options2))
   ));
 }
 __name(LabelLine, "LabelLine");
@@ -148125,23 +148125,23 @@ function requireClipboard() {
                   return fakeElement;
                 }
                 __name(createFakeElement, "createFakeElement");
-                var fakeCopyAction = /* @__PURE__ */ __name(function fakeCopyAction2(value, options) {
+                var fakeCopyAction = /* @__PURE__ */ __name(function fakeCopyAction2(value, options2) {
                   var fakeElement = createFakeElement(value);
-                  options.container.appendChild(fakeElement);
+                  options2.container.appendChild(fakeElement);
                   var selectedText = select_default()(fakeElement);
                   command("copy");
                   fakeElement.remove();
                   return selectedText;
                 }, "fakeCopyAction");
                 var ClipboardActionCopy = /* @__PURE__ */ __name(function ClipboardActionCopy2(target) {
-                  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {
+                  var options2 = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {
                     container: document.body
                   };
                   var selectedText = "";
                   if (typeof target === "string") {
-                    selectedText = fakeCopyAction(target, options);
+                    selectedText = fakeCopyAction(target, options2);
                   } else if (target instanceof HTMLInputElement && !["text", "search", "url", "tel", "password"].includes(target === null || target === void 0 ? void 0 : target.type)) {
-                    selectedText = fakeCopyAction(target.value, options);
+                    selectedText = fakeCopyAction(target.value, options2);
                   } else {
                     selectedText = select_default()(target);
                     command("copy");
@@ -148164,8 +148164,8 @@ function requireClipboard() {
                 }
                 __name(_typeof2, "_typeof");
                 var ClipboardActionDefault = /* @__PURE__ */ __name(function ClipboardActionDefault2() {
-                  var options = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-                  var _options$action = options.action, action2 = _options$action === void 0 ? "copy" : _options$action, container = options.container, target = options.target, text2 = options.text;
+                  var options2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+                  var _options$action = options2.action, action2 = _options$action === void 0 ? "copy" : _options$action, container = options2.container, target = options2.target, text2 = options2.text;
                   if (action2 !== "copy" && action2 !== "cut") {
                     throw new Error('Invalid "action" value, use either "copy" or "cut"');
                   }
@@ -148304,11 +148304,11 @@ function requireClipboard() {
                 var Clipboard2 = /* @__PURE__ */ function(_Emitter) {
                   _inherits2(Clipboard3, _Emitter);
                   var _super = _createSuper(Clipboard3);
-                  function Clipboard3(trigger2, options) {
+                  function Clipboard3(trigger2, options2) {
                     var _this;
                     _classCallCheck2(this, Clipboard3);
                     _this = _super.call(this);
-                    _this.resolveOptions(options);
+                    _this.resolveOptions(options2);
                     _this.listenClick(trigger2);
                     return _this;
                   }
@@ -148316,11 +148316,11 @@ function requireClipboard() {
                   _createClass2(Clipboard3, [{
                     key: "resolveOptions",
                     value: /* @__PURE__ */ __name(function resolveOptions() {
-                      var options = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-                      this.action = typeof options.action === "function" ? options.action : this.defaultAction;
-                      this.target = typeof options.target === "function" ? options.target : this.defaultTarget;
-                      this.text = typeof options.text === "function" ? options.text : this.defaultText;
-                      this.container = clipboard_typeof(options.container) === "object" ? options.container : document.body;
+                      var options2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+                      this.action = typeof options2.action === "function" ? options2.action : this.defaultAction;
+                      this.target = typeof options2.target === "function" ? options2.target : this.defaultTarget;
+                      this.text = typeof options2.text === "function" ? options2.text : this.defaultText;
+                      this.container = clipboard_typeof(options2.container) === "object" ? options2.container : document.body;
                     }, "resolveOptions")
                     /**
                      * Adds a click event listener to the passed trigger.
@@ -148408,10 +148408,10 @@ function requireClipboard() {
                   }], [{
                     key: "copy",
                     value: /* @__PURE__ */ __name(function copy(target) {
-                      var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {
+                      var options2 = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {
                         container: document.body
                       };
-                      return actions_copy(target, options);
+                      return actions_copy(target, options2);
                     }, "copy")
                     /**
                      * Allow fire programmatically a cut action
@@ -149470,10 +149470,10 @@ function requireCombokeys() {
   if (hasRequiredCombokeys) return Combokeys$1.exports;
   hasRequiredCombokeys = 1;
   (function(module2) {
-    module2.exports = function(element2, options) {
+    module2.exports = function(element2, options2) {
       var self2 = this;
       var Combokeys2 = self2.constructor;
-      self2.options = Object.assign({ storeInstancesGlobally: true }, options || {});
+      self2.options = Object.assign({ storeInstancesGlobally: true }, options2 || {});
       self2.callbacks = {};
       self2.directMap = {};
       self2.sequenceLevels = {};
@@ -154840,11 +154840,11 @@ const _EventStore = class _EventStore {
     this._ctrl = ctrl;
     this._gestureKey = gestureKey;
   }
-  add(element2, device, action2, handler, options) {
+  add(element2, device, action2, handler, options2) {
     const listeners = this._listeners;
     const type2 = toDomEventType(device, action2);
     const _options = this._gestureKey ? this._ctrl.config[this._gestureKey].eventOptions : {};
-    const eventOptions = _objectSpread2(_objectSpread2({}, _options), options);
+    const eventOptions = _objectSpread2(_objectSpread2({}, _options), options2);
     element2.addEventListener(type2, handler, eventOptions);
     const remove3 = /* @__PURE__ */ __name(() => {
       element2.removeEventListener(type2, handler, eventOptions);
@@ -154986,10 +154986,10 @@ function resolveGestures(ctrl, internalHandlers) {
   if (internalHandlers.hover) setupGesture(ctrl, "hover");
 }
 __name(resolveGestures, "resolveGestures");
-const bindToProps = /* @__PURE__ */ __name((props, eventOptions, withPassiveOption) => (device, action2, handler, options = {}, isNative2 = false) => {
+const bindToProps = /* @__PURE__ */ __name((props, eventOptions, withPassiveOption) => (device, action2, handler, options2 = {}, isNative2 = false) => {
   var _options$capture, _options$passive;
-  const capture = (_options$capture = options.capture) !== null && _options$capture !== void 0 ? _options$capture : eventOptions.capture;
-  const passive2 = (_options$passive = options.passive) !== null && _options$passive !== void 0 ? _options$passive : eventOptions.passive;
+  const capture = (_options$capture = options2.capture) !== null && _options$capture !== void 0 ? _options$capture : eventOptions.capture;
+  const passive2 = (_options$passive = options2.passive) !== null && _options$passive !== void 0 ? _options$passive : eventOptions.passive;
   let handlerProp = isNative2 ? device : toHandlerProp(device, action2, capture);
   if (withPassiveOption && passive2) handlerProp += "Passive";
   props[handlerProp] = props[handlerProp] || [];
@@ -163656,17 +163656,17 @@ function requireLodash() {
           return result2;
         }
         __name(curryRight, "curryRight");
-        function debounce2(func, wait, options) {
+        function debounce2(func, wait, options2) {
           var lastArgs, lastThis, maxWait, result2, timerId, lastCallTime, lastInvokeTime = 0, leading = false, maxing = false, trailing = true;
           if (typeof func != "function") {
             throw new TypeError2(FUNC_ERROR_TEXT2);
           }
           wait = toNumber2(wait) || 0;
-          if (isObject3(options)) {
-            leading = !!options.leading;
-            maxing = "maxWait" in options;
-            maxWait = maxing ? nativeMax2(toNumber2(options.maxWait) || 0, wait) : maxWait;
-            trailing = "trailing" in options ? !!options.trailing : trailing;
+          if (isObject3(options2)) {
+            leading = !!options2.leading;
+            maxing = "maxWait" in options2;
+            maxWait = maxing ? nativeMax2(toNumber2(options2.maxWait) || 0, wait) : maxWait;
+            trailing = "trailing" in options2 ? !!options2.trailing : trailing;
           }
           function invokeFunc(time2) {
             var args = lastArgs, thisArg = lastThis;
@@ -163843,14 +163843,14 @@ function requireLodash() {
           });
         }
         __name(spread, "spread");
-        function throttle2(func, wait, options) {
+        function throttle2(func, wait, options2) {
           var leading = true, trailing = true;
           if (typeof func != "function") {
             throw new TypeError2(FUNC_ERROR_TEXT2);
           }
-          if (isObject3(options)) {
-            leading = "leading" in options ? !!options.leading : leading;
-            trailing = "trailing" in options ? !!options.trailing : trailing;
+          if (isObject3(options2)) {
+            leading = "leading" in options2 ? !!options2.leading : leading;
+            trailing = "trailing" in options2 ? !!options2.trailing : trailing;
           }
           return debounce2(func, wait, {
             "leading": leading,
@@ -164582,25 +164582,25 @@ function requireLodash() {
           return string2.slice(position2, position2 + target.length) == target;
         }
         __name(startsWith2, "startsWith");
-        function template(string2, options, guard2) {
+        function template(string2, options2, guard2) {
           var settings = lodash2.templateSettings;
-          if (guard2 && isIterateeCall2(string2, options, guard2)) {
-            options = undefined$1;
+          if (guard2 && isIterateeCall2(string2, options2, guard2)) {
+            options2 = undefined$1;
           }
           string2 = toString4(string2);
-          options = assignWith({}, options, settings, customDefaultsAssignIn);
-          var imports = assignWith({}, options.imports, settings.imports, customDefaultsAssignIn), importsKeys = keys3(imports), importsValues = baseValues2(imports, importsKeys);
+          options2 = assignWith({}, options2, settings, customDefaultsAssignIn);
+          var imports = assignWith({}, options2.imports, settings.imports, customDefaultsAssignIn), importsKeys = keys3(imports), importsValues = baseValues2(imports, importsKeys);
           arrayEach2(importsKeys, function(key) {
             if (reForbiddenIdentifierChars.test(key)) {
               throw new Error2(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
             }
           });
-          var isEscaping, isEvaluating, index2 = 0, interpolate = options.interpolate || reNoMatch, source = "__p += '";
+          var isEscaping, isEvaluating, index2 = 0, interpolate = options2.interpolate || reNoMatch, source = "__p += '";
           var reDelimiters = RegExp2(
-            (options.escape || reNoMatch).source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + (options.evaluate || reNoMatch).source + "|$",
+            (options2.escape || reNoMatch).source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + (options2.evaluate || reNoMatch).source + "|$",
             "g"
           );
-          var sourceURL = "//# sourceURL=" + (hasOwnProperty2.call(options, "sourceURL") ? (options.sourceURL + "").replace(/\s/g, " ") : "lodash.templateSources[" + ++templateCounter + "]") + "\n";
+          var sourceURL = "//# sourceURL=" + (hasOwnProperty2.call(options2, "sourceURL") ? (options2.sourceURL + "").replace(/\s/g, " ") : "lodash.templateSources[" + ++templateCounter + "]") + "\n";
           string2.replace(reDelimiters, function(match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset3) {
             interpolateValue || (interpolateValue = esTemplateValue);
             source += string2.slice(index2, offset3).replace(reUnescapedString, escapeStringChar);
@@ -164619,7 +164619,7 @@ function requireLodash() {
             return match;
           });
           source += "';\n";
-          var variable = hasOwnProperty2.call(options, "variable") && options.variable;
+          var variable = hasOwnProperty2.call(options2, "variable") && options2.variable;
           if (!variable) {
             source = "with (obj) {\n" + source + "\n}\n";
           } else if (reForbiddenIdentifierChars.test(variable)) {
@@ -164681,12 +164681,12 @@ function requireLodash() {
           return castSlice2(strSymbols, start2).join("");
         }
         __name(trimStart, "trimStart");
-        function truncate(string2, options) {
+        function truncate(string2, options2) {
           var length = DEFAULT_TRUNC_LENGTH, omission = DEFAULT_TRUNC_OMISSION;
-          if (isObject3(options)) {
-            var separator = "separator" in options ? options.separator : separator;
-            length = "length" in options ? toInteger2(options.length) : length;
-            omission = "omission" in options ? baseToString2(options.omission) : omission;
+          if (isObject3(options2)) {
+            var separator = "separator" in options2 ? options2.separator : separator;
+            length = "length" in options2 ? toInteger2(options2.length) : length;
+            omission = "omission" in options2 ? baseToString2(options2.omission) : omission;
           }
           string2 = toString4(string2);
           var strLength = string2.length;
@@ -164822,15 +164822,15 @@ function requireLodash() {
             return baseInvoke(object3, path2, args);
           };
         });
-        function mixin(object3, source, options) {
+        function mixin(object3, source, options2) {
           var props = keys3(source), methodNames = baseFunctions(source, props);
-          if (options == null && !(isObject3(source) && (methodNames.length || !props.length))) {
-            options = source;
+          if (options2 == null && !(isObject3(source) && (methodNames.length || !props.length))) {
+            options2 = source;
             source = object3;
             object3 = this;
             methodNames = baseFunctions(source, keys3(source));
           }
-          var chain3 = !(isObject3(options) && "chain" in options) || !!options.chain, isFunc = isFunction3(object3);
+          var chain3 = !(isObject3(options2) && "chain" in options2) || !!options2.chain, isFunc = isFunction3(object3);
           arrayEach2(methodNames, function(methodName) {
             var func = source[methodName];
             object3[methodName] = func;
@@ -174721,7 +174721,7 @@ function CutsiteFilter(props) {
     }
   }, "filteredRestrictionEnzymesUpdate");
   const userEnzymeGroups = enzymeGroupsOverride || window.getExistingEnzymeGroups();
-  const options = [
+  const options2 = [
     ...map$3(specialCutsiteFilterOptions, (opt) => opt),
     ...map$3(userEnzymeGroups, (nameArray, name2) => {
       return {
@@ -174854,7 +174854,7 @@ function CutsiteFilter(props) {
           setQueryTracker(queryTracker2);
         }, "onInputChange"),
         placeholder: "Filter cut sites...",
-        options,
+        options: options2,
         filteredRestrictionEnzymes,
         filteredRestrictionEnzymesUpdate: filteredRestrictionEnzymesUpdate2,
         optionRenderer: renderOptions,
@@ -178861,8 +178861,8 @@ var hasRequiredElementUtils;
 function requireElementUtils() {
   if (hasRequiredElementUtils) return elementUtils;
   hasRequiredElementUtils = 1;
-  elementUtils = /* @__PURE__ */ __name(function(options) {
-    var getState = options.stateHandler.getState;
+  elementUtils = /* @__PURE__ */ __name(function(options2) {
+    var getState = options2.stateHandler.getState;
     function isDetectable(element2) {
       var state2 = getState(element2);
       return state2 && !!state2.isDetectable;
@@ -178964,9 +178964,9 @@ var hasRequiredIdHandler;
 function requireIdHandler() {
   if (hasRequiredIdHandler) return idHandler;
   hasRequiredIdHandler = 1;
-  idHandler = /* @__PURE__ */ __name(function(options) {
-    var idGenerator2 = options.idGenerator;
-    var getState = options.stateHandler.getState;
+  idHandler = /* @__PURE__ */ __name(function(options2) {
+    var idGenerator2 = options2.idGenerator;
+    var getState = options2.stateHandler.getState;
     function getId2(element2) {
       var state2 = getState(element2);
       if (state2 && state2.id !== void 0) {
@@ -179069,8 +179069,8 @@ function requireUtils() {
   hasRequiredUtils = 1;
   var utils$12 = utils.exports = {};
   utils$12.getOption = getOption;
-  function getOption(options, name2, defaultValue2) {
-    var value = options[name2];
+  function getOption(options2, name2, defaultValue2) {
+    var value = options2[name2];
     if ((value === void 0 || value === null) && defaultValue2 !== void 0) {
       return defaultValue2;
     }
@@ -179086,11 +179086,11 @@ function requireBatchProcessor() {
   if (hasRequiredBatchProcessor) return batchProcessor;
   hasRequiredBatchProcessor = 1;
   var utils2 = requireUtils();
-  batchProcessor = /* @__PURE__ */ __name(function batchProcessorMaker(options) {
-    options = options || {};
-    var reporter2 = options.reporter;
-    var asyncProcess = utils2.getOption(options, "async", true);
-    var autoProcess = utils2.getOption(options, "auto", true);
+  batchProcessor = /* @__PURE__ */ __name(function batchProcessorMaker(options2) {
+    options2 = options2 || {};
+    var reporter2 = options2.reporter;
+    var asyncProcess = utils2.getOption(options2, "async", true);
+    var autoProcess = utils2.getOption(options2, "auto", true);
     if (autoProcess && !asyncProcess) {
       reporter2 && reporter2.warn("Invalid options combination. auto=true and async=false is invalid. Setting async=true.");
       asyncProcess = true;
@@ -179233,11 +179233,11 @@ function requireObject() {
   if (hasRequiredObject) return object2;
   hasRequiredObject = 1;
   var browserDetector2 = requireBrowserDetector();
-  object2 = /* @__PURE__ */ __name(function(options) {
-    options = options || {};
-    var reporter2 = options.reporter;
-    var batchProcessor2 = options.batchProcessor;
-    var getState = options.stateHandler.getState;
+  object2 = /* @__PURE__ */ __name(function(options2) {
+    options2 = options2 || {};
+    var reporter2 = options2.reporter;
+    var batchProcessor2 = options2.batchProcessor;
+    var getState = options2.stateHandler.getState;
     if (!reporter2) {
       throw new Error("Missing required dependency: reporter.");
     }
@@ -179261,18 +179261,18 @@ function requireObject() {
     }
     __name(addListener, "addListener");
     function buildCssTextString(rules) {
-      var seperator = options.important ? " !important; " : "; ";
+      var seperator = options2.important ? " !important; " : "; ";
       return (rules.join(seperator) + seperator).trim();
     }
     __name(buildCssTextString, "buildCssTextString");
-    function makeDetectable(options2, element2, callback2) {
+    function makeDetectable(options22, element2, callback2) {
       if (!callback2) {
         callback2 = element2;
-        element2 = options2;
-        options2 = null;
+        element2 = options22;
+        options22 = null;
       }
-      options2 = options2 || {};
-      options2.debug;
+      options22 = options22 || {};
+      options22.debug;
       function injectObject(element22, callback22) {
         var OBJECT_STYLE = buildCssTextString(["display: block", "position: absolute", "top: 0", "left: 0", "width: 100%", "height: 100%", "border: none", "padding: 0", "margin: 0", "opacity: 0", "z-index: -1000", "pointer-events: none"]);
         var positionCheckPerformed = false;
@@ -179286,7 +179286,7 @@ function requireObject() {
         function mutateDom() {
           function alterPositionStyles() {
             if (style2.position === "static") {
-              element22.style.setProperty("position", "relative", options2.important ? "important" : "");
+              element22.style.setProperty("position", "relative", options22.important ? "important" : "");
               var removeRelativeStyles = /* @__PURE__ */ __name(function(reporter22, element3, style22, property2) {
                 function getNumericalValue(value2) {
                   return value2.replace(/[^-\d\.]/g, "");
@@ -179295,7 +179295,7 @@ function requireObject() {
                 var value = style22[property2];
                 if (value !== "auto" && getNumericalValue(value) !== "0") {
                   reporter22.warn("An element that is positioned static has style." + property2 + "=" + value + " which is ignored due to the static positioning. The element will need to be positioned relative, so the style." + property2 + " will be set to 0. Element: ", element3);
-                  element3.style.setProperty(property2, "0", options2.important ? "important" : "");
+                  element3.style.setProperty(property2, "0", options22.important ? "important" : "");
                 }
               }, "removeRelativeStyles");
               removeRelativeStyles(reporter2, element22, style2, "top");
@@ -179405,13 +179405,13 @@ function requireScroll() {
   if (hasRequiredScroll) return scroll;
   hasRequiredScroll = 1;
   var forEach4 = requireCollectionUtils().forEach;
-  scroll = /* @__PURE__ */ __name(function(options) {
-    options = options || {};
-    var reporter2 = options.reporter;
-    var batchProcessor2 = options.batchProcessor;
-    var getState = options.stateHandler.getState;
-    options.stateHandler.hasState;
-    var idHandler2 = options.idHandler;
+  scroll = /* @__PURE__ */ __name(function(options2) {
+    options2 = options2 || {};
+    var reporter2 = options2.reporter;
+    var batchProcessor2 = options2.batchProcessor;
+    var getState = options2.stateHandler.getState;
+    options2.stateHandler.hasState;
+    var idHandler2 = options2.idHandler;
     if (!batchProcessor2) {
       throw new Error("Missing required dependency: batchProcessor");
     }
@@ -179427,7 +179427,7 @@ function requireScroll() {
     __name(initDocument, "initDocument");
     initDocument(window.document);
     function buildCssTextString(rules) {
-      var seperator = options.important ? " !important; " : "; ";
+      var seperator = options2.important ? " !important; " : "; ";
       return (rules.join(seperator) + seperator).trim();
     }
     __name(buildCssTextString, "buildCssTextString");
@@ -179513,15 +179513,15 @@ function requireScroll() {
       getState(element2).listeners.push(listener);
     }
     __name(addListener, "addListener");
-    function makeDetectable(options2, element2, callback2) {
+    function makeDetectable(options22, element2, callback2) {
       if (!callback2) {
         callback2 = element2;
-        element2 = options2;
-        options2 = null;
+        element2 = options22;
+        options22 = null;
       }
-      options2 = options2 || {};
+      options22 = options22 || {};
       function debug() {
-        if (options2.debug) {
+        if (options22.debug) {
           var args = Array.prototype.slice.call(arguments);
           args.unshift(idHandler2.get(element2), "Scroll: ");
           if (reporter2.log.apply) {
@@ -179661,7 +179661,7 @@ function requireScroll() {
         function alterPositionStyles() {
           var style2 = getState(element2).style;
           if (style2.position === "static") {
-            element2.style.setProperty("position", "relative", options2.important ? "important" : "");
+            element2.style.setProperty("position", "relative", options22.important ? "important" : "");
             var removeRelativeStyles = /* @__PURE__ */ __name(function(reporter22, element22, style22, property2) {
               function getNumericalValue(value2) {
                 return value2.replace(/[^-\d\.]/g, "");
@@ -179756,8 +179756,8 @@ function requireScroll() {
           var expandChild = getExpandChildElement(element22);
           var expandWidth = getExpandWidth(width);
           var expandHeight = getExpandHeight(height);
-          expandChild.style.setProperty("width", expandWidth + "px", options2.important ? "important" : "");
-          expandChild.style.setProperty("height", expandHeight + "px", options2.important ? "important" : "");
+          expandChild.style.setProperty("width", expandWidth + "px", options22.important ? "important" : "");
+          expandChild.style.setProperty("height", expandHeight + "px", options22.important ? "important" : "");
         }
         __name(updateChildSizes, "updateChildSizes");
         function updateDetectorElements(done) {
@@ -179778,7 +179778,7 @@ function requireScroll() {
               debug("Aborting because element container has not been initialized");
               return;
             }
-            if (options2.debug) {
+            if (options22.debug) {
               var w2 = element2.offsetWidth;
               var h2 = element2.offsetHeight;
               if (w2 !== width || h2 !== height) {
@@ -179971,15 +179971,15 @@ function requireElementResizeDetector() {
     return obj && obj.nodeType === 1;
   }
   __name(isElement2, "isElement");
-  elementResizeDetector = /* @__PURE__ */ __name(function(options) {
-    options = options || {};
+  elementResizeDetector = /* @__PURE__ */ __name(function(options2) {
+    options2 = options2 || {};
     var idHandler2;
-    if (options.idHandler) {
+    if (options2.idHandler) {
       idHandler2 = {
         get: /* @__PURE__ */ __name(function(element2) {
-          return options.idHandler.get(element2, true);
+          return options2.idHandler.get(element2, true);
         }, "get"),
-        set: options.idHandler.set
+        set: options2.idHandler.set
       };
     } else {
       var idGenerator2 = idGeneratorMaker();
@@ -179989,22 +179989,22 @@ function requireElementResizeDetector() {
       });
       idHandler2 = defaultIdHandler;
     }
-    var reporter2 = options.reporter;
+    var reporter2 = options2.reporter;
     if (!reporter2) {
       var quiet = reporter2 === false;
       reporter2 = reporterMaker(quiet);
     }
-    var batchProcessor2 = getOption(options, "batchProcessor", batchProcessorMaker({ reporter: reporter2 }));
+    var batchProcessor2 = getOption(options2, "batchProcessor", batchProcessorMaker({ reporter: reporter2 }));
     var globalOptions = {};
-    globalOptions.callOnAdd = !!getOption(options, "callOnAdd", true);
-    globalOptions.debug = !!getOption(options, "debug", false);
+    globalOptions.callOnAdd = !!getOption(options2, "callOnAdd", true);
+    globalOptions.debug = !!getOption(options2, "debug", false);
     var eventListenerHandler = listenerHandlerMaker(idHandler2);
     var elementUtils2 = elementUtilsMaker({
       stateHandler: stateHandler2
     });
     var detectionStrategy;
-    var desiredStrategy = getOption(options, "strategy", "object");
-    var importantCssRules = getOption(options, "important", false);
+    var desiredStrategy = getOption(options2, "strategy", "object");
+    var importantCssRules = getOption(options2, "important", false);
     var strategyOptions = {
       reporter: reporter2,
       batchProcessor: batchProcessor2,
@@ -180029,7 +180029,7 @@ function requireElementResizeDetector() {
       throw new Error("Invalid strategy name: " + desiredStrategy);
     }
     var onReadyCallbacks = {};
-    function listenTo(options2, elements, listener) {
+    function listenTo(options22, elements, listener) {
       function onResizeCallback(element2) {
         var listeners = eventListenerHandler.get(element2);
         forEach4(listeners, /* @__PURE__ */ __name(function callListenerProxy(listener2) {
@@ -180046,8 +180046,8 @@ function requireElementResizeDetector() {
       __name(addListener, "addListener");
       if (!listener) {
         listener = elements;
-        elements = options2;
-        options2 = {};
+        elements = options22;
+        options22 = {};
       }
       if (!elements) {
         throw new Error("At least one element required.");
@@ -180063,10 +180063,10 @@ function requireElementResizeDetector() {
         return reporter2.error("Invalid arguments. Must be a DOM element or a collection of DOM elements.");
       }
       var elementsReady = 0;
-      var callOnAdd = getOption(options2, "callOnAdd", globalOptions.callOnAdd);
-      var onReadyCallback = getOption(options2, "onReady", /* @__PURE__ */ __name(function noop3() {
+      var callOnAdd = getOption(options22, "callOnAdd", globalOptions.callOnAdd);
+      var onReadyCallback = getOption(options22, "onReady", /* @__PURE__ */ __name(function noop3() {
       }, "noop"));
-      var debug = getOption(options2, "debug", globalOptions.debug);
+      var debug = getOption(options22, "debug", globalOptions.debug);
       forEach4(elements, /* @__PURE__ */ __name(function attachListenerToElement(element2) {
         if (!stateHandler2.getState(element2)) {
           stateHandler2.initState(element2);
@@ -180159,8 +180159,8 @@ function requireElementResizeDetector() {
       initDocument
     };
   }, "elementResizeDetector");
-  function getOption(options, name2, defaultValue2) {
-    var value = options[name2];
+  function getOption(options2, name2, defaultValue2) {
+    var value = options2[name2];
     if ((value === void 0 || value === null) && defaultValue2 !== void 0) {
       return defaultValue2;
     }
@@ -181741,7 +181741,7 @@ function renderToggle(__) {
   var _$ = __, {
     isButton,
     isSelect,
-    options,
+    options: options2,
     that,
     type: type2,
     label,
@@ -181794,7 +181794,7 @@ function renderToggle(__) {
     toggleOrButton = /* @__PURE__ */ React$1.createElement("div", { key: type2 + "iwuhwp", style: sharedProps.style }, label2 && /* @__PURE__ */ React$1.createElement("span", null, label2, "  "), /* @__PURE__ */ React$1.createElement(
       EnhancedSelect,
       __spreadProps(__spreadValues({
-        options
+        options: options2
       }, rest2), {
         didMount: /* @__PURE__ */ __name(() => {
           hook && hook((that.state || {})[type2], true);
@@ -182367,7 +182367,7 @@ const useToggle = /* @__PURE__ */ __name((_aa) => {
     description: description2,
     hook,
     defaultValue: _defaultValue,
-    options,
+    options: options2,
     disabled,
     isSelect,
     hidden,
@@ -182396,7 +182396,7 @@ const useToggle = /* @__PURE__ */ __name((_aa) => {
     "setControlledValue"
   ]);
   var _a2;
-  const defaultValue2 = _defaultValue || ((_a2 = options == null ? void 0 : options[0]) == null ? void 0 : _a2.value) || (options == null ? void 0 : options[0]);
+  const defaultValue2 = _defaultValue || ((_a2 = options2 == null ? void 0 : options2[0]) == null ? void 0 : _a2.value) || (options2 == null ? void 0 : options2[0]);
   const [val, _setVal] = reactExports.useState();
   reactExports.useEffect(() => {
     const demoState = getDemoState();
@@ -182438,7 +182438,7 @@ const useToggle = /* @__PURE__ */ __name((_aa) => {
     toggleOrButton = /* @__PURE__ */ React$1.createElement("div", { key: type2 + "iwuhwp", style: sharedProps.style }, label2 && /* @__PURE__ */ React$1.createElement("span", null, label2, "  "), /* @__PURE__ */ React$1.createElement(
       HTMLSelect,
       __spreadProps(__spreadValues({
-        options
+        options: options2
       }, rest2), {
         value,
         disabled,
@@ -183598,6 +183598,57 @@ var L = { sequenceType: "auto", gapchar: "-", alignmentMethod: "auto", debug: fa
     });
   }, t2;
 }())();
+const STYLE_ID = "ove-demo-monospace-font-override";
+const DEFAULT_MONOSPACE_FONT = "default";
+const fonts = [
+  "Menlo",
+  "Monaco",
+  "Consolas",
+  "DejaVu Sans Mono",
+  "Liberation Mono",
+  "Courier New"
+];
+function isFontInstalled(font) {
+  const ctx = document.createElement("canvas").getContext("2d");
+  const sample = "ACGTNacgtn0123456789";
+  return ["serif", "sans-serif"].some((fallback) => {
+    ctx.font = `20px ${fallback}`;
+    const fallbackWidth = ctx.measureText(sample).width;
+    ctx.font = `20px "${font}", ${fallback}`;
+    return ctx.measureText(sample).width !== fallbackWidth;
+  });
+}
+__name(isFontInstalled, "isFontInstalled");
+let options;
+function getMonospaceFontOptions() {
+  if (!options) {
+    options = [
+      { label: "Default (font stack)", value: DEFAULT_MONOSPACE_FONT },
+      ...fonts.map((font) => ({
+        label: isFontInstalled(font) ? font : `${font} (not installed)`,
+        value: font
+      })),
+      { label: "Browser monospace", value: "monospace" }
+    ];
+  }
+  return options;
+}
+__name(getMonospaceFontOptions, "getMonospaceFontOptions");
+function applyMonospaceFont(font) {
+  let style2 = document.getElementById(STYLE_ID);
+  if (!font || font === DEFAULT_MONOSPACE_FONT) {
+    style2 == null ? void 0 : style2.remove();
+    return;
+  }
+  if (!style2) {
+    style2 = document.createElement("style");
+    style2.id = STYLE_ID;
+    document.head.appendChild(style2);
+  }
+  const family = font === "monospace" ? "monospace" : `"${font}", monospace`;
+  style2.textContent = `.ve-monospace-font { font-family: ${family} !important; }`;
+}
+__name(applyMonospaceFont, "applyMonospaceFont");
 const _AddOrEditFeatureDialog = class _AddOrEditFeatureDialog extends React$1.Component {
   constructor() {
     super(...arguments);
@@ -185336,6 +185387,19 @@ updateEditor(store, "DemoEditor", {
           isButton: true,
           that: this,
           label: "Randomize Sequence Data"
+        }),
+        renderToggle({
+          isSelect: true,
+          options: getMonospaceFontOptions(),
+          that: this,
+          label: "Sequence Font:",
+          type: "monospaceFont",
+          hook: applyMonospaceFont,
+          info: `
+Preview OVE's sequence and label text in each font of the \`.ve-monospace-font\` stack. Fonts marked "not installed" fall back to the browser's monospace font.
+
+"Default" uses the full stack, which is what users of the library get.
+`
         }),
         renderToggle({
           isSelect: true,
@@ -187230,7 +187294,7 @@ doubleClickOverrides: {
         }), this.state.onDelete && {
           onDelete: /* @__PURE__ */ __name(() => window.toastr.success("onDelete callback triggered"), "onDelete")
         }), this.state.beforeSequenceInsertOrDelete && {
-          beforeSequenceInsertOrDelete: /* @__PURE__ */ __name((sequenceDataToInsert, existingSequenceData, caretPositionOrRange, options = {
+          beforeSequenceInsertOrDelete: /* @__PURE__ */ __name((sequenceDataToInsert, existingSequenceData, caretPositionOrRange, options2 = {
             maintainOriginSplit: this.state.maintainOriginSplit
           }) => {
             window.toastr.info("beforeSequenceInsertOrDelete triggered");
@@ -187259,7 +187323,7 @@ doubleClickOverrides: {
                 );
                 return acc;
               }, {})),
-              options
+              options: options2
             };
           }, "beforeSequenceInsertOrDelete")
         }), this.state.beforeSequenceInsertOrDeleteAsync && {
@@ -187561,7 +187625,7 @@ function VersionSwitcher({
   testBadge,
   leftComponent
 }) {
-  const [options, setOptions] = reactExports.useState([]);
+  const [options2, setOptions] = reactExports.useState([]);
   const [version2, setVersion] = reactExports.useState("");
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
@@ -187581,10 +187645,10 @@ function VersionSwitcher({
             return e2.path.toLowerCase() === "version";
           });
           res2 = yield (yield window.fetch(versionNode.url)).json();
-          const options2 = res2.tree.map((e2) => {
+          const options22 = res2.tree.map((e2) => {
             return { value: e2.path, label: e2.path };
           });
-          options2.sort((e1, e2) => {
+          options22.sort((e1, e2) => {
             const e1Arr = e1.label.split(".");
             const e2Arr = e2.label.split(".");
             for (let i2 = 0; i2 < e1Arr.length && i2 < e2Arr.length; i2++) {
@@ -187595,7 +187659,7 @@ function VersionSwitcher({
             }
             return e1.label === e2.label ? 0 : e2.label < e1.label ? -1 : 1;
           });
-          setOptions(options2);
+          setOptions(options22);
         } catch (e2) {
           console.error(`e:`, e2);
         }
@@ -187612,7 +187676,7 @@ function VersionSwitcher({
       height: "20",
       title: "GitHub"
     }
-  ), testBadge && /* @__PURE__ */ React$1.createElement(Markdown, { children: testBadge })), options.length ? /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(
+  ), testBadge && /* @__PURE__ */ React$1.createElement(Markdown, { children: testBadge })), options2.length ? /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(
     HTMLSelect,
     {
       minimal: true,
@@ -187620,7 +187684,7 @@ function VersionSwitcher({
         window.location.href = `https://opencloning.github.io/tg-oss/${packageName}/version/${e2.currentTarget.value}/#/Editor`;
       }, "onChange"),
       value: version2,
-      options
+      options: options2
     }
   ), /* @__PURE__ */ React$1.createElement(
     "a",
