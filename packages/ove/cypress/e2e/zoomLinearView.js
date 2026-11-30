@@ -9,10 +9,11 @@ describe("zoomLinearView.spec", function () {
     cy.get(".S").should("not.exist");
     cy.get(".cutsiteLabelSelectionLayer").should("not.exist");
 
-    cy.dragBetween(
-      ".veZoomLinearSlider .bp3-slider-handle",
-      ".veZoomLinearSlider .bp3-icon-plus"
-    );
+    cy.get(".veZoomLinearSlider .bp3-slider-handle").realMouseDown();
+    cy.get(".veZoomLinearSlider .bp3-icon-plus").realMouseMove(0, 0, {
+      position: "center"
+    });
+    cy.get(".veZoomLinearSlider .bp3-icon-plus").realMouseUp();
     cy.get(".ve-monospace-font").contains("gacgt").should("exist");
     cy.get(".S").should("exist");
     cy.get(".cutsiteLabelSelectionLayer").should("exist");

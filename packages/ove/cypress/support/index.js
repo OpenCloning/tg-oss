@@ -1,3 +1,4 @@
+import { divideBy3 } from "../../src/utils/proteinUtils";
 import "cypress-real-events";
 import { isString } from "lodash-es";
 import toRegexRange from "to-regex-range";
@@ -124,12 +125,19 @@ Cypress.Commands.add("dragBetweenSimple", (dragSelector, dropSelector) => {
           return el.first();
         })
       : cy.wrap(selector);
-  getOrWrap(dragSelector)
-    .trigger("mousedown", { force: true })
-    .trigger("mousemove", 10, 10, { force: true });
-  getOrWrap(dropSelector)
-    .trigger("mousemove", { force: true })
-    .trigger("mouseup", { force: true });
+  getOrWrap(dragSelector).trigger("mousedown", { force: true });
+  cy.window().then(
+    win => new Cypress.Promise(resolve => win.requestAnimationFrame(resolve))
+  );
+  getOrWrap(dragSelector).trigger("mousemove", 10, 10, { force: true });
+  cy.window().then(
+    win => new Cypress.Promise(resolve => win.requestAnimationFrame(resolve))
+  );
+  getOrWrap(dropSelector).trigger("mousemove", { force: true });
+  cy.window().then(
+    win => new Cypress.Promise(resolve => win.requestAnimationFrame(resolve))
+  );
+  getOrWrap(dropSelector).trigger("mouseup", { force: true });
 });
 
 Cypress.Commands.add("tgToggle", (type, onOrOff = true) => {
@@ -147,6 +155,7 @@ Cypress.Commands.add("tgToggle", (type, onOrOff = true) => {
  */
 
 Cypress.Commands.add("triggerFileCmd", (text, { noEnter } = {}) => {
+  cy.get(".veEditor").should("exist");
   cy.get("body").type("{meta}/");
   // eslint-disable-next-line cypress/no-unnecessary-waiting
   cy.wait(400);
@@ -224,12 +233,22 @@ Cypress.Commands.add(
 //   });
 
 Cypress.Commands.add("selectRange", (start, end) => {
+  cy.get(".veEditor").should("exist");
   cy.log(`selectRange ${start} - ${end}`);
   cy.updateEditor({
     selectionLayer: {
       start: start - 1,
       end: end - 1
     }
+  });
+  cy.window().then(win => {
+    const { isProtein } = win.ove_getEditorState().sequenceData;
+    const displayStart = divideBy3(start - 1, isProtein) + 1;
+    const displayEnd = divideBy3(end, isProtein);
+    cy.contains(
+      `[data-test="veStatusBar-selection"]`,
+      `from ${displayStart} to ${displayEnd}`
+    );
   });
 });
 
@@ -297,6 +316,7 @@ Cypress.Commands.add("hideParts", () => {
 });
 Cypress.Commands.add("selectAlignmentRange", (start, end) => {
   window.Cypress.updateAlignmentSelection({ start: start - 1, end: end - 1 });
+  cy.get(`.veAlignmentSelectionLayer[title$="from ${start} to ${end}"]`);
 });
 Cypress.Commands.add("scrollAlignmentToPercent", percent => {
   window.Cypress.scrollAlignmentToPercent(percent);
@@ -305,7 +325,10 @@ Cypress.Commands.add("closeDialog", () => {
   cy.get(`.bp3-dialog [aria-label="Close"]`).click();
 });
 Cypress.Commands.add("replaceSelection", sequenceString => {
-  cy.get(".veRowViewSelectionLayer")
+  cy.get(`.veRowViewSelectionLayer.notCaret[title^="Selecting"]`)
+    .first()
+    .scrollIntoView();
+  cy.get(`.veRowViewSelectionLayer.notCaret[title^="Selecting"]`)
     .first()
     .trigger("contextmenu", { force: true });
   cy.contains(".bp3-menu-item", "Replace").click();

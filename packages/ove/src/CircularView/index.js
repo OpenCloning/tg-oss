@@ -96,6 +96,7 @@ function getNearestCursorPositionToMouseEvent(
     nearestCaretPos = Math.round(nearestCaretPos / 3) * 3;
   }
 
+  const parent = event.target.parentNode;
   callback({
     updateSelectionOrCaret,
     caretPosition,
@@ -105,13 +106,13 @@ function getNearestCursorPositionToMouseEvent(
     sequenceLength,
     event,
     doNotWrapOrigin: !(sequenceData && sequenceData.circular),
-    className: event.target.parentNode.className.animVal,
+    className: parent?.className?.animVal,
     shiftHeld: event.shiftKey,
     nearestCaretPos,
-    selectionStartGrabbed: event.target.parentNode.classList.contains(
+    selectionStartGrabbed: parent?.classList?.contains(
       draggableClassnames.selectionStart
     ),
-    selectionEndGrabbed: event.target.parentNode.classList.contains(
+    selectionEndGrabbed: parent?.classList?.contains(
       draggableClassnames.selectionEnd
     )
   });
@@ -704,6 +705,7 @@ export function CircularView(props) {
   );
 
   const target = React.useRef();
+  const draggableRef = React.useRef();
 
   usePinch(
     ({ delta: [d], event }) => {
@@ -808,6 +810,7 @@ export function CircularView(props) {
         />
       )}
       <Draggable
+        nodeRef={draggableRef}
         // enableUserSelectHack={false} //needed to prevent the input bubble from losing focus post user drag
         bounds={{ top: 0, left: 0, right: 0, bottom: 0 }}
         onDrag={event => {
@@ -823,7 +826,12 @@ export function CircularView(props) {
         onStop={editorDragStopped}
       >
         <div
-          ref={withZoomCircularView && hasZoomableLength ? target : undefined}
+          ref={node => {
+            draggableRef.current = node;
+            if (withZoomCircularView && hasZoomableLength) {
+              target.current = node;
+            }
+          }}
         >
           <svg
             key="circViewSvg"

@@ -206,7 +206,7 @@ These props consist of hooks and editor config options that can be passed like s
 	handleFullscreenClose: () => {
 		//do whatever you want here
 		//UMD only:
-		editor.close() //this calls reactDom.unmountComponent at the node you passed as the first arg
+		editor.close() //unmounts the editor and removes its node
 	},
 	onPreviewModeFullscreenClose: () => {}, //user defined handler for tracking when fullscreen is closed from preview mode
 	showReadOnly: false, //default true

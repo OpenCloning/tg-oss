@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import { Provider } from "react-redux";
 
 import store from "./store";
-// import { createRoot } from "react-dom/client";
-import { render } from "react-dom";
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
 
 import {
   CircularView,
@@ -130,5 +130,6 @@ const WrapSimpleDemo = ({ children }) => {
   return children;
 };
 
-// createRoot(document.querySelector("#demo")).render(<Demo />);
-render(<Demo />, document.querySelector("#demo"));
+const root = createRoot(document.querySelector("#demo"));
+// Commit the demo before its first keyboard or pointer interaction.
+flushSync(() => root.render(<Demo />));
