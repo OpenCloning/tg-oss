@@ -46,7 +46,7 @@ export default ({ name = "pass_the_package_name_here" }) =>
         return config;
       },
       supportFile: "cypress/support/index.js",
-      baseUrl: `http://localhost:${getPort(name)}`,
+      baseUrl: `http://127.0.0.1:${getPort(name)}`,
       specPattern: "cypress/e2e/**/*.{js,jsx,ts,tsx}"
     }
 

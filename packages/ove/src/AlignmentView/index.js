@@ -87,6 +87,9 @@ import {
   parseTracks
 } from "../utils/getAlignedAminoAcidSequenceProps";
 
+// the track name column can be dragged narrower, but never below this
+const MIN_NAME_DIV_WIDTH = 50;
+
 let charWidthInLinearViewDefault = 12;
 try {
   const newVal = JSON.parse(
@@ -950,7 +953,9 @@ export const AlignmentView = props => {
           </div>
           <HorizontalPanelDragHandle
             onDrag={({ dx }) => {
-              setNameDivWidth(Math.min(nameDivWidth - dx, width - 20));
+              setNameDivWidth(w =>
+                Math.max(MIN_NAME_DIV_WIDTH, Math.min(w - dx, width - 20))
+              );
             }}
           />
         </div>

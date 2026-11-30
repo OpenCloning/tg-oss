@@ -177,6 +177,48 @@ describe("alignment", function () {
     });
     cy.get(".selectionLayerCaret").should("not.be.visible");
   });
+  it("dragging the track name handle should resize the name column and keep click-to-select accurate", function () {
+    // read the width React set (a negative value would be ignored by the browser,
+    // so the on-screen width can't detect a bad value)
+    const reactWidth = el => {
+      const key = Object.keys(el).find(k => k.startsWith("__reactProps$"));
+      return el[key].style.width;
+    };
+    const dragHandle = dx => {
+      cy.get(".veAlignmentNameDragHandle")
+        .first()
+        .then(handle => {
+          const { left } = handle[0].getBoundingClientRect();
+          cy.wrap(handle).trigger("mousedown", { clientX: left });
+          cy.document().trigger("mousemove", { clientX: left - dx });
+          cy.document().trigger("mouseup", { clientX: left - dx });
+        });
+    };
+    cy.visit("#/Alignment");
+    cy.get(".veAlignmentName");
+    cy.get(".alignmentTrackName")
+      .first()
+      .should(el => expect(reactWidth(el[0])).to.equal(137));
+
+    // drag 60px to the left: 140 -> 80
+    dragHandle(60);
+    cy.get(".alignmentTrackName")
+      .first()
+      .should(el => {
+        expect(reactWidth(el[0])).to.equal(77);
+        expect(el[0].getBoundingClientRect().width).to.be.closeTo(77, 1);
+      });
+
+    // clicking a base should still put the caret right next to it
+    cy.get(`[data-alignment-track-index="1"] [data-test=20]`).first().click();
+    cy.get(`[title="Caret Between Bases 20 and 21"]`);
+
+    // dragging far to the left should clamp to the minimum width (50)
+    dragHandle(500);
+    cy.get(".alignmentTrackName")
+      .first()
+      .should(el => expect(reactWidth(el[0])).to.equal(47));
+  });
 });
 
 Cypress.on("uncaught:exception", (err, runnable) => {

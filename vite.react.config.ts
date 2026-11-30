@@ -52,6 +52,9 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         : {}),
       cacheDir: `../../node_modules/.vite/${name}`,
       server: {
+        // "localhost" can resolve to ::1 only (e.g. in the devcontainer), which the
+        // VS Code port forward (on 127.0.0.1) can't reach, so bind to IPv4 explicitly
+        host: "127.0.0.1",
         port
       },
       base: "./",
