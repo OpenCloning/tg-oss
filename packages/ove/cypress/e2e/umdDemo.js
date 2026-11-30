@@ -29,4 +29,36 @@ describe("umd demo", function () {
     cy.contains("Wait for Me!");
     cy.contains(".veRowViewFeature", "2nd Feature");
   });
+  it("reuses a mount node and keeps portal styling until the last editor closes", () => {
+    cy.visit("/UMDDemo.html");
+    cy.contains("Wait for Me!");
+    cy.window().then(win => {
+      win.eval("editor.close(); editor2.close(); editor3.close();");
+    });
+    cy.get("body").should("not.have.class", "tg-ove-editor-mounted");
+
+    let first;
+    let second;
+    let mount;
+    cy.window().then(win => {
+      mount = win.document.createElement("div");
+      mount.id = "lifecycle-test";
+      win.document.body.appendChild(mount);
+      first = win.createVectorEditor(mount, { editorName: "LifecycleFirst" });
+      second = win.createVectorEditor("createDomNodeForMe", {
+        editorName: "LifecycleSecond"
+      });
+    });
+    cy.get("#lifecycle-test .LifecycleFirst").should("exist");
+    cy.get(".LifecycleSecond").should("exist");
+    cy.window().then(win => {
+      first = win.createVectorEditor(mount, { editorName: "LifecycleUpdated" });
+    });
+    cy.get("#lifecycle-test .LifecycleUpdated").should("exist");
+    cy.get("#lifecycle-test .LifecycleFirst").should("not.exist");
+    cy.then(() => first.close());
+    cy.get("body").should("have.class", "tg-ove-editor-mounted");
+    cy.then(() => second.close());
+    cy.get("body").should("not.have.class", "tg-ove-editor-mounted");
+  });
 });
