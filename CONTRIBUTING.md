@@ -22,6 +22,8 @@ Packages in this repo depend on each other with `workspace:*` (e.g. `"@opencloni
 
 ## Running tasks
 
+The root [`justfile`](./justfile) wraps the common tasks below; with [just](https://github.com/casey/just) installed (it is in the dev container), run `just` to list them, e.g. `just test`, `just dev-ove` or `just e2e ove --spec cypress/e2e/rowView.js`.
+
 Tasks are `package.json` scripts. Each package has its own (`build`, `lint`, `test`, and for ove and ui also `start`, `build:demo`, `build:umd`, `e2e` and `launch-e2e`), and the root ones run them across all packages.
 
 ### One package

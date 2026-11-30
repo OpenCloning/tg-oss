@@ -16,10 +16,10 @@ ARG CLAUDE_CODE_VERSION=stable
 # Not needed by the project, but handy for scripts and tooling
 ARG PYTHON_VERSION=3.12
 
-# Basic tools, firewall tools (used by init-firewall.sh), shellcheck,
+# Basic tools, just (task runner for the root justfile), firewall tools (used by init-firewall.sh), shellcheck,
 # and Cypress system dependencies (https://docs.cypress.io/app/get-started/install-cypress#Linux-Prerequisites)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  ca-certificates curl git less procps sudo nano \
+  ca-certificates curl git less procps sudo nano just \
   iptables ipset iproute2 dnsutils aggregate jq \
   shellcheck \
   xvfb libgtk2.0-0t64 libgtk-3-0t64 libgbm-dev libnotify-dev libnss3 libxss1 \
@@ -47,7 +47,8 @@ RUN UV_PYTHON_DOWNLOADS=automatic uv python install "$PYTHON_VERSION" \
 RUN mkdir -p /workspace/node_modules /commandhistory "/home/$USERNAME/.claude" \
   && touch /commandhistory/.bash_history \
   && chown -R "$USERNAME:$USERNAME" /workspace /commandhistory "/home/$USERNAME/.claude" \
-  && echo "export PROMPT_COMMAND='history -a' HISTFILE=/commandhistory/.bash_history" >> "/home/$USERNAME/.bashrc"
+  && echo "export PROMPT_COMMAND='history -a' HISTFILE=/commandhistory/.bash_history" >> "/home/$USERNAME/.bashrc" \
+  && echo 'source <(just --completions bash)' >> "/home/$USERNAME/.bashrc"
 
 # Firewall script: the user may run this one script as root, nothing else
 COPY .devcontainer/init-firewall.sh .devcontainer/check-isolation.sh /usr/local/bin/

@@ -23,6 +23,7 @@
         "anthropic.claude-code",
         "redhat.vscode-yaml",
         "timonwong.shellcheck",
+        "skellock.just",
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "shelex.vscode-cy-helper"
