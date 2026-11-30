@@ -85,7 +85,7 @@ Upgrade instructions for any major or minor change can be found here:
 
 ## Example repo with OVE
 
-The [example-demos](../../example-demos) folder of this repo shows how to run the `<Editor/>` in a React app, set up the redux store/provider and initialize the editor, with [Vite](../../example-demos/oveViteDemo) or [webpack](../../example-demos/oveWebpackDemo).
+The [Vite demo](../../example-demos/oveViteDemo) in this repo shows how to run the `<Editor/>` in a React app, set up the redux store/provider and initialize the editor.
 
 ## Installation (react)
 
