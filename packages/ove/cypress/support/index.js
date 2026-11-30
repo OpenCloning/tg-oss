@@ -1,3 +1,4 @@
+import { divideBy3 } from "../../src/utils/proteinUtils";
 import "cypress-real-events";
 import { isString } from "lodash-es";
 import toRegexRange from "to-regex-range";
@@ -240,7 +241,15 @@ Cypress.Commands.add("selectRange", (start, end) => {
       end: end - 1
     }
   });
-  cy.contains(`[data-test="veStatusBar-selection"]`, `from ${start} to ${end}`);
+  cy.window().then(win => {
+    const { isProtein } = win.ove_getEditorState().sequenceData;
+    const displayStart = divideBy3(start - 1, isProtein) + 1;
+    const displayEnd = divideBy3(end, isProtein);
+    cy.contains(
+      `[data-test="veStatusBar-selection"]`,
+      `from ${displayStart} to ${displayEnd}`
+    );
+  });
 });
 
 /**

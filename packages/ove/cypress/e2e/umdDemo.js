@@ -61,4 +61,30 @@ describe("umd demo", function () {
     cy.then(() => second.close());
     cy.get("body").should("not.have.class", "tg-ove-editor-mounted");
   });
+  it("can remount a standalone editor after unmounting its exposed root", () => {
+    cy.visit("/UMDDemo.html");
+    cy.contains("Wait for Me!");
+
+    let mount;
+    let oldRoot;
+    cy.window().then(win => {
+      mount = win.document.body.appendChild(win.document.createElement("div"));
+      oldRoot = win.createVectorEditor(mount, {
+        editorName: "BeforeUnmount"
+      }).renderResponse;
+    });
+    cy.get(".BeforeUnmount").should("exist");
+    cy.window().then(win => {
+      oldRoot.unmount();
+      const newRoot = win.createVectorEditor(mount, {
+        editorName: "AfterRemount"
+      }).renderResponse;
+      expect(newRoot).not.to.equal(oldRoot);
+      oldRoot.unmount();
+      expect(win.createVectorEditor(mount).renderResponse).to.equal(newRoot);
+      win.createVectorEditor(mount, { editorName: "AfterRemount" });
+    });
+    cy.get(".BeforeUnmount").should("not.exist");
+    cy.get(".AfterRemount").should("exist");
+  });
 });

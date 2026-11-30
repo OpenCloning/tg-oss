@@ -17,6 +17,11 @@ function renderIntoNode(element, node) {
   let root = roots.get(node);
   if (!root) {
     root = createRoot(node);
+    const unmount = root.unmount.bind(root);
+    root.unmount = () => {
+      unmount();
+      if (roots.get(node) === root) roots.delete(node);
+    };
     roots.set(node, root);
   }
   root.render(element);
@@ -27,7 +32,6 @@ function unmountNode(node) {
   const root = roots.get(node);
   if (!root) return;
   root.unmount();
-  roots.delete(node);
 }
 
 function StandaloneEditor(props) {
