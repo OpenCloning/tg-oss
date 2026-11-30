@@ -28,12 +28,12 @@ export default ({ name = "pass_the_package_name_here" }) =>
 
         // CI splits the specs across jobs: with SPLIT=<number of jobs> and SPLIT_GROUP=<1..SPLIT>,
         // this job runs every SPLIT-th spec (in sorted order), starting at the SPLIT_GROUP-th one.
-        const split = Number(process.env.SPLIT);
+        const split = Number(process.env["SPLIT"]);
         if (!split) return config;
-        const group = Number(process.env.SPLIT_GROUP);
+        const group = Number(process.env["SPLIT_GROUP"]);
         if (!Number.isInteger(group) || group < 1 || group > split) {
           throw new Error(
-            `SPLIT_GROUP must be an integer from 1 to ${split}, got "${process.env.SPLIT_GROUP}"`
+            `SPLIT_GROUP must be an integer from 1 to ${split}, got "${process.env["SPLIT_GROUP"]}"`
           );
         }
         const specs = globSync(config.specPattern as string, {

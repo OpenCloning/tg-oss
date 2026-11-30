@@ -3,7 +3,10 @@
   "version": "2.0.1",
   "main": "./src/index.js",
   "type": "module",
-  "repository": "https://github.com/OpenCloning/tg-oss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenCloning/tg-oss.git"
+  },
   "exports": {
     ".": {
       "import": "./index.es.js",

@@ -74,6 +74,8 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         //   auto: true
         // }),
         dts({
+          // Only src: the package tsconfig also includes demo/, cypress/ and the configs
+          include: ["src"],
           exclude: ["**/*.test.ts", "**/*.spec.ts"],
           entryRoot: "src",
           tsconfigPath: path.join(dir, "tsconfig.json")
