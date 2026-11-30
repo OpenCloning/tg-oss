@@ -1,7 +1,7 @@
 export default function createVectorEditor(_node: any, { editorName, ...rest }?: {
     editorName?: string | undefined;
 }): {
-    renderResponse: void;
+    renderResponse: any;
     close(): void;
     updateEditor(values: any): void;
     addAlignment(values: any): void;
@@ -10,12 +10,12 @@ export default function createVectorEditor(_node: any, { editorName, ...rest }?:
 export function createVersionHistoryView(node: any, { editorName, ...rest }?: {
     editorName?: string | undefined;
 }): {
-    renderResponse: void;
+    renderResponse: any;
     updateEditor(values: any): void;
     getState(): any;
 };
 export function createAlignmentView(node: any, props?: {}): {
-    renderResponse: void;
+    renderResponse: any;
     updateAlignment(values: any): void;
     getState(): any;
 };

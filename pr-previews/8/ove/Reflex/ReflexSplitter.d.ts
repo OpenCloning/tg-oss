@@ -30,4 +30,5 @@ export default class ReflexSplitter extends React.Component<any, any, any> {
     componentDidMount(): void;
     componentWillUnmount(): void;
     render(): import("react/jsx-runtime").JSX.Element;
+    domElement: HTMLDivElement | null | undefined;
 }
