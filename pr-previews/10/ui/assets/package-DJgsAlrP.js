@@ -1,5 +1,5 @@
 const name = "@opencloning/tg-oss-ove";
-const version = "1.0.1";
+const version = "2.0.0";
 const main = "./src/index.js";
 const type = "module";
 const repository = "https://github.com/OpenCloning/tg-oss";
