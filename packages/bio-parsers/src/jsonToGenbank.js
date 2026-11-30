@@ -1,4 +1,12 @@
-import { get, cloneDeep, map, each, isObject, flatMap } from "lodash-es";
+import {
+  get,
+  cloneDeep,
+  map,
+  each,
+  isObject,
+  flatMap,
+  partition
+} from "lodash-es";
 import color from "color";
 
 import pragmasAndTypes from "./utils/pragmasAndTypes.js";
@@ -149,9 +157,12 @@ export default function (_serSeq, options) {
       lines.push("VERSION  " + serSeq.version);
     }
 
-    if (serSeq.extraLines) {
-      lines = lines.concat(serSeq.extraLines);
-    }
+    // BASE COUNT is part of the sequence section, even when imported as an extra line.
+    const [baseCountLines, headerLines] = partition(
+      [].concat(serSeq.extraLines || []),
+      line => /^BASE COUNT(?:[ \t]|$)/.test(line)
+    );
+    lines = lines.concat(headerLines);
     if (serSeq.comments) {
       serSeq.comments.forEach(function (comment) {
         lines.push("COMMENT             " + comment);
@@ -210,7 +221,7 @@ export default function (_serSeq, options) {
       );
     });
 
-    lines.push("ORIGIN      ");
+    lines = lines.concat(baseCountLines, "ORIGIN      ");
     for (let i = 0; i < serSeq.sequence.length; i = i + 60) {
       const line = [];
       const ind = StringUtil.lpad("" + (i + 1), " ", 9);
