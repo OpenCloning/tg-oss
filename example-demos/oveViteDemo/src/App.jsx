@@ -2,7 +2,7 @@ import React from "react";
 import { Editor, updateEditor } from "@opencloning/tg-oss-ove";
 import store from "./store";
 
-import "./App.css";
+import "@opencloning/tg-oss-ove/style.css";
 
 function App() {
   React.useEffect(() => {
