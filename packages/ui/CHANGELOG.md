@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.0...tg-oss-ui-v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* fix css leaks + drop bundled fonts ([#11](https://github.com/OpenCloning/tg-oss/issues/11)) ([d5d548c](https://github.com/OpenCloning/tg-oss/commit/d5d548c6f2980724f6d9db49a18d12cd68596a67))
+
 ## 1.0.0 (2026-11-27)
 
 - BREAKING: package renamed from `@teselagen/ui` to `@opencloning/tg-oss-ui`. This is a fork of [TeselaGen/tg-oss](https://github.com/TeselaGen/tg-oss), which is no longer maintained by its original authors. Update your dependencies and imports, or keep existing imports with an npm alias: `"@teselagen/ui": "npm:@opencloning/tg-oss-ui@^1.0.0"`
