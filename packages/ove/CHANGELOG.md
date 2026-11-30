@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.0...tg-oss-ove-v2.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* fix css leaks + drop bundled fonts ([#11](https://github.com/OpenCloning/tg-oss/issues/11)) ([d5d548c](https://github.com/OpenCloning/tg-oss/commit/d5d548c6f2980724f6d9db49a18d12cd68596a67))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-ui bumped to 1.0.1
+
 ## [2.0.0](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v1.0.1...tg-oss-ove-v2.0.0) (2026-11-30)
 
 
