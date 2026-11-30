@@ -399,7 +399,7 @@ export default function RowItem(props) {
       style={rowContainerStyle}
       onContextMenu={backgroundRightClicked}
       onScroll={onScroll}
-      className="veRowItemWrapper"
+      className="veRowItemWrapper tg-base-styles"
     >
       {rowTopComp && rowTopComp}
       <div className="veRowItem" style={rowStyle}>

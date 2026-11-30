@@ -244,7 +244,7 @@ function StatusBar({
   beforeReadOnlyChange
 }) {
   return (
-    <div className="veStatusBar">
+    <div className="veStatusBar tg-base-styles">
       {showMoleculeType && (
         <ShowTypeItem editorName={editorName}></ShowTypeItem>
       )}

@@ -1,19 +1,8 @@
-@font-face {
-  font-family: "Menlo";
-  src: url("./Menlo.ttf");
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: "Monaco";
-  src: url("./Monaco.ttf");
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
+/* System fonts only: nothing is bundled. Sequence text is stretched to its grid with
+   SVG textLength, so glyph widths don't affect layout. */
 .ve-monospace-font {
-  font-family: Menlo, Monaco, monospace;
+  font-family:
+    Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   font-size: 10px;
 }
 .rowViewTextContainer text::selection {

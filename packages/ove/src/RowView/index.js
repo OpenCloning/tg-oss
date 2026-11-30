@@ -477,7 +477,7 @@ class _RowView extends React.Component {
       >
         <div
           ref={this.nodeRef}
-          className={classnames("veRowView", className)}
+          className={classnames("veRowView", "tg-base-styles", className)}
           style={{
             overflowY: "auto",
             overflowX: "visible",

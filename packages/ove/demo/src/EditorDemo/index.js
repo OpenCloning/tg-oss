@@ -14,6 +14,11 @@ import { updateEditor, actions, addAlignment } from "../../../src/";
 
 import Editor from "../../../src/Editor";
 import renderToggle from "./../utils/renderToggle";
+import {
+  applyMonospaceFont,
+  DEFAULT_MONOSPACE_FONT,
+  getMonospaceFontOptions
+} from "./../utils/monospaceFontOverride";
 import { setupOptions, setParamsIfNecessary } from "./../utils/setupOptions";
 import exampleSequenceData from "./../exampleData/exampleSequenceData";
 import AddEditFeatureOverrideExample from "./AddEditFeatureOverrideExample";
@@ -137,8 +142,16 @@ export default class EditorDemo extends React.Component {
       sequenceData: exampleSequenceData
     });
   }
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
     setParamsIfNecessary({ that: this, defaultState });
+    // the select only applies it on mount and on change, not on "Reset Demo Defaults"
+    if (prevState.monospaceFont !== this.state.monospaceFont) {
+      applyMonospaceFont(this.state.monospaceFont);
+    }
+  }
+  componentWillUnmount() {
+    // don't leave the override on the other demo pages
+    applyMonospaceFont(DEFAULT_MONOSPACE_FONT);
   }
 
   changeFullscreenMode = e =>
@@ -579,7 +592,7 @@ onPanelTabClose: (panelId) => {
           {
             <div
               data-test="optionContainer"
-              className="tgOptionContainer"
+              className="tgOptionContainer tg-base-styles"
               style={{
                 ...(!this.state.showDemoOptions && {
                   display: "none",
@@ -651,6 +664,20 @@ updateEditor(store, "DemoEditor", {
                 isButton: true,
                 that: this,
                 label: "Randomize Sequence Data"
+              })}
+
+              {renderToggle({
+                isSelect: true,
+                options: getMonospaceFontOptions(),
+                that: this,
+                label: "Sequence Font:",
+                type: "monospaceFont",
+                hook: applyMonospaceFont,
+                info: `
+Preview OVE's sequence and label text in each font of the \`.ve-monospace-font\` stack. Fonts marked "not installed" fall back to the browser's monospace font.
+
+"Default" uses the full stack, which is what users of the library get.
+`
               })}
 
               {renderToggle({

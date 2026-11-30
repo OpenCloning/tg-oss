@@ -128,7 +128,7 @@ class SequenceInputNoHotkeys extends React.Component {
       );
     }
     return (
-      <div className="sequenceInputBubble">
+      <div className="sequenceInputBubble tg-base-styles">
         <input
           autoCorrect="off"
           onKeyDown={e => {

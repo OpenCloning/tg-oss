@@ -1602,6 +1602,7 @@ export const AlignmentView = props => {
   return (
     <PinchHelper {...pinchHandler}>
       <div
+        className="tg-base-styles"
         style={{
           display: "flex",
           flexDirection: "row"
@@ -2122,7 +2123,12 @@ export default compose(
     ({ noTracks }) => noTracks,
     renderComponent(() => {
       return (
-        <div style={{ minHeight: 30, minWidth: 150 }}>"No Tracks Found"</div>
+        <div
+          className="tg-base-styles"
+          style={{ minHeight: 30, minWidth: 150 }}
+        >
+          "No Tracks Found"
+        </div>
       );
     })
   ),

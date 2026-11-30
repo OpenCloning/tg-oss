@@ -256,7 +256,7 @@ class _LinearView extends React.Component {
       >
         <div
           ref={this.linearViewRef}
-          className={classNames("veLinearView", className, {
+          className={classNames("veLinearView", "tg-base-styles", className, {
             isLinViewZoomed
           })}
           style={{

@@ -285,6 +285,7 @@ export function CutsiteFilter(props) {
         />
       )}
       <div
+        className="tg-base-styles"
         style={{
           display: "flex",
           flexDirection: "column",

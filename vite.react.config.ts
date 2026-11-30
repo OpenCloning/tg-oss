@@ -9,6 +9,7 @@ import { getPort } from "./getPort";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import path from "node:path";
 import dts from "vite-plugin-dts";
+import stripGlobalCss from "./tools/stripGlobalCss";
 
 //vite config for react packages
 
@@ -58,6 +59,15 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         port
       },
       base: "./",
+      css: {
+        postcss: {
+          // Blueprint's reset and typography style html, body and bare elements of the whole
+          // page; tg-oss-ui's style.css applies what's needed to its own elements instead
+          plugins: [
+            stripGlobalCss(/\/@blueprintjs\/core\/lib\/css\/blueprint\.css$/)
+          ]
+        }
+      },
       plugins: [
         // TODO: maybe add this back later after adding performance metrics https://twitter.com/aidenybai/status/1689773623827943424
         // million.vite({

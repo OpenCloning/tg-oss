@@ -111,7 +111,10 @@ export class VersionHistoryView extends React.Component {
   };
   render() {
     return (
-      <FillWindow asPortal className="veVersionHistoryViewContainer">
+      <FillWindow
+        asPortal
+        className="veVersionHistoryViewContainer tg-base-styles"
+      >
         {({ width, height }) => {
           return (
             <div
