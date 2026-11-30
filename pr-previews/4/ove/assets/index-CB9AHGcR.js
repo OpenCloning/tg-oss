@@ -149541,7 +149541,7 @@ function showFileDialog({ multiple = false, onSelect }) {
 }
 __name(showFileDialog, "showFileDialog");
 const name = "@opencloning/tg-oss-ove";
-const version = "1.0.0";
+const version = "1.0.1";
 const main = "./src/index.js";
 const type = "module";
 const repository = "https://github.com/OpenCloning/tg-oss";
