@@ -1,8 +1,12 @@
 {
   "name": "@opencloning/tg-oss-range-utils",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
-  "repository": "https://github.com/OpenCloning/tg-oss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenCloning/tg-oss.git"
+  },
   "dependencies": {
     "lodash-es": "^4.17.21"
   },

@@ -1,8 +1,12 @@
 {
   "name": "@opencloning/tg-oss-file-utils",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
-  "repository": "https://github.com/OpenCloning/tg-oss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenCloning/tg-oss.git"
+  },
   "dependencies": {
     "buffer": "5.7.1",
     "jszip": "^3.10.1",

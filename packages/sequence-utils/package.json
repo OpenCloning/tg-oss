@@ -1,7 +1,11 @@
 {
   "name": "@opencloning/tg-oss-sequence-utils",
   "version": "1.0.0",
-  "repository": "https://github.com/OpenCloning/tg-oss",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenCloning/tg-oss.git"
+  },
   "type": "module",
   "dependencies": {
     "@opencloning/tg-oss-range-utils": "workspace:*",
@@ -13,6 +17,7 @@
   },
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "import": "./index.js",
       "require": "./index.cjs"
     }

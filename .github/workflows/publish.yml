@@ -175,8 +175,9 @@ jobs:
           # Build those packages and the packages they depend on (--recursive), dependencies first (--topological)
           yarn workspaces foreach --recursive --topological --parallel $FROM_ARGS run build
 
-          # UMD bundles, only ove and ui have a build:umd script (the others are skipped)
-          yarn workspaces foreach --parallel $FROM_ARGS run build:umd || echo "build:umd failed for some packages, continuing..."
+          # UMD bundles, only ove and ui have a build:umd script (the others are skipped).
+          # --from needs --worktree (or --all/--recursive) to select workspaces, otherwise yarn errors.
+          yarn workspaces foreach --worktree --parallel $FROM_ARGS run build:umd
 
           if [[ "${{ github.ref_name }}" == "beta" ]]; then
             TAG="beta"

@@ -160,7 +160,7 @@ npm install @opencloning/tg-oss-ove
 then add the links
 
 ```html
-<link rel="stylesheet" type="text/css" href="your-path-to-node-modules/@opencloning/tg-oss-ove/umd/style.css" />
+<link rel="stylesheet" type="text/css" href="your-path-to-node-modules/@opencloning/tg-oss-ove/style.css" />
 <script type="text/javascript" src="your-path-to-node-modules/@opencloning/tg-oss-ove/index.umd.js"></script>
 ```
 

@@ -74,7 +74,14 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         //   auto: true
         // }),
         dts({
-          exclude: ["**/*.test.ts", "**/*.spec.ts"],
+          // Only src: the package tsconfig also includes demo/, cypress/ and the configs
+          include: ["src"],
+          exclude: [
+            "**/*.test.ts",
+            "**/*.spec.ts",
+            "**/*.test.js",
+            "**/*.spec.js"
+          ],
           entryRoot: "src",
           tsconfigPath: path.join(dir, "tsconfig.json")
           // skipDiagnostics: true,
@@ -97,6 +104,10 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                   },
                   {
                     src: "./README.md",
+                    dest: "."
+                  },
+                  {
+                    src: "../../LICENSE",
                     dest: "."
                   },
                   {
@@ -128,6 +139,8 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         minify: false,
         target: "es2015",
         outDir: `../../${isDemo ? "demo-dist" : "dist"}/${name}`,
+        // tools/scripts/build.mjs empties it (but not for --mode=umd, which adds to it)
+        emptyOutDir: false,
         ...(isDemo
           ? {}
           : {
@@ -135,7 +148,9 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                 // Could also be a dictionary or array of multiple entry points.
                 entry: "src/index.js",
                 name,
-                fileName: format => `index.${format}.js`,
+                // The packages are "type": "module", so CommonJS needs the .cjs extension
+                fileName: format =>
+                  format === "cjs" ? "index.cjs" : `index.${format}.js`,
                 // Vite 6+ names the CSS after the package (tg-oss-ove.css) by default; keep style.css,
                 // which ui's package.json exports and the README / UMD demo point to
                 cssFileName: "style",

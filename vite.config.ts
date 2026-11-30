@@ -21,7 +21,12 @@ const conf = ({
     cacheDir: `../../node_modules/.vite/${name}`,
     plugins: [
       dts({
-        exclude: ["**/*.test.ts", "**/*.spec.ts"],
+        exclude: [
+          "**/*.test.ts",
+          "**/*.spec.ts",
+          "**/*.test.js",
+          "**/*.spec.js"
+        ],
         entryRoot: "src",
         tsconfigPath: path.join(dir, "tsconfig.json")
       }),
@@ -39,6 +44,10 @@ const conf = ({
                 },
                 {
                   src: "./README.md",
+                  dest: "."
+                },
+                {
+                  src: "../../LICENSE",
                   dest: "."
                 },
                 {
@@ -71,6 +80,8 @@ const conf = ({
       minify: false,
       target: "es2015",
       outDir: `../../dist/${name}`,
+      // tools/scripts/build.mjs empties it (but not for --mode=umd, which adds to it)
+      emptyOutDir: false,
       lib: {
         // Could also be a dictionary or array of multiple entry points.
         entry: "src/index.js",
