@@ -1,6 +1,7 @@
 {
   "name": "@opencloning/tg-oss-bio-parsers",
   "version": "1.0.1",
+  "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
@@ -20,6 +21,7 @@
   },
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "import": "./index.js",
       "require": "./index.cjs"
     }

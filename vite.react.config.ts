@@ -76,7 +76,12 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         dts({
           // Only src: the package tsconfig also includes demo/, cypress/ and the configs
           include: ["src"],
-          exclude: ["**/*.test.ts", "**/*.spec.ts"],
+          exclude: [
+            "**/*.test.ts",
+            "**/*.spec.ts",
+            "**/*.test.js",
+            "**/*.spec.js"
+          ],
           entryRoot: "src",
           tsconfigPath: path.join(dir, "tsconfig.json")
           // skipDiagnostics: true,
@@ -99,6 +104,10 @@ export default ({ name, dir }: { name: string; dir: string }) =>
                   },
                   {
                     src: "./README.md",
+                    dest: "."
+                  },
+                  {
+                    src: "../../LICENSE",
                     dest: "."
                   },
                   {
@@ -130,6 +139,8 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         minify: false,
         target: "es2015",
         outDir: `../../${isDemo ? "demo-dist" : "dist"}/${name}`,
+        // tools/scripts/build.mjs empties it (but not for --mode=umd, which adds to it)
+        emptyOutDir: false,
         ...(isDemo
           ? {}
           : {
