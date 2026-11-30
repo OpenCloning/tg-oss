@@ -47,6 +47,9 @@ jobs:
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
       paths_released: ${{ steps.release.outputs.paths_released }}
+      # The manifest creates a single release PR, so its packages share a release commit.
+      release_sha: ${{ steps.release.outputs[format('{0}--sha', fromJSON(steps.release.outputs.paths_released || '[]')[0])] }}
+      recovery_sha: ${{ steps.recover.outputs.sha }}
     steps:
       - name: Run release-please
         id: release
@@ -59,15 +62,31 @@ jobs:
       - name: Released packages
         if: steps.release.outputs.releases_created == 'true'
         run: echo "Released ${{ steps.release.outputs.paths_released }}"
+      - name: Find an existing release for this rerun
+        id: recover
+        if: github.run_attempt > 1 && steps.release.outputs.releases_created == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          released=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --slurp |
+            jq -r --arg sha "$GITHUB_SHA" 'any(.[][]; .target_commitish == $sha and
+              (.tag_name | startswith("tg-oss-")) and (.draft or .prerelease | not))')
+          if [[ "$released" == true ]]; then
+            echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
 
   publish:
     needs: release-please
-    # On master: only when the release PR was merged. On beta: on every push (release-please is skipped
-    # there, !cancelled() lets this job run anyway).
+    # On master: publish new releases or retry publishing from the original release commit.
+    # On beta: publish on every push, even though release-please is skipped.
     if: >-
       !cancelled() && (
         github.ref_name == 'beta' ||
-        needs.release-please.outputs.releases_created == 'true'
+        (needs.release-please.result == 'success' && (
+          needs.release-please.outputs.releases_created == 'true' ||
+          needs.release-please.outputs.recovery_sha != ''
+        ))
       )
     runs-on: ubuntu-latest
     permissions:
@@ -76,6 +95,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name == 'beta' && github.sha || needs.release-please.outputs.release_sha || needs.release-please.outputs.recovery_sha }}
       - uses: oven-sh/setup-bun@v2
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -90,9 +111,7 @@ jobs:
       - name: Enable corepack (Yarn 4)
         run: npm install -g corepack@latest && corepack enable
 
-      # The packages whose package.json version is not on npm yet: on master, those in the release PR
-      # that was just merged. Comparing with npm rather than using release-please's outputs means a
-      # failed run can simply be re-run, already-published packages are skipped.
+      # Compare the checked-out versions with npm so a retry skips packages it already published.
       - name: Check for New Versions
         id: check_versions
         run: |
