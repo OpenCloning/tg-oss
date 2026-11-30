@@ -989,6 +989,7 @@ __metadata:
     jsdom: "npm:~24.0.0"
     lint-staged: "npm:^15.5.2"
     patch-package: "npm:^8.0.1"
+    postcss: "npm:^8.5.3"
     prettier: "npm:^3.5.2"
     typescript: "npm:~5.7.3"
     typescript-eslint: "npm:^8"

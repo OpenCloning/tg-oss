@@ -751,7 +751,11 @@ export function CircularView(props) {
             }
           : undefined
       }
-      className={classNames("veCircularView", props.className)}
+      className={classNames(
+        "veCircularView",
+        "tg-base-styles",
+        props.className
+      )}
     >
       {!hideName && isZoomedIn && nameEl}
 

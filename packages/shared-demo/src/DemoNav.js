@@ -11,7 +11,7 @@ export default ({ demos, isOpen, setIsOpen }) => {
   }
   return (
     <div
-      className="demo-nav-container"
+      className="demo-nav-container tg-base-styles"
       style={{
         width: isOpen ? 350 : 50,
         paddingLeft: isOpen ? 20 : undefined,

@@ -1602,6 +1602,7 @@ export const AlignmentView = props => {
   return (
     <PinchHelper {...pinchHandler}>
       <div
+        className="tg-base-styles"
         style={{
           display: "flex",
           flexDirection: "row"

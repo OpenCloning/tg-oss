@@ -107,6 +107,7 @@ export const DigestTool = props => {
 
   return (
     <div
+      className="tg-base-styles"
       style={{
         height: typeof dimensions.height === "string" ? 100 : dimensions.height,
         overflowY: "auto",

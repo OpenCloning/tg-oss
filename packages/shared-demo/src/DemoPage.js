@@ -46,7 +46,7 @@ const DemoPage = ({ moduleName, demos, showComponentList }) => {
           }}
         >
           <div
-            className="demo-header"
+            className="demo-header tg-base-styles"
             style={{
               display: "flex",
               justifyContent: "space-between",

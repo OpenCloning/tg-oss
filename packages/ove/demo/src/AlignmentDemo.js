@@ -249,7 +249,10 @@ export default props => {
       }}
     >
       {showDemoOptions && (
-        <div data-test="optionContainer" className="tgOptionContainer">
+        <div
+          data-test="optionContainer"
+          className="tgOptionContainer tg-base-styles"
+        >
           <div style={{ display: "none" }}>{showDemoOptionsSwitch}</div>
           <BPSelect
             onChange={val => {

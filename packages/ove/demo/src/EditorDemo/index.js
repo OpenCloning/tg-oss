@@ -579,7 +579,7 @@ onPanelTabClose: (panelId) => {
           {
             <div
               data-test="optionContainer"
-              className="tgOptionContainer"
+              className="tgOptionContainer tg-base-styles"
               style={{
                 ...(!this.state.showDemoOptions && {
                   display: "none",

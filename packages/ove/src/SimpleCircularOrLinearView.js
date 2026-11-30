@@ -142,7 +142,7 @@ export default props => {
   );
   const inner = ({ width, height }) => (
     <HoveredIdContext.Provider value={{ hoveredId: props.hoveredId }}>
-      <div style={{ width: "fit-content" }}>
+      <div className="tg-base-styles" style={{ width: "fit-content" }}>
         {(withDownload ||
           withChoosePreviewType ||
           withFullscreen ||

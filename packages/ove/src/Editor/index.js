@@ -893,7 +893,7 @@ export class Editor extends React.Component {
             }),
             ...style
           }}
-          className={`veEditor ${editorName} ${
+          className={`veEditor tg-base-styles ${editorName} ${
             previewModeFullscreen ? "previewModeFullscreen" : ""
           }`}
         >
