@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/OpenCloning/tg-oss/compare/tg-oss-file-utils-v1.0.1...tg-oss-file-utils-v1.0.2) (2026-12-01)
+
+
+### Dependencies
+
+* Drop rarely-used runtime dependencies ([#15](https://github.com/OpenCloning/tg-oss/issues/15)) ([76576a2](https://github.com/OpenCloning/tg-oss/commit/76576a2e42ace7510020686fb8c63acb8214c9da))
+
 ## [1.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-file-utils-v1.0.0...tg-oss-file-utils-v1.0.1) (2026-11-30)
 
 
