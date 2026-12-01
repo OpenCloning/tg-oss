@@ -44,7 +44,6 @@ import {
 } from "@blueprintjs/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import classNames from "classnames";
-import scrollIntoView from "dom-scroll-into-view";
 import ReactTable, { VIRTUALIZE_CUTOFF_LENGTH } from "@teselagen/react-table";
 import immer, { produceWithPatches, enablePatches, applyPatches } from "immer";
 import papaparse from "papaparse";
@@ -1749,11 +1748,14 @@ const DataTable = ({
         if (!rowEl) return;
         setTimeout(() => {
           //we need to delay for a teeny bit to make sure the table has drawn
-          rowEl &&
-            tableBody &&
-            scrollIntoView(rowEl, tableBody, {
-              alignWithTop: true
-            });
+          // align the row with the top of the table body, scrolling only the
+          // table body (native scrollIntoView would also scroll the page)
+          if (rowEl && tableBody) {
+            tableBody.scrollTop +=
+              rowEl.getBoundingClientRect().top -
+              tableBody.getBoundingClientRect().top -
+              tableBody.clientTop;
+          }
         }, 0);
       }
     },
