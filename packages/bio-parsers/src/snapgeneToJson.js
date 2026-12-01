@@ -1,7 +1,6 @@
 //note: Huge credit and thanks go to IsaacLuo from whose python repository this code was adapted
 // https://github.com/IsaacLuo/SnapGeneFileReader
 
-import bufferpack from "bufferpack";
 import { StringDecoder } from "string_decoder";
 import { Buffer } from "buffer";
 
@@ -35,11 +34,22 @@ async function snapgeneToJson(fileObj, options = {}) {
         return buffer;
       }
     }
-    async function unpack(size, mode) {
-      const buffer = await read(size);
-      const unpacked = await bufferpack.unpack(">" + mode, buffer);
-      if (unpacked === undefined) return undefined;
-      return await unpacked[0];
+    // Read a big-endian number: "b" = int8, "H" = uint16, "I" = uint32.
+    // Returns undefined if there are not enough bytes left.
+    function unpack(size, mode) {
+      const buffer = read(size);
+      const view = new DataView(
+        buffer.buffer,
+        buffer.byteOffset,
+        buffer.byteLength
+      );
+      if (mode === "b")
+        return view.byteLength < 1 ? undefined : view.getInt8(0);
+      if (mode === "H")
+        return view.byteLength < 2 ? undefined : view.getUint16(0, false);
+      if (mode === "I")
+        return view.byteLength < 4 ? undefined : view.getUint32(0, false);
+      throw new Error(`Unsupported unpack mode: ${mode}`);
     }
 
     await read(1); //read the first byte
