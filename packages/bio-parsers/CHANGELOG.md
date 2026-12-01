@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.3](https://github.com/OpenCloning/tg-oss/compare/tg-oss-bio-parsers-v1.0.2...tg-oss-bio-parsers-v1.0.3) (2026-12-01)
+
+
+### Dependencies
+
+* Drop rarely-used runtime dependencies ([#15](https://github.com/OpenCloning/tg-oss/issues/15)) ([76576a2](https://github.com/OpenCloning/tg-oss/commit/76576a2e42ace7510020686fb8c63acb8214c9da))
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-sequence-utils bumped to 1.0.2
+
 ## [1.0.2](https://github.com/OpenCloning/tg-oss/compare/tg-oss-bio-parsers-v1.0.1...tg-oss-bio-parsers-v1.0.2) (2026-11-30)
 
 

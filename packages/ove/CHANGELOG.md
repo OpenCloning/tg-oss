@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.3](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.2...tg-oss-ove-v2.0.3) (2026-12-01)
+
+
+### Dependencies
+
+* Drop rarely-used runtime dependencies ([#15](https://github.com/OpenCloning/tg-oss/issues/15)) ([76576a2](https://github.com/OpenCloning/tg-oss/commit/76576a2e42ace7510020686fb8c63acb8214c9da))
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-bio-parsers bumped to 1.0.3
+    * @opencloning/tg-oss-file-utils bumped to 1.0.2
+    * @opencloning/tg-oss-sequence-utils bumped to 1.0.2
+    * @opencloning/tg-oss-ui bumped to 1.0.3
+
 ## [2.0.2](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.1...tg-oss-ove-v2.0.2) (2026-11-30)
 
 
