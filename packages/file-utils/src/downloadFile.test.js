@@ -1,7 +1,7 @@
 import { downloadFile } from "./downloadFile";
 
 describe("downloadFile", () => {
-  let created, revoked, clicks, timers, originals;
+  let created, revoked, clicks, timers, originals, onClick;
 
   beforeEach(() => {
     created = [];
@@ -19,7 +19,7 @@ describe("downloadFile", () => {
     };
     URL.revokeObjectURL = url => revoked.push(url);
     global.setTimeout = fn => timers.push(fn);
-    document.addEventListener("click", e => {
+    onClick = e => {
       e.preventDefault(); // jsdom can't navigate
       const a = e.target;
       clicks.push({
@@ -27,10 +27,12 @@ describe("downloadFile", () => {
         download: a.download,
         inDocument: document.body.contains(a)
       });
-    });
+    };
+    document.addEventListener("click", onClick);
   });
 
   afterEach(() => {
+    document.removeEventListener("click", onClick);
     URL.createObjectURL = originals.createObjectURL;
     URL.revokeObjectURL = originals.revokeObjectURL;
     global.setTimeout = originals.setTimeout;
