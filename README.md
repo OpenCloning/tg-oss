@@ -1,5 +1,7 @@
 # OpenCloning fork of TeselaGen's Open Source Mono Repo
 
+[![codecov](https://codecov.io/gh/OpenCloning/tg-oss/graph/badge.svg)](https://codecov.io/gh/OpenCloning/tg-oss)
+
 This is a fork of [TeselaGen/tg-oss](https://github.com/TeselaGen/tg-oss), which is no longer maintained by its original authors. The packages are published to npm under the `@opencloning` scope (previously `@teselagen`).
 
 To migrate from the `@teselagen/*` packages, replace the scope in your dependencies and imports, or keep your existing imports by using an npm alias:
@@ -66,7 +68,14 @@ Cypress e2e tests can be run locally via the following commands:
 `yarn workspace @opencloning/tg-oss-ove launch-e2e`
 `yarn workspace @opencloning/tg-oss-ui launch-e2e`
 
-CI is run via GitHub Actions on every push and pull request and runs a suite of Cypress e2e tests
+CI is run via GitHub Actions on every pull request and push to master, and runs the unit tests and a suite of Cypress e2e tests
+
+## Coverage
+
+Both collect coverage, which CI merges and uploads to [Codecov](https://codecov.io/gh/OpenCloning/tg-oss) (files excluded from it are listed in [`codecov.yml`](./codecov.yml)):
+
+- `yarn test:coverage` runs the unit tests with bun's coverage, written to `coverage/` (options in `bunfig.toml`).
+- With `VITE_COVERAGE=true`, the dev server instruments the code (`vite-plugin-istanbul`) and Cypress collects the coverage (`@cypress/code-coverage`) into `packages/<package>/coverage/`, e.g. `VITE_COVERAGE=true yarn workspace @opencloning/tg-oss-ove e2e`.
 
 ## Adding a new package
 

@@ -5,3 +5,8 @@
 [test]
 root = "packages"
 preload = ["./test-setup.js"]
+# Used by `bun test --coverage` (yarn test:coverage, and CI, which uploads coverage/lcov.info to Codecov)
+coverageReporter = ["text", "lcov"]
+coverageDir = "coverage"
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["test-setup.js", "tools/**", "packages/*/test/**"]

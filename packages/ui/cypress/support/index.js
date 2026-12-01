@@ -25,6 +25,8 @@
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
 // cypress/support/index.js
 import "cypress-real-events";
+// Collects the coverage when the tasks are registered (VITE_COVERAGE=true, see cypress.config.ts)
+import "@cypress/code-coverage/support";
 const { isString } = require("lodash-es");
 
 Cypress.Commands.add("tgToggle", (type, onOrOff = true) => {
