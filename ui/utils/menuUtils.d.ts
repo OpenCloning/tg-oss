@@ -10,7 +10,7 @@ export function MenuItemLink({ text, onClick, icon, navTo, active, disabled }: {
 export function showCommandContextMenu(menuDef: any, commands: any, config: any, event: any, onClose: any, context: any): void;
 export function showContextMenu(menuDef: any, enhancers: any, event: any, onClose: any, context: any, menuComp?: typeof Menu): void;
 export function getStringFromReactComponent(comp: any): any;
-export function doesSearchValMatchText(searchVal: any, justText: any): any;
+export function doesSearchValMatchText(searchVal: any, justText: any): boolean;
 export const EnhancedMenuItem: any;
 export function tickMenuEnhancer(def: any): any;
 export function commandMenuEnhancer(commands: any, config?: {}): (def: any, context: any) => any;
