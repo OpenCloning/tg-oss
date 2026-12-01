@@ -7,7 +7,7 @@ import Editor from "../Editor";
 import updateEditor from "../updateEditor";
 import addAlignment from "../addAlignment";
 import AlignmentView from "../AlignmentView";
-import sizeMe from "react-sizeme";
+import useElementWidth from "../utils/useElementWidth";
 import VersionHistoryView from "../VersionHistoryView";
 
 let store;
@@ -130,7 +130,17 @@ export function createVersionHistoryView(
   return editor;
 }
 
-const SizedStandaloneAlignment = sizeMe()(StandaloneAlignment);
+function SizedStandaloneAlignment(props) {
+  const [ref, width] = useElementWidth();
+  return (
+    <div ref={ref}>
+      {width !== undefined && (
+        <StandaloneAlignment {...props} size={{ width }} />
+      )}
+    </div>
+  );
+}
+
 export function createAlignmentView(node, props = {}) {
   if (!store) {
     store = makeStore();

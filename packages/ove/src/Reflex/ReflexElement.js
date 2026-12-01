@@ -5,7 +5,6 @@
 //
 ///////////////////////////////////////////////////////////
 import { throttle } from "lodash-es";
-import Measure from "react-measure";
 import PropTypes from "prop-types";
 import Browser from "./Browser";
 import React from "react";
@@ -123,16 +122,35 @@ export default class ReflexElement extends React.Component {
   //
   //
   /////////////////////////////////////////////////////////
-  composeContainerRef(measureRef, domRef) {
-    if (
-      this.containerMeasureRef !== measureRef ||
-      this.containerDomRef !== domRef
-    ) {
-      this.containerMeasureRef = measureRef;
+  componentWillUnmount() {
+    this.resizeObserver?.disconnect();
+    this.setStateThrottled.cancel();
+  }
+
+  /////////////////////////////////////////////////////////
+  // Watch the container's size and call onResize with its bounds
+  /////////////////////////////////////////////////////////
+  observeSize(node) {
+    if (node === this.observedNode) return;
+    this.resizeObserver?.disconnect();
+    this.observedNode = node;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    this.resizeObserver = new ResizeObserver(() => {
+      this.onResize({ bounds: node.getBoundingClientRect() });
+    });
+    this.resizeObserver.observe(node);
+  }
+
+  /////////////////////////////////////////////////////////
+  //
+  //
+  /////////////////////////////////////////////////////////
+  composeContainerRef(domRef) {
+    if (this.containerDomRef !== domRef || !this.containerRef) {
       this.containerDomRef = domRef;
       this.containerRef = node => {
         domRef?.(node);
-        measureRef(node);
+        this.observeSize(node);
       };
     }
     return this.containerRef;
@@ -161,19 +179,15 @@ export default class ReflexElement extends React.Component {
     };
 
     return (
-      <Measure bounds onResize={this.onResize}>
-        {({ measureRef }) => (
-          <div
-            ref={this.composeContainerRef(measureRef, this.props.domRef)}
-            className={className}
-            style={outerStyle}
-          >
-            <div className="tg-reflex-element-inner" style={innerStyle}>
-              {this.renderChildren()}
-            </div>
-          </div>
-        )}
-      </Measure>
+      <div
+        ref={this.composeContainerRef(this.props.domRef)}
+        className={className}
+        style={outerStyle}
+      >
+        <div className="tg-reflex-element-inner" style={innerStyle}>
+          {this.renderChildren()}
+        </div>
+      </div>
     );
   }
 }
