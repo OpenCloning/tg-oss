@@ -42824,7 +42824,6 @@ const tsvToHtmlTable = /* @__PURE__ */ __name((tsv) => {
   return `<table>${rows}</table>`;
 }, "tsvToHtmlTable");
 const handleCopyHelper = /* @__PURE__ */ __name((stringToCopy, jsonToCopy, message) => {
-  !window.Cypress && // keep text/plain so that pasting into spreadsheets works.
   copyToClipboard(stringToCopy, {
     "application/json": JSON.stringify(jsonToCopy),
     "text/html": tsvToHtmlTable(stringToCopy)
