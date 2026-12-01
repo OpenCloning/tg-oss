@@ -4,7 +4,7 @@ import { compose } from "recompose";
 import { reduxForm } from "redux-form";
 import useLadders from "../utils/useLadders";
 import { MenuItem } from "@blueprintjs/core";
-import downloadjs from "downloadjs";
+import { downloadFile } from "@opencloning/tg-oss-file-utils";
 import { isArray } from "lodash-es";
 import { hideDialog } from "../GlobalDialogUtils";
 
@@ -21,7 +21,7 @@ export const AddLaddersDialog = compose(
           <MenuItem
             text="Download Example File"
             onClick={() => {
-              downloadjs(
+              downloadFile(
                 `{
   "value": "exampleRuler",
   "label": "Example Ladder 2Kb",

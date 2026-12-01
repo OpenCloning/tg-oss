@@ -1,4 +1,4 @@
-import deepEqual from "deep-equal";
+import { isEqual } from "lodash-es";
 import { tidyUpSequenceData } from "@opencloning/tg-oss-sequence-utils";
 import { nanoid } from "nanoid";
 
@@ -67,7 +67,7 @@ export default function (state, action) {
   // stateToPass = cloneDeep(stateToPass);
 
   const newState = coreReducer(stateToPass, action);
-  if (deepEqual(newState, state)) {
+  if (isEqual(newState, state)) {
     return state;
   } else {
     // TODO: do a clone deep here in order to make sure we are using a totally new object for undo/redo tracking

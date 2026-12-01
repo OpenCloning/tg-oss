@@ -8,9 +8,9 @@ import { AutoAnnotateBpMatchingDialog } from "./AutoAnnotateBpMatchingDialog";
 import {
   parseCsvFile,
   validateCSVRequiredHeaders,
-  validateCSVRow
+  validateCSVRow,
+  downloadFile
 } from "@opencloning/tg-oss-file-utils";
-import downloadjs from "downloadjs";
 import {
   autoAnnotate,
   convertApELikeRegexToRegex,
@@ -153,7 +153,7 @@ export const AutoAnnotateModal = compose(
                     // const blob = new Blob([convert(sequenceData)], { type: "text/plain" });
                     // const filename = `${sequenceData.name || "Untitled_Sequence"}.${fileExt}`;
                     // FileSaver.saveAs(blob, filename);
-                    downloadjs(
+                    downloadFile(
                       csv,
                       `Example CSV Annotation Upload File.csv`,
                       "text/plain"
@@ -213,7 +213,7 @@ export const AutoAnnotateModal = compose(
                 Select an ApE style features .txt file (
                 <a
                   onClick={() => {
-                    downloadjs(
+                    downloadFile(
                       `T3	ATTAACCCTCACTAAAGGGA	primer_bind	cyan	green	0	0
 M13-fwd	TGTAAAACGACGGCCAGT	primer_bind	cyan	green	0	0
 FRT	GAAGTTCCTATTCTCTAGAAAGTATAGGAACTTC	misc_recomb	orchid	pink	0	0`,

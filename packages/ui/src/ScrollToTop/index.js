@@ -1,20 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Button } from "@blueprintjs/core";
-import { Transition } from "react-transition-group";
 
 const duration = 300;
-
-const defaultStyle = {
-  transition: `opacity ${duration}ms ease-in-out`,
-  opacity: 0
-};
-
-const transitionStyles = {
-  entering: { opacity: 1 },
-  entered: { opacity: 1 },
-  exiting: { opacity: 0 },
-  exited: { opacity: 0 }
-};
 
 function ScrollToTop({
   showAt = 150,
@@ -46,26 +33,34 @@ function ScrollToTop({
     }
   };
 
+  // Show the button right away, but keep it rendered while it fades out
+  const [fadingOut, setFadingOut] = useState(false);
+  const [wasShown, setWasShown] = useState(shouldShow);
+  if (shouldShow !== wasShown) {
+    setWasShown(shouldShow);
+    setFadingOut(!shouldShow);
+  }
+  useEffect(() => {
+    if (!fadingOut) return;
+    const id = setTimeout(() => setFadingOut(false), duration);
+    return () => clearTimeout(id);
+  }, [fadingOut]);
+
+  if (!shouldShow && !fadingOut) return null;
   return (
-    <Transition in={shouldShow} timeout={duration}>
-      {state =>
-        state === "exited" ? null : (
-          <div style={{ position: "fixed", bottom: 25, right: 25, zIndex: 10 }}>
-            <Button
-              style={{
-                borderRadius: "50%",
-                ...defaultStyle,
-                ...transitionStyles[state]
-              }}
-              intent="primary"
-              icon="arrow-up"
-              large
-              onClick={scrollToTop}
-            />
-          </div>
-        )
-      }
-    </Transition>
+    <div style={{ position: "fixed", bottom: 25, right: 25, zIndex: 10 }}>
+      <Button
+        style={{
+          borderRadius: "50%",
+          transition: `opacity ${duration}ms ease-in-out`,
+          opacity: shouldShow ? 1 : 0
+        }}
+        intent="primary"
+        icon="arrow-up"
+        large
+        onClick={scrollToTop}
+      />
+    </div>
   );
 }
 

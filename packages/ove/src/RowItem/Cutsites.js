@@ -1,11 +1,17 @@
 import { isPositionWithinRange } from "@opencloning/tg-oss-range-utils";
-import assign from "lodash/assign";
+import { assign } from "lodash-es";
 import React from "react";
-import areNonNegativeIntegers from "validate.io-nonnegative-integer-array";
 import { getOverlapsOfPotentiallyCircularRanges } from "@opencloning/tg-oss-range-utils";
 import getXStartAndWidthOfRangeWrtRow from "./getXStartAndWidthOfRangeWrtRow";
 import { pureNoFunc } from "@opencloning/tg-oss-ui";
 import { connectToEditor } from "../withEditorProps";
+
+// Same as validate.io-nonnegative-integer-array: true only for a non-empty
+// array whose items are all non-negative integers
+const areNonNegativeIntegers = arr =>
+  Array.isArray(arr) &&
+  arr.length > 0 &&
+  arr.every(n => Number.isInteger(n) && n >= 0);
 
 let snipStyle = {
   height: "100%",

@@ -42,6 +42,7 @@ export * from "./utils/tgFormValues";
 export { default as tgFormValues } from "./utils/tgFormValues";
 export { default as withStore } from "./utils/withStore";
 export { default as determineBlackOrWhiteTextColor } from "./utils/determineBlackOrWhiteTextColor";
+export { copyToClipboard } from "./utils/copyToClipboard";
 export {
   default as withTableParams,
   useTableParams

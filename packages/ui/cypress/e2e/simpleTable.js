@@ -1,9 +1,8 @@
 describe("simpleTable.spec", () => {
-  it(`field.type="markdown" will render markdown and links appropriately`, () => {
+  it(`field.type="markdown" is shown as plain text`, () => {
     cy.visit("#/DataTable%20-%20SimpleTable");
-    cy.contains(`em`, `I'm some markdown`);
-    cy.contains(`a[href="https://duckduckgo.com"]`, "Duck Duck Go");
-    cy.contains(`a[href="https://google.com"]`, "https://google.com");
+    cy.contains(`.rt-td`, `*I'm some markdown*`);
+    cy.contains(`.rt-td`, "**more markdown**");
   });
   it(`orderByFirstColumn option should work for local tables`, () => {
     cy.visit(`#/DataTable%20-%20SimpleTable?orderByFirstColumn=true`);

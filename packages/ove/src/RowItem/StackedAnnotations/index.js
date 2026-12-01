@@ -1,6 +1,6 @@
 import { getFeatureToColorMap } from "@opencloning/tg-oss-sequence-utils";
 import "./style.css";
-import forEach from "lodash/forEach";
+import { forEach } from "lodash-es";
 import React from "react";
 import IntervalTree from "node-interval-tree";
 import getXStartAndWidthOfRowAnnotation from "../getXStartAndWidthOfRowAnnotation";

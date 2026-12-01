@@ -5,7 +5,7 @@ import {
   jsonToFasta,
   cleanUpTeselagenJsonForExport
 } from "@opencloning/tg-oss-bio-parsers";
-import FileSaver from "file-saver";
+import { downloadFile } from "@opencloning/tg-oss-file-utils";
 
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
@@ -36,7 +36,6 @@ import { allTypes } from "../utils/annotationTypes";
 
 import { MAX_MATCHES_DISPLAYED } from "../constants/findToolConstants";
 import { createSelector, defaultMemoize } from "reselect";
-import domtoimage from "dom-to-image";
 import {
   hideDialog,
   dialogHolder,
@@ -119,15 +118,21 @@ const generatePngFromPrintDialog = async props => {
 
   const printArea = saveDialog.querySelector(".bp3-dialog-body");
 
-  const result = await domtoimage
-    .toBlob(printArea)
-    .then(blob => {
-      return blob;
-    })
-    .catch(error => {
-      console.error(error);
-      return error;
-    });
+  let result;
+  try {
+    const { default: html2canvas } = await import("html2canvas");
+    const canvas = await html2canvas(printArea);
+    result = await new Promise((resolve, reject) =>
+      canvas.toBlob(
+        blob =>
+          blob ? resolve(blob) : reject(new Error("Could not create png")),
+        "image/png"
+      )
+    );
+  } catch (error) {
+    console.error(error);
+    result = error;
+  }
   hideDialog();
   return result;
 };
@@ -311,7 +316,7 @@ export const exportSequenceToFile = props => (format, options) => {
     type: "text/plain"
   });
   const filename = `${sequenceData.name || "Untitled_Sequence"}.${fileExt}`;
-  FileSaver.saveAs(blob, filename);
+  downloadFile(blob, filename);
   window.toastr.success("File Downloaded Successfully");
 };
 

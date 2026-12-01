@@ -2,7 +2,7 @@
 import getRangeAngles from "./getRangeAnglesSpecial";
 import PositionAnnotationOnCircle from "./PositionAnnotationOnCircle";
 import React from "react";
-import each from "lodash/each";
+import { each } from "lodash-es";
 import withHover from "../helperComponents/withHover";
 import { pureNoFunc } from "@opencloning/tg-oss-ui";
 
