@@ -37,27 +37,28 @@ describe("toolbar", function () {
     cy.get(`.veRowViewCutsite.snip`).should("exist");
     cy.get(`.veRowViewCutsite.snipConnector`).should("exist");
   });
-  it("export tool should be able to export a genbank, fasta, or tg file", function () {
-    if (Cypress.browser.isHeadless) return true; //stop early because this test fails currently in headless mode
-    cy.clock();
-    cy.get(`[data-test="veDownloadTool"]`).click();
-    cy.contains("Download Genbank File").click();
-    cy.contains("File Downloaded Successfully");
-    cy.tick(30000); //pass some time so that the toastr isn't shown
-    cy.contains("File Downloaded Successfully").should("not.exist");
-    cy.get(`[data-test="veDownloadTool"]`).click();
-    cy.contains("Download FASTA File").click();
-    cy.contains("File Downloaded Successfully");
-    cy.tick(30000); //pass some time so that the toastr isn't shown
-    cy.contains("File Downloaded Successfully").should("not.exist");
-    cy.get(`[data-test="veDownloadTool"]`).click();
-    cy.contains("Download Teselagen JSON File").click();
-    cy.contains("File Downloaded Successfully");
-    cy.tick(30000); //pass some time so that the toastr isn't shown
-    cy.contains("File Downloaded Successfully").should("not.exist");
-
-    // cy.contains("Sequence Imported").should("exist")
-    // cy.contains("Parsed using Genbank Parser").should("exist")
+  // One test per format, so each starts from a fresh page (clicking the menu
+  // again while the previous toast is showing is flaky in headless mode).
+  // The demo sequence is called pj5_00001.
+  [
+    ["Download Genbank File", "pj5_00001.gb", "LOCUS       pj5_00001"],
+    ["Download FASTA File", "pj5_00001.fasta", ">pj5_00001"],
+    ["Download Teselagen JSON File", "pj5_00001.json", '"name": "pj5_00001"']
+  ].forEach(([menuItem, filename, expectedContent]) => {
+    it(`export tool should be able to ${menuItem}`, function () {
+      const file = `${Cypress.config("downloadsFolder")}/${filename}`;
+      cy.task("deleteFile", file);
+      cy.get(`[data-test="veDownloadTool"]`).click();
+      cy.contains(menuItem).click();
+      cy.contains("File Downloaded Successfully");
+      cy.readFile(file).should(content => {
+        const text =
+          typeof content === "string"
+            ? content
+            : JSON.stringify(content, null, 2);
+        expect(text).to.include(expectedContent);
+      });
+    });
   });
 
   it("you should be able to undo and redo the deletion of several features", function () {

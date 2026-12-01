@@ -250,3 +250,36 @@ Cypress.Commands.add("triggerFileCmd", (text, { noEnter, noOpen } = {}) => {
     { delay: 40 }
   );
 });
+
+// Record what the app puts on the clipboard in win.__clipboard ({ [type]: data }),
+// without reading the system clipboard (which needs permissions and a focused
+// window). Covers both ways the app copies: the "copy" event fired by
+// document.execCommand("copy") and navigator.clipboard.writeText.
+Cypress.Commands.add("recordClipboard", () => {
+  return cy.window().then(win => {
+    win.__clipboard = {};
+    win.addEventListener(
+      "copy",
+      e => {
+        const data = e.clipboardData;
+        const setData = data.setData.bind(data);
+        const clearData = data.clearData.bind(data);
+        data.setData = (type, value) => {
+          win.__clipboard[type] = value;
+          setData(type, value);
+        };
+        data.clearData = (...args) => {
+          Object.keys(win.__clipboard).forEach(k => delete win.__clipboard[k]);
+          clearData(...args);
+        };
+      },
+      true // capture phase: runs before the app's own copy listener
+    );
+    if (win.navigator.clipboard) {
+      cy.stub(win.navigator.clipboard, "writeText").callsFake(async text => {
+        Object.keys(win.__clipboard).forEach(k => delete win.__clipboard[k]);
+        win.__clipboard["text/plain"] = text;
+      });
+    }
+  });
+});

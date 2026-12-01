@@ -69,26 +69,55 @@ describe("dataTable.spec", () => {
     });
   });
   it(`it can copy a single row, selected rows, or cells to the clipboard`, () => {
+    // realClick: browsers only allow copying from a trusted (user) click
+    const clipboard = () => cy.window().its("__clipboard");
     cy.visit("#/DataTable");
+    cy.recordClipboard();
     //  - copying a single row (selected or not)
     cy.get(`[data-test="tgCell_type.special"]`).first().trigger("contextmenu");
     cy.contains(".bp3-menu-item", "Copy").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
-    cy.contains(".bp3-menu-item", "Row").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
+    cy.contains(".bp3-menu-item", "Row").realClick();
     cy.contains("Row Copied");
+    // the demo data is random, so count rows from the json (one array per row)
+    // rather than by splitting the text, whose cells could contain tabs or newlines
+    clipboard().then(c => {
+      expect(c["text/plain"]).to.include("row 01");
+      const json = JSON.parse(c["application/json"]);
+      expect(json).to.have.length(1);
+      expect(json[0].join()).to.include("row 01");
+      expect(c["text/html"]).to.match(/^<table><tr>/);
+      expect(c["text/html"]).to.include("<td>row 01</td>");
+    });
     cy.get(`[data-test="tgCell_type.special"]`).first().click();
     // - copying a single cell
     cy.get(`[data-test="tgCell_type.special"]`).first().trigger("contextmenu");
 
     cy.contains(".bp3-menu-item", "Copy").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
-    cy.contains(".bp3-menu-item", "Cell").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
+    cy.contains(".bp3-menu-item", "Cell").realClick();
     cy.contains("Cell copied");
+    cy.get(`[data-test="tgCell_type.special"]`)
+      .first()
+      .invoke("text")
+      .then(cellText => {
+        clipboard().its("text/plain").should("eq", cellText);
+      });
     // - copying multiple selected rows
     cy.get(`[data-test="tgCell_type.special"]`).eq(1).click();
     cy.get(`[data-test="tgCell_type.special"]`).first().trigger("contextmenu");
 
     cy.contains(".bp3-menu-item", "Copy").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
-    cy.contains(".bp3-menu-item", "Rows").click({ force: true }); //the force true prevents cypress from unecessarily scrolling when clicking the context menu
+    cy.contains(".bp3-menu-item", "Rows").realClick();
     cy.contains("Selected rows copied");
+    clipboard().then(c => {
+      // a header row, then the 2 selected rows
+      const json = JSON.parse(c["application/json"]);
+      expect(json).to.have.length(3);
+      expect(json[1].join()).to.include("row 01");
+      expect(json[2].join()).to.match(/row \d+/);
+      expect(json[2]).not.to.deep.eq(json[1]);
+      expect(c["text/plain"]).to.include("row 01");
+      expect(c["text/html"]).to.include("<td>row 01</td>");
+    });
   });
   it(`doesn't break when selecting items across pages and copying`, () => {
     cy.visit("#/DataTable");

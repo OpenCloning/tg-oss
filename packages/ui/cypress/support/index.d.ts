@@ -78,6 +78,15 @@ declare namespace Cypress {
     tgToggle(toggleId: string, toggleOnOrOff: boolean): void;
 
     /**
+     * recordClipboard
+     * record what the app copies in window.__clipboard ({ [mimeType]: data })
+     * @example
+     * cy.recordClipboard();
+     * cy.window().its("__clipboard").its("text/plain").should("contain", "abc")
+     */
+    recordClipboard(): void;
+
+    /**
      * This function will drag an element from the source to the destination
      * @param dragSelector
      * @param dropSelector
