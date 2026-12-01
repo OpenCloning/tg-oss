@@ -35,6 +35,7 @@ export { default as popoverOverflowModifiers } from './utils/popoverOverflowModi
 export { default as tgFormValues } from './utils/tgFormValues';
 export { default as withStore } from './utils/withStore';
 export { default as determineBlackOrWhiteTextColor } from './utils/determineBlackOrWhiteTextColor';
+export { copyToClipboard } from './utils/copyToClipboard';
 export { default as InfoHelper } from './InfoHelper';
 export { default as showConfirmationDialog } from './showConfirmationDialog';
 export { default as showAppSpinner } from './showAppSpinner';
