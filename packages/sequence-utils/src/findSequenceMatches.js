@@ -3,7 +3,6 @@ import {
   flipContainedRange
 } from "@opencloning/tg-oss-range-utils";
 import { reduce, uniqBy } from "lodash-es";
-import escapeStringRegexp from "escape-string-regexp";
 import getAminoAcidStringFromSequenceString from "./getAminoAcidStringFromSequenceString";
 import { ambiguous_dna_values, extended_protein_values } from "./bioData";
 import getReverseComplementSequenceString from "./getReverseComplementSequenceString";
@@ -131,4 +130,12 @@ function convertAmbiguousStringToRegex(string, isProtein) {
     },
     ""
   );
+}
+
+// Same behavior as the escape-string-regexp package (v5)
+function escapeStringRegexp(string) {
+  if (typeof string !== "string") {
+    throw new TypeError("Expected a string");
+  }
+  return string.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }

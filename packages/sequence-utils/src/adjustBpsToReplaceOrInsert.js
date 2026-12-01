@@ -6,8 +6,6 @@ import {
   isPositionWithinRange
 } from "@opencloning/tg-oss-range-utils";
 
-import spliceString from "string-splice";
-
 export default function adjustBpsToReplaceOrInsert(
   bpString,
   insertString = "",
@@ -39,12 +37,10 @@ export default function adjustBpsToReplaceOrInsert(
     });
   } else {
     //caretPosition Passed
-    stringToReturn = spliceString(
-      bpString,
-      caretPositionOrRange,
-      0,
-      insertString
-    );
+    stringToReturn =
+      bpString.slice(0, caretPositionOrRange) +
+      insertString +
+      bpString.slice(caretPositionOrRange);
   }
   return stringToReturn;
 }
