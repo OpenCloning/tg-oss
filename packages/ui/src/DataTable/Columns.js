@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import joinUrl from "url-join";
+import { urlJoin } from "../utils/urlJoin";
 import InfoHelper from "../InfoHelper";
 import {
   getEntityIdToEntity,
@@ -702,7 +702,7 @@ export const useColumns = ({
         if (isValidElement(text)) {
           if (text.props?.to) {
             // this will convert Link elements to url strings
-            return joinUrl(
+            return urlJoin(
               window.location.origin,
               window.frontEndConfig?.clientBasePath || "",
               text.props.to

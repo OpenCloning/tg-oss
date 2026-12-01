@@ -1,15 +1,12 @@
-import copy from "copy-to-clipboard";
+import { copyToClipboard } from "../../utils/copyToClipboard";
 import { tsvToHtmlTable } from "./tsvToHtmlTable";
 
 export const handleCopyHelper = (stringToCopy, jsonToCopy, message) => {
   !window.Cypress &&
-    copy(stringToCopy, {
-      onCopy: clipboardData => {
-        clipboardData.setData("application/json", JSON.stringify(jsonToCopy));
-        clipboardData.setData("text/html", tsvToHtmlTable(stringToCopy));
-      },
-      // keep this so that pasting into spreadsheets works.
-      format: "text/plain"
+    // keep text/plain so that pasting into spreadsheets works.
+    copyToClipboard(stringToCopy, {
+      "application/json": JSON.stringify(jsonToCopy),
+      "text/html": tsvToHtmlTable(stringToCopy)
     });
   if (message) {
     window.toastr.success(message);

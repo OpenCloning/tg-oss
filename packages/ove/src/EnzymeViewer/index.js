@@ -1,6 +1,6 @@
 import { Icon } from "@blueprintjs/core";
 import React from "react";
-import copyToClipboard from "copy-to-clipboard";
+import { copyToClipboard } from "@opencloning/tg-oss-ui";
 
 import RowItem from "../RowItem";
 import "./style.css";
