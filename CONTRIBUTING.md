@@ -50,6 +50,7 @@ yarn build      # every package, dependencies first
 yarn build:umd  # UMD bundles (ove and ui)
 yarn lint
 yarn test       # bun test
+yarn test:coverage  # bun test with coverage, see README#coverage
 ```
 
 ## How to Publish

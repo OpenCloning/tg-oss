@@ -1,0 +1,131 @@
+# Unit tests (bun) and Cypress e2e tests. Both collect coverage, which the last job merges and
+# uploads to Codecov (see codecov.yml).
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs, but let every master run finish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  bun-test:
+    name: Run bun tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Enable corepack (Yarn version from package.json)
+        run: corepack enable
+      # No Cypress binary needed here (yarn's build scripts are disabled, so install doesn't fetch it)
+      - name: Install dependencies
+        run: yarn install --immutable
+      # Writes coverage/lcov.info (options in bunfig.toml)
+      - name: Run tests
+        run: bun test --coverage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-bun
+          path: coverage/lcov.info
+
+  cypress-e2e:
+    name: cypress-e2e (${{ matrix.package }}${{ matrix.split && format(' {0}/{1}', matrix.group, matrix.split) || '' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # ove's specs are split across 5 jobs (see setupNodeEvents in cypress.config.ts); ui runs in one.
+        # To change the number of ove jobs, update both `split` and the list of groups.
+        include:
+          - { package: ove, split: 5, group: 1 }
+          - { package: ove, split: 5, group: 2 }
+          - { package: ove, split: 5, group: 3 }
+          - { package: ove, split: 5, group: 4 }
+          - { package: ove, split: 5, group: 5 }
+          - { package: ui }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # build:umd (run by ove's umdDemo spec) uses bun
+      - uses: oven-sh/setup-bun@v2
+      - name: Enable corepack (Yarn version from package.json)
+        run: corepack enable
+      - name: Cache node_modules and Cypress binary
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules
+            packages/*/node_modules
+            ~/.cache/Cypress
+          key: ${{ runner.os }}-node24-yarn-${{ hashFiles('yarn.lock') }}
+      # Fast no-op when the cache was restored
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Install Cypress binary
+        run: yarn cypress install
+      # Starts the package's dev server, runs Cypress headless against it, then stops the server
+      - name: e2e
+        run: yarn workspace @opencloning/tg-oss-${{ matrix.package }} e2e
+        env:
+          SPLIT: ${{ matrix.split }}
+          SPLIT_GROUP: ${{ matrix.group }}
+          # Instruments the code and collects coverage in packages/<package>/coverage (see cypress.config.ts)
+          VITE_COVERAGE: "true"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-cypress-${{ matrix.package }}${{ matrix.split && format('-{0}', matrix.group) || '' }}
+          path: packages/${{ matrix.package }}/coverage/coverage-final.json
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: cypress-screenshots-${{ matrix.package }}${{ matrix.split && format('-{0}', matrix.group) || '' }}
+          path: packages/${{ matrix.package }}/cypress/screenshots
+          if-no-files-found: ignore
+
+  coverage:
+    name: Upload coverage
+    needs: [bun-test, cypress-e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-cypress-*
+          path: .nyc_output
+          merge-multiple: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage-bun
+          path: coverage-bun
+      - name: Merge Cypress coverage reports
+        run: |
+          # One coverage-final.json per artifact directory -> flat .nyc_output/<artifact>.json
+          for dir in .nyc_output/coverage-cypress-*/; do
+            mv "$dir/coverage-final.json" "${dir%/}.json"
+            rmdir "$dir"
+          done
+          npx --yes nyc report --reporter json --report-dir coverage
+          # Make paths relative to the repo root (packages/...), like the ones in bun's lcov.info
+          sed -i "s|\"$GITHUB_WORKSPACE/|\"|g" coverage/coverage-final.json
+      # Codecov merges the two files: bun unit tests (lcov) and Cypress e2e tests (istanbul json)
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage/coverage-final.json,coverage-bun/lcov.info

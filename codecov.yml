@@ -1,0 +1,16 @@
+# Coverage comes from the bun unit tests and the Cypress e2e tests, merged and uploaded by the
+# `coverage` job of .github/workflows/ci.yml.
+ignore:
+  - "packages/shared-demo/**"
+  - "packages/*/demo/**"
+  - "packages/*/test/**"
+  - "packages/*/cypress/**"
+  - "**/*.test.js"
+  - "**/*.test.jsx"
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "**/*.spec.js"
+  - "**/*.spec.jsx"
+  - "**/*.spec.ts"
+  - "**/*.spec.tsx"
+  - "tools/**"

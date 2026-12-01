@@ -1,5 +1,7 @@
 import { divideBy3 } from "../../src/utils/proteinUtils";
 import "cypress-real-events";
+// Collects the coverage when the tasks are registered (VITE_COVERAGE=true, see cypress.config.ts)
+import "@cypress/code-coverage/support";
 import { isString } from "lodash-es";
 import toRegexRange from "to-regex-range";
 import { insertSequenceDataAtPositionOrRange } from "@opencloning/tg-oss-sequence-utils";

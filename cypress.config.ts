@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
 import { globSync, rmSync } from "node:fs";
 import { defineConfig } from "cypress";
+import registerCodeCoverageTasks from "@cypress/code-coverage/task";
 import { getPort } from "./getPort";
 
 export default ({ name = "pass_the_package_name_here" }) =>
@@ -30,6 +31,12 @@ export default ({ name = "pass_the_package_name_here" }) =>
             return null;
           }
         });
+
+        // With VITE_COVERAGE=true the dev server instruments the code (see vite.react.config.ts),
+        // and these tasks write the coverage to coverage/coverage-final.json of the package
+        if (process.env["VITE_COVERAGE"]) {
+          registerCodeCoverageTasks(on, config);
+        }
 
         // CI splits the specs across jobs: with SPLIT=<number of jobs> and SPLIT_GROUP=<1..SPLIT>,
         // this job runs every SPLIT-th spec (in sorted order), starting at the SPLIT_GROUP-th one.

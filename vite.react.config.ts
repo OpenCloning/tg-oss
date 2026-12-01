@@ -10,6 +10,7 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import path from "node:path";
 import dts from "vite-plugin-dts";
 import stripGlobalCss from "./tools/stripGlobalCss";
+import istanbul from "vite-plugin-istanbul";
 
 //vite config for react packages
 
@@ -56,7 +57,11 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         // "localhost" can resolve to ::1 only (e.g. in the devcontainer), which the
         // VS Code port forward (on 127.0.0.1) can't reach, so bind to IPv4 explicitly
         host: "127.0.0.1",
-        port
+        port,
+        watch: {
+          // Cypress writes the coverage reports there during a run: don't reload the page for them
+          ignored: ["**/coverage/**", "**/.nyc_output/**"]
+        }
       },
       base: "./",
       css: {
@@ -93,6 +98,17 @@ export default ({ name, dir }: { name: string; dir: string }) =>
         viteTsConfigPaths({
           root: "../../"
         }),
+        // VITE_COVERAGE=true instruments the source of all packages for the Cypress e2e coverage
+        // (collected by @cypress/code-coverage, see cypress.config.ts)
+        ...(process.env["VITE_COVERAGE"]
+          ? [
+              istanbul({
+                include: ["packages/*/src/**/*"],
+                extension: [".js", ".jsx", ".ts", ".tsx"],
+                cwd: path.resolve(dir, "../..")
+              })
+            ]
+          : []),
         ...(command === "build" && !isDemo
           ? [
               // noBundlePlugin({ copy: "**/*.css" }),
