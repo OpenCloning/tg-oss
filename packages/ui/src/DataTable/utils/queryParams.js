@@ -1,4 +1,3 @@
-import queryString from "qs";
 import { uniqBy, clone, camelCase, forEach } from "lodash-es";
 import {
   getFieldsMappedByCCDisplayName,
@@ -59,12 +58,13 @@ export function getCurrentParamsFromUrl(location, isSimple) {
     search = window.location.href.split("?")[1] || "";
   }
 
-  return parseFilters(queryString.parse(search, { ignoreQueryPrefix: true }));
+  // URLSearchParams ignores a leading "?"
+  return parseFilters(Object.fromEntries(new URLSearchParams(search)));
 }
 
 export function setCurrentParamsOnUrl(newParams, replace, isSimple) {
   const stringifiedFilters = stringifyFilters(newParams);
-  const search = `?${queryString.stringify(stringifiedFilters)}`;
+  const search = `?${stringifyQuery(stringifiedFilters)}`;
   if (isSimple) {
     return window.location.replace(
       `${window.location.href.split("?")[0]}${search}`
@@ -73,6 +73,17 @@ export function setCurrentParamsOnUrl(newParams, replace, isSimple) {
   replace({
     search
   });
+}
+
+// The params are flat (strings and numbers). Like qs, skip undefined values
+// and write null as an empty value.
+function stringifyQuery(params) {
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined) return;
+    searchParams.append(key, value === null ? "" : value);
+  });
+  return searchParams.toString();
 }
 
 function stringifyFilters(newParams) {

@@ -1,4 +1,4 @@
-import isNumber from "lodash/isNumber";
+import { isNumber } from "lodash-es";
 import { getRangeAngles } from "@opencloning/tg-oss-range-utils";
 import PositionAnnotationOnCircle from "./PositionAnnotationOnCircle";
 import React from "react";

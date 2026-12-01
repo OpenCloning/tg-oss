@@ -20,7 +20,7 @@ import {
   isString,
   noop
 } from "lodash-es";
-import fuzzysearch from "fuzzysearch";
+import fuzzysearch from "./fuzzysearch";
 import classNames from "classnames";
 // https://github.com/palantir/blueprint/issues/2820
 export function MenuItemLink({ text, onClick, icon, navTo, active, disabled }) {

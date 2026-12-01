@@ -21,7 +21,6 @@ import Dropzone from "react-dropzone";
 import classnames from "classnames";
 import { nanoid } from "nanoid";
 import papaparse, { unparse } from "papaparse";
-import downloadjs from "downloadjs";
 import UploadCsvWizardDialog, {
   SimpleInsertDataDialog
 } from "../UploadCsvWizard";
@@ -31,12 +30,13 @@ import {
   isCsvOrExcelFile,
   isZipFile,
   parseCsvOrExcelFile,
-  removeExt
+  removeExt,
+  downloadFile
 } from "@opencloning/tg-oss-file-utils";
 import tryToMatchSchemas from "./tryToMatchSchemas";
 import { isArray, isFunction, isPlainObject, noop } from "lodash-es";
 import { flatMap } from "lodash-es";
-import urljoin from "url-join";
+import { urlJoin } from "../utils/urlJoin";
 import popoverOverflowModifiers from "../utils/popoverOverflowModifiers";
 import writeXlsxFile from "write-excel-file";
 import { startCase } from "lodash-es";
@@ -100,7 +100,7 @@ const getFileDownloadAttr = exampleFile => {
           exampleFile.startsWith("https") || exampleFile.startsWith("www")
             ? exampleFile
             : baseUrl
-              ? urljoin(baseUrl, "exampleFiles", exampleFile)
+              ? urlJoin(baseUrl, "exampleFiles", exampleFile)
               : exampleFile
       };
 };
@@ -555,7 +555,7 @@ const Uploader = ({
                 filePath: "file.xlsx"
               }
             );
-            downloadjs(blobFile, `${nameToUse}.xlsx`, "xlsx");
+            downloadFile(blobFile, `${nameToUse}.xlsx`, "xlsx");
           };
           // handleDownloadXlsxFile()
           acc.exampleFiles = [
@@ -580,7 +580,7 @@ const Uploader = ({
                 );
                 const csv = unparse(rows);
 
-                const downloadFn = window.Cypress?.downloadTest || downloadjs;
+                const downloadFn = window.Cypress?.downloadTest || downloadFile;
                 downloadFn(csv, `${nameToUse}.csv`, "csv");
               }
             },
@@ -1231,7 +1231,7 @@ const Uploader = ({
                             } else {
                               //handle default download
                               if (file.originFileObj) {
-                                downloadjs(file.originFileObj, file.name);
+                                downloadFile(file.originFileObj, file.name);
                               }
                             }
                           }}

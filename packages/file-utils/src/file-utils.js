@@ -38,8 +38,7 @@ export const extractZipFiles = async allFiles => {
   const parsedZips = await Promise.all(
     zipFilesArray.map(file =>
       loadAsync(
-        file instanceof
-          (typeof Blob !== "undefined" ? Blob : require("buffer").Blob)
+        typeof Blob !== "undefined" && file instanceof Blob
           ? file
           : file.originFileObj
       )

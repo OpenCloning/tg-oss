@@ -1,6 +1,6 @@
 import { Icon } from "@blueprintjs/core";
 import React from "react";
-import copyToClipboard from "copy-to-clipboard";
+import { copyToClipboard } from "@opencloning/tg-oss-ui";
 
 import RowItem from "../RowItem";
 import "./style.css";
@@ -25,9 +25,12 @@ export default ({
       onClick={
         noCopy
           ? noop
-          : () => {
-              copyToClipboard(sequence);
-              window.toastr.success("Recognition Site Copied");
+          : async () => {
+              if (await copyToClipboard(sequence)) {
+                window.toastr.success("Recognition Site Copied");
+              } else {
+                window.toastr.error("Unable to copy recognition site");
+              }
             }
       }
       className={classNames("enzyme-rowitem", "tg-base-styles", extraClasses, {

@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { globSync } from "node:fs";
+import { globSync, rmSync } from "node:fs";
 import { defineConfig } from "cypress";
 import registerCodeCoverageTasks from "@cypress/code-coverage/task";
 import { getPort } from "./getPort";
@@ -23,6 +23,11 @@ export default ({ name = "pass_the_package_name_here" }) =>
               cwd: config.projectRoot,
               stdio: "inherit"
             });
+            return null;
+          },
+          // Removes a file if it exists (e.g. a previous download)
+          deleteFile(path: string) {
+            rmSync(path, { force: true });
             return null;
           }
         });

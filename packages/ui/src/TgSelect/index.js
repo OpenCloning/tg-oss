@@ -5,7 +5,7 @@ import { filter, isEqual } from "lodash-es";
 import classNames from "classnames";
 import "./style.css";
 import { withProps } from "recompose";
-import fuzzysearch from "fuzzysearch";
+import fuzzysearch from "../utils/fuzzysearch";
 import getTextFromEl from "../utils/getTextFromEl";
 import { getTagColorStyle, getTagProps } from "../utils/tagUtils";
 import popoverOverflowModifiers from "../utils/popoverOverflowModifiers";

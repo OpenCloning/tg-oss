@@ -14,9 +14,7 @@ import {
 } from "lodash-es";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import joinUrl from "url-join";
+import { urlJoin } from "../utils/urlJoin";
 import InfoHelper from "../InfoHelper";
 import {
   getEntityIdToEntity,
@@ -702,7 +700,7 @@ export const useColumns = ({
         if (isValidElement(text)) {
           if (text.props?.to) {
             // this will convert Link elements to url strings
-            return joinUrl(
+            return urlJoin(
               window.location.origin,
               window.frontEndConfig?.clientBasePath || "",
               text.props.to
@@ -1032,11 +1030,8 @@ export const useColumns = ({
           />
         );
       }
-    } else if (column.type === "markdown") {
-      tableColumn.Cell = ({ value }) => (
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{value}</ReactMarkdown>
-      );
     } else {
+      // includes type "markdown", which is shown as plain text
       tableColumn.Cell = ({ value }) => value;
     }
     const oldFunc = tableColumn.Cell;

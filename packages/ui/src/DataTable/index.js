@@ -44,7 +44,6 @@ import {
 } from "@blueprintjs/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import classNames from "classnames";
-import scrollIntoView from "dom-scroll-into-view";
 import ReactTable, { VIRTUALIZE_CUTOFF_LENGTH } from "@teselagen/react-table";
 import immer, { produceWithPatches, enablePatches, applyPatches } from "immer";
 import papaparse from "papaparse";
@@ -101,7 +100,6 @@ import {
 import { useColumns } from "./Columns";
 import { formValueSelector, change as _change } from "redux-form";
 import { throwFormError } from "../throwFormError";
-import { isObservableArray, toJS } from "mobx";
 import { isBeingCalledExcessively } from "../utils/isBeingCalledExcessively";
 import { getCCDisplayName } from "./utils/tableQueryParamsToHasuraClauses";
 import {
@@ -208,15 +206,11 @@ const DataTable = ({
 
   let props = ownProps;
   if (!isTableParamsConnected) {
-    // When using mobx values we need to transform it to a js array instead of a proxy so the next hooks get the right values
-    const normalizedEntities = isObservableArray(ownProps.entities)
-      ? toJS(ownProps.entities)
-      : ownProps.entities;
     //this is the case where we're hooking up to withTableParams locally, so we need to take the tableParams off the props
     props = {
       ...ownProps,
       ..._tableParams,
-      entities: normalizedEntities
+      entities: ownProps.entities
     };
   }
   const __schema = useDeepEqualMemo(_schema, true);
@@ -1749,11 +1743,14 @@ const DataTable = ({
         if (!rowEl) return;
         setTimeout(() => {
           //we need to delay for a teeny bit to make sure the table has drawn
-          rowEl &&
-            tableBody &&
-            scrollIntoView(rowEl, tableBody, {
-              alignWithTop: true
-            });
+          // align the row with the top of the table body, scrolling only the
+          // table body (native scrollIntoView would also scroll the page)
+          if (rowEl && tableBody) {
+            tableBody.scrollTop +=
+              rowEl.getBoundingClientRect().top -
+              tableBody.getBoundingClientRect().top -
+              tableBody.clientTop;
+          }
         }, 0);
       }
     },

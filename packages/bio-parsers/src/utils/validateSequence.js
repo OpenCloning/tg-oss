@@ -1,4 +1,3 @@
-import areNonNegativeIntegers from "validate.io-nonnegative-integer-array";
 import { getFeatureTypes } from "@opencloning/tg-oss-sequence-utils";
 import {
   filterSequenceString,
@@ -10,6 +9,13 @@ import { forEach } from "lodash-es";
 import { map } from "lodash-es";
 import { unmangleUrls } from "./unmangleUrls";
 import { reformatName } from "./NameUtils.js";
+
+// Same as validate.io-nonnegative-integer-array: true only for a non-empty
+// array whose items are all non-negative integers
+const areNonNegativeIntegers = arr =>
+  Array.isArray(arr) &&
+  arr.length > 0 &&
+  arr.every(n => Number.isInteger(n) && n >= 0);
 
 //validation checking
 /**
