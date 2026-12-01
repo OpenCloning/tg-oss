@@ -43987,14 +43987,19 @@ const getRowCopyText = /* @__PURE__ */ __name((rowEl, { specificColumn } = {}) =
   return [flatMap(textContent).join("	"), jsonText];
 }, "getRowCopyText");
 function copyToClipboard(text2, extraFormats) {
-  var _a2, _b2;
-  if (!extraFormats && ((_b2 = (_a2 = window.navigator) == null ? void 0 : _a2.clipboard) == null ? void 0 : _b2.writeText)) {
-    window.navigator.clipboard.writeText(text2).catch((err2) => {
-      console.error("Unable to copy to clipboard:", err2);
-    });
-    return true;
-  }
-  return copyWithCopyEvent(text2, extraFormats);
+  return __async(this, null, function* () {
+    var _a2, _b2;
+    if (!extraFormats && ((_b2 = (_a2 = window.navigator) == null ? void 0 : _a2.clipboard) == null ? void 0 : _b2.writeText)) {
+      try {
+        yield window.navigator.clipboard.writeText(text2);
+        return true;
+      } catch (err2) {
+        console.error("Unable to copy to clipboard:", err2);
+        return copyWithCopyEvent(text2);
+      }
+    }
+    return copyWithCopyEvent(text2, extraFormats);
+  });
 }
 __name(copyToClipboard, "copyToClipboard");
 function copyWithCopyEvent(text2, extraFormats = {}) {
@@ -67504,13 +67509,16 @@ const TableFormTrackerContext = React$1.createContext({
   isActive: false
 });
 function urlJoin(...parts2) {
+  var _a2;
   const last2 = parts2.length - 1;
-  return parts2.map((part, i2) => {
+  const joined = parts2.map((part, i2) => {
     let p2 = String(part != null ? part : "");
     if (i2 > 0) p2 = p2.replace(/^\/+/, "");
     if (i2 < last2) p2 = p2.replace(/\/+$/, "");
     return p2;
   }).filter((p2) => p2 !== "").join("/");
+  const rootRelative = String((_a2 = parts2[0]) != null ? _a2 : "").startsWith("/");
+  return rootRelative && !joined.startsWith("/") ? `/${joined}` : joined;
 }
 __name(urlJoin, "urlJoin");
 const filterTypesDictionary = {
@@ -138603,10 +138611,13 @@ const EnzymeViewer = /* @__PURE__ */ __name(({
     "div",
     {
       style: { cursor: noCopy ? "" : "pointer", position: "relative" },
-      onClick: noCopy ? noop$7 : () => {
-        copyToClipboard(sequence2);
-        window.toastr.success("Recognition Site Copied");
-      },
+      onClick: noCopy ? noop$7 : () => __async(void 0, null, function* () {
+        if (yield copyToClipboard(sequence2)) {
+          window.toastr.success("Recognition Site Copied");
+        } else {
+          window.toastr.error("Unable to copy recognition site");
+        }
+      }),
       className: classNames$1("enzyme-rowitem", "tg-base-styles", extraClasses, {
         noCopy
       })
