@@ -100,7 +100,6 @@ import {
 import { useColumns } from "./Columns";
 import { formValueSelector, change as _change } from "redux-form";
 import { throwFormError } from "../throwFormError";
-import { isObservableArray, toJS } from "mobx";
 import { isBeingCalledExcessively } from "../utils/isBeingCalledExcessively";
 import { getCCDisplayName } from "./utils/tableQueryParamsToHasuraClauses";
 import {
@@ -207,15 +206,11 @@ const DataTable = ({
 
   let props = ownProps;
   if (!isTableParamsConnected) {
-    // When using mobx values we need to transform it to a js array instead of a proxy so the next hooks get the right values
-    const normalizedEntities = isObservableArray(ownProps.entities)
-      ? toJS(ownProps.entities)
-      : ownProps.entities;
     //this is the case where we're hooking up to withTableParams locally, so we need to take the tableParams off the props
     props = {
       ...ownProps,
       ..._tableParams,
-      entities: normalizedEntities
+      entities: ownProps.entities
     };
   }
   const __schema = useDeepEqualMemo(_schema, true);
