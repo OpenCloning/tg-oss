@@ -42743,14 +42743,19 @@ const getRowCopyText = /* @__PURE__ */ __name((rowEl, { specificColumn } = {}) =
   return [flatMap(textContent).join("	"), jsonText];
 }, "getRowCopyText");
 function copyToClipboard(text2, extraFormats) {
-  var _a2, _b2;
-  if (!extraFormats && ((_b2 = (_a2 = window.navigator) == null ? void 0 : _a2.clipboard) == null ? void 0 : _b2.writeText)) {
-    window.navigator.clipboard.writeText(text2).catch((err) => {
-      console.error("Unable to copy to clipboard:", err);
-    });
-    return true;
-  }
-  return copyWithCopyEvent(text2, extraFormats);
+  return __async(this, null, function* () {
+    var _a2, _b2;
+    if (!extraFormats && ((_b2 = (_a2 = window.navigator) == null ? void 0 : _a2.clipboard) == null ? void 0 : _b2.writeText)) {
+      try {
+        yield window.navigator.clipboard.writeText(text2);
+        return true;
+      } catch (err) {
+        console.error("Unable to copy to clipboard:", err);
+        return copyWithCopyEvent(text2);
+      }
+    }
+    return copyWithCopyEvent(text2, extraFormats);
+  });
 }
 __name(copyToClipboard, "copyToClipboard");
 function copyWithCopyEvent(text2, extraFormats = {}) {
@@ -66390,13 +66395,16 @@ const TableFormTrackerContext = React.createContext({
   isActive: false
 });
 function urlJoin(...parts) {
+  var _a2;
   const last2 = parts.length - 1;
-  return parts.map((part, i2) => {
+  const joined = parts.map((part, i2) => {
     let p2 = String(part != null ? part : "");
     if (i2 > 0) p2 = p2.replace(/^\/+/, "");
     if (i2 < last2) p2 = p2.replace(/\/+$/, "");
     return p2;
   }).filter((p2) => p2 !== "").join("/");
+  const rootRelative = String((_a2 = parts[0]) != null ? _a2 : "").startsWith("/");
+  return rootRelative && !joined.startsWith("/") ? `/${joined}` : joined;
 }
 __name(urlJoin, "urlJoin");
 const filterTypesDictionary = {
