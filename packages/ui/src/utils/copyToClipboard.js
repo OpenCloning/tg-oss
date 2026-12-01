@@ -5,12 +5,20 @@
 // application/json, so in that case (or when navigator.clipboard is not
 // available) we use a "copy" event triggered by document.execCommand("copy"),
 // which is what the copy-to-clipboard package did.
-export function copyToClipboard(text, extraFormats) {
+//
+// Resolves to true once the text is on the clipboard, false if copying failed.
+// The copy event path runs synchronously (before any await), so it still
+// counts as part of the user gesture that triggered the copy.
+export async function copyToClipboard(text, extraFormats) {
   if (!extraFormats && window.navigator?.clipboard?.writeText) {
-    window.navigator.clipboard.writeText(text).catch(err => {
+    try {
+      await window.navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      // e.g. NotAllowedError when clipboard permission is denied
       console.error("Unable to copy to clipboard:", err);
-    });
-    return true;
+      return copyWithCopyEvent(text);
+    }
   }
   return copyWithCopyEvent(text, extraFormats);
 }
