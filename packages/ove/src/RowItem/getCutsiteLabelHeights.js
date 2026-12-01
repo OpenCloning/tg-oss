@@ -4,7 +4,7 @@
 import getXStartAndWidthOfRowAnnotation from "./getXStartAndWidthOfRowAnnotation";
 import IntervalTree from "node-interval-tree";
 import getYOffset from "../CircularView/getYOffset";
-import forEach from "lodash/forEach";
+import { forEach } from "lodash-es";
 
 export default function getCutsiteLabelHeights({
   bpsPerRow,

@@ -1,4 +1,3 @@
-import flatmap from "lodash/flatMap";
 import { createSelector } from "reselect";
 import cutsitesSelector from "./cutsitesSelector";
 import filteredRestrictionEnzymesSelector from "./filteredRestrictionEnzymesSelector";
@@ -118,7 +117,7 @@ export default createSelector(
       returnVal.cutsitesByName = cutsbyname_AND;
     }
 
-    returnVal.cutsitesArray = flatmap(
+    returnVal.cutsitesArray = flatMap(
       returnVal.cutsitesByName,
       cutsitesByNameArray => cutsitesByNameArray
     );

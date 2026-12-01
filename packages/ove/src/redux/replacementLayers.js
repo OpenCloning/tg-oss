@@ -1,7 +1,7 @@
 //./selectionLayer.js
 import { createReducer } from "redux-act";
 import createAction from "./utils/createMetaAction";
-import omit from "lodash/omit";
+import { omit } from "lodash-es";
 
 // ------------------------------------
 // Actions

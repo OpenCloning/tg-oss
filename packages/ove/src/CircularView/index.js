@@ -8,7 +8,7 @@ import Orf from "./Orf";
 import Feature from "./Feature";
 import Primer from "./Primer";
 import Cutsite from "./Cutsite";
-import sortBy from "lodash/sortBy";
+import { sortBy } from "lodash-es";
 import {
   normalizePositionByRangeLength,
   getPositionFromAngle,
