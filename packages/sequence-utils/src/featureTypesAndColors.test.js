@@ -5,6 +5,12 @@ import {
   getGenbankFeatureToColorMap
 } from "./featureTypesAndColors";
 
+// bun runs all test files in one process, so the overrides set below would
+// otherwise leak into tests that expect the default feature colors
+afterEach(() => {
+  delete global.tg_featureTypeOverrides;
+});
+
 describe("getFeatureToColorMap", () => {
   it("should pass back feature colors by default ", () => {
     expect(getFeatureToColorMap().proprotein).toEqual("#F39A9D");
