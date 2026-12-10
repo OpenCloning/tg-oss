@@ -79692,11 +79692,19 @@ const Uploader = /* @__PURE__ */ __name(({
               [nameToUse, [mainExampleData], mainColumns],
               ["Column Info", fieldsToUse, dataDictionaryColumns],
               ["Upload Instructions", helperText, helperColumns]
-            ].map(([sheet, objects, columns]) => ({
-              sheet,
-              columns,
-              data: mapObjectsToDataRows(objects, columns)
-            }));
+            ].map(([sheet, objects, columns]) => {
+              const textColumns = columns.map((column) => __spreadProps(__spreadValues({}, column), {
+                value: /* @__PURE__ */ __name((object, index2) => {
+                  const value = column.value(object, index2);
+                  return value === void 0 || value === null || value === "" ? null : String(value);
+                }, "value")
+              }));
+              return {
+                sheet,
+                columns: textColumns,
+                data: mapObjectsToDataRows(objects, textColumns)
+              };
+            });
             const blobFile = yield writeXlsxFile(sheets, {
               worker: false
             }).toBlob();
