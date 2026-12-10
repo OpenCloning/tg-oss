@@ -553,11 +553,24 @@ const Uploader = ({
               [nameToUse, [mainExampleData], mainColumns],
               ["Column Info", fieldsToUse, dataDictionaryColumns],
               ["Upload Instructions", helperText, helperColumns]
-            ].map(([sheet, objects, columns]) => ({
-              sheet,
-              columns,
-              data: mapObjectsToDataRows(objects, columns)
-            }));
+            ].map(([sheet, objects, columns]) => {
+              // write every cell as text, as write-excel-file v1 did; v4 infers
+              // the cell type instead, and throws on a Date without a format
+              const textColumns = columns.map(column => ({
+                ...column,
+                value: (object, index) => {
+                  const value = column.value(object, index);
+                  return value === undefined || value === null || value === ""
+                    ? null
+                    : String(value);
+                }
+              }));
+              return {
+                sheet,
+                columns: textColumns,
+                data: mapObjectsToDataRows(objects, textColumns)
+              };
+            });
             // workers are not needed for a file this small, and they would
             // require `blob:` in the worker-src Content-Security-Policy
             const blobFile = await writeXlsxFile(sheets, {
