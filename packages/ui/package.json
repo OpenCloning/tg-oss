@@ -50,7 +50,7 @@
     "reselect": "^4.1.7",
     "tippy.js": "^6.3.7",
     "use-deep-compare-effect": "^1.6.1",
-    "write-excel-file": "^1.4.25"
+    "write-excel-file": "^4.1.9"
   },
   "devDependencies": {
     "chance": "1.1.11",

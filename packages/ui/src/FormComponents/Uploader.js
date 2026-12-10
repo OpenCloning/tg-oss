@@ -38,7 +38,7 @@ import { isArray, isFunction, isPlainObject, noop } from "lodash-es";
 import { flatMap } from "lodash-es";
 import { urlJoin } from "../utils/urlJoin";
 import popoverOverflowModifiers from "../utils/popoverOverflowModifiers";
-import writeXlsxFile from "write-excel-file";
+import writeXlsxFile, { mapObjectsToDataRows } from "write-excel-file/browser";
 import { startCase } from "lodash-es";
 import { getNewName } from "./getNewName";
 import { isObject } from "lodash-es";
@@ -62,11 +62,10 @@ const helperText = [
   `5. Upload the completed file.`
 ];
 
-const helperSchema = [
+const helperColumns = [
   {
-    column: undefined,
     type: String,
-    value: student => student,
+    value: line => line,
     width: 200
   }
 ];
@@ -505,27 +504,31 @@ const Uploader = ({
             ) || "Example";
 
           const handleDownloadXlsxFile = async () => {
-            const dataDictionarySchema = [
-              { value: f => f.displayName || f.path, column: `Column Name` },
+            const boldHeader = value => ({ value, fontWeight: "bold" });
+            const dataDictionaryColumns = [
+              {
+                value: f => f.displayName || f.path,
+                header: boldHeader(`Column Name`)
+              },
               // {
               //   value: f => f.isUnique ? "Unique" : "",
-              //   column: `Unique?`
+              //   header: boldHeader(`Unique?`)
               // },
               {
                 value: f => (f.isRequired ? "Required" : "Optional"),
-                column: `Required?`
+                header: boldHeader(`Required?`)
               },
               {
                 value: f => (f.type === "dropdown" ? "text" : f.type || "text"),
-                column: `Data Type`
+                header: boldHeader(`Data Type`)
               },
               {
                 value: f => f.description,
-                column: `Notes`
+                header: boldHeader(`Notes`)
               },
               {
                 value: f => f.example || f.defaultValue || "",
-                column: `Example Data`
+                header: boldHeader(`Example Data`)
               }
             ];
 
@@ -534,27 +537,45 @@ const Uploader = ({
               ...validateAgainstSchema.fields,
               ...(validateAgainstSchema.exampleDownloadFields ?? [])
             ];
-            const mainSchema = fieldsToUse.map(f => {
+            const mainColumns = fieldsToUse.map(f => {
               mainExampleData[f.displayName || f.path] =
                 f.example || f.defaultValue;
               return {
-                column: f.displayName || f.path,
+                header: boldHeader(f.displayName || f.path),
                 value: v => {
                   return v[f.displayName || f.path];
                 }
               };
             });
-            const blobFile = await writeXlsxFile(
-              [[mainExampleData], fieldsToUse, helperText],
-              {
-                headerStyle: {
-                  fontWeight: "bold"
-                },
-                schema: [mainSchema, dataDictionarySchema, helperSchema],
-                sheets: [nameToUse, "Column Info", "Upload Instructions"],
-                filePath: "file.xlsx"
-              }
-            );
+            // NOTE: rows are built with mapObjectsToDataRows rather than by
+            // passing `objects` per sheet, which write-excel-file 4.1.9 rejects
+            const sheets = [
+              [nameToUse, [mainExampleData], mainColumns],
+              ["Column Info", fieldsToUse, dataDictionaryColumns],
+              ["Upload Instructions", helperText, helperColumns]
+            ].map(([sheet, objects, columns]) => {
+              // write every cell as text, as write-excel-file v1 did; v4 infers
+              // the cell type instead, and throws on a Date without a format
+              const textColumns = columns.map(column => ({
+                ...column,
+                value: (object, index) => {
+                  const value = column.value(object, index);
+                  return value === undefined || value === null || value === ""
+                    ? null
+                    : String(value);
+                }
+              }));
+              return {
+                sheet,
+                columns: textColumns,
+                data: mapObjectsToDataRows(objects, textColumns)
+              };
+            });
+            // workers are not needed for a file this small, and they would
+            // require `blob:` in the worker-src Content-Security-Policy
+            const blobFile = await writeXlsxFile(sheets, {
+              worker: false
+            }).toBlob();
             downloadFile(blobFile, `${nameToUse}.xlsx`, "xlsx");
           };
           // handleDownloadXlsxFile()
