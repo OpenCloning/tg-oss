@@ -1,5 +1,5 @@
 const name = "@opencloning/tg-oss-ove";
-const version = "2.0.3";
+const version = "2.0.4";
 const license = "MIT";
 const main = "./src/index.js";
 const types = "./index.d.ts";
