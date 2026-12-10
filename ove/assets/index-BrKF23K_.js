@@ -1734,10 +1734,10 @@ function requireReactDom_production_min() {
     return null;
   }
   __name($b, "$b");
-  var ac = ca.unstable_scheduleCallback, bc = ca.unstable_cancelCallback, cc = ca.unstable_shouldYield, dc = ca.unstable_requestPaint, B2 = ca.unstable_now, ec2 = ca.unstable_getCurrentPriorityLevel, fc = ca.unstable_ImmediatePriority, gc = ca.unstable_UserBlockingPriority, hc = ca.unstable_NormalPriority, ic = ca.unstable_LowPriority, jc = ca.unstable_IdlePriority, kc = null, lc = null;
+  var ac = ca.unstable_scheduleCallback, bc = ca.unstable_cancelCallback, cc = ca.unstable_shouldYield, dc = ca.unstable_requestPaint, B2 = ca.unstable_now, ec2 = ca.unstable_getCurrentPriorityLevel, fc = ca.unstable_ImmediatePriority, gc = ca.unstable_UserBlockingPriority, hc = ca.unstable_NormalPriority, ic = ca.unstable_LowPriority, jc = ca.unstable_IdlePriority, kc = null, lc2 = null;
   function mc(a2) {
-    if (lc && "function" === typeof lc.onCommitFiberRoot) try {
-      lc.onCommitFiberRoot(kc, a2, void 0, 128 === (a2.current.flags & 128));
+    if (lc2 && "function" === typeof lc2.onCommitFiberRoot) try {
+      lc2.onCommitFiberRoot(kc, a2, void 0, 128 === (a2.current.flags & 128));
     } catch (b3) {
     }
   }
@@ -2422,11 +2422,11 @@ function requireReactDom_production_min() {
     se(a2, 0);
   }
   __name(re2, "re");
-  function te(a2) {
+  function te2(a2) {
     var b3 = ue(a2);
     if (Wa(b3)) return a2;
   }
-  __name(te, "te");
+  __name(te2, "te");
   function ve(a2, b3) {
     if ("change" === a2) return b3;
   }
@@ -2450,7 +2450,7 @@ function requireReactDom_production_min() {
   }
   __name(Ae, "Ae");
   function Be(a2) {
-    if ("value" === a2.propertyName && te(qe)) {
+    if ("value" === a2.propertyName && te2(qe)) {
       var b3 = [];
       ne(b3, qe, a2, xb(a2));
       Jb(re2, b3);
@@ -2462,15 +2462,15 @@ function requireReactDom_production_min() {
   }
   __name(Ce, "Ce");
   function De(a2) {
-    if ("selectionchange" === a2 || "keyup" === a2 || "keydown" === a2) return te(qe);
+    if ("selectionchange" === a2 || "keyup" === a2 || "keydown" === a2) return te2(qe);
   }
   __name(De, "De");
   function Ee(a2, b3) {
-    if ("click" === a2) return te(b3);
+    if ("click" === a2) return te2(b3);
   }
   __name(Ee, "Ee");
   function Fe(a2, b3) {
-    if ("input" === a2 || "change" === a2) return te(b3);
+    if ("input" === a2 || "change" === a2) return te2(b3);
   }
   __name(Fe, "Fe");
   function Ge(a2, b3) {
@@ -3619,13 +3619,13 @@ function requireReactDom_production_min() {
     }
   }
   __name(bh, "bh");
-  function ch(a2, b3) {
+  function ch3(a2, b3) {
     Xg = a2;
     Zg = Yg = null;
     a2 = a2.dependencies;
     null !== a2 && null !== a2.firstContext && (0 !== (a2.lanes & b3) && (dh = true), a2.firstContext = null);
   }
-  __name(ch, "ch");
+  __name(ch3, "ch");
   function eh(a2) {
     var b3 = a2._currentValue;
     if (Zg !== a2) if (a2 = { context: a2, memoizedValue: b3, next: null }, null === Yg) {
@@ -4543,7 +4543,7 @@ function requireReactDom_production_min() {
   function Yi(a2, b3, c2, d2, e2) {
     c2 = c2.render;
     var f2 = b3.ref;
-    ch(b3, e2);
+    ch3(b3, e2);
     d2 = Nh(a2, b3, c2, d2, f2, e2);
     c2 = Sh();
     if (null !== a2 && !dh) return b3.updateQueue = a2.updateQueue, b3.flags &= -2053, a2.lanes &= ~e2, Zi(a2, b3, e2);
@@ -4608,7 +4608,7 @@ function requireReactDom_production_min() {
   function cj(a2, b3, c2, d2, e2) {
     var f2 = Zf(c2) ? Xf : H2.current;
     f2 = Yf(b3, f2);
-    ch(b3, e2);
+    ch3(b3, e2);
     c2 = Nh(a2, b3, c2, d2, f2, e2);
     d2 = Sh();
     if (null !== a2 && !dh) return b3.updateQueue = a2.updateQueue, b3.flags &= -2053, a2.lanes &= ~e2, Zi(a2, b3, e2);
@@ -4623,7 +4623,7 @@ function requireReactDom_production_min() {
       var f2 = true;
       cg(b3);
     } else f2 = false;
-    ch(b3, e2);
+    ch3(b3, e2);
     if (null === b3.stateNode) ij(a2, b3), Gi(b3, c2, d2), Ii(b3, c2, d2, e2), d2 = true;
     else if (null === a2) {
       var g2 = b3.stateNode, h2 = b3.memoizedProps;
@@ -5652,8 +5652,8 @@ function requireReactDom_production_min() {
   }
   __name(Yj, "Yj");
   function Zj(a2, b3, c2) {
-    if (lc && "function" === typeof lc.onCommitFiberUnmount) try {
-      lc.onCommitFiberUnmount(kc, c2);
+    if (lc2 && "function" === typeof lc2.onCommitFiberUnmount) try {
+      lc2.onCommitFiberUnmount(kc, c2);
     } catch (h2) {
     }
     switch (c2.tag) {
@@ -6199,7 +6199,7 @@ function requireReactDom_production_min() {
     }
   }
   __name(jk, "jk");
-  var lk = Math.ceil, mk = ua.ReactCurrentDispatcher, nk = ua.ReactCurrentOwner, ok2 = ua.ReactCurrentBatchConfig, K = 0, Q2 = null, Y = null, Z2 = 0, fj = 0, ej = Uf(0), T2 = 0, pk = null, rh = 0, qk = 0, rk = 0, sk = null, tk = null, fk = 0, Gj = Infinity, uk = null, Oi = false, Pi = null, Ri = null, vk = false, wk = null, xk = 0, yk = 0, zk = null, Ak = -1, Bk = 0;
+  var lk = Math.ceil, mk = ua.ReactCurrentDispatcher, nk = ua.ReactCurrentOwner, ok2 = ua.ReactCurrentBatchConfig, K = 0, Q2 = null, Y = null, Z2 = 0, fj = 0, ej = Uf(0), T2 = 0, pk = null, rh = 0, qk = 0, rk = 0, sk = null, tk = null, fk = 0, Gj = Infinity, uk = null, Oi = false, Pi = null, Ri = null, vk = false, wk2 = null, xk = 0, yk = 0, zk = null, Ak = -1, Bk = 0;
   function R2() {
     return 0 !== (K & 6) ? B2() : -1 !== Ak ? Ak : Ak = B2();
   }
@@ -6429,7 +6429,7 @@ function requireReactDom_production_min() {
   }
   __name(Qk, "Qk");
   function Rk(a2) {
-    null !== wk && 0 === wk.tag && 0 === (K & 6) && Hk();
+    null !== wk2 && 0 === wk2.tag && 0 === (K & 6) && Hk();
     var b3 = K;
     K |= 1;
     var c2 = ok2.transition, d2 = C2;
@@ -6707,7 +6707,7 @@ function requireReactDom_production_min() {
   function Wk(a2, b3, c2, d2) {
     do
       Hk();
-    while (null !== wk);
+    while (null !== wk2);
     if (0 !== (K & 6)) throw Error(p2(327));
     c2 = a2.finishedWork;
     var e2 = a2.finishedLanes;
@@ -6745,7 +6745,7 @@ function requireReactDom_production_min() {
       C2 = g2;
       ok2.transition = f2;
     } else a2.current = c2;
-    vk && (vk = false, wk = a2, xk = e2);
+    vk && (vk = false, wk2 = a2, xk = e2);
     f2 = a2.pendingLanes;
     0 === f2 && (Ri = null);
     mc(c2.stateNode);
@@ -6760,15 +6760,15 @@ function requireReactDom_production_min() {
   }
   __name(Wk, "Wk");
   function Hk() {
-    if (null !== wk) {
+    if (null !== wk2) {
       var a2 = Dc(xk), b3 = ok2.transition, c2 = C2;
       try {
         ok2.transition = null;
         C2 = 16 > a2 ? 16 : a2;
-        if (null === wk) var d2 = false;
+        if (null === wk2) var d2 = false;
         else {
-          a2 = wk;
-          wk = null;
+          a2 = wk2;
+          wk2 = null;
           xk = 0;
           if (0 !== (K & 6)) throw Error(p2(331));
           var e2 = K;
@@ -6872,8 +6872,8 @@ function requireReactDom_production_min() {
           }
           K = e2;
           jg();
-          if (lc && "function" === typeof lc.onPostCommitFiberRoot) try {
-            lc.onPostCommitFiberRoot(kc, a2);
+          if (lc2 && "function" === typeof lc2.onPostCommitFiberRoot) try {
+            lc2.onPostCommitFiberRoot(kc, a2);
           } catch (na) {
           }
           d2 = true;
@@ -6970,7 +6970,7 @@ function requireReactDom_production_min() {
         ij(a2, b3);
         a2 = b3.pendingProps;
         var e2 = Yf(b3, H2.current);
-        ch(b3, c2);
+        ch3(b3, c2);
         e2 = Nh(null, b3, d2, a2, e2, c2);
         var f2 = Sh();
         b3.flags |= 1;
@@ -7132,13 +7132,13 @@ function requireReactDom_production_min() {
         }
         return b3;
       case 9:
-        return e2 = b3.type, d2 = b3.pendingProps.children, ch(b3, c2), e2 = eh(e2), d2 = d2(e2), b3.flags |= 1, Xi(a2, b3, d2, c2), b3.child;
+        return e2 = b3.type, d2 = b3.pendingProps.children, ch3(b3, c2), e2 = eh(e2), d2 = d2(e2), b3.flags |= 1, Xi(a2, b3, d2, c2), b3.child;
       case 14:
         return d2 = b3.type, e2 = Ci(d2, b3.pendingProps), e2 = Ci(d2.type, e2), $i(a2, b3, d2, e2, c2);
       case 15:
         return bj(a2, b3, b3.type, b3.pendingProps, c2);
       case 17:
-        return d2 = b3.type, e2 = b3.pendingProps, e2 = b3.elementType === d2 ? e2 : Ci(d2, e2), ij(a2, b3), b3.tag = 1, Zf(d2) ? (a2 = true, cg(b3)) : a2 = false, ch(b3, c2), Gi(b3, d2, e2), Ii(b3, d2, e2, c2), jj(null, b3, d2, true, a2, c2);
+        return d2 = b3.type, e2 = b3.pendingProps, e2 = b3.elementType === d2 ? e2 : Ci(d2, e2), ij(a2, b3), b3.tag = 1, Zf(d2) ? (a2 = true, cg(b3)) : a2 = false, ch3(b3, c2), Gi(b3, d2, e2), Ii(b3, d2, e2, c2), jj(null, b3, d2, true, a2, c2);
       case 19:
         return xj(a2, b3, c2);
       case 22:
@@ -7576,7 +7576,7 @@ function requireReactDom_production_min() {
   if ("undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__) {
     var vl = __REACT_DEVTOOLS_GLOBAL_HOOK__;
     if (!vl.isDisabled && vl.supportsFiber) try {
-      kc = vl.inject(ul), lc = vl;
+      kc = vl.inject(ul), lc2 = vl;
     } catch (a2) {
     }
   }
@@ -8754,21 +8754,21 @@ const useDispatch = /* @__PURE__ */ createDispatchHook();
 initializeUseSelector(withSelectorExports.useSyncExternalStoreWithSelector);
 initializeConnect(shimExports.useSyncExternalStore);
 setBatch(reactDomExports.unstable_batchedUpdates);
-function _typeof$2(o2) {
+function _typeof$6(o2) {
   "@babel/helpers - typeof";
-  return _typeof$2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+  return _typeof$6 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
     return typeof o3;
   } : function(o3) {
     return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
-  }, _typeof$2(o2);
+  }, _typeof$6(o2);
 }
-__name(_typeof$2, "_typeof$2");
+__name(_typeof$6, "_typeof$6");
 function toPrimitive(t2, e2) {
-  if ("object" != _typeof$2(t2) || !t2) return t2;
+  if ("object" != _typeof$6(t2) || !t2) return t2;
   var r2;
   if ("undefined" != typeof Symbol && void 0 !== (r2 = t2[Symbol.toPrimitive])) {
     var i2 = r2.call(t2, e2);
-    if ("object" != _typeof$2(i2)) return i2;
+    if ("object" != _typeof$6(i2)) return i2;
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
   return ("string" === e2 ? String : Number)(t2);
@@ -8776,10 +8776,10 @@ function toPrimitive(t2, e2) {
 __name(toPrimitive, "toPrimitive");
 function toPropertyKey(t2) {
   var i2 = toPrimitive(t2, "string");
-  return "symbol" == _typeof$2(i2) ? i2 : i2 + "";
+  return "symbol" == _typeof$6(i2) ? i2 : i2 + "";
 }
 __name(toPropertyKey, "toPropertyKey");
-function _defineProperty$8(e2, r2, t2) {
+function _defineProperty$c(e2, r2, t2) {
   return (r2 = toPropertyKey(r2)) in e2 ? Object.defineProperty(e2, r2, {
     value: t2,
     enumerable: true,
@@ -8787,8 +8787,8 @@ function _defineProperty$8(e2, r2, t2) {
     writable: true
   }) : e2[r2] = t2, e2;
 }
-__name(_defineProperty$8, "_defineProperty$8");
-function ownKeys$6(e2, r2) {
+__name(_defineProperty$c, "_defineProperty$c");
+function ownKeys$a(e2, r2) {
   var t2 = Object.keys(e2);
   if (Object.getOwnPropertySymbols) {
     var o2 = Object.getOwnPropertySymbols(e2);
@@ -8798,13 +8798,13 @@ function ownKeys$6(e2, r2) {
   }
   return t2;
 }
-__name(ownKeys$6, "ownKeys$6");
+__name(ownKeys$a, "ownKeys$a");
 function _objectSpread2$2(e2) {
   for (var r2 = 1; r2 < arguments.length; r2++) {
     var t2 = null != arguments[r2] ? arguments[r2] : {};
-    r2 % 2 ? ownKeys$6(Object(t2), true).forEach(function(r3) {
-      _defineProperty$8(e2, r3, t2[r3]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$6(Object(t2)).forEach(function(r3) {
+    r2 % 2 ? ownKeys$a(Object(t2), true).forEach(function(r3) {
+      _defineProperty$c(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$a(Object(t2)).forEach(function(r3) {
       Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
     });
   }
@@ -9134,10 +9134,10 @@ var Position = {
   TOP_RIGHT: "top-right"
 };
 var define_process_env_default$1 = {};
-var _a$3, _b$1, _c, _d;
+var _a$4, _b$2, _c, _d;
 var NS$2 = "bp3";
 if (typeof process !== "undefined") {
-  NS$2 = (_d = (_b$1 = (_a$3 = define_process_env_default$1) === null || _a$3 === void 0 ? void 0 : _a$3.BLUEPRINT_NAMESPACE) !== null && _b$1 !== void 0 ? _b$1 : (_c = define_process_env_default$1) === null || _c === void 0 ? void 0 : _c.REACT_APP_BLUEPRINT_NAMESPACE) !== null && _d !== void 0 ? _d : NS$2;
+  NS$2 = (_d = (_b$2 = (_a$4 = define_process_env_default$1) === null || _a$4 === void 0 ? void 0 : _a$4.BLUEPRINT_NAMESPACE) !== null && _b$2 !== void 0 ? _b$2 : (_c = define_process_env_default$1) === null || _c === void 0 ? void 0 : _c.REACT_APP_BLUEPRINT_NAMESPACE) !== null && _d !== void 0 ? _d : NS$2;
 }
 var ACTIVE = "".concat(NS$2, "-active");
 var ALIGN_LEFT = "".concat(NS$2, "-align-left");
@@ -13134,14 +13134,14 @@ function preventOverflow$2(data, options2) {
   }
   var transformProp = getSupportedPropertyName("transform");
   var popperStyles = data.instance.popper.style;
-  var top2 = popperStyles.top, left2 = popperStyles.left, transform2 = popperStyles[transformProp];
+  var top2 = popperStyles.top, left2 = popperStyles.left, transform5 = popperStyles[transformProp];
   popperStyles.top = "";
   popperStyles.left = "";
   popperStyles[transformProp] = "";
   var boundaries = getBoundaries(data.instance.popper, data.instance.reference, options2.padding, boundariesElement, data.positionFixed);
   popperStyles.top = top2;
   popperStyles.left = left2;
-  popperStyles[transformProp] = transform2;
+  popperStyles[transformProp] = transform5;
   options2.boundaries = boundaries;
   var order2 = options2.priority;
   var popper2 = data.offsets.popper;
@@ -13695,7 +13695,7 @@ function requireFactoryWithThrowingShims() {
   __name(emptyFunctionWithReset, "emptyFunctionWithReset");
   emptyFunctionWithReset.resetWarningCache = emptyFunction;
   factoryWithThrowingShims = /* @__PURE__ */ __name(function() {
-    function shim2(props, propName2, componentName, location2, propFullName, secret) {
+    function shim2(props, propName2, componentName, location, propFullName, secret) {
       if (secret === ReactPropTypesSecret) {
         return;
       }
@@ -13979,8 +13979,8 @@ var Manager = /* @__PURE__ */ function(_React$Component) {
       args[_key] = arguments[_key];
     }
     _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "referenceNode", void 0);
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "setReferenceNode", function(newReferenceNode) {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "referenceNode", void 0);
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "setReferenceNode", function(newReferenceNode) {
       if (newReferenceNode && _this.referenceNode !== newReferenceNode) {
         _this.referenceNode = newReferenceNode;
         _this.forceUpdate();
@@ -14036,23 +14036,23 @@ var InnerPopper = /* @__PURE__ */ function(_React$Component) {
       args[_key] = arguments[_key];
     }
     _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "state", {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "state", {
       data: void 0,
       placement: void 0
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "popperInstance", void 0);
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "popperNode", null);
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "arrowNode", null);
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "setPopperNode", function(popperNode) {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "popperInstance", void 0);
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "popperNode", null);
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "arrowNode", null);
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "setPopperNode", function(popperNode) {
       if (!popperNode || _this.popperNode === popperNode) return;
       setRef(_this.props.innerRef, popperNode);
       _this.popperNode = popperNode;
       _this.updatePopperInstance();
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "setArrowNode", function(arrowNode) {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "setArrowNode", function(arrowNode) {
       _this.arrowNode = arrowNode;
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "updateStateModifier", {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "updateStateModifier", {
       enabled: true,
       order: 900,
       fn: /* @__PURE__ */ __name(function fn4(data) {
@@ -14064,7 +14064,7 @@ var InnerPopper = /* @__PURE__ */ function(_React$Component) {
         return data;
       }, "fn")
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "getOptions", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "getOptions", function() {
       return {
         placement: _this.props.placement,
         eventsEnabled: _this.props.eventsEnabled,
@@ -14081,33 +14081,33 @@ var InnerPopper = /* @__PURE__ */ function(_React$Component) {
         })
       };
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "getPopperStyle", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "getPopperStyle", function() {
       return !_this.popperNode || !_this.state.data ? initialStyle : _extends$g({
         position: _this.state.data.offsets.popper.position
       }, _this.state.data.styles);
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "getPopperPlacement", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "getPopperPlacement", function() {
       return !_this.state.data ? void 0 : _this.state.placement;
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "getArrowStyle", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "getArrowStyle", function() {
       return !_this.arrowNode || !_this.state.data ? initialArrowStyle : _this.state.data.arrowStyles;
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "getOutOfBoundariesState", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "getOutOfBoundariesState", function() {
       return _this.state.data ? _this.state.data.hide : void 0;
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "destroyPopperInstance", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "destroyPopperInstance", function() {
       if (!_this.popperInstance) return;
       _this.popperInstance.destroy();
       _this.popperInstance = null;
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "updatePopperInstance", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "updatePopperInstance", function() {
       _this.destroyPopperInstance();
       var _assertThisInitialize = _assertThisInitialized(_assertThisInitialized(_this)), popperNode = _assertThisInitialize.popperNode;
       var referenceElement = _this.props.referenceElement;
       if (!referenceElement || !popperNode) return;
       _this.popperInstance = new Popper$1(referenceElement, popperNode, _this.getOptions());
     });
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "scheduleUpdate", function() {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "scheduleUpdate", function() {
       if (_this.popperInstance) {
         _this.popperInstance.scheduleUpdate();
       }
@@ -14147,7 +14147,7 @@ var InnerPopper = /* @__PURE__ */ function(_React$Component) {
   }, "render");
   return InnerPopper2;
 }(reactExports.Component);
-_defineProperty$8(InnerPopper, "defaultProps", {
+_defineProperty$c(InnerPopper, "defaultProps", {
   placement: "bottom",
   eventsEnabled: true,
   referenceElement: void 0,
@@ -14173,7 +14173,7 @@ var InnerReference = /* @__PURE__ */ function(_React$Component) {
       args[_key] = arguments[_key];
     }
     _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-    _defineProperty$8(_assertThisInitialized(_assertThisInitialized(_this)), "refHandler", function(node2) {
+    _defineProperty$c(_assertThisInitialized(_assertThisInitialized(_this)), "refHandler", function(node2) {
       setRef(_this.props.innerRef, node2);
       safeInvoke(_this.props.setReferenceNode, node2);
     });
@@ -20008,11 +20008,11 @@ var ShiftKeys = {
   ">": ".",
   "?": "/"
 };
-for (var i$3 = 1; i$3 <= 12; ++i$3) {
-  KeyCodes[111 + i$3] = "f" + i$3;
+for (var i$4 = 1; i$4 <= 12; ++i$4) {
+  KeyCodes[111 + i$4] = "f" + i$4;
 }
-for (var i$3 = 0; i$3 <= 9; ++i$3) {
-  KeyCodes[96 + i$3] = "num" + i$3.toString();
+for (var i$4 = 0; i$4 <= 9; ++i$4) {
+  KeyCodes[96 + i$4] = "num" + i$4.toString();
 }
 function comboMatches(a2, b3) {
   return a2.modifiers === b3.modifiers && a2.key === b3.key;
@@ -20128,12 +20128,12 @@ var KeyCombo = (
     return KeyCombo2;
   }(AbstractPureComponent2)
 );
-var _a$2;
+var _a$3;
 var initialHotkeysState = { hotkeys: [], isDialogOpen: false };
 var noOpDispatch = /* @__PURE__ */ __name(function() {
   return null;
 }, "noOpDispatch");
-var HotkeysContext = (_a$2 = reactExports.createContext) === null || _a$2 === void 0 ? void 0 : _a$2.call(React$2, [initialHotkeysState, noOpDispatch]);
+var HotkeysContext = (_a$3 = reactExports.createContext) === null || _a$3 === void 0 ? void 0 : _a$3.call(React$2, [initialHotkeysState, noOpDispatch]);
 function useHotkeys(keys3, options2) {
   if (options2 === void 0) {
     options2 = {};
@@ -24838,7 +24838,7 @@ var FILES_TO_IGNORE = [
 function fromEvent(evt) {
   return __awaiter(this, void 0, void 0, function() {
     return __generator(this, function(_a2) {
-      if (isObject$3(evt) && isDataTransfer(evt)) {
+      if (isObject$4(evt) && isDataTransfer(evt)) {
         return [2, getDataTransferFiles(evt.dataTransfer, evt.type)];
       } else if (isChangeEvt(evt)) {
         return [2, getInputFiles(evt)];
@@ -24853,17 +24853,17 @@ function fromEvent(evt) {
 }
 __name(fromEvent, "fromEvent");
 function isDataTransfer(value) {
-  return isObject$3(value.dataTransfer);
+  return isObject$4(value.dataTransfer);
 }
 __name(isDataTransfer, "isDataTransfer");
 function isChangeEvt(value) {
-  return isObject$3(value) && isObject$3(value.target);
+  return isObject$4(value) && isObject$4(value.target);
 }
 __name(isChangeEvt, "isChangeEvt");
-function isObject$3(v2) {
+function isObject$4(v2) {
   return typeof v2 === "object" && v2 !== null;
 }
-__name(isObject$3, "isObject$3");
+__name(isObject$4, "isObject$4");
 function getInputFiles(evt) {
   return fromList(evt.target.files).map(function(file) {
     return toFileWithPath(file);
@@ -24872,7 +24872,7 @@ function getInputFiles(evt) {
 __name(getInputFiles, "getInputFiles");
 function getFsHandleFiles(handles) {
   return __awaiter(this, void 0, void 0, function() {
-    var files;
+    var files2;
     return __generator(this, function(_a2) {
       switch (_a2.label) {
         case 0:
@@ -24880,8 +24880,8 @@ function getFsHandleFiles(handles) {
             return h2.getFile();
           }))];
         case 1:
-          files = _a2.sent();
-          return [2, files.map(function(file) {
+          files2 = _a2.sent();
+          return [2, files2.map(function(file) {
             return toFileWithPath(file);
           })];
       }
@@ -24891,7 +24891,7 @@ function getFsHandleFiles(handles) {
 __name(getFsHandleFiles, "getFsHandleFiles");
 function getDataTransferFiles(dt, type2) {
   return __awaiter(this, void 0, void 0, function() {
-    var items, files;
+    var items, files2;
     return __generator(this, function(_a2) {
       switch (_a2.label) {
         case 0:
@@ -24907,8 +24907,8 @@ function getDataTransferFiles(dt, type2) {
           }
           return [4, Promise.all(items.map(toFilePromises))];
         case 1:
-          files = _a2.sent();
-          return [2, noIgnoredFiles(flatten$1(files))];
+          files2 = _a2.sent();
+          return [2, noIgnoredFiles(flatten$1(files2))];
         case 2:
           return [2, noIgnoredFiles(fromList(dt.files).map(function(file) {
             return toFileWithPath(file);
@@ -24918,8 +24918,8 @@ function getDataTransferFiles(dt, type2) {
   });
 }
 __name(getDataTransferFiles, "getDataTransferFiles");
-function noIgnoredFiles(files) {
-  return files.filter(function(file) {
+function noIgnoredFiles(files2) {
+  return files2.filter(function(file) {
     return FILES_TO_IGNORE.indexOf(file.name) === -1;
   });
 }
@@ -24928,12 +24928,12 @@ function fromList(items) {
   if (items === null) {
     return [];
   }
-  var files = [];
+  var files2 = [];
   for (var i2 = 0; i2 < items.length; i2++) {
     var file = items[i2];
-    files.push(file);
+    files2.push(file);
   }
-  return files;
+  return files2;
 }
 __name(fromList, "fromList");
 function toFilePromises(item) {
@@ -24948,8 +24948,8 @@ function toFilePromises(item) {
 }
 __name(toFilePromises, "toFilePromises");
 function flatten$1(items) {
-  return items.reduce(function(acc, files) {
-    return __spread(acc, Array.isArray(files) ? flatten$1(files) : [files]);
+  return items.reduce(function(acc, files2) {
+    return __spread(acc, Array.isArray(files2) ? flatten$1(files2) : [files2]);
   }, []);
 }
 __name(flatten$1, "flatten$1");
@@ -24978,7 +24978,7 @@ function fromDirEntry(entry) {
       var _this = this;
       reader.readEntries(function(batch2) {
         return __awaiter(_this, void 0, void 0, function() {
-          var files, err_1, items;
+          var files2, err_1, items;
           return __generator(this, function(_a2) {
             switch (_a2.label) {
               case 0:
@@ -24988,8 +24988,8 @@ function fromDirEntry(entry) {
                 _a2.trys.push([1, 3, , 4]);
                 return [4, Promise.all(entries2)];
               case 2:
-                files = _a2.sent();
-                resolve(files);
+                files2 = _a2.sent();
+                resolve(files2);
                 return [3, 4];
               case 3:
                 err_1 = _a2.sent();
@@ -25063,7 +25063,7 @@ function requireEs() {
 __name(requireEs, "requireEs");
 var esExports = requireEs();
 const accepts = /* @__PURE__ */ getDefaultExportFromCjs(esExports);
-function ownKeys$5(object, enumerableOnly) {
+function ownKeys$9(object, enumerableOnly) {
   var keys3 = Object.keys(object);
   if (Object.getOwnPropertySymbols) {
     var symbols2 = Object.getOwnPropertySymbols(object);
@@ -25073,20 +25073,20 @@ function ownKeys$5(object, enumerableOnly) {
   }
   return keys3;
 }
-__name(ownKeys$5, "ownKeys$5");
-function _objectSpread$2(target) {
+__name(ownKeys$9, "ownKeys$9");
+function _objectSpread$6(target) {
   for (var i2 = 1; i2 < arguments.length; i2++) {
     var source = null != arguments[i2] ? arguments[i2] : {};
-    i2 % 2 ? ownKeys$5(Object(source), true).forEach(function(key) {
-      _defineProperty$7(target, key, source[key]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys$5(Object(source)).forEach(function(key) {
+    i2 % 2 ? ownKeys$9(Object(source), true).forEach(function(key) {
+      _defineProperty$b(target, key, source[key]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys$9(Object(source)).forEach(function(key) {
       Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
     });
   }
   return target;
 }
-__name(_objectSpread$2, "_objectSpread$2");
-function _defineProperty$7(obj, key, value) {
+__name(_objectSpread$6, "_objectSpread$6");
+function _defineProperty$b(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
   } else {
@@ -25094,33 +25094,33 @@ function _defineProperty$7(obj, key, value) {
   }
   return obj;
 }
-__name(_defineProperty$7, "_defineProperty$7");
-function _slicedToArray$5(arr, i2) {
-  return _arrayWithHoles$3(arr) || _iterableToArrayLimit$3(arr, i2) || _unsupportedIterableToArray$8(arr, i2) || _nonIterableRest$3();
+__name(_defineProperty$b, "_defineProperty$b");
+function _slicedToArray$6(arr, i2) {
+  return _arrayWithHoles$4(arr) || _iterableToArrayLimit$4(arr, i2) || _unsupportedIterableToArray$i(arr, i2) || _nonIterableRest$4();
 }
-__name(_slicedToArray$5, "_slicedToArray$5");
-function _nonIterableRest$3() {
+__name(_slicedToArray$6, "_slicedToArray$6");
+function _nonIterableRest$4() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-__name(_nonIterableRest$3, "_nonIterableRest$3");
-function _unsupportedIterableToArray$8(o2, minLen) {
+__name(_nonIterableRest$4, "_nonIterableRest$4");
+function _unsupportedIterableToArray$i(o2, minLen) {
   if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$8(o2, minLen);
+  if (typeof o2 === "string") return _arrayLikeToArray$i(o2, minLen);
   var n2 = Object.prototype.toString.call(o2).slice(8, -1);
   if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
   if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$8(o2, minLen);
+  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$i(o2, minLen);
 }
-__name(_unsupportedIterableToArray$8, "_unsupportedIterableToArray$8");
-function _arrayLikeToArray$8(arr, len) {
+__name(_unsupportedIterableToArray$i, "_unsupportedIterableToArray$i");
+function _arrayLikeToArray$i(arr, len) {
   if (len == null || len > arr.length) len = arr.length;
   for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
     arr2[i2] = arr[i2];
   }
   return arr2;
 }
-__name(_arrayLikeToArray$8, "_arrayLikeToArray$8");
-function _iterableToArrayLimit$3(arr, i2) {
+__name(_arrayLikeToArray$i, "_arrayLikeToArray$i");
+function _iterableToArrayLimit$4(arr, i2) {
   var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"];
   if (_i == null) return;
   var _arr = [];
@@ -25144,11 +25144,11 @@ function _iterableToArrayLimit$3(arr, i2) {
   }
   return _arr;
 }
-__name(_iterableToArrayLimit$3, "_iterableToArrayLimit$3");
-function _arrayWithHoles$3(arr) {
+__name(_iterableToArrayLimit$4, "_iterableToArrayLimit$4");
+function _arrayWithHoles$4(arr) {
   if (Array.isArray(arr)) return arr;
 }
-__name(_arrayWithHoles$3, "_arrayWithHoles$3");
+__name(_arrayWithHoles$4, "_arrayWithHoles$4");
 var FILE_INVALID_TYPE = "file-invalid-type";
 var FILE_TOO_LARGE = "file-too-large";
 var FILE_TOO_SMALL = "file-too-small";
@@ -25198,13 +25198,13 @@ function isDefined$1(value) {
 }
 __name(isDefined$1, "isDefined$1");
 function allFilesAccepted(_ref) {
-  var files = _ref.files, accept = _ref.accept, minSize = _ref.minSize, maxSize = _ref.maxSize, multiple = _ref.multiple, maxFiles = _ref.maxFiles;
-  if (!multiple && files.length > 1 || multiple && maxFiles >= 1 && files.length > maxFiles) {
+  var files2 = _ref.files, accept = _ref.accept, minSize = _ref.minSize, maxSize = _ref.maxSize, multiple = _ref.multiple, maxFiles = _ref.maxFiles;
+  if (!multiple && files2.length > 1 || multiple && maxFiles >= 1 && files2.length > maxFiles) {
     return false;
   }
-  return files.every(function(file) {
-    var _fileAccepted = fileAccepted(file, accept), _fileAccepted2 = _slicedToArray$5(_fileAccepted, 1), accepted = _fileAccepted2[0];
-    var _fileMatchSize = fileMatchSize(file, minSize, maxSize), _fileMatchSize2 = _slicedToArray$5(_fileMatchSize, 1), sizeMatch = _fileMatchSize2[0];
+  return files2.every(function(file) {
+    var _fileAccepted = fileAccepted(file, accept), _fileAccepted2 = _slicedToArray$6(_fileAccepted, 1), accepted = _fileAccepted2[0];
+    var _fileMatchSize = fileMatchSize(file, minSize, maxSize), _fileMatchSize2 = _slicedToArray$6(_fileMatchSize, 1), sizeMatch = _fileMatchSize2[0];
     return accepted && sizeMatch;
   });
 }
@@ -25273,54 +25273,54 @@ function filePickerOptionsTypes(accept) {
     accept: Array.isArray(accept) ? accept.filter(function(item) {
       return item === "audio/*" || item === "video/*" || item === "image/*" || item === "text/*" || /\w+\/[-+.\w]+/g.test(item);
     }).reduce(function(a2, b3) {
-      return _objectSpread$2(_objectSpread$2({}, a2), {}, _defineProperty$7({}, b3, []));
+      return _objectSpread$6(_objectSpread$6({}, a2), {}, _defineProperty$b({}, b3, []));
     }, {}) : {}
   }];
 }
 __name(filePickerOptionsTypes, "filePickerOptionsTypes");
 var _excluded$2 = ["children"], _excluded2 = ["open"], _excluded3 = ["refKey", "role", "onKeyDown", "onFocus", "onBlur", "onClick", "onDragEnter", "onDragOver", "onDragLeave", "onDrop"], _excluded4 = ["refKey", "onChange", "onClick"];
-function _toConsumableArray$1(arr) {
-  return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray$7(arr) || _nonIterableSpread();
+function _toConsumableArray$2(arr) {
+  return _arrayWithoutHoles$1(arr) || _iterableToArray$1(arr) || _unsupportedIterableToArray$h(arr) || _nonIterableSpread$1();
 }
-__name(_toConsumableArray$1, "_toConsumableArray$1");
-function _nonIterableSpread() {
+__name(_toConsumableArray$2, "_toConsumableArray$2");
+function _nonIterableSpread$1() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-__name(_nonIterableSpread, "_nonIterableSpread");
-function _iterableToArray(iter) {
+__name(_nonIterableSpread$1, "_nonIterableSpread$1");
+function _iterableToArray$1(iter) {
   if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter);
 }
-__name(_iterableToArray, "_iterableToArray");
-function _arrayWithoutHoles(arr) {
-  if (Array.isArray(arr)) return _arrayLikeToArray$7(arr);
+__name(_iterableToArray$1, "_iterableToArray$1");
+function _arrayWithoutHoles$1(arr) {
+  if (Array.isArray(arr)) return _arrayLikeToArray$h(arr);
 }
-__name(_arrayWithoutHoles, "_arrayWithoutHoles");
-function _slicedToArray$4(arr, i2) {
-  return _arrayWithHoles$2(arr) || _iterableToArrayLimit$2(arr, i2) || _unsupportedIterableToArray$7(arr, i2) || _nonIterableRest$2();
+__name(_arrayWithoutHoles$1, "_arrayWithoutHoles$1");
+function _slicedToArray$5(arr, i2) {
+  return _arrayWithHoles$3(arr) || _iterableToArrayLimit$3(arr, i2) || _unsupportedIterableToArray$h(arr, i2) || _nonIterableRest$3();
 }
-__name(_slicedToArray$4, "_slicedToArray$4");
-function _nonIterableRest$2() {
+__name(_slicedToArray$5, "_slicedToArray$5");
+function _nonIterableRest$3() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-__name(_nonIterableRest$2, "_nonIterableRest$2");
-function _unsupportedIterableToArray$7(o2, minLen) {
+__name(_nonIterableRest$3, "_nonIterableRest$3");
+function _unsupportedIterableToArray$h(o2, minLen) {
   if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$7(o2, minLen);
+  if (typeof o2 === "string") return _arrayLikeToArray$h(o2, minLen);
   var n2 = Object.prototype.toString.call(o2).slice(8, -1);
   if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
   if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$7(o2, minLen);
+  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$h(o2, minLen);
 }
-__name(_unsupportedIterableToArray$7, "_unsupportedIterableToArray$7");
-function _arrayLikeToArray$7(arr, len) {
+__name(_unsupportedIterableToArray$h, "_unsupportedIterableToArray$h");
+function _arrayLikeToArray$h(arr, len) {
   if (len == null || len > arr.length) len = arr.length;
   for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
     arr2[i2] = arr[i2];
   }
   return arr2;
 }
-__name(_arrayLikeToArray$7, "_arrayLikeToArray$7");
-function _iterableToArrayLimit$2(arr, i2) {
+__name(_arrayLikeToArray$h, "_arrayLikeToArray$h");
+function _iterableToArrayLimit$3(arr, i2) {
   var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"];
   if (_i == null) return;
   var _arr = [];
@@ -25344,12 +25344,12 @@ function _iterableToArrayLimit$2(arr, i2) {
   }
   return _arr;
 }
-__name(_iterableToArrayLimit$2, "_iterableToArrayLimit$2");
-function _arrayWithHoles$2(arr) {
+__name(_iterableToArrayLimit$3, "_iterableToArrayLimit$3");
+function _arrayWithHoles$3(arr) {
   if (Array.isArray(arr)) return arr;
 }
-__name(_arrayWithHoles$2, "_arrayWithHoles$2");
-function ownKeys$4(object, enumerableOnly) {
+__name(_arrayWithHoles$3, "_arrayWithHoles$3");
+function ownKeys$8(object, enumerableOnly) {
   var keys3 = Object.keys(object);
   if (Object.getOwnPropertySymbols) {
     var symbols2 = Object.getOwnPropertySymbols(object);
@@ -25359,20 +25359,20 @@ function ownKeys$4(object, enumerableOnly) {
   }
   return keys3;
 }
-__name(ownKeys$4, "ownKeys$4");
-function _objectSpread$1(target) {
+__name(ownKeys$8, "ownKeys$8");
+function _objectSpread$5(target) {
   for (var i2 = 1; i2 < arguments.length; i2++) {
     var source = null != arguments[i2] ? arguments[i2] : {};
-    i2 % 2 ? ownKeys$4(Object(source), true).forEach(function(key) {
-      _defineProperty$6(target, key, source[key]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys$4(Object(source)).forEach(function(key) {
+    i2 % 2 ? ownKeys$8(Object(source), true).forEach(function(key) {
+      _defineProperty$a(target, key, source[key]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys$8(Object(source)).forEach(function(key) {
       Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
     });
   }
   return target;
 }
-__name(_objectSpread$1, "_objectSpread$1");
-function _defineProperty$6(obj, key, value) {
+__name(_objectSpread$5, "_objectSpread$5");
+function _defineProperty$a(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
   } else {
@@ -25380,7 +25380,7 @@ function _defineProperty$6(obj, key, value) {
   }
   return obj;
 }
-__name(_defineProperty$6, "_defineProperty$6");
+__name(_defineProperty$a, "_defineProperty$a");
 function _objectWithoutProperties$4(source, excluded) {
   if (source == null) return {};
   var target = _objectWithoutPropertiesLoose$2(source, excluded);
@@ -25412,14 +25412,14 @@ function _objectWithoutPropertiesLoose$2(source, excluded) {
 __name(_objectWithoutPropertiesLoose$2, "_objectWithoutPropertiesLoose$2");
 var Dropzone = /* @__PURE__ */ reactExports.forwardRef(function(_ref, ref2) {
   var children = _ref.children, params = _objectWithoutProperties$4(_ref, _excluded$2);
-  var _useDropzone = useDropzone(params), open2 = _useDropzone.open, props = _objectWithoutProperties$4(_useDropzone, _excluded2);
+  var _useDropzone = useDropzone(params), open = _useDropzone.open, props = _objectWithoutProperties$4(_useDropzone, _excluded2);
   reactExports.useImperativeHandle(ref2, function() {
     return {
-      open: open2
+      open
     };
-  }, [open2]);
-  return /* @__PURE__ */ React$1.createElement(reactExports.Fragment, null, children(_objectSpread$1(_objectSpread$1({}, props), {}, {
-    open: open2
+  }, [open]);
+  return /* @__PURE__ */ React$1.createElement(reactExports.Fragment, null, children(_objectSpread$5(_objectSpread$5({}, props), {}, {
+    open
   })));
 });
 Dropzone.displayName = "Dropzone";
@@ -25611,7 +25611,7 @@ var initialState = {
 };
 function useDropzone() {
   var options2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-  var _defaultProps$options = _objectSpread$1(_objectSpread$1({}, defaultProps$2), options2), accept = _defaultProps$options.accept, disabled = _defaultProps$options.disabled, getFilesFromEvent = _defaultProps$options.getFilesFromEvent, maxSize = _defaultProps$options.maxSize, minSize = _defaultProps$options.minSize, multiple = _defaultProps$options.multiple, maxFiles = _defaultProps$options.maxFiles, onDragEnter = _defaultProps$options.onDragEnter, onDragLeave = _defaultProps$options.onDragLeave, onDragOver = _defaultProps$options.onDragOver, onDrop = _defaultProps$options.onDrop, onDropAccepted = _defaultProps$options.onDropAccepted, onDropRejected = _defaultProps$options.onDropRejected, onFileDialogCancel = _defaultProps$options.onFileDialogCancel, onFileDialogOpen = _defaultProps$options.onFileDialogOpen, useFsAccessApi = _defaultProps$options.useFsAccessApi, preventDropOnDocument = _defaultProps$options.preventDropOnDocument, noClick = _defaultProps$options.noClick, noKeyboard = _defaultProps$options.noKeyboard, noDrag = _defaultProps$options.noDrag, noDragEventsBubbling = _defaultProps$options.noDragEventsBubbling, validator = _defaultProps$options.validator;
+  var _defaultProps$options = _objectSpread$5(_objectSpread$5({}, defaultProps$2), options2), accept = _defaultProps$options.accept, disabled = _defaultProps$options.disabled, getFilesFromEvent = _defaultProps$options.getFilesFromEvent, maxSize = _defaultProps$options.maxSize, minSize = _defaultProps$options.minSize, multiple = _defaultProps$options.multiple, maxFiles = _defaultProps$options.maxFiles, onDragEnter = _defaultProps$options.onDragEnter, onDragLeave = _defaultProps$options.onDragLeave, onDragOver = _defaultProps$options.onDragOver, onDrop = _defaultProps$options.onDrop, onDropAccepted = _defaultProps$options.onDropAccepted, onDropRejected = _defaultProps$options.onDropRejected, onFileDialogCancel = _defaultProps$options.onFileDialogCancel, onFileDialogOpen = _defaultProps$options.onFileDialogOpen, useFsAccessApi = _defaultProps$options.useFsAccessApi, preventDropOnDocument = _defaultProps$options.preventDropOnDocument, noClick = _defaultProps$options.noClick, noKeyboard = _defaultProps$options.noKeyboard, noDrag = _defaultProps$options.noDrag, noDragEventsBubbling = _defaultProps$options.noDragEventsBubbling, validator = _defaultProps$options.validator;
   var onFileDialogOpenCb = reactExports.useMemo(function() {
     return typeof onFileDialogOpen === "function" ? onFileDialogOpen : noop$8;
   }, [onFileDialogOpen]);
@@ -25620,14 +25620,14 @@ function useDropzone() {
   }, [onFileDialogCancel]);
   var rootRef = reactExports.useRef(null);
   var inputRef = reactExports.useRef(null);
-  var _useReducer = reactExports.useReducer(reducer$3, initialState), _useReducer2 = _slicedToArray$4(_useReducer, 2), state2 = _useReducer2[0], dispatch = _useReducer2[1];
+  var _useReducer = reactExports.useReducer(reducer$3, initialState), _useReducer2 = _slicedToArray$5(_useReducer, 2), state2 = _useReducer2[0], dispatch = _useReducer2[1];
   var isFocused = state2.isFocused, isFileDialogActive = state2.isFileDialogActive, draggedFiles = state2.draggedFiles;
   var onWindowFocus = /* @__PURE__ */ __name(function onWindowFocus2() {
     if (isFileDialogActive) {
       setTimeout(function() {
         if (inputRef.current) {
-          var files = inputRef.current.files;
-          if (!files.length) {
+          var files2 = inputRef.current.files;
+          if (!files2.length) {
             dispatch({
               type: "closeDialog"
             });
@@ -25671,7 +25671,7 @@ function useDropzone() {
     event.preventDefault();
     event.persist();
     stopPropagation2(event);
-    dragTargetsRef.current = [].concat(_toConsumableArray$1(dragTargetsRef.current), [event.target]);
+    dragTargetsRef.current = [].concat(_toConsumableArray$2(dragTargetsRef.current), [event.target]);
     if (isEvtWithFiles(event)) {
       Promise.resolve(getFilesFromEvent(event)).then(function(draggedFiles2) {
         if (isPropagationStopped(event) && !noDragEventsBubbling) {
@@ -25728,12 +25728,12 @@ function useDropzone() {
       onDragLeave(event);
     }
   }, [rootRef, onDragLeave, noDragEventsBubbling]);
-  var setFiles = reactExports.useCallback(function(files, event) {
+  var setFiles = reactExports.useCallback(function(files2, event) {
     var acceptedFiles = [];
     var fileRejections = [];
-    files.forEach(function(file) {
-      var _fileAccepted = fileAccepted(file, accept), _fileAccepted2 = _slicedToArray$4(_fileAccepted, 2), accepted = _fileAccepted2[0], acceptError = _fileAccepted2[1];
-      var _fileMatchSize = fileMatchSize(file, minSize, maxSize), _fileMatchSize2 = _slicedToArray$4(_fileMatchSize, 2), sizeMatch = _fileMatchSize2[0], sizeError = _fileMatchSize2[1];
+    files2.forEach(function(file) {
+      var _fileAccepted = fileAccepted(file, accept), _fileAccepted2 = _slicedToArray$5(_fileAccepted, 2), accepted = _fileAccepted2[0], acceptError = _fileAccepted2[1];
+      var _fileMatchSize = fileMatchSize(file, minSize, maxSize), _fileMatchSize2 = _slicedToArray$5(_fileMatchSize, 2), sizeMatch = _fileMatchSize2[0], sizeError = _fileMatchSize2[1];
       var customErrors = validator ? validator(file) : null;
       if (accepted && sizeMatch && !customErrors) {
         acceptedFiles.push(file);
@@ -25780,11 +25780,11 @@ function useDropzone() {
     stopPropagation2(event);
     dragTargetsRef.current = [];
     if (isEvtWithFiles(event)) {
-      Promise.resolve(getFilesFromEvent(event)).then(function(files) {
+      Promise.resolve(getFilesFromEvent(event)).then(function(files2) {
         if (isPropagationStopped(event) && !noDragEventsBubbling) {
           return;
         }
-        setFiles(files, event);
+        setFiles(files2, event);
       });
     }
     dispatch({
@@ -25803,8 +25803,8 @@ function useDropzone() {
       };
       window.showOpenFilePicker(opts2).then(function(handles) {
         return getFilesFromEvent(handles);
-      }).then(function(files) {
-        return setFiles(files, null);
+      }).then(function(files2) {
+        return setFiles(files2, null);
       }).catch(function(e2) {
         return onFileDialogCancelCb(e2);
       }).finally(function() {
@@ -25869,7 +25869,7 @@ function useDropzone() {
   var getRootProps = reactExports.useMemo(function() {
     return function() {
       var _ref2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}, _ref2$refKey = _ref2.refKey, refKey = _ref2$refKey === void 0 ? "ref" : _ref2$refKey, role = _ref2.role, onKeyDown = _ref2.onKeyDown, onFocus = _ref2.onFocus, onBlur = _ref2.onBlur, onClick = _ref2.onClick, onDragEnter2 = _ref2.onDragEnter, onDragOver2 = _ref2.onDragOver, onDragLeave2 = _ref2.onDragLeave, onDrop2 = _ref2.onDrop, rest = _objectWithoutProperties$4(_ref2, _excluded3);
-      return _objectSpread$1(_objectSpread$1(_defineProperty$6({
+      return _objectSpread$5(_objectSpread$5(_defineProperty$a({
         onKeyDown: composeKeyboardHandler(composeEventHandlers(onKeyDown, onKeyDownCb)),
         onFocus: composeKeyboardHandler(composeEventHandlers(onFocus, onFocusCb)),
         onBlur: composeKeyboardHandler(composeEventHandlers(onBlur, onBlurCb)),
@@ -25890,7 +25890,7 @@ function useDropzone() {
   var getInputProps = reactExports.useMemo(function() {
     return function() {
       var _ref3 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}, _ref3$refKey = _ref3.refKey, refKey = _ref3$refKey === void 0 ? "ref" : _ref3$refKey, onChange = _ref3.onChange, onClick = _ref3.onClick, rest = _objectWithoutProperties$4(_ref3, _excluded4);
-      var inputProps = _defineProperty$6({
+      var inputProps = _defineProperty$a({
         accept,
         multiple,
         type: "file",
@@ -25902,7 +25902,7 @@ function useDropzone() {
         autoComplete: "off",
         tabIndex: -1
       }, refKey, inputRef);
-      return _objectSpread$1(_objectSpread$1({}, inputProps), rest);
+      return _objectSpread$5(_objectSpread$5({}, inputProps), rest);
     };
   }, [inputRef, accept, multiple, onDropCb, disabled]);
   var fileCount = draggedFiles.length;
@@ -25915,7 +25915,7 @@ function useDropzone() {
     maxFiles
   });
   var isDragReject = fileCount > 0 && !isDragAccept;
-  return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+  return _objectSpread$5(_objectSpread$5({}, state2), {}, {
     isDragAccept,
     isDragReject,
     isFocused: isFocused && !disabled,
@@ -25930,34 +25930,34 @@ __name(useDropzone, "useDropzone");
 function reducer$3(state2, action) {
   switch (action.type) {
     case "focus":
-      return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+      return _objectSpread$5(_objectSpread$5({}, state2), {}, {
         isFocused: true
       });
     case "blur":
-      return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+      return _objectSpread$5(_objectSpread$5({}, state2), {}, {
         isFocused: false
       });
     case "openDialog":
-      return _objectSpread$1(_objectSpread$1({}, initialState), {}, {
+      return _objectSpread$5(_objectSpread$5({}, initialState), {}, {
         isFileDialogActive: true
       });
     case "closeDialog":
-      return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+      return _objectSpread$5(_objectSpread$5({}, state2), {}, {
         isFileDialogActive: false
       });
     case "setDraggedFiles":
       var isDragActive = action.isDragActive, draggedFiles = action.draggedFiles;
-      return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+      return _objectSpread$5(_objectSpread$5({}, state2), {}, {
         draggedFiles,
         isDragActive
       });
     case "setFiles":
-      return _objectSpread$1(_objectSpread$1({}, state2), {}, {
+      return _objectSpread$5(_objectSpread$5({}, state2), {}, {
         acceptedFiles: action.acceptedFiles,
         fileRejections: action.fileRejections
       });
     case "reset":
-      return _objectSpread$1({}, initialState);
+      return _objectSpread$5({}, initialState);
     default:
       return state2;
   }
@@ -27288,12 +27288,12 @@ var getValue$2 = /* @__PURE__ */ __name(function getValue(event, isReactNative2)
       return event.nativeEvent.text;
     }
     var detypedEvent = event;
-    var _detypedEvent$target = detypedEvent.target, type2 = _detypedEvent$target.type, value = _detypedEvent$target.value, checked = _detypedEvent$target.checked, files = _detypedEvent$target.files, dataTransfer = detypedEvent.dataTransfer;
+    var _detypedEvent$target = detypedEvent.target, type2 = _detypedEvent$target.type, value = _detypedEvent$target.value, checked = _detypedEvent$target.checked, files2 = _detypedEvent$target.files, dataTransfer = detypedEvent.dataTransfer;
     if (type2 === "checkbox") {
       return !!checked;
     }
     if (type2 === "file") {
-      return files || dataTransfer && dataTransfer.files;
+      return files2 || dataTransfer && dataTransfer.files;
     }
     if (type2 === "select-multiple") {
       return getSelectedValues(event.target.options);
@@ -28936,9 +28936,9 @@ var hasRequired_overArg;
 function require_overArg() {
   if (hasRequired_overArg) return _overArg;
   hasRequired_overArg = 1;
-  function overArg2(func, transform2) {
+  function overArg2(func, transform5) {
     return function(arg) {
-      return func(transform2(arg));
+      return func(transform5(arg));
     };
   }
   __name(overArg2, "overArg");
@@ -29359,24 +29359,24 @@ var structure = {
   }, "toJS")
 };
 var propsToNotUpdateFor$2 = ["_reduxForm"];
-var isObject$2 = /* @__PURE__ */ __name(function isObject(entity) {
+var isObject$3 = /* @__PURE__ */ __name(function isObject(entity) {
   return entity && typeof entity === "object";
 }, "isObject");
 var isFunction$1 = /* @__PURE__ */ __name(function isFunction(entity) {
   return entity && typeof entity === "function";
 }, "isFunction");
 var eventPreventDefault = /* @__PURE__ */ __name(function eventPreventDefault2(event) {
-  if (isObject$2(event) && isFunction$1(event.preventDefault)) {
+  if (isObject$3(event) && isFunction$1(event.preventDefault)) {
     event.preventDefault();
   }
 }, "eventPreventDefault");
 var eventDataTransferGetData = /* @__PURE__ */ __name(function eventDataTransferGetData2(event, key) {
-  if (isObject$2(event) && isObject$2(event.dataTransfer) && isFunction$1(event.dataTransfer.getData)) {
+  if (isObject$3(event) && isObject$3(event.dataTransfer) && isFunction$1(event.dataTransfer.getData)) {
     return event.dataTransfer.getData(key);
   }
 }, "eventDataTransferGetData");
 var eventDataTransferSetData = /* @__PURE__ */ __name(function eventDataTransferSetData2(event, key, value) {
-  if (isObject$2(event) && isObject$2(event.dataTransfer) && isFunction$1(event.dataTransfer.setData)) {
+  if (isObject$3(event) && isObject$3(event.dataTransfer) && isFunction$1(event.dataTransfer.setData)) {
     event.dataTransfer.setData(key, value);
   }
 }, "eventDataTransferSetData");
@@ -29786,10 +29786,10 @@ function requireGet() {
   return get_1;
 }
 __name(requireGet, "requireGet");
-var _defineProperty$5;
+var _defineProperty$9;
 var hasRequired_defineProperty;
 function require_defineProperty() {
-  if (hasRequired_defineProperty) return _defineProperty$5;
+  if (hasRequired_defineProperty) return _defineProperty$9;
   hasRequired_defineProperty = 1;
   var getNative2 = require_getNative();
   var defineProperty2 = function() {
@@ -29800,8 +29800,8 @@ function require_defineProperty() {
     } catch (e2) {
     }
   }();
-  _defineProperty$5 = defineProperty2;
-  return _defineProperty$5;
+  _defineProperty$9 = defineProperty2;
+  return _defineProperty$9;
 }
 __name(require_defineProperty, "require_defineProperty");
 var _baseAssignValue;
@@ -30979,7 +30979,7 @@ function require_overRest() {
   hasRequired_overRest = 1;
   var apply2 = require_apply();
   var nativeMax2 = Math.max;
-  function overRest2(func, start2, transform2) {
+  function overRest2(func, start2, transform5) {
     start2 = nativeMax2(start2 === void 0 ? func.length - 1 : start2, 0);
     return function() {
       var args = arguments, index2 = -1, length = nativeMax2(args.length - start2, 0), array = Array(length);
@@ -30991,7 +30991,7 @@ function require_overRest() {
       while (++index2 < start2) {
         otherArgs[index2] = args[index2];
       }
-      otherArgs[start2] = transform2(array);
+      otherArgs[start2] = transform5(array);
       return apply2(func, this, otherArgs);
     };
   }
@@ -32644,14 +32644,14 @@ function t$1(n2) {
   }(n2) || Array.isArray(n2) || !!n2[L$1] || !!(null === (r2 = n2.constructor) || void 0 === r2 ? void 0 : r2[L$1]) || s$1(n2) || v$1(n2));
 }
 __name(t$1, "t$1");
-function i$2(n2, r2, t2) {
+function i$3(n2, r2, t2) {
   void 0 === t2 && (t2 = false), 0 === o$1(n2) ? (t2 ? Object.keys : nn)(n2).forEach(function(e2) {
     t2 && "symbol" == typeof e2 || r2(e2, n2[e2], n2);
   }) : n2.forEach(function(t3, e2) {
     return r2(e2, t3, n2);
   });
 }
-__name(i$2, "i$2");
+__name(i$3, "i$3");
 function o$1(n2) {
   var r2 = n2[Q];
   return r2 ? r2.i > 3 ? r2.i - 4 : r2.i : Array.isArray(n2) ? 1 : s$1(n2) ? 2 : v$1(n2) ? 3 : 0;
@@ -32698,7 +32698,7 @@ function l$1(n2) {
 }
 __name(l$1, "l$1");
 function d$1(n2, e2) {
-  return void 0 === e2 && (e2 = false), y$1(n2) || r$2(n2) || !t$1(n2) || (o$1(n2) > 1 && (n2.set = n2.add = n2.clear = n2.delete = h$1), Object.freeze(n2), e2 && i$2(n2, function(n3, r2) {
+  return void 0 === e2 && (e2 = false), y$1(n2) || r$2(n2) || !t$1(n2) || (o$1(n2) > 1 && (n2.set = n2.add = n2.clear = n2.delete = h$1), Object.freeze(n2), e2 && i$3(n2, function(n3, r2) {
     return d$1(r2, true);
   }, true)), n2;
 }
@@ -32748,23 +32748,23 @@ __name(S$1, "S$1");
 function P$1(r2, e2) {
   e2._ = e2.p.length;
   var i2 = e2.p[0], o2 = void 0 !== r2 && r2 !== i2;
-  return e2.h.O || b$1("ES5").S(e2, r2, o2), o2 ? (i2[Q].P && (g$1(e2), n$1(4)), t$1(r2) && (r2 = M$1(e2, r2), e2.l || x$2(e2, r2)), e2.u && b$1("Patches").M(i2[Q].t, r2, e2.u, e2.s)) : r2 = M$1(e2, i2, []), g$1(e2), e2.u && e2.v(e2.u, e2.s), r2 !== H$1 ? r2 : void 0;
+  return e2.h.O || b$1("ES5").S(e2, r2, o2), o2 ? (i2[Q].P && (g$1(e2), n$1(4)), t$1(r2) && (r2 = M$1(e2, r2), e2.l || x$3(e2, r2)), e2.u && b$1("Patches").M(i2[Q].t, r2, e2.u, e2.s)) : r2 = M$1(e2, i2, []), g$1(e2), e2.u && e2.v(e2.u, e2.s), r2 !== H$1 ? r2 : void 0;
 }
 __name(P$1, "P$1");
 function M$1(n2, r2, t2) {
   if (y$1(r2)) return r2;
   var e2 = r2[Q];
-  if (!e2) return i$2(r2, function(i2, o3) {
+  if (!e2) return i$3(r2, function(i2, o3) {
     return A$1(n2, e2, r2, i2, o3, t2);
   }, true), r2;
   if (e2.A !== n2) return r2;
-  if (!e2.P) return x$2(n2, e2.t, true), e2.t;
+  if (!e2.P) return x$3(n2, e2.t, true), e2.t;
   if (!e2.I) {
     e2.I = true, e2.A._--;
     var o2 = 4 === e2.i || 5 === e2.i ? e2.o = l$1(e2.k) : e2.o, u2 = o2, a2 = false;
-    3 === e2.i && (u2 = new Set(o2), o2.clear(), a2 = true), i$2(u2, function(r3, i2) {
+    3 === e2.i && (u2 = new Set(o2), o2.clear(), a2 = true), i$3(u2, function(r3, i2) {
       return A$1(n2, e2, o2, r3, i2, t2, a2);
-    }), x$2(n2, o2, false), t2 && n2.u && b$1("Patches").N(e2, t2, n2.u, n2.s);
+    }), x$3(n2, o2, false), t2 && n2.u && b$1("Patches").N(e2, t2, n2.u, n2.s);
   }
   return e2.o;
 }
@@ -32777,14 +32777,14 @@ function A$1(e2, i2, o2, a2, c2, s2, v2) {
   } else v2 && o2.add(c2);
   if (t$1(c2) && !y$1(c2)) {
     if (!e2.h.D && e2._ < 1) return;
-    M$1(e2, c2), i2 && i2.A.l || x$2(e2, c2);
+    M$1(e2, c2), i2 && i2.A.l || x$3(e2, c2);
   }
 }
 __name(A$1, "A$1");
-function x$2(n2, r2, t2) {
+function x$3(n2, r2, t2) {
   void 0 === t2 && (t2 = false), !n2.l && n2.h.D && n2.m && d$1(r2, t2);
 }
-__name(x$2, "x$2");
+__name(x$3, "x$3");
 function z$1(n2, r2) {
   var t2 = n2[Q];
   return (t2 ? p$1(t2) : n2)[r2];
@@ -32824,7 +32824,7 @@ function R$1(e2) {
       if (!u2.P && (u2.i < 4 || !b$1("ES5").K(u2))) return u2.t;
       u2.I = true, e3 = D$1(r2, c2), u2.I = false;
     } else e3 = D$1(r2, c2);
-    return i$2(e3, function(r3, t2) {
+    return i$3(e3, function(r3, t2) {
       u2 && a$1(u2.t, r3) === t2 || f$1(e3, r3, n2(t2));
     }), 3 === c2 ? new Set(e3) : e3;
   }, "n2"))(e2);
@@ -32908,7 +32908,7 @@ function T$1() {
       case 2:
         return function(n3, r3, t3, e4) {
           var o2 = n3.t, s2 = n3.o;
-          i$2(n3.R, function(n4, i2) {
+          i$3(n3.R, function(n4, i2) {
             var v2 = a$1(o2, n4), p2 = a$1(s2, n4), l2 = i2 ? u$1(o2, n4) ? "replace" : c2 : "remove";
             if (v2 !== p2 || "replace" !== l2) {
               var d2 = r3.concat(n4);
@@ -33001,7 +33001,7 @@ var G$1, U$1, W = "undefined" != typeof Symbol && "symbol" == typeof Symbol("x")
 }, "getPrototypeOf"), setPrototypeOf: /* @__PURE__ */ __name(function() {
   n$1(12);
 }, "setPrototypeOf") }, on = {};
-i$2(en, function(n2, r2) {
+i$3(en, function(n2, r2) {
   on[n2] = function() {
     return arguments[0] = arguments[0][0], r2.apply(this, arguments);
   };
@@ -33186,11 +33186,11 @@ function baseTrim(string2) {
   return string2 ? string2.slice(0, trimmedEndIndex(string2) + 1).replace(reTrimStart, "") : string2;
 }
 __name(baseTrim, "baseTrim");
-function isObject$1(value) {
+function isObject$2(value) {
   var type2 = typeof value;
   return value != null && (type2 == "object" || type2 == "function");
 }
-__name(isObject$1, "isObject$1");
+__name(isObject$2, "isObject$2");
 var NAN = 0 / 0;
 var reIsBadHex = /^[-+]0x[0-9a-f]+$/i;
 var reIsBinary = /^0b[01]+$/i;
@@ -33203,9 +33203,9 @@ function toNumber$1(value) {
   if (isSymbol(value)) {
     return NAN;
   }
-  if (isObject$1(value)) {
+  if (isObject$2(value)) {
     var other = typeof value.valueOf == "function" ? value.valueOf() : value;
-    value = isObject$1(other) ? other + "" : other;
+    value = isObject$2(other) ? other + "" : other;
   }
   if (typeof value != "string") {
     return value === 0 ? value : +value;
@@ -33239,7 +33239,7 @@ function identity$3(value) {
 __name(identity$3, "identity$3");
 var asyncTag = "[object AsyncFunction]", funcTag$2 = "[object Function]", genTag$1 = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
 function isFunction2(value) {
-  if (!isObject$1(value)) {
+  if (!isObject$2(value)) {
     return false;
   }
   var tag = baseGetTag(value);
@@ -33280,7 +33280,7 @@ var reIsNative = RegExp(
   "^" + funcToString$1.call(hasOwnProperty$j).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
 );
 function baseIsNative(value) {
-  if (!isObject$1(value) || isMasked(value)) {
+  if (!isObject$2(value) || isMasked(value)) {
     return false;
   }
   var pattern = isFunction2(value) ? reIsNative : reIsHostCtor;
@@ -33303,7 +33303,7 @@ var baseCreate = /* @__PURE__ */ function() {
   }
   __name(object, "object");
   return function(proto) {
-    if (!isObject$1(proto)) {
+    if (!isObject$2(proto)) {
       return {};
     }
     if (objectCreate) {
@@ -33479,7 +33479,7 @@ function copyObject(source, props, object, customizer4) {
 }
 __name(copyObject, "copyObject");
 var nativeMax$4 = Math.max;
-function overRest(func, start2, transform2) {
+function overRest(func, start2, transform5) {
   start2 = nativeMax$4(start2 === void 0 ? func.length - 1 : start2, 0);
   return function() {
     var args = arguments, index2 = -1, length = nativeMax$4(args.length - start2, 0), array = Array(length);
@@ -33491,7 +33491,7 @@ function overRest(func, start2, transform2) {
     while (++index2 < start2) {
       otherArgs[index2] = args[index2];
     }
-    otherArgs[start2] = transform2(array);
+    otherArgs[start2] = transform5(array);
     return apply$1(func, this, otherArgs);
   };
 }
@@ -33510,7 +33510,7 @@ function isArrayLike(value) {
 }
 __name(isArrayLike, "isArrayLike");
 function isIterateeCall(value, index2, object) {
-  if (!isObject$1(object)) {
+  if (!isObject$2(object)) {
     return false;
   }
   var type2 = typeof index2;
@@ -33623,9 +33623,9 @@ function arrayLikeKeys(value, inherited) {
   return result;
 }
 __name(arrayLikeKeys, "arrayLikeKeys");
-function overArg(func, transform2) {
+function overArg(func, transform5) {
   return function(arg) {
-    return func(transform2(arg));
+    return func(transform5(arg));
   };
 }
 __name(overArg, "overArg");
@@ -33675,7 +33675,7 @@ __name(nativeKeysIn, "nativeKeysIn");
 var objectProto$c = Object.prototype;
 var hasOwnProperty$d = objectProto$c.hasOwnProperty;
 function baseKeysIn(object) {
-  if (!isObject$1(object)) {
+  if (!isObject$2(object)) {
     return nativeKeysIn(object);
   }
   var isProto = isPrototype(object), result = [];
@@ -34646,7 +34646,7 @@ function baseClone(value, bitmask, customizer4, key, object, stack) {
   if (result !== void 0) {
     return result;
   }
-  if (!isObject$1(value)) {
+  if (!isObject$2(value)) {
     return value;
   }
   var isArr = isArray$2(value);
@@ -34979,7 +34979,7 @@ function baseIsMatch(object, source, matchData, customizer4) {
 }
 __name(baseIsMatch, "baseIsMatch");
 function isStrictComparable(value) {
-  return value === value && !isObject$1(value);
+  return value === value && !isObject$2(value);
 }
 __name(isStrictComparable, "isStrictComparable");
 function getMatchData(object) {
@@ -35155,7 +35155,7 @@ function debounce(func, wait, options2) {
     throw new TypeError(FUNC_ERROR_TEXT$2);
   }
   wait = toNumber$1(wait) || 0;
-  if (isObject$1(options2)) {
+  if (isObject$2(options2)) {
     leading = !!options2.leading;
     maxing = "maxWait" in options2;
     maxWait = maxing ? nativeMax$3(toNumber$1(options2.maxWait) || 0, wait) : maxWait;
@@ -35293,7 +35293,7 @@ function baseMergeDeep(object, source, key, srcIndex, mergeFunc, customizer4, st
       newValue = objValue;
       if (isArguments(objValue)) {
         newValue = toPlainObject(objValue);
-      } else if (!isObject$1(objValue) || isFunction2(objValue)) {
+      } else if (!isObject$2(objValue) || isFunction2(objValue)) {
         newValue = initCloneObject(srcValue);
       }
     } else {
@@ -35314,7 +35314,7 @@ function baseMerge(object, source, srcIndex, customizer4, stack) {
   }
   baseFor(source, function(srcValue, key) {
     stack || (stack = new Stack());
-    if (isObject$1(srcValue)) {
+    if (isObject$2(srcValue)) {
       baseMergeDeep(object, source, key, srcIndex, baseMerge, customizer4, stack);
     } else {
       var newValue = customizer4 ? customizer4(safeGet(object, key), srcValue, key + "", object, source, stack) : void 0;
@@ -35775,7 +35775,7 @@ var omit = flatRest(function(object, paths) {
   return result;
 });
 function baseSet(object, path2, value, customizer4) {
-  if (!isObject$1(object)) {
+  if (!isObject$2(object)) {
     return object;
   }
   path2 = castPath(path2, object);
@@ -35789,7 +35789,7 @@ function baseSet(object, path2, value, customizer4) {
       var objValue = nested[key];
       newValue = void 0;
       if (newValue === void 0) {
-        newValue = isObject$1(objValue) ? objValue : isIndex(path2[index2 + 1]) ? [] : {};
+        newValue = isObject$2(objValue) ? objValue : isIndex(path2[index2 + 1]) ? [] : {};
       }
     }
     assignValue(nested, key, newValue);
@@ -36106,7 +36106,7 @@ function throttle(func, wait, options2) {
   if (typeof func != "function") {
     throw new TypeError(FUNC_ERROR_TEXT);
   }
-  if (isObject$1(options2)) {
+  if (isObject$2(options2)) {
     leading = "leading" in options2 ? !!options2.leading : leading;
     trailing = "trailing" in options2 ? !!options2.trailing : trailing;
   }
@@ -36142,7 +36142,7 @@ function transform(object, iteratee, accumulator) {
     var Ctor = object && object.constructor;
     if (isArrLike) {
       accumulator = isArr ? new Ctor() : [];
-    } else if (isObject$1(object)) {
+    } else if (isObject$2(object)) {
       accumulator = isFunction2(Ctor) ? baseCreate(getPrototype(object)) : {};
     } else {
       accumulator = {};
@@ -36988,35 +36988,35 @@ function getEventCoordinates(event) {
 __name(getEventCoordinates, "getEventCoordinates");
 const CSS = /* @__PURE__ */ Object.freeze({
   Translate: {
-    toString(transform2) {
-      if (!transform2) {
+    toString(transform5) {
+      if (!transform5) {
         return;
       }
       const {
         x: x2,
         y: y2
-      } = transform2;
+      } = transform5;
       return "translate3d(" + (x2 ? Math.round(x2) : 0) + "px, " + (y2 ? Math.round(y2) : 0) + "px, 0)";
     }
   },
   Scale: {
-    toString(transform2) {
-      if (!transform2) {
+    toString(transform5) {
+      if (!transform5) {
         return;
       }
       const {
         scaleX,
         scaleY
-      } = transform2;
+      } = transform5;
       return "scaleX(" + scaleX + ") scaleY(" + scaleY + ")";
     }
   },
   Transform: {
-    toString(transform2) {
-      if (!transform2) {
+    toString(transform5) {
+      if (!transform5) {
         return;
       }
-      return [CSS.Translate.toString(transform2), CSS.Scale.toString(transform2)].join(" ");
+      return [CSS.Translate.toString(transform5), CSS.Scale.toString(transform5)].join(" ");
     }
   },
   Transition: {
@@ -37347,8 +37347,8 @@ const rectIntersection = /* @__PURE__ */ __name((_ref) => {
   }
   return collisions.sort(sortCollisionsDesc);
 }, "rectIntersection");
-function adjustScale(transform2, rect1, rect2) {
-  return __spreadProps(__spreadValues({}, transform2), {
+function adjustScale(transform5, rect1, rect2) {
+  return __spreadProps(__spreadValues({}, transform5), {
     scaleX: rect1 && rect2 ? rect1.width / rect2.width : 1,
     scaleY: rect1 && rect2 ? rect1.height / rect2.height : 1
   });
@@ -37376,17 +37376,17 @@ function createRectAdjustmentFn(modifier) {
 }
 __name(createRectAdjustmentFn, "createRectAdjustmentFn");
 const getAdjustedRect = /* @__PURE__ */ createRectAdjustmentFn(1);
-function parseTransform(transform2) {
-  if (transform2.startsWith("matrix3d(")) {
-    const transformArray = transform2.slice(9, -1).split(/, /);
+function parseTransform(transform5) {
+  if (transform5.startsWith("matrix3d(")) {
+    const transformArray = transform5.slice(9, -1).split(/, /);
     return {
       x: +transformArray[12],
       y: +transformArray[13],
       scaleX: +transformArray[0],
       scaleY: +transformArray[5]
     };
-  } else if (transform2.startsWith("matrix(")) {
-    const transformArray = transform2.slice(7, -1).split(/, /);
+  } else if (transform5.startsWith("matrix(")) {
+    const transformArray = transform5.slice(7, -1).split(/, /);
     return {
       x: +transformArray[4],
       y: +transformArray[5],
@@ -37397,8 +37397,8 @@ function parseTransform(transform2) {
   return null;
 }
 __name(parseTransform, "parseTransform");
-function inverseTransform(rect, transform2, transformOrigin) {
-  const parsedTransform = parseTransform(transform2);
+function inverseTransform(rect, transform5, transformOrigin) {
+  const parsedTransform = parseTransform(transform5);
   if (!parsedTransform) {
     return rect;
   }
@@ -37432,11 +37432,11 @@ function getClientRect(element2, options2) {
   let rect = element2.getBoundingClientRect();
   if (options2.ignoreTransform) {
     const {
-      transform: transform2,
+      transform: transform5,
       transformOrigin
     } = getWindow(element2).getComputedStyle(element2);
-    if (transform2) {
-      rect = inverseTransform(rect, transform2, transformOrigin);
+    if (transform5) {
+      rect = inverseTransform(rect, transform5, transformOrigin);
     }
   }
   const {
@@ -39303,7 +39303,7 @@ function RestoreFocus(_ref) {
 __name(RestoreFocus, "RestoreFocus");
 function applyModifiers(modifiers2, _ref) {
   let _a2 = _ref, {
-    transform: transform2
+    transform: transform5
   } = _a2, args = __objRest(_a2, [
     "transform"
   ]);
@@ -39311,7 +39311,7 @@ function applyModifiers(modifiers2, _ref) {
     return modifier(__spreadValues({
       transform: accumulator
     }, args));
-  }, transform2) : transform2;
+  }, transform5) : transform5;
 }
 __name(applyModifiers, "applyModifiers");
 function useMeasuringConfiguration(config) {
@@ -39523,7 +39523,7 @@ const DndContext = /* @__PURE__ */ reactExports.memo(/* @__PURE__ */ __name(func
   const overId = getFirstCollision(collisions, "id");
   const [over, setOver] = reactExports.useState(null);
   const appliedTranslate = usesDragOverlay ? modifiedTranslate : add$2(modifiedTranslate, activeNodeScrollDelta);
-  const transform2 = adjustScale(appliedTranslate, (_over$rect = over == null ? void 0 : over.rect) != null ? _over$rect : null, activeNodeRect);
+  const transform5 = adjustScale(appliedTranslate, (_over$rect = over == null ? void 0 : over.rect) != null ? _over$rect : null, activeNodeRect);
   const instantiateSensor = reactExports.useCallback(
     (event, _ref2) => {
       let {
@@ -39831,7 +39831,7 @@ const DndContext = /* @__PURE__ */ reactExports.memo(/* @__PURE__ */ __name(func
   }, React$1.createElement(PublicContext.Provider, {
     value: publicContext
   }, React$1.createElement(ActiveDraggableContext.Provider, {
-    value: transform2
+    value: transform5
   }, children)), React$1.createElement(RestoreFocus, {
     disabled: (accessibility == null ? void 0 : accessibility.restoreFocus) === false
   })), React$1.createElement(Accessibility, __spreadProps(__spreadValues({}, accessibility), {
@@ -39878,7 +39878,7 @@ function useDraggable(_ref) {
     tabIndex = 0
   } = attributes != null ? attributes : {};
   const isDragging2 = (active2 == null ? void 0 : active2.id) === id2;
-  const transform2 = reactExports.useContext(isDragging2 ? ActiveDraggableContext : NullContext);
+  const transform5 = reactExports.useContext(isDragging2 ? ActiveDraggableContext : NullContext);
   const [node2, setNodeRef] = useNodeRef();
   const [activatorNode, setActivatorNodeRef] = useNodeRef();
   const listeners = useSyntheticListeners(activators, id2);
@@ -39921,7 +39921,7 @@ function useDraggable(_ref) {
     over,
     setNodeRef,
     setActivatorNodeRef,
-    transform: transform2
+    transform: transform5
   };
 }
 __name(useDraggable, "useDraggable");
@@ -40434,7 +40434,7 @@ function useSortable(_ref) {
     isDragging: isDragging2,
     over,
     setActivatorNodeRef,
-    transform: transform2
+    transform: transform5
   } = useDraggable({
     id: id2,
     data,
@@ -40445,7 +40445,7 @@ function useSortable(_ref) {
   const isSorting = Boolean(active2);
   const displaceItem = isSorting && !disableTransforms && isValidIndex(activeIndex) && isValidIndex(overIndex);
   const shouldDisplaceDragSource = !useDragOverlay && isDragging2;
-  const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform2 : null;
+  const dragSourceDisplacement = shouldDisplaceDragSource && displaceItem ? transform5 : null;
   const strategy = localStrategy != null ? localStrategy : globalStrategy;
   const finalTransform = displaceItem ? dragSourceDisplacement != null ? dragSourceDisplacement : strategy({
     rects: sortedRects,
@@ -41598,7 +41598,7 @@ const Lifecycle$1 = /* @__PURE__ */ __name(function(Base) {
     return _class;
   }(Base);
 }, "Lifecycle$1");
-var _slicedToArray$3 = /* @__PURE__ */ function() {
+var _slicedToArray$4 = /* @__PURE__ */ function() {
   function sliceIterator(arr, i2) {
     var _arr = [];
     var _n = true;
@@ -41660,7 +41660,7 @@ var _createClass$a = /* @__PURE__ */ function() {
     return Constructor;
   };
 }();
-function _defineProperty$4(obj, key, value) {
+function _defineProperty$8(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
   } else {
@@ -41668,8 +41668,8 @@ function _defineProperty$4(obj, key, value) {
   }
   return obj;
 }
-__name(_defineProperty$4, "_defineProperty$4");
-function _toConsumableArray(arr) {
+__name(_defineProperty$8, "_defineProperty$8");
+function _toConsumableArray$1(arr) {
   if (Array.isArray(arr)) {
     for (var i2 = 0, arr2 = Array(arr.length); i2 < arr.length; i2++) {
       arr2[i2] = arr[i2];
@@ -41679,7 +41679,7 @@ function _toConsumableArray(arr) {
     return Array.from(arr);
   }
 }
-__name(_toConsumableArray, "_toConsumableArray");
+__name(_toConsumableArray$1, "_toConsumableArray$1");
 function _classCallCheck$a(instance, Constructor) {
   if (!(instance instanceof Constructor)) {
     throw new TypeError("Cannot call a class as a function");
@@ -41726,7 +41726,7 @@ const Methods = /* @__PURE__ */ __name(function(Base) {
             hasHeaderGroups = true;
           }
         });
-        var columnsWithExpander = [].concat(_toConsumableArray(columns));
+        var columnsWithExpander = [].concat(_toConsumableArray$1(columns));
         var expanderColumn = columns.find(function(col) {
           return col.expander || col.columns && col.columns.some(function(col2) {
             return col2.expander;
@@ -41739,7 +41739,7 @@ const Methods = /* @__PURE__ */ __name(function(Base) {
         }
         if (SubComponent && !expanderColumn) {
           expanderColumn = { expander: true };
-          columnsWithExpander = [expanderColumn].concat(_toConsumableArray(columnsWithExpander));
+          columnsWithExpander = [expanderColumn].concat(_toConsumableArray$1(columnsWithExpander));
         }
         var makeDecoratedColumn = /* @__PURE__ */ __name(function makeDecoratedColumn2(column, parentColumn) {
           var dcol = void 0;
@@ -41871,7 +41871,7 @@ const Methods = /* @__PURE__ */ __name(function(Base) {
         var accessRow = /* @__PURE__ */ __name(function accessRow2(d2, i2) {
           var _row;
           var level = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : 0;
-          var row = (_row = {}, _defineProperty$4(_row, originalKey, d2), _defineProperty$4(_row, indexKey, i2), _defineProperty$4(_row, subRowsKey, d2[subRowsKey]), _defineProperty$4(_row, nestingLevelKey, level), _row);
+          var row = (_row = {}, _defineProperty$8(_row, originalKey, d2), _defineProperty$8(_row, indexKey, i2), _defineProperty$8(_row, subRowsKey, d2[subRowsKey]), _defineProperty$8(_row, nestingLevelKey, level), _row);
           allDecoratedColumns.forEach(function(column) {
             if (column.expander) return;
             row[column.id] = column.accessor(d2);
@@ -41907,13 +41907,13 @@ const Methods = /* @__PURE__ */ __name(function(Base) {
             }
             var groupedRows = Object.entries(_$1.groupBy(rows, keys3[i2])).map(function(_ref) {
               var _ref3;
-              var _ref2 = _slicedToArray$3(_ref, 2), key = _ref2[0], value = _ref2[1];
-              return _ref3 = {}, _defineProperty$4(_ref3, pivotIDKey, keys3[i2]), _defineProperty$4(_ref3, pivotValKey, key), _defineProperty$4(_ref3, keys3[i2], key), _defineProperty$4(_ref3, subRowsKey, value), _defineProperty$4(_ref3, nestingLevelKey, i2), _defineProperty$4(_ref3, groupedByPivotKey, true), _ref3;
+              var _ref2 = _slicedToArray$4(_ref, 2), key = _ref2[0], value = _ref2[1];
+              return _ref3 = {}, _defineProperty$8(_ref3, pivotIDKey, keys3[i2]), _defineProperty$8(_ref3, pivotValKey, key), _defineProperty$8(_ref3, keys3[i2], key), _defineProperty$8(_ref3, subRowsKey, value), _defineProperty$8(_ref3, nestingLevelKey, i2), _defineProperty$8(_ref3, groupedByPivotKey, true), _ref3;
             });
             groupedRows = groupedRows.map(function(rowGroup) {
               var _extends2;
               var subRows = groupRecursively2(rowGroup[subRowsKey], keys3, i2 + 1);
-              return _extends$d({}, rowGroup, (_extends2 = {}, _defineProperty$4(_extends2, subRowsKey, subRows), _defineProperty$4(_extends2, aggregatedKey, true), _extends2), aggregate(subRows));
+              return _extends$d({}, rowGroup, (_extends2 = {}, _defineProperty$8(_extends2, subRowsKey, subRows), _defineProperty$8(_extends2, aggregatedKey, true), _extends2), aggregate(subRows));
             });
             return groupedRows;
           }, "groupRecursively");
@@ -41981,7 +41981,7 @@ const Methods = /* @__PURE__ */ __name(function(Base) {
             if (!row[_this3.props.subRowsKey]) {
               return row;
             }
-            return _extends$d({}, row, _defineProperty$4({}, _this3.props.subRowsKey, _this3.filterData(row[_this3.props.subRowsKey], filtered, defaultFilterMethod2, allVisibleColumns)));
+            return _extends$d({}, row, _defineProperty$8({}, _this3.props.subRowsKey, _this3.filterData(row[_this3.props.subRowsKey], filtered, defaultFilterMethod2, allVisibleColumns)));
           }).filter(function(row) {
             if (!row[_this3.props.subRowsKey]) {
               return true;
@@ -42975,7 +42975,7 @@ const propTypes = {
   ResizerComponent: PropTypes.elementType,
   PadRowComponent: PropTypes.elementType
 };
-var _slicedToArray$2 = /* @__PURE__ */ function() {
+var _slicedToArray$3 = /* @__PURE__ */ function() {
   function sliceIterator(arr, i2) {
     var _arr = [];
     var _n = true;
@@ -43125,7 +43125,7 @@ var ReactTable = function(_Methods) {
           var newPath = path2.concat([i2]);
           if (rowWithViewIndex[subRowsKey] && _$1.get(expanded, newPath)) {
             var _recurseRowsViewIndex = recurseRowsViewIndex2(rowWithViewIndex[subRowsKey], newPath, index2);
-            var _recurseRowsViewIndex2 = _slicedToArray$2(_recurseRowsViewIndex, 2);
+            var _recurseRowsViewIndex2 = _slicedToArray$3(_recurseRowsViewIndex, 2);
             rowWithViewIndex[subRowsKey] = _recurseRowsViewIndex2[0];
             index2 = _recurseRowsViewIndex2[1];
           }
@@ -43133,7 +43133,7 @@ var ReactTable = function(_Methods) {
         }), index2];
       }, "recurseRowsViewIndex");
       var _recurseRowsViewIndex3 = recurseRowsViewIndex(pageRows);
-      var _recurseRowsViewIndex4 = _slicedToArray$2(_recurseRowsViewIndex3, 1);
+      var _recurseRowsViewIndex4 = _slicedToArray$3(_recurseRowsViewIndex3, 1);
       pageRows = _recurseRowsViewIndex4[0];
       var canPrevious = page > 0;
       var canNext = page + 1 < pages;
@@ -43707,7 +43707,7 @@ const ThComponent2 = /* @__PURE__ */ __name((_c2) => {
     attributes,
     listeners,
     setNodeRef,
-    transform: transform2,
+    transform: transform5,
     transition,
     isDragging: _isDragging
   } = useSortable({
@@ -43715,11 +43715,11 @@ const ThComponent2 = /* @__PURE__ */ __name((_c2) => {
     disabled
   });
   const isDragging2 = _isDragging && !disabled;
-  if (transform2) {
-    transform2.scaleX = 1;
+  if (transform5) {
+    transform5.scaleX = 1;
   }
   const sortStyles = {
-    transform: CSS.Transform.toString(transform2),
+    transform: CSS.Transform.toString(transform5),
     transition,
     zIndex: isDragging2 ? 999 : void 0
   };
@@ -46499,7 +46499,6 @@ function requireJszip_min() {
 }
 __name(requireJszip_min, "requireJszip_min");
 var jszip_minExports = requireJszip_min();
-const JSZip = /* @__PURE__ */ getDefaultExportFromCjs(jszip_minExports);
 const isZipFile = /* @__PURE__ */ __name((file) => {
   if (getExt(file) === "zip") return true;
   if (getExt(file) === "geneious") return false;
@@ -46529,7 +46528,7 @@ const extractZipFiles = /* @__PURE__ */ __name((allFiles) => __async(void 0, nul
   );
   const zippedFiles = flatMap(
     parsedZips,
-    (zip) => Object.keys(zip.files).map((key) => zip.files[key])
+    (zip2) => Object.keys(zip2.files).map((key) => zip2.files[key])
   );
   const unzippedFiles = yield Promise.all(
     zippedFiles.map((file) => {
@@ -47318,7 +47317,7 @@ function applyWhereClause(records, where) {
       } else {
         const value = get$4(record, key);
         const conditions = filter2[key];
-        if (isObject$1(value) && isObject$1(conditions) && !hasOperator(conditions)) {
+        if (isObject$2(value) && isObject$2(conditions) && !hasOperator(conditions)) {
           return applyFilter(value, conditions);
         }
         for (const operator in conditions) {
@@ -47389,14 +47388,14 @@ function applyWhereClause(records, where) {
                 return false;
               break;
             case "_has_key":
-              if (!isObject$1(value) || !has$3(value, conditionValue)) return false;
+              if (!isObject$2(value) || !has$3(value, conditionValue)) return false;
               break;
             case "_has_keys_any":
-              if (!isObject$1(value) || !some2(conditionValue, (item) => has$3(value, item)))
+              if (!isObject$2(value) || !some2(conditionValue, (item) => has$3(value, item)))
                 return false;
               break;
             case "_has_keys_all":
-              if (!isObject$1(value) || !every(conditionValue, (item) => has$3(value, item)))
+              if (!isObject$2(value) || !every(conditionValue, (item) => has$3(value, item)))
                 return false;
               break;
             case "_similar":
@@ -47563,8 +47562,8 @@ function safeParse(val) {
   }
 }
 __name(safeParse, "safeParse");
-function getCurrentParamsFromUrl(location2, isSimple) {
-  let { search: search2 } = location2;
+function getCurrentParamsFromUrl(location, isSimple) {
+  let { search: search2 } = location;
   if (isSimple) {
     search2 = window.location.href.split("?")[1] || "";
   }
@@ -48734,7 +48733,7 @@ function requireAutoprefix() {
         transition: value
       };
     }, "transition"),
-    transform: /* @__PURE__ */ __name(function transform2(value) {
+    transform: /* @__PURE__ */ __name(function transform5(value) {
       return {
         msTransform: value,
         MozTransform: value,
@@ -48768,9 +48767,9 @@ function requireAutoprefix() {
     (0, _forOwn3.default)(elements, function(styles2, element2) {
       var expanded = {};
       (0, _forOwn3.default)(styles2, function(value, key) {
-        var transform2 = transforms2[key];
-        if (transform2) {
-          expanded = _extends2({}, expanded, transform2(value));
+        var transform5 = transforms2[key];
+        if (transform5) {
+          expanded = _extends2({}, expanded, transform5(value));
         } else {
           expanded[key] = value;
         }
@@ -49293,7 +49292,7 @@ var _createClass$6 = /* @__PURE__ */ function() {
     return Constructor;
   };
 }();
-function _defineProperty$3(obj, key, value) {
+function _defineProperty$7(obj, key, value) {
   if (key in obj) {
     Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
   } else {
@@ -49301,7 +49300,7 @@ function _defineProperty$3(obj, key, value) {
   }
   return obj;
 }
-__name(_defineProperty$3, "_defineProperty$3");
+__name(_defineProperty$7, "_defineProperty$7");
 function _classCallCheck$6(instance, Constructor) {
   if (!(instance instanceof Constructor)) {
     throw new TypeError("Cannot call a class as a function");
@@ -49405,7 +49404,7 @@ var EditableInput = function(_ref) {
   }, {
     key: "getValueObjectWithLabel",
     value: /* @__PURE__ */ __name(function getValueObjectWithLabel(value) {
-      return _defineProperty$3({}, this.props.label, value);
+      return _defineProperty$7({}, this.props.label, value);
     }, "getValueObjectWithLabel")
   }, {
     key: "getArrowOffset",
@@ -49927,15 +49926,15 @@ var Saturation = function(_ref) {
   }]);
   return Saturation2;
 }(reactExports.PureComponent || reactExports.Component);
-function _typeof$1(obj) {
+function _typeof$5(obj) {
   "@babel/helpers - typeof";
-  return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(obj2) {
+  return _typeof$5 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(obj2) {
     return typeof obj2;
   } : function(obj2) {
     return obj2 && "function" == typeof Symbol && obj2.constructor === Symbol && obj2 !== Symbol.prototype ? "symbol" : typeof obj2;
-  }, _typeof$1(obj);
+  }, _typeof$5(obj);
 }
-__name(_typeof$1, "_typeof$1");
+__name(_typeof$5, "_typeof$5");
 var trimLeft = /^\s+/;
 var trimRight = /\s+$/;
 function tinycolor(color2, opts2) {
@@ -50179,7 +50178,7 @@ tinycolor.prototype = {
   }, "tetrad")
 };
 tinycolor.fromRatio = function(color2, opts2) {
-  if (_typeof$1(color2) == "object") {
+  if (_typeof$5(color2) == "object") {
     var newColor = {};
     for (var i2 in color2) {
       if (color2.hasOwnProperty(i2)) {
@@ -50209,7 +50208,7 @@ function inputToRGB(color2) {
   if (typeof color2 == "string") {
     color2 = stringInputToObject(color2);
   }
-  if (_typeof$1(color2) == "object") {
+  if (_typeof$5(color2) == "object") {
     if (isValidCSSUnit(color2.r) && isValidCSSUnit(color2.g) && isValidCSSUnit(color2.b)) {
       rgb = rgbToRgb(color2.r, color2.g, color2.b);
       ok2 = true;
@@ -55373,13 +55372,13 @@ function isDayInRange(date, dateRange, exclusive) {
   if (date == null) {
     return false;
   }
-  var day2 = clone2(date);
+  var day = clone2(date);
   var start2 = clone2(dateRange[0]);
   var end2 = clone2(dateRange[1]);
-  day2.setHours(0, 0, 0, 0);
+  day.setHours(0, 0, 0, 0);
   start2.setHours(0, 0, 0, 0);
   end2.setHours(0, 0, 0, 0);
-  return start2 <= day2 && day2 <= end2 && (!exclusive || !areSameDay(start2, day2) && !areSameDay(day2, end2));
+  return start2 <= day && day <= end2 && (!exclusive || !areSameDay(start2, day) && !areSameDay(day, end2));
 }
 __name(isDayInRange, "isDayInRange");
 function isDayRangeInRange(innerRange, outerRange) {
@@ -55390,16 +55389,16 @@ function isMonthInRange(date, dateRange) {
   if (date == null) {
     return false;
   }
-  var day2 = clone2(date);
+  var day = clone2(date);
   var start2 = clone2(dateRange[0]);
   var end2 = clone2(dateRange[1]);
-  day2.setDate(1);
+  day.setDate(1);
   start2.setDate(1);
   end2.setDate(1);
-  day2.setHours(0, 0, 0, 0);
+  day.setHours(0, 0, 0, 0);
   start2.setHours(0, 0, 0, 0);
   end2.setHours(0, 0, 0, 0);
-  return start2 <= day2 && day2 <= end2;
+  return start2 <= day && day <= end2;
 }
 __name(isMonthInRange, "isMonthInRange");
 var isTimeEqualOrGreaterThan = /* @__PURE__ */ __name(function(time2, timeToCompare) {
@@ -55474,33 +55473,33 @@ function getDateNextMonth(date) {
   }
 }
 __name(getDateNextMonth, "getDateNextMonth");
-function convert24HourMeridiem(hour2, toPm) {
-  if (hour2 < 0 || hour2 > 23) {
-    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour2));
+function convert24HourMeridiem(hour, toPm) {
+  if (hour < 0 || hour > 23) {
+    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour));
   }
-  return toPm ? hour2 % 12 + 12 : hour2 % 12;
+  return toPm ? hour % 12 + 12 : hour % 12;
 }
 __name(convert24HourMeridiem, "convert24HourMeridiem");
-function getIsPmFrom24Hour(hour2) {
-  if (hour2 < 0 || hour2 > 23) {
-    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour2));
+function getIsPmFrom24Hour(hour) {
+  if (hour < 0 || hour > 23) {
+    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour));
   }
-  return hour2 >= 12;
+  return hour >= 12;
 }
 __name(getIsPmFrom24Hour, "getIsPmFrom24Hour");
-function get12HourFrom24Hour(hour2) {
-  if (hour2 < 0 || hour2 > 23) {
-    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour2));
+function get12HourFrom24Hour(hour) {
+  if (hour < 0 || hour > 23) {
+    throw new Error("hour must be between [0,23] inclusive: got ".concat(hour));
   }
-  var newHour = hour2 % 12;
+  var newHour = hour % 12;
   return newHour === 0 ? 12 : newHour;
 }
 __name(get12HourFrom24Hour, "get12HourFrom24Hour");
-function get24HourFrom12Hour(hour2, isPm) {
-  if (hour2 < 1 || hour2 > 12) {
-    throw new Error("hour must be between [1,12] inclusive: got ".concat(hour2));
+function get24HourFrom12Hour(hour, isPm) {
+  if (hour < 1 || hour > 12) {
+    throw new Error("hour must be between [1,12] inclusive: got ".concat(hour));
   }
-  var newHour = hour2 === 12 ? 0 : hour2;
+  var newHour = hour === 12 ? 0 : hour;
   return isPm ? newHour + 12 : newHour;
 }
 __name(get24HourFrom12Hour, "get24HourFrom12Hour");
@@ -55508,7 +55507,7 @@ function isToday(date) {
   return areSameDay(date, /* @__PURE__ */ new Date());
 }
 __name(isToday, "isToday");
-var _a$1;
+var _a$2;
 var TimeUnit;
 (function(TimeUnit2) {
   TimeUnit2["HOUR_24"] = "hour24";
@@ -55602,27 +55601,27 @@ var MERIDIEM_MAX_HOUR = 12;
 var DEFAULT_MAX_MINUTE = 59;
 var DEFAULT_MAX_SECOND = 59;
 var DEFAULT_MAX_MILLISECOND = 999;
-var TimeUnitMetadata = (_a$1 = {}, _a$1[TimeUnit.HOUR_24] = {
+var TimeUnitMetadata = (_a$2 = {}, _a$2[TimeUnit.HOUR_24] = {
   className: TIMEPICKER_HOUR,
   max: DEFAULT_MAX_HOUR,
   min: DEFAULT_MIN_HOUR
-}, _a$1[TimeUnit.HOUR_12] = {
+}, _a$2[TimeUnit.HOUR_12] = {
   className: TIMEPICKER_HOUR,
   max: MERIDIEM_MAX_HOUR,
   min: MERIDIEM_MIN_HOUR
-}, _a$1[TimeUnit.MINUTE] = {
+}, _a$2[TimeUnit.MINUTE] = {
   className: TIMEPICKER_MINUTE,
   max: DEFAULT_MAX_MINUTE,
   min: DEFAULT_MIN_MINUTE
-}, _a$1[TimeUnit.SECOND] = {
+}, _a$2[TimeUnit.SECOND] = {
   className: TIMEPICKER_SECOND,
   max: DEFAULT_MAX_SECOND,
   min: DEFAULT_MIN_SECOND
-}, _a$1[TimeUnit.MS] = {
+}, _a$2[TimeUnit.MS] = {
   className: TIMEPICKER_MILLISECOND,
   max: DEFAULT_MAX_MILLISECOND,
   min: DEFAULT_MIN_MILLISECOND
-}, _a$1);
+}, _a$2);
 /*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 
@@ -55718,8 +55717,8 @@ function requireLocaleUtils() {
   var WEEKDAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var WEEKDAYS_SHORT = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function formatDay(day2) {
-    return day2.toDateString();
+  function formatDay(day) {
+    return day.toDateString();
   }
   __name(formatDay, "formatDay");
   function formatMonthTitle(d2) {
@@ -56250,36 +56249,36 @@ function requireDateUtils() {
     return isDayAfter(date, d1) && isDayBefore(date, d22) || isDayAfter(date, d22) && isDayBefore(date, d1);
   }
   __name(isDayBetween, "isDayBetween");
-  function addDayToRange(day2) {
+  function addDayToRange(day) {
     var range2 = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : { from: null, to: null };
     var from = range2.from, to = range2.to;
     if (!from) {
-      from = day2;
-    } else if (from && to && isSameDay(from, to) && isSameDay(day2, from)) {
+      from = day;
+    } else if (from && to && isSameDay(from, to) && isSameDay(day, from)) {
       from = null;
       to = null;
-    } else if (to && isDayBefore(day2, from)) {
-      from = day2;
-    } else if (to && isSameDay(day2, to)) {
-      from = day2;
-      to = day2;
+    } else if (to && isDayBefore(day, from)) {
+      from = day;
+    } else if (to && isSameDay(day, to)) {
+      from = day;
+      to = day;
     } else {
-      to = day2;
+      to = day;
       if (isDayBefore(to, from)) {
         to = from;
-        from = day2;
+        from = day;
       }
     }
     return { from, to };
   }
   __name(addDayToRange, "addDayToRange");
-  function isDayInRange2(day2, range2) {
+  function isDayInRange2(day, range2) {
     var from = range2.from, to = range2.to;
-    return from && isSameDay(day2, from) || to && isSameDay(day2, to) || from && to && isDayBetween(day2, from, to);
+    return from && isSameDay(day, from) || to && isSameDay(day, to) || from && to && isDayBetween(day, from, to);
   }
   __name(isDayInRange2, "isDayInRange");
-  function getWeekNumber(day2) {
-    var date = clone3(day2);
+  function getWeekNumber(day) {
+    var date = clone3(day);
     date.setHours(0, 0, 0);
     date.setDate(date.getDate() + 4 - (date.getDay() || 7));
     return Math.ceil(((date - new Date(date.getFullYear(), 0, 1)) / 864e5 + 1) / 7);
@@ -56398,13 +56397,13 @@ function requireHelpers() {
     for (var i2 = 1; i2 <= daysInMonth; i2 += 1) {
       dayArray.push(new Date(d2.getFullYear(), d2.getMonth(), i2, 12));
     }
-    dayArray.forEach(function(day2) {
-      if (week.length > 0 && day2.getDay() === firstDayOfWeek) {
+    dayArray.forEach(function(day) {
+      if (week.length > 0 && day.getDay() === firstDayOfWeek) {
         weekArray.push(week);
         week = [];
       }
-      week.push(day2);
-      if (dayArray.indexOf(day2) === dayArray.length - 1) {
+      week.push(day);
+      if (dayArray.indexOf(day) === dayArray.length - 1) {
         weekArray.push(week);
       }
     });
@@ -56534,13 +56533,13 @@ function requireDay() {
     if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
   }
   __name(_inherits2, "_inherits");
-  function handleEvent(handler, day2, modifiers2) {
+  function handleEvent(handler, day, modifiers2) {
     if (!handler) {
       return void 0;
     }
     return function(e2) {
       e2.persist();
-      handler(day2, modifiers2, e2);
+      handler(day, modifiers2, e2);
     };
   }
   __name(handleEvent, "handleEvent");
@@ -56582,7 +56581,7 @@ function requireDay() {
     }, {
       key: "render",
       value: /* @__PURE__ */ __name(function render3() {
-        var _props = this.props, classNames2 = _props.classNames, modifiersStyles = _props.modifiersStyles, day2 = _props.day, tabIndex = _props.tabIndex, empty2 = _props.empty, modifiers2 = _props.modifiers, onMouseEnter = _props.onMouseEnter, onMouseLeave = _props.onMouseLeave, onMouseUp = _props.onMouseUp, onMouseDown = _props.onMouseDown, onClick = _props.onClick, onKeyDown = _props.onKeyDown, onTouchStart = _props.onTouchStart, onTouchEnd = _props.onTouchEnd, onFocus = _props.onFocus, ariaLabel = _props.ariaLabel, ariaDisabled = _props.ariaDisabled, ariaSelected = _props.ariaSelected, children = _props.children;
+        var _props = this.props, classNames2 = _props.classNames, modifiersStyles = _props.modifiersStyles, day = _props.day, tabIndex = _props.tabIndex, empty2 = _props.empty, modifiers2 = _props.modifiers, onMouseEnter = _props.onMouseEnter, onMouseLeave = _props.onMouseLeave, onMouseUp = _props.onMouseUp, onMouseDown = _props.onMouseDown, onClick = _props.onClick, onKeyDown = _props.onKeyDown, onTouchStart = _props.onTouchStart, onTouchEnd = _props.onTouchEnd, onFocus = _props.onFocus, ariaLabel = _props.ariaLabel, ariaDisabled = _props.ariaDisabled, ariaSelected = _props.ariaSelected, children = _props.children;
         var className = classNames2.day;
         if (classNames2 !== _classNames2.default) {
           className += " " + Object.keys(modifiers2).join(" ");
@@ -56612,15 +56611,15 @@ function requireDay() {
             "aria-label": ariaLabel,
             "aria-disabled": ariaDisabled,
             "aria-selected": ariaSelected,
-            onClick: handleEvent(onClick, day2, modifiers2),
-            onKeyDown: handleEvent(onKeyDown, day2, modifiers2),
-            onMouseEnter: handleEvent(onMouseEnter, day2, modifiers2),
-            onMouseLeave: handleEvent(onMouseLeave, day2, modifiers2),
-            onMouseUp: handleEvent(onMouseUp, day2, modifiers2),
-            onMouseDown: handleEvent(onMouseDown, day2, modifiers2),
-            onTouchEnd: handleEvent(onTouchEnd, day2, modifiers2),
-            onTouchStart: handleEvent(onTouchStart, day2, modifiers2),
-            onFocus: handleEvent(onFocus, day2, modifiers2)
+            onClick: handleEvent(onClick, day, modifiers2),
+            onKeyDown: handleEvent(onKeyDown, day, modifiers2),
+            onMouseEnter: handleEvent(onMouseEnter, day, modifiers2),
+            onMouseLeave: handleEvent(onMouseLeave, day, modifiers2),
+            onMouseUp: handleEvent(onMouseUp, day, modifiers2),
+            onMouseDown: handleEvent(onMouseDown, day, modifiers2),
+            onTouchEnd: handleEvent(onTouchEnd, day, modifiers2),
+            onTouchStart: handleEvent(onTouchStart, day, modifiers2),
+            onFocus: handleEvent(onFocus, day, modifiers2)
           },
           children
         );
@@ -56652,7 +56651,7 @@ function requireModifiersUtils() {
   ModifiersUtils.getModifiersForDay = getModifiersForDay;
   var _DateUtils = requireDateUtils();
   var _Helpers = requireHelpers();
-  function dayMatchesModifier(day2, modifier) {
+  function dayMatchesModifier(day, modifier) {
     if (!modifier) {
       return false;
     }
@@ -56662,40 +56661,40 @@ function requireModifiersUtils() {
         return false;
       }
       if (mod2 instanceof Date) {
-        return (0, _DateUtils.isSameDay)(day2, mod2);
+        return (0, _DateUtils.isSameDay)(day, mod2);
       }
       if ((0, _Helpers.isRangeOfDates)(mod2)) {
-        return (0, _DateUtils.isDayInRange)(day2, mod2);
+        return (0, _DateUtils.isDayInRange)(day, mod2);
       }
       if (mod2.after && mod2.before && (0, _DateUtils.isDayAfter)(mod2.before, mod2.after)) {
-        return (0, _DateUtils.isDayAfter)(day2, mod2.after) && (0, _DateUtils.isDayBefore)(day2, mod2.before);
+        return (0, _DateUtils.isDayAfter)(day, mod2.after) && (0, _DateUtils.isDayBefore)(day, mod2.before);
       }
       if (mod2.after && mod2.before && ((0, _DateUtils.isDayAfter)(mod2.after, mod2.before) || (0, _DateUtils.isSameDay)(mod2.after, mod2.before))) {
-        return (0, _DateUtils.isDayAfter)(day2, mod2.after) || (0, _DateUtils.isDayBefore)(day2, mod2.before);
+        return (0, _DateUtils.isDayAfter)(day, mod2.after) || (0, _DateUtils.isDayBefore)(day, mod2.before);
       }
       if (mod2.after) {
-        return (0, _DateUtils.isDayAfter)(day2, mod2.after);
+        return (0, _DateUtils.isDayAfter)(day, mod2.after);
       }
       if (mod2.before) {
-        return (0, _DateUtils.isDayBefore)(day2, mod2.before);
+        return (0, _DateUtils.isDayBefore)(day, mod2.before);
       }
       if (mod2.daysOfWeek) {
         return mod2.daysOfWeek.some(function(dayOfWeek) {
-          return day2.getDay() === dayOfWeek;
+          return day.getDay() === dayOfWeek;
         });
       }
       if (typeof mod2 === "function") {
-        return mod2(day2);
+        return mod2(day);
       }
       return false;
     });
   }
   __name(dayMatchesModifier, "dayMatchesModifier");
-  function getModifiersForDay(day2) {
+  function getModifiersForDay(day) {
     var modifiersObj = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
     return Object.keys(modifiersObj).reduce(function(modifiers2, modifierName) {
       var value = modifiersObj[modifierName];
-      if (dayMatchesModifier(day2, value)) {
+      if (dayMatchesModifier(day, value)) {
         modifiers2.push(modifierName);
       }
       return modifiers2;
@@ -56792,22 +56791,22 @@ function requireMonth() {
       for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
         args[_key] = arguments[_key];
       }
-      return _ret = (_temp = (_this = _possibleConstructorReturn2(this, (_ref = Month2.__proto__ || Object.getPrototypeOf(Month2)).call.apply(_ref, [this].concat(args))), _this), _this.renderDay = function(day2) {
+      return _ret = (_temp = (_this = _possibleConstructorReturn2(this, (_ref = Month2.__proto__ || Object.getPrototypeOf(Month2)).call.apply(_ref, [this].concat(args))), _this), _this.renderDay = function(day) {
         var monthNumber = _this.props.month.getMonth();
         var propModifiers = Helpers2.getModifiersFromProps(_this.props);
-        var dayModifiers = ModifiersUtils2.getModifiersForDay(day2, propModifiers);
-        if (DateUtils2.isSameDay(day2, /* @__PURE__ */ new Date()) && !Object.prototype.hasOwnProperty.call(propModifiers, _this.props.classNames.today)) {
+        var dayModifiers = ModifiersUtils2.getModifiersForDay(day, propModifiers);
+        if (DateUtils2.isSameDay(day, /* @__PURE__ */ new Date()) && !Object.prototype.hasOwnProperty.call(propModifiers, _this.props.classNames.today)) {
           dayModifiers.push(_this.props.classNames.today);
         }
-        if (day2.getMonth() !== monthNumber) {
+        if (day.getMonth() !== monthNumber) {
           dayModifiers.push(_this.props.classNames.outside);
         }
-        var isOutside = day2.getMonth() !== monthNumber;
+        var isOutside = day.getMonth() !== monthNumber;
         var tabIndex = -1;
-        if (_this.props.onDayClick && !isOutside && day2.getDate() === 1) {
+        if (_this.props.onDayClick && !isOutside && day.getDate() === 1) {
           tabIndex = _this.props.tabIndex;
         }
-        var key = "" + day2.getFullYear() + day2.getMonth() + day2.getDate();
+        var key = "" + day.getFullYear() + day.getMonth() + day.getDate();
         var modifiers2 = {};
         dayModifiers.forEach(function(modifier) {
           modifiers2[modifier] = true;
@@ -56817,12 +56816,12 @@ function requireMonth() {
           {
             key: (isOutside ? "outside-" : "") + key,
             classNames: _this.props.classNames,
-            day: day2,
+            day,
             modifiers: modifiers2,
             modifiersStyles: _this.props.modifiersStyles,
             empty: isOutside && !_this.props.showOutsideDays && !_this.props.fixedWeeks,
             tabIndex,
-            ariaLabel: _this.props.localeUtils.formatDay(day2, _this.props.locale),
+            ariaLabel: _this.props.localeUtils.formatDay(day, _this.props.locale),
             ariaDisabled: isOutside || dayModifiers.indexOf(_this.props.classNames.disabled) > -1,
             ariaSelected: dayModifiers.indexOf(_this.props.classNames.selected) > -1,
             onClick: _this.props.onDayClick,
@@ -56835,7 +56834,7 @@ function requireMonth() {
             onTouchEnd: _this.props.onDayTouchEnd,
             onTouchStart: _this.props.onDayTouchStart
           },
-          _this.props.renderDay(day2, modifiers2)
+          _this.props.renderDay(day, modifiers2)
         );
       }, _temp), _possibleConstructorReturn2(_this, _ret);
     }
@@ -57172,7 +57171,7 @@ function requireDayPicker() {
           _this.props.onKeyDown(e2);
         }
       };
-      _this.handleDayKeyDown = function(day2, modifiers2, e2) {
+      _this.handleDayKeyDown = function(day, modifiers2, e2) {
         e2.persist();
         switch (e2.keyCode) {
           case _keys.LEFT:
@@ -57203,21 +57202,21 @@ function requireDayPicker() {
           case _keys.SPACE:
             Helpers2.cancelEvent(e2);
             if (_this.props.onDayClick) {
-              _this.handleDayClick(day2, modifiers2, e2);
+              _this.handleDayClick(day, modifiers2, e2);
             }
             break;
         }
         if (_this.props.onDayKeyDown) {
-          _this.props.onDayKeyDown(day2, modifiers2, e2);
+          _this.props.onDayKeyDown(day, modifiers2, e2);
         }
       };
-      _this.handleDayClick = function(day2, modifiers2, e2) {
+      _this.handleDayClick = function(day, modifiers2, e2) {
         e2.persist();
         if (modifiers2[_this.props.classNames.outside] && _this.props.enableOutsideDaysClick) {
-          _this.handleOutsideDayClick(day2);
+          _this.handleOutsideDayClick(day);
         }
         if (_this.props.onDayClick) {
-          _this.props.onDayClick(day2, modifiers2, e2);
+          _this.props.onDayClick(day, modifiers2, e2);
         }
       };
       _this.handleTodayButtonClick = function(e2) {
@@ -57419,10 +57418,10 @@ function requireDayPicker() {
       // Event handlers
     }, {
       key: "handleOutsideDayClick",
-      value: /* @__PURE__ */ __name(function handleOutsideDayClick(day2) {
+      value: /* @__PURE__ */ __name(function handleOutsideDayClick(day) {
         var currentMonth = this.state.currentMonth;
         var numberOfMonths = this.props.numberOfMonths;
-        var diffInMonths = Helpers2.getMonthsDiff(currentMonth, day2);
+        var diffInMonths = Helpers2.getMonthsDiff(currentMonth, day);
         if (diffInMonths > 0 && diffInMonths >= numberOfMonths) {
           this.showNextMonth();
         } else if (diffInMonths < 0) {
@@ -57562,8 +57561,8 @@ function requireDayPicker() {
     pagedNavigation: false,
     showWeekNumbers: false,
     showWeekDays: true,
-    renderDay: /* @__PURE__ */ __name(function renderDay(day2) {
-      return day2.getDate();
+    renderDay: /* @__PURE__ */ __name(function renderDay(day) {
+      return day.getDate();
     }, "renderDay"),
     renderWeek: /* @__PURE__ */ __name(function renderWeek(weekNumber) {
       return weekNumber;
@@ -58216,12 +58215,12 @@ var DatePicker = (
         var modifiers2 = _this.props.modifiers;
         return __assign$4({ isToday: _this.shouldHighlightCurrentDay }, modifiers2);
       };
-      _this.renderDay = function(day2) {
-        var date = day2.getDate();
+      _this.renderDay = function(day) {
+        var date = day.getDate();
         return reactExports.createElement("div", { className: DATEPICKER_DAY_WRAPPER }, date);
       };
-      _this.disabledDays = function(day2) {
-        return !isDayInRange(day2, [_this.props.minDate, _this.props.maxDate]);
+      _this.disabledDays = function(day) {
+        return !isDayInRange(day, [_this.props.minDate, _this.props.maxDate]);
       };
       _this.getDisabledDaysModifier = function() {
         var disabledDays = _this.props.dayPickerProps.disabledDays;
@@ -58233,14 +58232,14 @@ var DatePicker = (
       _this.renderNavbar = function(props2) {
         return reactExports.createElement(DatePickerNavbar, __assign$4({}, props2, { maxDate: _this.props.maxDate, minDate: _this.props.minDate }));
       };
-      _this.handleDayClick = function(day2, modifiers2, e2) {
+      _this.handleDayClick = function(day, modifiers2, e2) {
         var _a2, _b2;
-        (_b2 = (_a2 = _this.props.dayPickerProps).onDayClick) === null || _b2 === void 0 ? void 0 : _b2.call(_a2, day2, modifiers2, e2);
+        (_b2 = (_a2 = _this.props.dayPickerProps).onDayClick) === null || _b2 === void 0 ? void 0 : _b2.call(_a2, day, modifiers2, e2);
         if (modifiers2.disabled) {
           return;
         }
-        _this.updateDay(day2);
-        var newValue = _this.props.canClearSelection && modifiers2.selected ? null : getDateTime(day2, _this.state.value);
+        _this.updateDay(day);
+        var newValue = _this.props.canClearSelection && modifiers2.selected ? null : getDateTime(day, _this.state.value);
         _this.updateValue(newValue, true);
       };
       _this.handleShortcutClick = function(shortcut, selectedShortcutIndex) {
@@ -58256,15 +58255,15 @@ var DatePicker = (
         var datePickerShortcut = __assign$4(__assign$4({}, shortcut), { date: shortcut.dateRange[0] });
         onShortcutChange === null || onShortcutChange === void 0 ? void 0 : onShortcutChange(datePickerShortcut, selectedShortcutIndex);
       };
-      _this.updateDay = function(day2) {
+      _this.updateDay = function(day) {
         if (_this.props.value === void 0) {
           _this.setState({
-            displayMonth: day2.getMonth(),
-            displayYear: day2.getFullYear(),
-            selectedDay: day2.getDate()
+            displayMonth: day.getMonth(),
+            displayYear: day.getFullYear(),
+            selectedDay: day.getDate()
           });
         }
-        if (_this.state.value != null && _this.state.value.getMonth() !== day2.getMonth()) {
+        if (_this.state.value != null && _this.state.value.getMonth() !== day.getMonth()) {
           _this.ignoreNextMonthChange = true;
         }
       };
@@ -58618,9 +58617,9 @@ var DateInput = (
       var _a2 = this.state, value = _a2.value, valueString = _a2.valueString;
       var dateString = this.state.isInputFocused ? valueString : getFormattedDateString(value, this.props);
       var dateValue = isDateValid(value) ? value : null;
-      var dayPickerProps = __assign$4(__assign$4({}, this.props.dayPickerProps), { onDayKeyDown: /* @__PURE__ */ __name(function(day2, modifiers2, e2) {
+      var dayPickerProps = __assign$4(__assign$4({}, this.props.dayPickerProps), { onDayKeyDown: /* @__PURE__ */ __name(function(day, modifiers2, e2) {
         var _a3, _b3;
-        (_b3 = (_a3 = _this.props.dayPickerProps).onDayKeyDown) === null || _b3 === void 0 ? void 0 : _b3.call(_a3, day2, modifiers2, e2);
+        (_b3 = (_a3 = _this.props.dayPickerProps).onDayKeyDown) === null || _b3 === void 0 ? void 0 : _b3.call(_a3, day, modifiers2, e2);
       }, "onDayKeyDown"), onMonthChange: /* @__PURE__ */ __name(function(month) {
         var _a3, _b3;
         (_b3 = (_a3 = _this.props.dayPickerProps).onMonthChange) === null || _b3 === void 0 ? void 0 : _b3.call(_a3, month);
@@ -58775,14 +58774,14 @@ var DateRangeSelectionStrategy = (
     function DateRangeSelectionStrategy2() {
     }
     __name(DateRangeSelectionStrategy2, "DateRangeSelectionStrategy");
-    DateRangeSelectionStrategy2.getNextState = function(currentRange, day2, allowSingleDayRange, boundary) {
+    DateRangeSelectionStrategy2.getNextState = function(currentRange, day, allowSingleDayRange, boundary) {
       if (boundary != null) {
-        return this.getNextStateForBoundary(currentRange, day2, allowSingleDayRange, boundary);
+        return this.getNextStateForBoundary(currentRange, day, allowSingleDayRange, boundary);
       } else {
-        return this.getDefaultNextState(currentRange, day2, allowSingleDayRange);
+        return this.getDefaultNextState(currentRange, day, allowSingleDayRange);
       }
     };
-    DateRangeSelectionStrategy2.getNextStateForBoundary = function(currentRange, day2, allowSingleDayRange, boundary) {
+    DateRangeSelectionStrategy2.getNextStateForBoundary = function(currentRange, day, allowSingleDayRange, boundary) {
       var boundaryDate = this.getBoundaryDate(boundary, currentRange);
       var otherBoundary = this.getOtherBoundary(boundary);
       var otherBoundaryDate = this.getBoundaryDate(otherBoundary, currentRange);
@@ -58790,13 +58789,13 @@ var DateRangeSelectionStrategy = (
       var nextDateRange;
       if (boundaryDate == null && otherBoundaryDate == null) {
         nextBoundary = boundary;
-        nextDateRange = this.createRangeForBoundary(boundary, day2, null);
+        nextDateRange = this.createRangeForBoundary(boundary, day, null);
       } else if (boundaryDate != null && otherBoundaryDate == null) {
-        var nextBoundaryDate = areSameDay(boundaryDate, day2) ? null : day2;
+        var nextBoundaryDate = areSameDay(boundaryDate, day) ? null : day;
         nextBoundary = boundary;
         nextDateRange = this.createRangeForBoundary(boundary, nextBoundaryDate, null);
       } else if (boundaryDate == null && otherBoundaryDate != null) {
-        if (areSameDay(day2, otherBoundaryDate)) {
+        if (areSameDay(day, otherBoundaryDate)) {
           var nextDate = void 0;
           if (allowSingleDayRange) {
             nextBoundary = boundary;
@@ -58806,45 +58805,45 @@ var DateRangeSelectionStrategy = (
             nextDate = null;
           }
           nextDateRange = this.createRangeForBoundary(boundary, nextDate, nextDate);
-        } else if (this.isOverlappingOtherBoundary(boundary, day2, otherBoundaryDate)) {
+        } else if (this.isOverlappingOtherBoundary(boundary, day, otherBoundaryDate)) {
           nextBoundary = otherBoundary;
-          nextDateRange = this.createRangeForBoundary(boundary, otherBoundaryDate, day2);
+          nextDateRange = this.createRangeForBoundary(boundary, otherBoundaryDate, day);
         } else {
           nextBoundary = boundary;
-          nextDateRange = this.createRangeForBoundary(boundary, day2, otherBoundaryDate);
+          nextDateRange = this.createRangeForBoundary(boundary, day, otherBoundaryDate);
         }
       } else {
-        if (areSameDay(boundaryDate, day2)) {
+        if (areSameDay(boundaryDate, day)) {
           var isSingleDayRangeSelected = areSameDay(boundaryDate, otherBoundaryDate);
           var nextOtherBoundaryDate = isSingleDayRangeSelected ? null : otherBoundaryDate;
           nextBoundary = boundary;
           nextDateRange = this.createRangeForBoundary(boundary, null, nextOtherBoundaryDate);
-        } else if (areSameDay(day2, otherBoundaryDate)) {
+        } else if (areSameDay(day, otherBoundaryDate)) {
           var _a2 = allowSingleDayRange ? [otherBoundaryDate, otherBoundaryDate] : [boundaryDate, null], nextBoundaryDate = _a2[0], nextOtherBoundaryDate = _a2[1];
           nextBoundary = allowSingleDayRange ? boundary : otherBoundary;
           nextDateRange = this.createRangeForBoundary(boundary, nextBoundaryDate, nextOtherBoundaryDate);
-        } else if (this.isOverlappingOtherBoundary(boundary, day2, otherBoundaryDate)) {
+        } else if (this.isOverlappingOtherBoundary(boundary, day, otherBoundaryDate)) {
           nextBoundary = boundary;
-          nextDateRange = this.createRangeForBoundary(boundary, day2, null);
+          nextDateRange = this.createRangeForBoundary(boundary, day, null);
         } else {
           nextBoundary = boundary;
-          nextDateRange = this.createRangeForBoundary(boundary, day2, otherBoundaryDate);
+          nextDateRange = this.createRangeForBoundary(boundary, day, otherBoundaryDate);
         }
       }
       return { dateRange: nextDateRange, boundary: nextBoundary };
     };
-    DateRangeSelectionStrategy2.getDefaultNextState = function(selectedRange, day2, allowSingleDayRange) {
+    DateRangeSelectionStrategy2.getDefaultNextState = function(selectedRange, day, allowSingleDayRange) {
       var start2 = selectedRange[0], end2 = selectedRange[1];
       var nextDateRange;
       if (start2 == null && end2 == null) {
-        nextDateRange = [day2, null];
+        nextDateRange = [day, null];
       } else if (start2 != null && end2 == null) {
-        nextDateRange = this.createRange(day2, start2, allowSingleDayRange);
+        nextDateRange = this.createRange(day, start2, allowSingleDayRange);
       } else if (start2 == null && end2 != null) {
-        nextDateRange = this.createRange(day2, end2, allowSingleDayRange);
+        nextDateRange = this.createRange(day, end2, allowSingleDayRange);
       } else {
-        var isStart = areSameDay(start2, day2);
-        var isEnd = areSameDay(end2, day2);
+        var isStart = areSameDay(start2, day);
+        var isEnd = areSameDay(end2, day);
         if (isStart && isEnd) {
           nextDateRange = [null, null];
         } else if (isStart) {
@@ -58852,7 +58851,7 @@ var DateRangeSelectionStrategy = (
         } else if (isEnd) {
           nextDateRange = [start2, null];
         } else {
-          nextDateRange = [day2, null];
+          nextDateRange = [day, null];
         }
       }
       return { dateRange: nextDateRange };
@@ -58885,14 +58884,14 @@ var DateRangePicker = (
     function DateRangePicker2(props, context2) {
       var _a2;
       var _this = _super.call(this, props, context2) || this;
-      _this.modifiers = (_a2 = {}, _a2[SELECTED_RANGE_MODIFIER] = function(day2) {
+      _this.modifiers = (_a2 = {}, _a2[SELECTED_RANGE_MODIFIER] = function(day) {
         var value2 = _this.state.value;
-        return value2[0] != null && value2[1] != null && isDayInRange(day2, value2, true);
-      }, _a2["".concat(SELECTED_RANGE_MODIFIER, "-start")] = function(day2) {
-        return areSameDay(_this.state.value[0], day2);
-      }, _a2["".concat(SELECTED_RANGE_MODIFIER, "-end")] = function(day2) {
-        return areSameDay(_this.state.value[1], day2);
-      }, _a2[HOVERED_RANGE_MODIFIER] = function(day2) {
+        return value2[0] != null && value2[1] != null && isDayInRange(day, value2, true);
+      }, _a2["".concat(SELECTED_RANGE_MODIFIER, "-start")] = function(day) {
+        return areSameDay(_this.state.value[0], day);
+      }, _a2["".concat(SELECTED_RANGE_MODIFIER, "-end")] = function(day) {
+        return areSameDay(_this.state.value[1], day);
+      }, _a2[HOVERED_RANGE_MODIFIER] = function(day) {
         var _a3 = _this.state, hoverValue = _a3.hoverValue, _b2 = _a3.value, selectedStart = _b2[0], selectedEnd = _b2[1];
         if (selectedStart == null && selectedEnd == null) {
           return false;
@@ -58900,19 +58899,19 @@ var DateRangePicker = (
         if (hoverValue == null || hoverValue[0] == null || hoverValue[1] == null) {
           return false;
         }
-        return isDayInRange(day2, hoverValue, true);
-      }, _a2["".concat(HOVERED_RANGE_MODIFIER, "-start")] = function(day2) {
+        return isDayInRange(day, hoverValue, true);
+      }, _a2["".concat(HOVERED_RANGE_MODIFIER, "-start")] = function(day) {
         var hoverValue = _this.state.hoverValue;
         if (hoverValue == null || hoverValue[0] == null) {
           return false;
         }
-        return areSameDay(hoverValue[0], day2);
-      }, _a2["".concat(HOVERED_RANGE_MODIFIER, "-end")] = function(day2) {
+        return areSameDay(hoverValue[0], day);
+      }, _a2["".concat(HOVERED_RANGE_MODIFIER, "-end")] = function(day) {
         var hoverValue = _this.state.hoverValue;
         if (hoverValue == null || hoverValue[1] == null) {
           return false;
         }
-        return areSameDay(hoverValue[1], day2);
+        return areSameDay(hoverValue[1], day);
       }, _a2);
       _this.shouldHighlightCurrentDay = function(date) {
         var highlightCurrentDay = _this.props.highlightCurrentDay;
@@ -58922,12 +58921,12 @@ var DateRangePicker = (
         var modifiers2 = _this.props.modifiers;
         return combineModifiers(_this.modifiers, __assign$4({ isToday: _this.shouldHighlightCurrentDay }, modifiers2));
       };
-      _this.renderDay = function(day2) {
-        var date = day2.getDate();
+      _this.renderDay = function(day) {
+        var date = day.getDate();
         return reactExports.createElement("div", { className: DATEPICKER_DAY_WRAPPER }, date);
       };
-      _this.disabledDays = function(day2) {
-        return !isDayInRange(day2, [_this.props.minDate, _this.props.maxDate]);
+      _this.disabledDays = function(day) {
+        return !isDayInRange(day, [_this.props.minDate, _this.props.maxDate]);
       };
       _this.getDisabledDaysModifier = function() {
         var disabledDays = _this.props.dayPickerProps.disabledDays;
@@ -58969,34 +58968,34 @@ var DateRangePicker = (
       _this.renderRightCaption = function(captionProps) {
         return reactExports.createElement(DatePickerCaption, __assign$4({}, captionProps, { maxDate: _this.props.maxDate, minDate: getDateNextMonth(_this.props.minDate), onMonthChange: _this.handleRightMonthSelectChange, onYearChange: _this.handleRightYearSelectChange, reverseMonthAndYearMenus: _this.props.reverseMonthAndYearMenus }));
       };
-      _this.handleDayMouseEnter = function(day2, modifiers2, e2) {
+      _this.handleDayMouseEnter = function(day, modifiers2, e2) {
         var _a3, _b2, _c2, _d2;
-        (_b2 = (_a3 = _this.props.dayPickerProps).onDayMouseEnter) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day2, modifiers2, e2);
+        (_b2 = (_a3 = _this.props.dayPickerProps).onDayMouseEnter) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day, modifiers2, e2);
         if (modifiers2.disabled) {
           return;
         }
-        var _e = DateRangeSelectionStrategy.getNextState(_this.state.value, day2, _this.props.allowSingleDayRange, _this.props.boundaryToModify), dateRange = _e.dateRange, boundary = _e.boundary;
+        var _e = DateRangeSelectionStrategy.getNextState(_this.state.value, day, _this.props.allowSingleDayRange, _this.props.boundaryToModify), dateRange = _e.dateRange, boundary = _e.boundary;
         _this.setState({ hoverValue: dateRange });
-        (_d2 = (_c2 = _this.props).onHoverChange) === null || _d2 === void 0 ? void 0 : _d2.call(_c2, dateRange, day2, boundary);
+        (_d2 = (_c2 = _this.props).onHoverChange) === null || _d2 === void 0 ? void 0 : _d2.call(_c2, dateRange, day, boundary);
       };
-      _this.handleDayMouseLeave = function(day2, modifiers2, e2) {
+      _this.handleDayMouseLeave = function(day, modifiers2, e2) {
         var _a3, _b2, _c2, _d2;
-        (_b2 = (_a3 = _this.props.dayPickerProps).onDayMouseLeave) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day2, modifiers2, e2);
+        (_b2 = (_a3 = _this.props.dayPickerProps).onDayMouseLeave) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day, modifiers2, e2);
         if (modifiers2.disabled) {
           return;
         }
         _this.setState({ hoverValue: void 0 });
-        (_d2 = (_c2 = _this.props).onHoverChange) === null || _d2 === void 0 ? void 0 : _d2.call(_c2, void 0, day2, void 0);
+        (_d2 = (_c2 = _this.props).onHoverChange) === null || _d2 === void 0 ? void 0 : _d2.call(_c2, void 0, day, void 0);
       };
-      _this.handleDayClick = function(day2, modifiers2, e2) {
+      _this.handleDayClick = function(day, modifiers2, e2) {
         var _a3, _b2;
-        (_b2 = (_a3 = _this.props.dayPickerProps).onDayClick) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day2, modifiers2, e2);
+        (_b2 = (_a3 = _this.props.dayPickerProps).onDayClick) === null || _b2 === void 0 ? void 0 : _b2.call(_a3, day, modifiers2, e2);
         if (modifiers2.disabled) {
           _this.forceUpdate();
           return;
         }
-        var nextValue = DateRangeSelectionStrategy.getNextState(_this.state.value, day2, _this.props.allowSingleDayRange, _this.props.boundaryToModify).dateRange;
-        _this.handleDayMouseEnter(day2, modifiers2, e2);
+        var nextValue = DateRangeSelectionStrategy.getNextState(_this.state.value, day, _this.props.allowSingleDayRange, _this.props.boundaryToModify).dateRange;
+        _this.handleDayMouseEnter(day, modifiers2, e2);
         _this.handleNextState(nextValue);
       };
       _this.handleShortcutClick = function(shortcut, selectedShortcutIndex) {
@@ -64791,17 +64790,17 @@ const SearchBar = /* @__PURE__ */ __name(({
 }, "SearchBar");
 const restrictToHorizontalAxis = /* @__PURE__ */ __name((_ref) => {
   let {
-    transform: transform2
+    transform: transform5
   } = _ref;
-  return __spreadProps(__spreadValues({}, transform2), {
+  return __spreadProps(__spreadValues({}, transform5), {
     y: 0
   });
 }, "restrictToHorizontalAxis");
 const restrictToVerticalAxis = /* @__PURE__ */ __name((_ref) => {
   let {
-    transform: transform2
+    transform: transform5
   } = _ref;
-  return __spreadProps(__spreadValues({}, transform2), {
+  return __spreadProps(__spreadValues({}, transform5), {
     x: 0
   });
 }, "restrictToVerticalAxis");
@@ -64812,7 +64811,7 @@ const DraggableColumnOption = /* @__PURE__ */ __name(({
   numVisible
 }) => {
   const { displayName, isHidden: isHidden2, path: path2, subFrag, immovable, type: type2 } = field;
-  const { attributes, listeners, setNodeRef, transform: transform2, transition } = useSortable({
+  const { attributes, listeners, setNodeRef, transform: transform5, transition } = useSortable({
     id: path2,
     disabled: immovable === "true"
   });
@@ -64820,7 +64819,7 @@ const DraggableColumnOption = /* @__PURE__ */ __name(({
     return null;
   }
   const style2 = {
-    transform: CSS.Transform.toString(transform2),
+    transform: CSS.Transform.toString(transform5),
     transition,
     cursor: "grab",
     marginBottom: 5
@@ -65259,8 +65258,8 @@ function parsePath(path2) {
   };
 }
 __name(parsePath, "parsePath");
-function createPath(location2) {
-  var pathname = location2.pathname, search2 = location2.search, hash2 = location2.hash;
+function createPath(location) {
+  var pathname = location.pathname, search2 = location.search, hash2 = location.hash;
   var path2 = pathname || "/";
   if (search2 && search2 !== "?") path2 += search2.charAt(0) === "?" ? search2 : "?" + search2;
   if (hash2 && hash2 !== "#") path2 += hash2.charAt(0) === "#" ? hash2 : "#" + hash2;
@@ -65268,47 +65267,47 @@ function createPath(location2) {
 }
 __name(createPath, "createPath");
 function createLocation(path2, state2, key, currentLocation) {
-  var location2;
+  var location;
   if (typeof path2 === "string") {
-    location2 = parsePath(path2);
-    location2.state = state2;
+    location = parsePath(path2);
+    location.state = state2;
   } else {
-    location2 = _extends$g({}, path2);
-    if (location2.pathname === void 0) location2.pathname = "";
-    if (location2.search) {
-      if (location2.search.charAt(0) !== "?") location2.search = "?" + location2.search;
+    location = _extends$g({}, path2);
+    if (location.pathname === void 0) location.pathname = "";
+    if (location.search) {
+      if (location.search.charAt(0) !== "?") location.search = "?" + location.search;
     } else {
-      location2.search = "";
+      location.search = "";
     }
-    if (location2.hash) {
-      if (location2.hash.charAt(0) !== "#") location2.hash = "#" + location2.hash;
+    if (location.hash) {
+      if (location.hash.charAt(0) !== "#") location.hash = "#" + location.hash;
     } else {
-      location2.hash = "";
+      location.hash = "";
     }
-    if (state2 !== void 0 && location2.state === void 0) location2.state = state2;
+    if (state2 !== void 0 && location.state === void 0) location.state = state2;
   }
   try {
-    location2.pathname = decodeURI(location2.pathname);
+    location.pathname = decodeURI(location.pathname);
   } catch (e2) {
     if (e2 instanceof URIError) {
-      throw new URIError('Pathname "' + location2.pathname + '" could not be decoded. This is likely caused by an invalid percent-encoding.');
+      throw new URIError('Pathname "' + location.pathname + '" could not be decoded. This is likely caused by an invalid percent-encoding.');
     } else {
       throw e2;
     }
   }
-  if (key) location2.key = key;
+  if (key) location.key = key;
   if (currentLocation) {
-    if (!location2.pathname) {
-      location2.pathname = currentLocation.pathname;
-    } else if (location2.pathname.charAt(0) !== "/") {
-      location2.pathname = resolvePathname(location2.pathname, currentLocation.pathname);
+    if (!location.pathname) {
+      location.pathname = currentLocation.pathname;
+    } else if (location.pathname.charAt(0) !== "/") {
+      location.pathname = resolvePathname(location.pathname, currentLocation.pathname);
     }
   } else {
-    if (!location2.pathname) {
-      location2.pathname = "/";
+    if (!location.pathname) {
+      location.pathname = "/";
     }
   }
-  return location2;
+  return location;
 }
 __name(createLocation, "createLocation");
 function locationsAreEqual(a2, b3) {
@@ -65324,9 +65323,9 @@ function createTransitionManager() {
     };
   }
   __name(setPrompt, "setPrompt");
-  function confirmTransitionTo(location2, action, getUserConfirmation, callback2) {
+  function confirmTransitionTo(location, action, getUserConfirmation, callback2) {
     if (prompt != null) {
-      var result = typeof prompt === "function" ? prompt(location2, action) : prompt;
+      var result = typeof prompt === "function" ? prompt(location, action) : prompt;
       if (typeof result === "string") {
         if (typeof getUserConfirmation === "function") {
           getUserConfirmation(result, callback2);
@@ -65446,20 +65445,20 @@ function createBrowserHistory(props) {
   }
   __name(handleHashChange, "handleHashChange");
   var forceNextPop = false;
-  function handlePop(location2) {
+  function handlePop(location) {
     if (forceNextPop) {
       forceNextPop = false;
       setState();
     } else {
       var action = "POP";
-      transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+      transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
         if (ok2) {
           setState({
             action,
-            location: location2
+            location
           });
         } else {
-          revertPop(location2);
+          revertPop(location);
         }
       });
     }
@@ -65480,17 +65479,17 @@ function createBrowserHistory(props) {
   __name(revertPop, "revertPop");
   var initialLocation = getDOMLocation(getHistoryState());
   var allKeys = [initialLocation.key];
-  function createHref(location2) {
-    return basename2 + createPath(location2);
+  function createHref(location) {
+    return basename2 + createPath(location);
   }
   __name(createHref, "createHref");
   function push2(path2, state2) {
     var action = "PUSH";
-    var location2 = createLocation(path2, state2, createKey2(), history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path2, state2, createKey2(), history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
-      var href = createHref(location2);
-      var key = location2.key, state22 = location2.state;
+      var href = createHref(location);
+      var key = location.key, state22 = location.state;
       if (canUseHistory) {
         globalHistory.pushState({
           key,
@@ -65501,11 +65500,11 @@ function createBrowserHistory(props) {
         } else {
           var prevIndex = allKeys.indexOf(history.location.key);
           var nextKeys = allKeys.slice(0, prevIndex + 1);
-          nextKeys.push(location2.key);
+          nextKeys.push(location.key);
           allKeys = nextKeys;
           setState({
             action,
-            location: location2
+            location
           });
         }
       } else {
@@ -65516,11 +65515,11 @@ function createBrowserHistory(props) {
   __name(push2, "push");
   function replace2(path2, state2) {
     var action = "REPLACE";
-    var location2 = createLocation(path2, state2, createKey2(), history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path2, state2, createKey2(), history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
-      var href = createHref(location2);
-      var key = location2.key, state22 = location2.state;
+      var href = createHref(location);
+      var key = location.key, state22 = location.state;
       if (canUseHistory) {
         globalHistory.replaceState({
           key,
@@ -65530,10 +65529,10 @@ function createBrowserHistory(props) {
           window.location.replace(href);
         } else {
           var prevIndex = allKeys.indexOf(history.location.key);
-          if (prevIndex !== -1) allKeys[prevIndex] = location2.key;
+          if (prevIndex !== -1) allKeys[prevIndex] = location.key;
           setState({
             action,
-            location: location2
+            location
           });
         }
       } else {
@@ -65683,29 +65682,29 @@ function createHashHistory(props) {
     if (path22 !== encodedPath2) {
       replaceHashPath(encodedPath2);
     } else {
-      var location2 = getDOMLocation();
+      var location = getDOMLocation();
       var prevLocation = history.location;
-      if (!forceNextPop && locationsAreEqual$$1(prevLocation, location2)) return;
-      if (ignorePath === createPath(location2)) return;
+      if (!forceNextPop && locationsAreEqual$$1(prevLocation, location)) return;
+      if (ignorePath === createPath(location)) return;
       ignorePath = null;
-      handlePop(location2);
+      handlePop(location);
     }
   }
   __name(handleHashChange, "handleHashChange");
-  function handlePop(location2) {
+  function handlePop(location) {
     if (forceNextPop) {
       forceNextPop = false;
       setState();
     } else {
       var action = "POP";
-      transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+      transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
         if (ok2) {
           setState({
             action,
-            location: location2
+            location
           });
         } else {
-          revertPop(location2);
+          revertPop(location);
         }
       });
     }
@@ -65729,21 +65728,21 @@ function createHashHistory(props) {
   if (path2 !== encodedPath) replaceHashPath(encodedPath);
   var initialLocation = getDOMLocation();
   var allPaths = [createPath(initialLocation)];
-  function createHref(location2) {
+  function createHref(location) {
     var baseTag = document.querySelector("base");
     var href = "";
     if (baseTag && baseTag.getAttribute("href")) {
       href = stripHash(window.location.href);
     }
-    return href + "#" + encodePath2(basename2 + createPath(location2));
+    return href + "#" + encodePath2(basename2 + createPath(location));
   }
   __name(createHref, "createHref");
   function push2(path22, state2) {
     var action = "PUSH";
-    var location2 = createLocation(path22, void 0, void 0, history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path22, void 0, void 0, history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
-      var path3 = createPath(location2);
+      var path3 = createPath(location);
       var encodedPath2 = encodePath2(basename2 + path3);
       var hashChanged = getHashPath() !== encodedPath2;
       if (hashChanged) {
@@ -65755,7 +65754,7 @@ function createHashHistory(props) {
         allPaths = nextPaths;
         setState({
           action,
-          location: location2
+          location
         });
       } else {
         setState();
@@ -65765,10 +65764,10 @@ function createHashHistory(props) {
   __name(push2, "push");
   function replace2(path22, state2) {
     var action = "REPLACE";
-    var location2 = createLocation(path22, void 0, void 0, history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path22, void 0, void 0, history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
-      var path3 = createPath(location2);
+      var path3 = createPath(location);
       var encodedPath2 = encodePath2(basename2 + path3);
       var hashChanged = getHashPath() !== encodedPath2;
       if (hashChanged) {
@@ -65779,7 +65778,7 @@ function createHashHistory(props) {
       if (prevIndex !== -1) allPaths[prevIndex] = path3;
       setState({
         action,
-        location: location2
+        location
       });
     });
   }
@@ -65877,20 +65876,20 @@ function createMemoryHistory(props) {
   var createHref = createPath;
   function push2(path2, state2) {
     var action = "PUSH";
-    var location2 = createLocation(path2, state2, createKey2(), history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path2, state2, createKey2(), history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
       var prevIndex = history.index;
       var nextIndex = prevIndex + 1;
       var nextEntries = history.entries.slice(0);
       if (nextEntries.length > nextIndex) {
-        nextEntries.splice(nextIndex, nextEntries.length - nextIndex, location2);
+        nextEntries.splice(nextIndex, nextEntries.length - nextIndex, location);
       } else {
-        nextEntries.push(location2);
+        nextEntries.push(location);
       }
       setState({
         action,
-        location: location2,
+        location,
         index: nextIndex,
         entries: nextEntries
       });
@@ -65899,13 +65898,13 @@ function createMemoryHistory(props) {
   __name(push2, "push");
   function replace2(path2, state2) {
     var action = "REPLACE";
-    var location2 = createLocation(path2, state2, createKey2(), history.location);
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = createLocation(path2, state2, createKey2(), history.location);
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (!ok2) return;
-      history.entries[history.index] = location2;
+      history.entries[history.index] = location;
       setState({
         action,
-        location: location2
+        location
       });
     });
   }
@@ -65913,12 +65912,12 @@ function createMemoryHistory(props) {
   function go(n2) {
     var nextIndex = clamp$2(history.index + n2, 0, history.entries.length - 1);
     var action = "POP";
-    var location2 = history.entries[nextIndex];
-    transitionManager.confirmTransitionTo(location2, action, getUserConfirmation, function(ok2) {
+    var location = history.entries[nextIndex];
+    transitionManager.confirmTransitionTo(location, action, getUserConfirmation, function(ok2) {
       if (ok2) {
         setState({
           action,
-          location: location2,
+          location,
           index: nextIndex
         });
       } else {
@@ -66446,8 +66445,8 @@ var Router = /* @__PURE__ */ function(_React$Component) {
     _this._isMounted = false;
     _this._pendingLocation = null;
     if (!props.staticContext) {
-      _this.unlisten = props.history.listen(function(location2) {
-        _this._pendingLocation = location2;
+      _this.unlisten = props.history.listen(function(location) {
+        _this._pendingLocation = location;
       });
     }
     return _this;
@@ -66461,10 +66460,10 @@ var Router = /* @__PURE__ */ function(_React$Component) {
       this.unlisten();
     }
     if (!this.props.staticContext) {
-      this.unlisten = this.props.history.listen(function(location2) {
+      this.unlisten = this.props.history.listen(function(location) {
         if (_this2._isMounted) {
           _this2.setState({
-            location: location2
+            location
           });
         }
       });
@@ -66570,23 +66569,23 @@ function Redirect(_ref) {
     !context2 ? invariant$1() : void 0;
     var history = context2.history, staticContext = context2.staticContext;
     var method = push2 ? history.push : history.replace;
-    var location2 = createLocation(computedMatch ? typeof to === "string" ? generatePath(to, computedMatch.params) : _extends$g({}, to, {
+    var location = createLocation(computedMatch ? typeof to === "string" ? generatePath(to, computedMatch.params) : _extends$g({}, to, {
       pathname: generatePath(to.pathname, computedMatch.params)
     }) : to);
     if (staticContext) {
-      method(location2);
+      method(location);
       return null;
     }
     return /* @__PURE__ */ React$1.createElement(Lifecycle, {
       onMount: /* @__PURE__ */ __name(function onMount2() {
-        method(location2);
+        method(location);
       }, "onMount"),
       onUpdate: /* @__PURE__ */ __name(function onUpdate2(self2, prevProps) {
         var prevLocation = createLocation(prevProps.to);
-        if (!locationsAreEqual(prevLocation, _extends$g({}, location2, {
+        if (!locationsAreEqual(prevLocation, _extends$g({}, location, {
           key: prevLocation.key
         }))) {
-          method(location2);
+          method(location);
         }
       }, "onUpdate"),
       to
@@ -66668,10 +66667,10 @@ var Route = /* @__PURE__ */ function(_React$Component) {
     var _this = this;
     return /* @__PURE__ */ React$1.createElement(context.Consumer, null, function(context$1) {
       !context$1 ? invariant$1() : void 0;
-      var location2 = _this.props.location || context$1.location;
-      var match = _this.props.computedMatch ? _this.props.computedMatch : _this.props.path ? matchPath(location2.pathname, _this.props) : context$1.match;
+      var location = _this.props.location || context$1.location;
+      var match = _this.props.computedMatch ? _this.props.computedMatch : _this.props.path ? matchPath(location.pathname, _this.props) : context$1.match;
       var props = _extends$g({}, context$1, {
-        location: location2,
+        location,
         match
       });
       var _this$props = _this.props, children = _this$props.children, component = _this$props.component, render22 = _this$props.render;
@@ -66689,24 +66688,24 @@ function addLeadingSlash(path2) {
   return path2.charAt(0) === "/" ? path2 : "/" + path2;
 }
 __name(addLeadingSlash, "addLeadingSlash");
-function addBasename(basename2, location2) {
-  if (!basename2) return location2;
-  return _extends$g({}, location2, {
-    pathname: addLeadingSlash(basename2) + location2.pathname
+function addBasename(basename2, location) {
+  if (!basename2) return location;
+  return _extends$g({}, location, {
+    pathname: addLeadingSlash(basename2) + location.pathname
   });
 }
 __name(addBasename, "addBasename");
-function stripBasename(basename2, location2) {
-  if (!basename2) return location2;
+function stripBasename(basename2, location) {
+  if (!basename2) return location;
   var base = addLeadingSlash(basename2);
-  if (location2.pathname.indexOf(base) !== 0) return location2;
-  return _extends$g({}, location2, {
-    pathname: location2.pathname.substr(base.length)
+  if (location.pathname.indexOf(base) !== 0) return location;
+  return _extends$g({}, location, {
+    pathname: location.pathname.substr(base.length)
   });
 }
 __name(stripBasename, "stripBasename");
-function createURL(location2) {
-  return typeof location2 === "string" ? location2 : createPath(location2);
+function createURL(location) {
+  return typeof location === "string" ? location : createPath(location);
 }
 __name(createURL, "createURL");
 function staticHandler(methodName) {
@@ -66726,11 +66725,11 @@ __name(noop$5, "noop$5");
       args[_key] = arguments[_key];
     }
     _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-    _this.handlePush = function(location2) {
-      return _this.navigateTo(location2, "PUSH");
+    _this.handlePush = function(location) {
+      return _this.navigateTo(location, "PUSH");
     };
-    _this.handleReplace = function(location2) {
-      return _this.navigateTo(location2, "REPLACE");
+    _this.handleReplace = function(location) {
+      return _this.navigateTo(location, "REPLACE");
     };
     _this.handleListen = function() {
       return noop$5;
@@ -66742,20 +66741,20 @@ __name(noop$5, "noop$5");
   }
   __name(StaticRouter2, "StaticRouter2");
   var _proto = StaticRouter2.prototype;
-  _proto.navigateTo = /* @__PURE__ */ __name(function navigateTo(location2, action) {
+  _proto.navigateTo = /* @__PURE__ */ __name(function navigateTo(location, action) {
     var _this$props = this.props, _this$props$basename = _this$props.basename, basename2 = _this$props$basename === void 0 ? "" : _this$props$basename, _this$props$context = _this$props.context, context2 = _this$props$context === void 0 ? {} : _this$props$context;
     context2.action = action;
-    context2.location = addBasename(basename2, createLocation(location2));
+    context2.location = addBasename(basename2, createLocation(location));
     context2.url = createURL(context2.location);
   }, "navigateTo");
   _proto.render = /* @__PURE__ */ __name(function render3() {
-    var _this$props2 = this.props, _this$props2$basename = _this$props2.basename, basename2 = _this$props2$basename === void 0 ? "" : _this$props2$basename, _this$props2$context = _this$props2.context, context2 = _this$props2$context === void 0 ? {} : _this$props2$context, _this$props2$location = _this$props2.location, location2 = _this$props2$location === void 0 ? "/" : _this$props2$location, rest = _objectWithoutPropertiesLoose$3(_this$props2, ["basename", "context", "location"]);
+    var _this$props2 = this.props, _this$props2$basename = _this$props2.basename, basename2 = _this$props2$basename === void 0 ? "" : _this$props2$basename, _this$props2$context = _this$props2.context, context2 = _this$props2$context === void 0 ? {} : _this$props2$context, _this$props2$location = _this$props2.location, location = _this$props2$location === void 0 ? "/" : _this$props2$location, rest = _objectWithoutPropertiesLoose$3(_this$props2, ["basename", "context", "location"]);
     var history = {
       createHref: /* @__PURE__ */ __name(function createHref(path2) {
         return addLeadingSlash(basename2 + createURL(path2));
       }, "createHref"),
       action: "POP",
-      location: stripBasename(basename2, createLocation(location2)),
+      location: stripBasename(basename2, createLocation(location)),
       push: this.handlePush,
       replace: this.handleReplace,
       go: staticHandler(),
@@ -66782,19 +66781,19 @@ __name(noop$5, "noop$5");
     var _this = this;
     return /* @__PURE__ */ React$1.createElement(context.Consumer, null, function(context2) {
       !context2 ? invariant$1() : void 0;
-      var location2 = _this.props.location || context2.location;
+      var location = _this.props.location || context2.location;
       var element2, match;
       React$1.Children.forEach(_this.props.children, function(child) {
         if (match == null && /* @__PURE__ */ React$1.isValidElement(child)) {
           element2 = child;
           var path2 = child.props.path || child.props.from;
-          match = path2 ? matchPath(location2.pathname, _extends$g({}, child.props, {
+          match = path2 ? matchPath(location.pathname, _extends$g({}, child.props, {
             path: path2
           })) : context2.match;
         }
       });
       return match ? /* @__PURE__ */ React$1.cloneElement(element2, {
-        location: location2,
+        location,
         computedMatch: match
       }) : null;
     });
@@ -66909,15 +66908,15 @@ var Link = forwardRef(function(_ref2, forwardedRef) {
   return /* @__PURE__ */ React$1.createElement(context.Consumer, null, function(context2) {
     !context2 ? invariant$1() : void 0;
     var history = context2.history;
-    var location2 = normalizeToLocation(resolveToLocation(to, context2.location), context2.location);
-    var href = location2 ? history.createHref(location2) : "";
+    var location = normalizeToLocation(resolveToLocation(to, context2.location), context2.location);
+    var href = location ? history.createHref(location) : "";
     var props = _extends$g({}, rest, {
       href,
       navigate: /* @__PURE__ */ __name(function navigate() {
-        var location22 = resolveToLocation(to, context2.location);
-        var isDuplicateNavigation = createPath(context2.location) === createPath(normalizeToLocation(location22));
+        var location2 = resolveToLocation(to, context2.location);
+        var isDuplicateNavigation = createPath(context2.location) === createPath(normalizeToLocation(location2));
         var method = replace2 || isDuplicateNavigation ? history.replace : history.push;
-        method(location22);
+        method(location2);
       }, "navigate")
     });
     if (forwardRefShim !== forwardRef) {
@@ -72667,8 +72666,8 @@ const MatchHeaders = /* @__PURE__ */ __name(({
           }), "beforeOnChange"),
           onChange: /* @__PURE__ */ __name((val) => {
             setFilesWIssues(
-              fn3(filesWIssues, (files) => {
-                files.forEach((f2, i22) => {
+              fn3(filesWIssues, (files2) => {
+                files2.forEach((f2, i22) => {
                   const isCurrentFile = fileIndex === i22;
                   if (isCurrentFile || doAllFilesHaveSameHeaders) {
                     f2.matchedHeaders[path2] = val;
@@ -72744,12 +72743,12 @@ function isBoolean(value) {
   return value === true || value === false || isObjectLike(value) && getTag(value) == "[object Boolean]";
 }
 __name(isBoolean, "isBoolean");
-function isObject2(value) {
+function isObject$1(value) {
   return typeof value === "object";
 }
-__name(isObject2, "isObject");
+__name(isObject$1, "isObject$1");
 function isObjectLike(value) {
-  return isObject2(value) && value !== null;
+  return isObject$1(value) && value !== null;
 }
 __name(isObjectLike, "isObjectLike");
 function isDefined(value) {
@@ -73124,7 +73123,7 @@ function convertMaskToIndices(matchmask = [], minMatchCharLength = Config.minMat
 __name(convertMaskToIndices, "convertMaskToIndices");
 const MAX_BITS = 32;
 function search$1(text2, pattern, patternAlphabet, {
-  location: location2 = Config.location,
+  location = Config.location,
   distance: distance2 = Config.distance,
   threshold = Config.threshold,
   findAllMatches = Config.findAllMatches,
@@ -73137,7 +73136,7 @@ function search$1(text2, pattern, patternAlphabet, {
   }
   const patternLen = pattern.length;
   const textLen = text2.length;
-  const expectedLocation = Math.max(0, Math.min(location2, textLen));
+  const expectedLocation = Math.max(0, Math.min(location, textLen));
   let currentThreshold = threshold;
   let bestLocation = expectedLocation;
   const computeMatches = minMatchCharLength > 1 || includeMatches;
@@ -73255,7 +73254,7 @@ function createPatternAlphabet(pattern) {
 __name(createPatternAlphabet, "createPatternAlphabet");
 const _BitapSearch = class _BitapSearch {
   constructor(pattern, {
-    location: location2 = Config.location,
+    location = Config.location,
     threshold = Config.threshold,
     distance: distance2 = Config.distance,
     includeMatches = Config.includeMatches,
@@ -73265,7 +73264,7 @@ const _BitapSearch = class _BitapSearch {
     ignoreLocation = Config.ignoreLocation
   } = {}) {
     this.options = {
-      location: location2,
+      location,
       threshold,
       distance: distance2,
       includeMatches,
@@ -73319,7 +73318,7 @@ const _BitapSearch = class _BitapSearch {
       return result2;
     }
     const {
-      location: location2,
+      location,
       distance: distance2,
       threshold,
       findAllMatches,
@@ -73331,7 +73330,7 @@ const _BitapSearch = class _BitapSearch {
     let hasMatches = false;
     this.chunks.forEach(({ pattern, alphabet, startIndex }) => {
       const { isMatch, score, indices } = search$1(text2, pattern, alphabet, {
-        location: location2 + startIndex,
+        location: location + startIndex,
         distance: distance2,
         threshold,
         findAllMatches,
@@ -73526,7 +73525,7 @@ __name(_InverseSuffixExactMatch, "InverseSuffixExactMatch");
 let InverseSuffixExactMatch = _InverseSuffixExactMatch;
 const _FuzzyMatch = class _FuzzyMatch extends BaseMatch {
   constructor(pattern, {
-    location: location2 = Config.location,
+    location = Config.location,
     threshold = Config.threshold,
     distance: distance2 = Config.distance,
     includeMatches = Config.includeMatches,
@@ -73537,7 +73536,7 @@ const _FuzzyMatch = class _FuzzyMatch extends BaseMatch {
   } = {}) {
     super(pattern);
     this._bitapSearch = new BitapSearch(pattern, {
-      location: location2,
+      location,
       threshold,
       distance: distance2,
       includeMatches,
@@ -73576,13 +73575,13 @@ const _IncludeMatch = class _IncludeMatch extends BaseMatch {
     return /^'(.*)$/;
   }
   search(text2) {
-    let location2 = 0;
+    let location = 0;
     let index2;
     const indices = [];
     const patternLen = this.pattern.length;
-    while ((index2 = text2.indexOf(this.pattern, location2)) > -1) {
-      location2 = index2 + patternLen;
-      indices.push([index2, location2 - 1]);
+    while ((index2 = text2.indexOf(this.pattern, location)) > -1) {
+      location = index2 + patternLen;
+      indices.push([index2, location - 1]);
     }
     const isMatch = !!indices.length;
     return {
@@ -73648,7 +73647,7 @@ const _ExtendedSearch = class _ExtendedSearch {
     minMatchCharLength = Config.minMatchCharLength,
     ignoreLocation = Config.ignoreLocation,
     findAllMatches = Config.findAllMatches,
-    location: location2 = Config.location,
+    location = Config.location,
     threshold = Config.threshold,
     distance: distance2 = Config.distance
   } = {}) {
@@ -73659,7 +73658,7 @@ const _ExtendedSearch = class _ExtendedSearch {
       minMatchCharLength,
       findAllMatches,
       ignoreLocation,
-      location: location2,
+      location,
       threshold,
       distance: distance2
     };
@@ -73751,7 +73750,7 @@ const KeyType = {
 };
 const isExpression = /* @__PURE__ */ __name((query) => !!(query[LogicalOperator.AND] || query[LogicalOperator.OR]), "isExpression");
 const isPath = /* @__PURE__ */ __name((query) => !!query[KeyType.PATH], "isPath");
-const isLeaf = /* @__PURE__ */ __name((query) => !isArray(query) && isObject2(query) && !isExpression(query), "isLeaf");
+const isLeaf = /* @__PURE__ */ __name((query) => !isArray(query) && isObject$1(query) && !isExpression(query), "isLeaf");
 const convertToExplicit = /* @__PURE__ */ __name((query) => ({
   [LogicalOperator.AND]: Object.keys(query).map((key) => ({
     [key]: query[key]
@@ -74899,245 +74898,1513 @@ const useDialog = /* @__PURE__ */ __name(({ ModalComponent }) => {
   }), []);
   return { Comp, showDialogPromise };
 }, "useDialog");
-var FileSaver_min$1 = { exports: {} };
-var FileSaver_min = FileSaver_min$1.exports;
-var hasRequiredFileSaver_min;
-function requireFileSaver_min() {
-  if (hasRequiredFileSaver_min) return FileSaver_min$1.exports;
-  hasRequiredFileSaver_min = 1;
-  (function(module2, exports2) {
-    (function(a2, b3) {
-      b3();
-    })(FileSaver_min, function() {
-      function b3(a3, b5) {
-        return "undefined" == typeof b5 ? b5 = { autoBom: false } : "object" != typeof b5 && (console.warn("Deprecated: Expected third argument to be a object"), b5 = { autoBom: !b5 }), b5.autoBom && /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(a3.type) ? new Blob(["\uFEFF", a3], { type: a3.type }) : a3;
-      }
-      __name(b3, "b");
-      function c2(a3, b5, c3) {
-        var d3 = new XMLHttpRequest();
-        d3.open("GET", a3), d3.responseType = "blob", d3.onload = function() {
-          g2(d3.response, b5, c3);
-        }, d3.onerror = function() {
-          console.error("could not download file");
-        }, d3.send();
-      }
-      __name(c2, "c");
-      function d2(a3) {
-        var b5 = new XMLHttpRequest();
-        b5.open("HEAD", a3, false);
-        try {
-          b5.send();
-        } catch (a4) {
+var ch2 = {};
+var wk = /* @__PURE__ */ __name(function(c2, id2, msg2, cb) {
+  var w2 = new Worker(ch2[id2] || (ch2[id2] = URL.createObjectURL(new Blob([
+    c2 + ';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'
+  ], { type: "text/javascript" }))));
+  w2.onmessage = function(e2) {
+    var d2 = e2.data, ed = d2.$e$;
+    if (ed) {
+      var err2 = new Error(ed[0]);
+      err2["code"] = ed[1];
+      err2.stack = ed[2];
+      cb(err2, null);
+    } else
+      cb(null, d2);
+  };
+  w2.postMessage(msg2);
+  return w2;
+}, "wk");
+var u8$1 = Uint8Array, u16$1 = Uint16Array, i32$1 = Int32Array;
+var fleb$1 = new u8$1([
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  0,
+  /* unused */
+  0,
+  0,
+  /* impossible */
+  0
+]);
+var fdeb$1 = new u8$1([
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  2,
+  2,
+  3,
+  3,
+  4,
+  4,
+  5,
+  5,
+  6,
+  6,
+  7,
+  7,
+  8,
+  8,
+  9,
+  9,
+  10,
+  10,
+  11,
+  11,
+  12,
+  12,
+  13,
+  13,
+  /* unused */
+  0,
+  0
+]);
+var clim$1 = new u8$1([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
+var freb$1 = /* @__PURE__ */ __name(function(eb, start2) {
+  var b3 = new u16$1(31);
+  for (var i2 = 0; i2 < 31; ++i2) {
+    b3[i2] = start2 += 1 << eb[i2 - 1];
+  }
+  var r2 = new i32$1(b3[30]);
+  for (var i2 = 1; i2 < 30; ++i2) {
+    for (var j2 = b3[i2]; j2 < b3[i2 + 1]; ++j2) {
+      r2[j2] = j2 - b3[i2] << 5 | i2;
+    }
+  }
+  return { b: b3, r: r2 };
+}, "freb$1");
+var _a$1 = freb$1(fleb$1, 2), fl$1 = _a$1.b, revfl$1 = _a$1.r;
+fl$1[28] = 258, revfl$1[258] = 28;
+var _b$1 = freb$1(fdeb$1, 0), revfd = _b$1.r;
+var rev$1 = new u16$1(32768);
+for (var i$2 = 0; i$2 < 32768; ++i$2) {
+  var x$2 = (i$2 & 43690) >> 1 | (i$2 & 21845) << 1;
+  x$2 = (x$2 & 52428) >> 2 | (x$2 & 13107) << 2;
+  x$2 = (x$2 & 61680) >> 4 | (x$2 & 3855) << 4;
+  rev$1[i$2] = ((x$2 & 65280) >> 8 | (x$2 & 255) << 8) >> 1;
+}
+var hMap$1 = /* @__PURE__ */ __name(function(cd, mb, r2) {
+  var s2 = cd.length;
+  var i2 = 0;
+  var l2 = new u16$1(mb);
+  for (; i2 < s2; ++i2) {
+    if (cd[i2])
+      ++l2[cd[i2] - 1];
+  }
+  var le = new u16$1(mb);
+  for (i2 = 1; i2 < mb; ++i2) {
+    le[i2] = le[i2 - 1] + l2[i2 - 1] << 1;
+  }
+  var co;
+  if (r2) {
+    co = new u16$1(1 << mb);
+    var rvb = 15 - mb;
+    for (i2 = 0; i2 < s2; ++i2) {
+      if (cd[i2]) {
+        var sv = i2 << 4 | cd[i2];
+        var r_1 = mb - cd[i2];
+        var v2 = le[cd[i2] - 1]++ << r_1;
+        for (var m2 = v2 | (1 << r_1) - 1; v2 <= m2; ++v2) {
+          co[rev$1[v2] >> rvb] = sv;
         }
-        return 200 <= b5.status && 299 >= b5.status;
       }
-      __name(d2, "d");
-      function e2(a3) {
-        try {
-          a3.dispatchEvent(new MouseEvent("click"));
-        } catch (c3) {
-          var b5 = document.createEvent("MouseEvents");
-          b5.initMouseEvent("click", true, true, window, 0, 0, 0, 80, 20, false, false, false, false, 0, null), a3.dispatchEvent(b5);
-        }
+    }
+  } else {
+    co = new u16$1(s2);
+    for (i2 = 0; i2 < s2; ++i2) {
+      if (cd[i2]) {
+        co[i2] = rev$1[le[cd[i2] - 1]++] >> 15 - cd[i2];
       }
-      __name(e2, "e");
-      var f2 = "object" == typeof window && window.window === window ? window : "object" == typeof self && self.self === self ? self : "object" == typeof commonjsGlobal$1 && commonjsGlobal$1.global === commonjsGlobal$1 ? commonjsGlobal$1 : void 0, a2 = f2.navigator && /Macintosh/.test(navigator.userAgent) && /AppleWebKit/.test(navigator.userAgent) && !/Safari/.test(navigator.userAgent), g2 = f2.saveAs || ("object" != typeof window || window !== f2 ? function() {
-      } : "download" in HTMLAnchorElement.prototype && !a2 ? function(b5, g3, h2) {
-        var i2 = f2.URL || f2.webkitURL, j2 = document.createElement("a");
-        g3 = g3 || b5.name || "download", j2.download = g3, j2.rel = "noopener", "string" == typeof b5 ? (j2.href = b5, j2.origin === location.origin ? e2(j2) : d2(j2.href) ? c2(b5, g3, h2) : e2(j2, j2.target = "_blank")) : (j2.href = i2.createObjectURL(b5), setTimeout(function() {
-          i2.revokeObjectURL(j2.href);
-        }, 4e4), setTimeout(function() {
-          e2(j2);
-        }, 0));
-      } : "msSaveOrOpenBlob" in navigator ? function(f3, g3, h2) {
-        if (g3 = g3 || f3.name || "download", "string" != typeof f3) navigator.msSaveOrOpenBlob(b3(f3, h2), g3);
-        else if (d2(f3)) c2(f3, g3, h2);
-        else {
-          var i2 = document.createElement("a");
-          i2.href = f3, i2.target = "_blank", setTimeout(function() {
-            e2(i2);
-          });
-        }
-      } : function(b5, d3, e3, g3) {
-        if (g3 = g3 || open("", "_blank"), g3 && (g3.document.title = g3.document.body.innerText = "downloading..."), "string" == typeof b5) return c2(b5, d3, e3);
-        var h2 = "application/octet-stream" === b5.type, i2 = /constructor/i.test(f2.HTMLElement) || f2.safari, j2 = /CriOS\/[\d]+/.test(navigator.userAgent);
-        if ((j2 || h2 && i2 || a2) && "undefined" != typeof FileReader) {
-          var k2 = new FileReader();
-          k2.onloadend = function() {
-            var a3 = k2.result;
-            a3 = j2 ? a3 : a3.replace(/^data:[^;]*;/, "data:attachment/file;"), g3 ? g3.location.href = a3 : location = a3, g3 = null;
-          }, k2.readAsDataURL(b5);
-        } else {
-          var l2 = f2.URL || f2.webkitURL, m2 = l2.createObjectURL(b5);
-          g3 ? g3.location = m2 : location.href = m2, g3 = null, setTimeout(function() {
-            l2.revokeObjectURL(m2);
-          }, 4e4);
-        }
-      });
-      f2.saveAs = g2.saveAs = g2, module2.exports = g2;
+    }
+  }
+  return co;
+}, "hMap$1");
+var flt$1 = new u8$1(288);
+for (var i$2 = 0; i$2 < 144; ++i$2)
+  flt$1[i$2] = 8;
+for (var i$2 = 144; i$2 < 256; ++i$2)
+  flt$1[i$2] = 9;
+for (var i$2 = 256; i$2 < 280; ++i$2)
+  flt$1[i$2] = 7;
+for (var i$2 = 280; i$2 < 288; ++i$2)
+  flt$1[i$2] = 8;
+var fdt$1 = new u8$1(32);
+for (var i$2 = 0; i$2 < 32; ++i$2)
+  fdt$1[i$2] = 5;
+var flm = /* @__PURE__ */ hMap$1(flt$1, 9, 0);
+var fdm = /* @__PURE__ */ hMap$1(fdt$1, 5, 0);
+var shft$1 = /* @__PURE__ */ __name(function(p2) {
+  return (p2 + 7) / 8 | 0;
+}, "shft$1");
+var slc$1 = /* @__PURE__ */ __name(function(v2, s2, e2) {
+  if (s2 == null || s2 < 0)
+    s2 = 0;
+  if (e2 == null || e2 > v2.length)
+    e2 = v2.length;
+  return new u8$1(v2.subarray(s2, e2));
+}, "slc$1");
+var ec$1 = [
+  "unexpected EOF",
+  "invalid block type",
+  "invalid length/literal",
+  "invalid distance",
+  "stream finished",
+  "no stream handler",
+  ,
+  // determined by compression function
+  "no callback",
+  "invalid UTF-8 data",
+  "invalid extra field",
+  "date not in range 1980-2099",
+  "filename too long",
+  "stream finishing",
+  "invalid zip data",
+  // determined by unknown compression method
+  "comment too long"
+];
+var err$1 = /* @__PURE__ */ __name(function(ind, msg2, nt) {
+  var e2 = new Error(msg2 || ec$1[ind]);
+  e2.code = ind;
+  if (Error.captureStackTrace)
+    Error.captureStackTrace(e2, err$1);
+  if (!nt)
+    throw e2;
+  return e2;
+}, "err$1");
+var wbits = /* @__PURE__ */ __name(function(d2, p2, v2) {
+  v2 <<= p2 & 7;
+  var o2 = p2 / 8 | 0;
+  d2[o2] |= v2;
+  d2[o2 + 1] |= v2 >> 8;
+}, "wbits");
+var wbits16 = /* @__PURE__ */ __name(function(d2, p2, v2) {
+  v2 <<= p2 & 7;
+  var o2 = p2 / 8 | 0;
+  d2[o2] |= v2;
+  d2[o2 + 1] |= v2 >> 8;
+  d2[o2 + 2] |= v2 >> 16;
+}, "wbits16");
+var hTree = /* @__PURE__ */ __name(function(d2, mb) {
+  var t2 = [];
+  for (var i2 = 0; i2 < d2.length; ++i2) {
+    if (d2[i2])
+      t2.push({ s: i2, f: d2[i2] });
+  }
+  var s2 = t2.length;
+  var t22 = t2.slice();
+  if (s2 <= 1) {
+    var c2 = s2 && t2[0].s;
+    var v2 = new u8$1(c2 + 1);
+    v2[c2] = 1;
+    return { t: v2, l: 1 };
+  }
+  t2.sort(function(a2, b3) {
+    return a2.f - b3.f;
+  });
+  t2.push({ s: -1, f: 25001 });
+  var l2 = t2[0], r2 = t2[1], i0 = 0, i1 = 1, i22 = 2;
+  t2[0] = { s: -1, f: l2.f + r2.f, l: l2, r: r2 };
+  while (i1 != s2 - 1) {
+    l2 = t2[t2[i0].f < t2[i22].f ? i0++ : i22++];
+    r2 = t2[i0 != i1 && t2[i0].f < t2[i22].f ? i0++ : i22++];
+    t2[i1++] = { s: -1, f: l2.f + r2.f, l: l2, r: r2 };
+  }
+  var maxSym = t22[0].s;
+  for (var i2 = 1; i2 < s2; ++i2) {
+    if (t22[i2].s > maxSym)
+      maxSym = t22[i2].s;
+  }
+  var tr = new u16$1(maxSym + 1);
+  var mbt = ln(t2[i1 - 1], tr, 0);
+  if (mbt > mb) {
+    var i2 = 0, dt = 0;
+    var lft = mbt - mb, cst = 1 << lft;
+    t22.sort(function(a2, b3) {
+      return tr[b3.s] - tr[a2.s] || a2.f - b3.f;
     });
-  })(FileSaver_min$1);
-  return FileSaver_min$1.exports;
+    for (; i2 < s2; ++i2) {
+      var i2_1 = t22[i2].s;
+      if (tr[i2_1] > mb) {
+        dt += cst - (1 << mbt - tr[i2_1]);
+        tr[i2_1] = mb;
+      } else
+        break;
+    }
+    dt >>= lft;
+    while (dt > 0) {
+      var i2_2 = t22[i2].s;
+      if (tr[i2_2] < mb)
+        dt -= 1 << mb - tr[i2_2]++ - 1;
+      else
+        ++i2;
+    }
+    for (; i2 >= 0 && dt; --i2) {
+      var i2_3 = t22[i2].s;
+      if (tr[i2_3] == mb) {
+        --tr[i2_3];
+        ++dt;
+      }
+    }
+    mbt = mb;
+  }
+  return { t: new u8$1(tr), l: mbt };
+}, "hTree");
+var ln = /* @__PURE__ */ __name(function(n2, l2, d2) {
+  return n2.s == -1 ? Math.max(ln(n2.l, l2, d2 + 1), ln(n2.r, l2, d2 + 1)) : l2[n2.s] = d2;
+}, "ln");
+var lc = /* @__PURE__ */ __name(function(c2) {
+  var s2 = c2.length;
+  while (s2 && !c2[--s2])
+    ;
+  var cl = new u16$1(++s2);
+  var cli = 0, cln = c2[0], cls = 1;
+  var w2 = /* @__PURE__ */ __name(function(v2) {
+    cl[cli++] = v2;
+  }, "w");
+  for (var i2 = 1; i2 <= s2; ++i2) {
+    if (c2[i2] == cln && i2 != s2)
+      ++cls;
+    else {
+      if (!cln && cls > 2) {
+        for (; cls > 138; cls -= 138)
+          w2(32754);
+        if (cls > 2) {
+          w2(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
+          cls = 0;
+        }
+      } else if (cls > 3) {
+        w2(cln), --cls;
+        for (; cls > 6; cls -= 6)
+          w2(8304);
+        if (cls > 2)
+          w2(cls - 3 << 5 | 8208), cls = 0;
+      }
+      while (cls--)
+        w2(cln);
+      cls = 1;
+      cln = c2[i2];
+    }
+  }
+  return { c: cl.subarray(0, cli), n: s2 };
+}, "lc");
+var clen = /* @__PURE__ */ __name(function(cf, cl) {
+  var l2 = 0;
+  for (var i2 = 0; i2 < cl.length; ++i2)
+    l2 += cf[i2] * cl[i2];
+  return l2;
+}, "clen");
+var wfblk = /* @__PURE__ */ __name(function(out, pos, dat) {
+  var s2 = dat.length;
+  var o2 = shft$1(pos + 2);
+  out[o2] = s2;
+  out[o2 + 1] = s2 >> 8;
+  out[o2 + 2] = out[o2] ^ 255;
+  out[o2 + 3] = out[o2 + 1] ^ 255;
+  for (var i2 = 0; i2 < s2; ++i2)
+    out[o2 + i2 + 4] = dat[i2];
+  return (o2 + 4 + s2) * 8;
+}, "wfblk");
+var wblk = /* @__PURE__ */ __name(function(dat, out, final, syms, lf, df, eb, li, bs, bl, p2) {
+  wbits(out, p2++, final);
+  ++lf[256];
+  var _a2 = hTree(lf, 15), dlt = _a2.t, mlb = _a2.l;
+  var _b2 = hTree(df, 15), ddt = _b2.t, mdb = _b2.l;
+  var _c2 = lc(dlt), lclt = _c2.c, nlc = _c2.n;
+  var _d2 = lc(ddt), lcdt = _d2.c, ndc = _d2.n;
+  var lcfreq = new u16$1(19);
+  for (var i2 = 0; i2 < lclt.length; ++i2)
+    ++lcfreq[lclt[i2] & 31];
+  for (var i2 = 0; i2 < lcdt.length; ++i2)
+    ++lcfreq[lcdt[i2] & 31];
+  var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
+  var nlcc = 19;
+  for (; nlcc > 4 && !lct[clim$1[nlcc - 1]]; --nlcc)
+    ;
+  var flen = bl + 5 << 3;
+  var ftlen = clen(lf, flt$1) + clen(df, fdt$1) + eb;
+  var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
+  if (bs >= 0 && flen <= ftlen && flen <= dtlen)
+    return wfblk(out, p2, dat.subarray(bs, bs + bl));
+  var lm, ll, dm, dl;
+  wbits(out, p2, 1 + (dtlen < ftlen)), p2 += 2;
+  if (dtlen < ftlen) {
+    lm = hMap$1(dlt, mlb, 0), ll = dlt, dm = hMap$1(ddt, mdb, 0), dl = ddt;
+    var llm = hMap$1(lct, mlcb, 0);
+    wbits(out, p2, nlc - 257);
+    wbits(out, p2 + 5, ndc - 1);
+    wbits(out, p2 + 10, nlcc - 4);
+    p2 += 14;
+    for (var i2 = 0; i2 < nlcc; ++i2)
+      wbits(out, p2 + 3 * i2, lct[clim$1[i2]]);
+    p2 += 3 * nlcc;
+    var lcts = [lclt, lcdt];
+    for (var it = 0; it < 2; ++it) {
+      var clct = lcts[it];
+      for (var i2 = 0; i2 < clct.length; ++i2) {
+        var len = clct[i2] & 31;
+        wbits(out, p2, llm[len]), p2 += lct[len];
+        if (len > 15)
+          wbits(out, p2, clct[i2] >> 5 & 127), p2 += clct[i2] >> 12;
+      }
+    }
+  } else {
+    lm = flm, ll = flt$1, dm = fdm, dl = fdt$1;
+  }
+  for (var i2 = 0; i2 < li; ++i2) {
+    var sym = syms[i2];
+    if (sym > 255) {
+      var len = sym >> 18 & 31;
+      wbits16(out, p2, lm[len + 257]), p2 += ll[len + 257];
+      if (len > 7)
+        wbits(out, p2, sym >> 23 & 31), p2 += fleb$1[len];
+      var dst = sym & 31;
+      wbits16(out, p2, dm[dst]), p2 += dl[dst];
+      if (dst > 3)
+        wbits16(out, p2, sym >> 5 & 8191), p2 += fdeb$1[dst];
+    } else {
+      wbits16(out, p2, lm[sym]), p2 += ll[sym];
+    }
+  }
+  wbits16(out, p2, lm[256]);
+  return p2 + ll[256];
+}, "wblk");
+var deo = /* @__PURE__ */ new i32$1([65540, 131080, 131088, 131104, 262176, 1048704, 1048832, 2114560, 2117632]);
+var et$1 = /* @__PURE__ */ new u8$1(0);
+var dflt = /* @__PURE__ */ __name(function(dat, lvl, plvl, pre, post, st) {
+  var s2 = st.z == null ? dat.length : st.z;
+  var o2 = new u8$1(pre + s2 + 5 * (1 + Math.ceil(s2 / 7e3)) + post);
+  var w2 = o2.subarray(pre, o2.length - post);
+  var lst = st.l;
+  var pos = (st.r || 0) & 7, wi = st.w || 0;
+  if (lvl) {
+    if (pos)
+      w2[0] = st.r >> 3;
+    var opt = deo[lvl - 1];
+    var n2 = opt >> 13, c2 = opt & 8191;
+    var msk_1 = (1 << plvl) - 1;
+    var prev = st.p || new u16$1(32768), head = st.h || new u16$1(msk_1 + 1);
+    var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
+    var hsh = /* @__PURE__ */ __name(function(i3) {
+      return (dat[i3] ^ dat[i3 + 1] << bs1_1 ^ dat[i3 + 2] << bs2_1) & msk_1;
+    }, "hsh");
+    var syms = new i32$1(25e3);
+    var lf = new u16$1(288), df = new u16$1(32);
+    var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, bs = wi;
+    for (; i2 + 2 < s2; ++i2) {
+      var hv = hsh(i2);
+      var imod = i2 & 32767, pimod = head[hv];
+      prev[imod] = pimod;
+      head[hv] = imod;
+      if (wi <= i2) {
+        var rem = s2 - i2;
+        if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
+          pos = wblk(dat, w2, 0, syms, lf, df, eb, li, bs, i2 - bs, pos);
+          li = lc_1 = eb = 0, bs = i2;
+          for (var j2 = 0; j2 < 286; ++j2)
+            lf[j2] = 0;
+          for (var j2 = 0; j2 < 30; ++j2)
+            df[j2] = 0;
+        }
+        var l2 = 2, d2 = 0, ch_1 = c2, dif = imod - pimod & 32767;
+        if (rem > 2 && hv == hsh(i2 - dif)) {
+          var maxn = Math.min(n2, rem) - 1;
+          var maxd = Math.min(32767, i2);
+          var ml = Math.min(258, rem);
+          while (dif <= maxd && --ch_1 && imod != pimod) {
+            if (dat[i2 + l2] == dat[i2 + l2 - dif]) {
+              var nl = 0;
+              for (; nl < ml && dat[i2 + nl] == dat[i2 + nl - dif]; ++nl)
+                ;
+              if (nl > l2) {
+                l2 = nl, d2 = dif;
+                if (nl > maxn)
+                  break;
+                var mmd = Math.min(dif, nl - 2);
+                var md = 0;
+                for (var j2 = 0; j2 < mmd; ++j2) {
+                  var ti = i2 - dif + j2 & 32767;
+                  var pti = prev[ti];
+                  var cd = ti - pti & 32767;
+                  if (cd > md)
+                    md = cd, pimod = ti;
+                }
+              }
+            }
+            imod = pimod, pimod = prev[imod];
+            dif += imod - pimod & 32767;
+          }
+        }
+        if (d2) {
+          syms[li++] = 268435456 | revfl$1[l2] << 18 | revfd[d2];
+          var lin = revfl$1[l2] & 31, din = revfd[d2] & 31;
+          eb += fleb$1[lin] + fdeb$1[din];
+          ++lf[257 + lin];
+          ++df[din];
+          wi = i2 + l2;
+          ++lc_1;
+        } else {
+          syms[li++] = dat[i2];
+          ++lf[dat[i2]];
+        }
+      }
+    }
+    for (i2 = Math.max(i2, wi); i2 < s2; ++i2) {
+      syms[li++] = dat[i2];
+      ++lf[dat[i2]];
+    }
+    pos = wblk(dat, w2, lst, syms, lf, df, eb, li, bs, i2 - bs, pos);
+    if (!lst) {
+      st.r = pos & 7 | w2[pos / 8 | 0] << 3;
+      pos -= 7;
+      st.h = head, st.p = prev, st.i = i2;
+    }
+  } else {
+    var z2 = Math.max(s2, wi + lst);
+    for (var i2 = wi; i2 < z2; i2 += 65535) {
+      var e2 = i2 + 65535;
+      if (e2 >= s2) {
+        w2[pos / 8 | 0] = lst;
+        e2 = s2;
+      }
+      pos = wfblk(w2, pos + 1, dat.subarray(i2, e2));
+    }
+    st.i = s2;
+  }
+  return slc$1(o2, 0, pre + shft$1(pos) + post);
+}, "dflt");
+var crct = /* @__PURE__ */ function() {
+  var t2 = new Int32Array(256);
+  for (var i2 = 0; i2 < 256; ++i2) {
+    var c2 = i2, k2 = 9;
+    while (--k2)
+      c2 = (c2 & 1 && -306674912) ^ c2 >>> 1;
+    t2[i2] = c2;
+  }
+  return t2;
+}();
+var crc = /* @__PURE__ */ __name(function() {
+  var c2 = -1;
+  return {
+    p: /* @__PURE__ */ __name(function(d2) {
+      var cr = c2;
+      for (var i2 = 0; i2 < d2.length; ++i2)
+        cr = crct[cr & 255 ^ d2[i2]] ^ cr >>> 8;
+      c2 = cr;
+    }, "p"),
+    d: /* @__PURE__ */ __name(function() {
+      return ~c2;
+    }, "d")
+  };
+}, "crc");
+var dopt = /* @__PURE__ */ __name(function(dat, opt, pre, post, st) {
+  if (!st) {
+    st = { l: 1 };
+    if (opt.dictionary) {
+      var dict = opt.dictionary.subarray(-32768);
+      var newDat = new u8$1(dict.length + dat.length);
+      newDat.set(dict);
+      newDat.set(dat, dict.length);
+      dat = newDat;
+      st.w = dict.length;
+    }
+  }
+  return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
+}, "dopt");
+var mrg = /* @__PURE__ */ __name(function(a2, b3) {
+  var o2 = {};
+  for (var k2 in a2)
+    o2[k2] = a2[k2];
+  for (var k2 in b3)
+    o2[k2] = b3[k2];
+  return o2;
+}, "mrg");
+var wcln = /* @__PURE__ */ __name(function(fn4, fnStr, td2) {
+  var dt = fn4();
+  var st = fn4.toString();
+  var ks = st.slice(st.indexOf("[") + 1, st.lastIndexOf("]")).replace(/\s+/g, "").split(",");
+  for (var i2 = 0; i2 < dt.length; ++i2) {
+    var v2 = dt[i2], k2 = ks[i2];
+    if (typeof v2 == "function") {
+      fnStr += ";" + k2 + "=";
+      var st_1 = v2.toString();
+      if (v2.prototype) {
+        if (st_1.indexOf("[native code]") != -1) {
+          var spInd = st_1.indexOf(" ", 8) + 1;
+          fnStr += st_1.slice(spInd, st_1.indexOf("(", spInd));
+        } else {
+          fnStr += st_1;
+          for (var t2 in v2.prototype)
+            fnStr += ";" + k2 + ".prototype." + t2 + "=" + v2.prototype[t2].toString();
+        }
+      } else
+        fnStr += st_1;
+    } else
+      td2[k2] = v2;
+  }
+  return fnStr;
+}, "wcln");
+var ch = [];
+var wrkr = /* @__PURE__ */ __name(function(fns, init, exec, id2, cb) {
+  if (!ch[id2]) {
+    var fnStr = "", td_1 = {};
+    for (var i2 = 0; i2 < fns.length; ++i2)
+      fnStr = wcln(fns[i2], fnStr, td_1);
+    ch[id2] = { c: fnStr, e: td_1 };
+  }
+  var td2 = mrg({}, ch[id2].e);
+  return wk(ch[id2].c + ";$x$=" + exec.toString() + ";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];" + init + "}", id2, td2, cb);
+}, "wrkr");
+var bDflt = /* @__PURE__ */ __name(function() {
+  return [u8$1, u16$1, i32$1, fleb$1, fdeb$1, clim$1, revfl$1, revfd, flm, flt$1, fdm, fdt$1, rev$1, deo, et$1, hMap$1, wbits, wbits16, hTree, ln, lc, clen, wfblk, wblk, shft$1, slc$1, dflt, dopt, deflateSync, pbf];
+}, "bDflt");
+var pbf = /* @__PURE__ */ __name(function(msg2) {
+  return postMessage(msg2, [msg2.buffer]);
+}, "pbf");
+var cbify = /* @__PURE__ */ __name(function(dat, opts2, fns, exec, id2, cb) {
+  var w2 = wrkr(fns, "onmessage=$x$", exec, id2, function(err2, dat2) {
+    w2.terminate();
+    cb(err2, dat2);
+  });
+  w2.postMessage([dat, opts2], opts2.consume ? [dat.buffer] : []);
+  return function() {
+    w2.terminate();
+  };
+}, "cbify");
+var wbytes = /* @__PURE__ */ __name(function(d2, b3, v2) {
+  for (; v2; ++b3)
+    d2[b3] = v2, v2 >>>= 8;
+}, "wbytes");
+var wbytes8 = /* @__PURE__ */ __name(function(d2, b3, v2) {
+  for (; v2; ++b3)
+    v2 -= d2[b3] = v2 % 256, v2 /= 256;
+}, "wbytes8");
+function deflate(data, opts2, cb) {
+  if (!cb)
+    cb = opts2, opts2 = {};
+  if (typeof cb != "function")
+    err$1(7);
+  return cbify(data, opts2, [
+    bDflt
+  ], function(ev) {
+    return pbf(deflateSync(ev.data[0], ev.data[1]));
+  }, 0, cb);
 }
-__name(requireFileSaver_min, "requireFileSaver_min");
-var FileSaver_minExports = requireFileSaver_min();
-const FileSaver = /* @__PURE__ */ getDefaultExportFromCjs(FileSaver_minExports);
-function generateWorkbookXml(_ref) {
-  var sheets = _ref.sheets, stickyRowsCount = _ref.stickyRowsCount, stickyColumnsCount = _ref.stickyColumnsCount;
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mx="http://schemas.microsoft.com/office/mac/excel/2008/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mv="urn:schemas-microsoft-com:mac:vml" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main"><workbookPr/>' + (stickyRowsCount || stickyColumnsCount ? "<bookViews><workbookView/></bookViews>" : "") + "<sheets>" + sheets.map(function(_ref2) {
-    var id2 = _ref2.id, name2 = _ref2.name;
-    return '<sheet name="'.concat(name2, '" sheetId="').concat(id2, '" r:id="rId').concat(id2, '"/>');
-  }).join("") + "</sheets><definedNames/><calcPr/></workbook>";
+__name(deflate, "deflate");
+function deflateSync(data, opts2) {
+  return dopt(data, opts2 || {}, 0, 0);
 }
-__name(generateWorkbookXml, "generateWorkbookXml");
-function generateWorkbookXmlRels(_ref) {
-  var sheets = _ref.sheets;
-  return '<?xml version="1.0" ?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map(function(_ref2) {
-    var id2 = _ref2.id;
-    return '<Relationship Id="rId'.concat(id2, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet').concat(id2, '.xml"/>');
-  }).join("") + '<Relationship Id="rId'.concat(sheets.length + 1, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>') + '<Relationship Id="rId'.concat(sheets.length + 2, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>') + "</Relationships>";
+__name(deflateSync, "deflateSync");
+var fltn = /* @__PURE__ */ __name(function(d2, p2, t2, o2) {
+  for (var k2 in d2) {
+    var val = d2[k2], n2 = p2 + k2, op = o2;
+    if (Array.isArray(val))
+      op = mrg(o2, val[1]), val = val[0];
+    if (ArrayBuffer.isView(val))
+      t2[n2] = [val, op];
+    else {
+      t2[n2 += "/"] = [new u8$1(0), op];
+      fltn(val, n2, t2, o2);
+    }
+  }
+}, "fltn");
+var te = typeof TextEncoder != "undefined" && /* @__PURE__ */ new TextEncoder();
+var td$1 = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
+var tds$1 = 0;
+try {
+  td$1.decode(et$1, { stream: true });
+  tds$1 = 1;
+} catch (e2) {
 }
-__name(generateWorkbookXmlRels, "generateWorkbookXmlRels");
-const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
-const contentTypes = '<?xml version="1.0" ?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default ContentType="application/xml" Extension="xml"/><Default ContentType="application/vnd.openxmlformats-package.relationships+xml" Extension="rels"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml" PartName="/xl/worksheets/sheet1.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml" PartName="/xl/workbook.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml" PartName="/xl/sharedStrings.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml" PartName="/xl/styles.xml"/></Types>';
-function escapeXmlCharacters(string2, _ref) {
-  var attribute = _ref.attribute;
-  string2 = string2.replace(AMPERSAND_REGEXP, "&amp;").replace(GREATER_THAN_REGEXP, "&gt;").replace(LESS_THAN_REGEXP, "&lt;");
-  if (attribute) {
-    string2 = string2.replace(SINGLE_QUOTE_REGEXP, "&apos;").replace(DOUBLE_QUOTE_REGEXP, "&quot;");
+function strToU8(str, latin1) {
+  var i2;
+  if (te)
+    return te.encode(str);
+  var l2 = str.length;
+  var ar = new u8$1(str.length + (str.length >> 1));
+  var ai = 0;
+  var w2 = /* @__PURE__ */ __name(function(v2) {
+    ar[ai++] = v2;
+  }, "w");
+  for (var i2 = 0; i2 < l2; ++i2) {
+    if (ai + 5 > ar.length) {
+      var n2 = new u8$1(ai + 8 + (l2 - i2 << 1));
+      n2.set(ar);
+      ar = n2;
+    }
+    var c2 = str.charCodeAt(i2);
+    if (c2 < 128 || latin1)
+      w2(c2);
+    else if (c2 < 2048)
+      w2(192 | c2 >> 6), w2(128 | c2 & 63);
+    else if (c2 > 55295 && c2 < 57344)
+      c2 = 65536 + ((c2 & 1023) << 10) | str.charCodeAt(++i2) & 1023, w2(240 | c2 >> 18), w2(128 | c2 >> 12 & 63), w2(128 | c2 >> 6 & 63), w2(128 | c2 & 63);
+    else
+      w2(224 | c2 >> 12), w2(128 | c2 >> 6 & 63), w2(128 | c2 & 63);
+  }
+  return slc$1(ar, 0, ai);
+}
+__name(strToU8, "strToU8");
+var exfl = /* @__PURE__ */ __name(function(ex) {
+  var le = 0;
+  if (ex) {
+    for (var k2 in ex) {
+      var l2 = ex[k2].length;
+      le += l2 + 4;
+    }
+  }
+  if (le > 65535)
+    err$1(9);
+  return le;
+}, "exfl");
+var z64es = /* @__PURE__ */ __name(function(su, sc, lh) {
+  return Math.max(su, sc, lh) > 4294967295 ? lh < 0 ? 20 : 28 : 0;
+}, "z64es");
+var wzh = /* @__PURE__ */ __name(function(d2, b3, f2, fn4, u2, c2, ce, co) {
+  var fl2 = fn4.length, col = co && co.length;
+  var ex = f2.extra, su = f2.size;
+  if (ex && ex[1])
+    err$1(9);
+  wbytes(d2, b3, ce >= 0 ? 33639248 : 67324752), b3 += 4;
+  if (ce >= 0)
+    d2[b3++] = 20, d2[b3++] = f2.os;
+  d2[b3] = 20, b3 += 2;
+  d2[b3++] = f2.flag << 1 | (c2 < 0 && 8), d2[b3++] = u2 && 8;
+  d2[b3++] = f2.compression, d2[b3++] = f2.compression >> 8;
+  var dt = new Date(f2.mtime == null ? Date.now() : f2.mtime), y2 = dt.getFullYear() - 1980;
+  if (y2 < 0 || y2 > 119)
+    err$1(10);
+  wbytes(d2, b3, y2 << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b3 += 4;
+  if (c2 >= 0) {
+    var z64s = z64es(su, c2, ce);
+    if (z64s) {
+      var z64e = new u8$1(z64s - 4);
+      ex = mrg(ex || {}, { 1: z64e });
+      wbytes8(z64e, 0, su);
+      wbytes8(z64e, 8, c2);
+      if (ce >= 0) {
+        wbytes8(z64e, 16, ce);
+        ce = 4294967295;
+      }
+      su = c2 = 4294967295;
+    }
+    wbytes(d2, b3, f2.crc);
+    wbytes(d2, b3 + 4, c2);
+    wbytes(d2, b3 + 8, su);
+  }
+  wbytes(d2, b3 + 12, fl2);
+  wbytes(d2, b3 + 14, exfl(ex)), b3 += 16;
+  if (ce >= 0) {
+    wbytes(d2, b3, col);
+    wbytes(d2, b3 + 6, f2.attrs);
+    wbytes(d2, b3 + 10, ce), b3 += 14;
+  }
+  d2.set(fn4, b3);
+  b3 += fl2;
+  for (var k2 in ex) {
+    var exf = ex[k2], l2 = exf.length;
+    wbytes(d2, b3, +k2);
+    wbytes(d2, b3 + 2, l2);
+    d2.set(exf, b3 + 4), b3 += 4 + l2;
+  }
+  if (col)
+    d2.set(co, b3), b3 += col;
+  return b3;
+}, "wzh");
+var zfl = /* @__PURE__ */ __name(function(c2, e2) {
+  return c2 > 65535 || e2 > 4294967295 ? 98 : 22;
+}, "zfl");
+var wzf = /* @__PURE__ */ __name(function(o2, b3, p2, c2, d2, e2) {
+  if (c2 > 65535 || e2 > 4294967295) {
+    wbytes(o2, b3, 101075792);
+    o2[b3 + 4] = 44;
+    o2[b3 + 12] = o2[b3 + 14] = 45;
+    wbytes8(o2, b3 + 24, c2);
+    wbytes8(o2, b3 + 32, c2);
+    wbytes8(o2, b3 + 40, d2);
+    wbytes8(o2, b3 + 48, e2);
+    wbytes(o2, b3 + 56, 117853008);
+    wbytes8(o2, b3 + 64, b3 + p2);
+    o2[b3 + 72] = 1;
+    c2 = 65535, d2 = e2 = 4294967295, b3 += 76;
+  }
+  wbytes(o2, b3, 101010256);
+  wbytes(o2, b3 + 8, c2);
+  wbytes(o2, b3 + 10, c2);
+  wbytes(o2, b3 + 12, d2);
+  wbytes(o2, b3 + 16, e2);
+}, "wzf");
+function zip(data, opts2, cb) {
+  if (!cb)
+    cb = opts2, opts2 = {};
+  if (typeof cb != "function")
+    err$1(7);
+  var r2 = /* @__PURE__ */ Object.create(null);
+  fltn(data, "", r2, opts2);
+  var k2 = Object.keys(r2);
+  var lft = k2.length, o2 = 0, tot = 0;
+  var slft = lft, files2 = new Array(lft);
+  var term = [];
+  var tAll = /* @__PURE__ */ __name(function() {
+    for (var i3 = 0; i3 < term.length; ++i3)
+      term[i3]();
+  }, "tAll");
+  var cbd = /* @__PURE__ */ __name(function(a2, b3) {
+    mt(function() {
+      cb(a2, b3);
+    });
+  }, "cbd");
+  mt(function() {
+    cbd = cb;
+  });
+  var cbf = /* @__PURE__ */ __name(function() {
+    var out = new u8$1(tot + zfl(slft, o2)), oe = o2, cdl = tot - o2;
+    for (var i3 = 0; i3 < slft; ++i3) {
+      var f2 = files2[i3];
+      try {
+        out.set(f2.c, wzh(out, f2.o, f2, f2.f, f2.u, f2.c.length, -1));
+        o2 = wzh(out, o2, f2, f2.f, f2.u, f2.c.length, f2.o, f2.m);
+      } catch (e2) {
+        return cbd(e2, null);
+      }
+    }
+    wzf(out, o2, 0, files2.length, cdl, oe);
+    cbd(null, out);
+  }, "cbf");
+  if (!lft)
+    cbf();
+  var _loop_1 = /* @__PURE__ */ __name(function(i3) {
+    var fn4 = k2[i3];
+    var _a2 = r2[fn4], file = _a2[0], p2 = _a2[1];
+    var c2 = crc(), size3 = file.length;
+    c2.p(file);
+    var f2 = strToU8(fn4), s2 = f2.length;
+    var com = p2.comment, m2 = com && strToU8(com), ms = m2 ? m2.length : 0;
+    var exl;
+    var compression = p2.level == 0 ? 0 : 8;
+    var cbl = /* @__PURE__ */ __name(function(e2, d2) {
+      if (e2) {
+        i3 = slft;
+        tAll();
+        cbd(e2, null);
+      } else {
+        var l2 = d2.length;
+        files2[i3] = mrg(p2, {
+          size: size3,
+          crc: c2.d(),
+          c: d2,
+          f: f2,
+          m: m2,
+          u: s2 != fn4.length || m2 && com.length != ms,
+          o: o2,
+          compression
+        });
+        var linc = 30 + s2 + exl + z64es(size3, l2, -1) + l2;
+        tot += linc + 46 + s2 + exl + z64es(size3, l2, o2) + ms;
+        o2 += linc;
+        if (!--lft)
+          cbf();
+      }
+    }, "cbl");
+    try {
+      exl = exfl(p2.extra);
+      if (s2 > 65535)
+        err$1(11);
+      if (ms > 65535)
+        err$1(15);
+      if (!compression)
+        cbl(null, file);
+      else if (size3 < 16e4)
+        mt(function() {
+          try {
+            cbl(null, deflateSync(file, p2));
+          } catch (e2) {
+            cbl(e2, null);
+          }
+        });
+      else
+        term.push(deflate(file, p2, cbl));
+    } catch (e2) {
+      cbl(e2, null);
+    }
+    out_i_1 = i3;
+  }, "_loop_1");
+  var out_i_1;
+  for (var i2 = 0; i2 < slft; ++i2) {
+    _loop_1(i2);
+    i2 = out_i_1;
+  }
+  return tAll;
+}
+__name(zip, "zip");
+function zipSync(data, opts2) {
+  if (!opts2)
+    opts2 = {};
+  var r2 = /* @__PURE__ */ Object.create(null);
+  var files2 = [];
+  fltn(data, "", r2, opts2);
+  var o2 = 0;
+  var tot = 0;
+  for (var fn4 in r2) {
+    var _a2 = r2[fn4], file = _a2[0], p2 = _a2[1];
+    var compression = p2.level == 0 ? 0 : 8;
+    var f2 = strToU8(fn4), s2 = f2.length;
+    var com = p2.comment, m2 = com && strToU8(com), ms = m2 ? m2.length : 0;
+    var exl = exfl(p2.extra);
+    if (s2 > 65535)
+      err$1(11);
+    if (ms > 65535)
+      err$1(15);
+    var d2 = compression ? deflateSync(file, p2) : file, l2 = d2.length;
+    var c2 = crc();
+    c2.p(file);
+    files2.push(mrg(p2, {
+      size: file.length,
+      crc: c2.d(),
+      c: d2,
+      f: f2,
+      m: m2,
+      u: s2 != fn4.length || m2 && com.length != ms,
+      o: o2,
+      compression
+    }));
+    var linc = 30 + s2 + exl + z64es(file.length, l2, -1) + l2;
+    tot += linc + 46 + s2 + exl + z64es(file.length, l2, o2) + ms;
+    o2 += linc;
+  }
+  var out = new u8$1(tot + zfl(files2.length, o2)), oe = o2, cdl = tot - o2;
+  for (var i2 = 0; i2 < files2.length; ++i2) {
+    var f2 = files2[i2];
+    out.set(f2.c, wzh(out, f2.o, f2, f2.f, f2.u, f2.c.length, -1));
+    o2 = wzh(out, o2, f2, f2.f, f2.u, f2.c.length, f2.o, f2.m);
+  }
+  wzf(out, o2, 0, files2.length, cdl, oe);
+  return out;
+}
+__name(zipSync, "zipSync");
+var mt = typeof queueMicrotask == "function" ? queueMicrotask : typeof setTimeout == "function" ? setTimeout : function(fn4) {
+  fn4();
+};
+function zipToArrayBuffer(files2) {
+  return zipAsync(files2).then(function(uint8Array) {
+    return uint8Array.buffer;
+  });
+}
+__name(zipToArrayBuffer, "zipToArrayBuffer");
+function zipAsync(files2) {
+  return new Promise(function(resolve, reject) {
+    zip(files2, function(error, uint8Array) {
+      if (error) {
+        reject(error);
+      } else {
+        resolve(uint8Array);
+      }
+    });
+  });
+}
+__name(zipAsync, "zipAsync");
+function zipToArrayBufferSync(files2) {
+  var uint8Array = zipSync(files2);
+  return uint8Array.buffer;
+}
+__name(zipToArrayBufferSync, "zipToArrayBufferSync");
+function convertFilesContentToUint8Arrays(files2, convertFileContentToUint8Array2) {
+  var convertedFiles = {};
+  return Promise.all(Object.keys(files2).map(function(key) {
+    if (files2[key] instanceof Uint8Array) {
+      convertedFiles[key] = files2[key];
+    } else if (typeof files2[key] === "string") {
+      convertedFiles[key] = convertStringToUint8Array(files2[key]);
+    } else {
+      return convertFileContentToUint8Array2(files2[key]).then(function(uint8Array) {
+        convertedFiles[key] = uint8Array;
+      });
+    }
+  })).then(function() {
+    return convertedFiles;
+  });
+}
+__name(convertFilesContentToUint8Arrays, "convertFilesContentToUint8Arrays");
+function convertStringToUint8Array(string2) {
+  return strToU8(string2);
+}
+__name(convertStringToUint8Array, "convertStringToUint8Array");
+function convertArrayBufferToXlsxBlob(arrayBuffer) {
+  return new Blob([arrayBuffer], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  });
+}
+__name(convertArrayBufferToXlsxBlob, "convertArrayBufferToXlsxBlob");
+function _createForOfIteratorHelperLoose$d(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$g(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$d, "_createForOfIteratorHelperLoose$d");
+function _unsupportedIterableToArray$g(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$g(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$g(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$g, "_unsupportedIterableToArray$g");
+function _arrayLikeToArray$g(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$g, "_arrayLikeToArray$g");
+function getAdditionalContent(fileName, features2, sheetOptions, properties2) {
+  var content2 = "";
+  for (var _iterator = _createForOfIteratorHelperLoose$d(features2), _step; !(_step = _iterator()).done; ) {
+    var feature = _step.value;
+    var transform5 = feature.files && feature.files.transform && feature.files.transform[fileName];
+    if (transform5 && transform5.insert) {
+      var insertedContent = transform5.insert(sheetOptions, properties2);
+      if (insertedContent) {
+        content2 += insertedContent;
+      }
+    }
+  }
+  return content2;
+}
+__name(getAdditionalContent, "getAdditionalContent");
+function _createForOfIteratorHelperLoose$c(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$f(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$c, "_createForOfIteratorHelperLoose$c");
+function _unsupportedIterableToArray$f(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$f(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$f(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$f, "_unsupportedIterableToArray$f");
+function _arrayLikeToArray$f(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$f, "_arrayLikeToArray$f");
+function transformContent(content2, fileName, features2, sheetOptions, properties2) {
+  for (var _iterator = _createForOfIteratorHelperLoose$c(features2), _step; !(_step = _iterator()).done; ) {
+    var feature = _step.value;
+    var transform5 = feature.files && feature.files.transform && feature.files.transform[fileName];
+    if (transform5 && transform5.transform) {
+      content2 = transform5.transform(content2, sheetOptions, properties2);
+    }
+  }
+  return content2;
+}
+__name(transformContent, "transformContent");
+function escapeXmlSpecialCharacters(string2, _ref) {
+  var isAttributeValue = _ref.isAttributeValue;
+  string2 = replaceAll(string2, "&", "&amp;");
+  string2 = replaceAll(string2, ">", "&gt;");
+  string2 = replaceAll(string2, "<", "&lt;");
+  if (isAttributeValue) {
+    string2 = replaceAll(string2, "'", "&apos;");
+    string2 = replaceAll(string2, '"', "&quot;");
   }
   return string2;
 }
-__name(escapeXmlCharacters, "escapeXmlCharacters");
-var AMPERSAND_REGEXP = /&/g;
-var GREATER_THAN_REGEXP = />/g;
-var LESS_THAN_REGEXP = /</g;
-var SINGLE_QUOTE_REGEXP = /'/g;
-var DOUBLE_QUOTE_REGEXP = /"/g;
-var INVALID_CHARACTERS = /((?:[\0-\x08\x0B\f\x0E-\x1F\uFFFD\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))/g;
-var DISCOURAGED_CHARACTERS = new RegExp("([\\x7F-\\x84]|[\\x86-\\x9F]|[\\uFDD0-\\uFDEF]|(?:\\uD83F[\\uDFFE\\uDFFF])|(?:\\uD87F[\\uDFFE\\uDFFF])|(?:\\uD8BF[\\uDFFE\\uDFFF])|(?:\\uD8FF[\\uDFFE\\uDFFF])|(?:\\uD93F[\\uDFFE\\uDFFF])|(?:\\uD97F[\\uDFFE\\uDFFF])|(?:\\uD9BF[\\uDFFE\\uDFFF])|(?:\\uD9FF[\\uDFFE\\uDFFF])|(?:\\uDA3F[\\uDFFE\\uDFFF])|(?:\\uDA7F[\\uDFFE\\uDFFF])|(?:\\uDABF[\\uDFFE\\uDFFF])|(?:\\uDAFF[\\uDFFE\\uDFFF])|(?:\\uDB3F[\\uDFFE\\uDFFF])|(?:\\uDB7F[\\uDFFE\\uDFFF])|(?:\\uDBBF[\\uDFFE\\uDFFF])|(?:\\uDBFF[\\uDFFE\\uDFFF])(?:[\\0-\\t\\x0B\\f\\x0E-\\u2027\\u202A-\\uD7FF\\uE000-\\uFFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])|(?:[^\\uD800-\\uDBFF]|^)[\\uDC00-\\uDFFF]))", "g");
-function removeInvalidXmlCharacters(string2) {
-  var _ref = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, _ref$removeDiscourage = _ref.removeDiscouragedCharacters, removeDiscouragedCharacters = _ref$removeDiscourage === void 0 ? true : _ref$removeDiscourage;
-  string2 = string2.replace(INVALID_CHARACTERS, "");
-  if (removeDiscouragedCharacters) {
-    string2 = string2.replace(DISCOURAGED_CHARACTERS, "");
+__name(escapeXmlSpecialCharacters, "escapeXmlSpecialCharacters");
+function replaceAll(string2, replacedSubstring, replacementSubstring) {
+  if (string2.replaceAll) {
+    return string2.replaceAll(replacedSubstring, replacementSubstring);
   }
+  return string2.replace(new RegExp(replacedSubstring, "g"), replacementSubstring);
+}
+__name(replaceAll, "replaceAll");
+var INVALID_CHARACTERS = /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\0-\x08\x0B\f\x0E-\x1F\uD800-\uDFFF\uFFFD\uFFFE\uFFFF]/g;
+var DISCOURAGED_CHARACTERS = new RegExp("([\\x7F-\\x84]|[\\x86-\\x9F]|[\\uFDD0-\\uFDEF]|(?:\\uD83F[\\uDFFE\\uDFFF])|(?:\\uD87F[\\uDFFE\\uDFFF])|(?:\\uD8BF[\\uDFFE\\uDFFF])|(?:\\uD8FF[\\uDFFE\\uDFFF])|(?:\\uD93F[\\uDFFE\\uDFFF])|(?:\\uD97F[\\uDFFE\\uDFFF])|(?:\\uD9BF[\\uDFFE\\uDFFF])|(?:\\uD9FF[\\uDFFE\\uDFFF])|(?:\\uDA3F[\\uDFFE\\uDFFF])|(?:\\uDA7F[\\uDFFE\\uDFFF])|(?:\\uDABF[\\uDFFE\\uDFFF])|(?:\\uDAFF[\\uDFFE\\uDFFF])|(?:\\uDB3F[\\uDFFE\\uDFFF])|(?:\\uDB7F[\\uDFFE\\uDFFF])|(?:\\uDBBF[\\uDFFE\\uDFFF])|(?:\\uDBFF[\\uDFFE\\uDFFF]))", "g");
+function removeInvalidXmlCharacters(string2) {
+  string2 = string2.replace(INVALID_CHARACTERS, function(match) {
+    return match.length === 2 ? match : "";
+  });
+  string2 = string2.replace(DISCOURAGED_CHARACTERS, "");
   return string2;
 }
 __name(removeInvalidXmlCharacters, "removeInvalidXmlCharacters");
-function sanitizeText(string2) {
-  return escapeXmlCharacters(removeInvalidXmlCharacters(string2), {
-    attribute: false
+function sanitizeAttributeValue(attributeValue) {
+  if (typeof attributeValue !== "string") {
+    throw new TypeError("Argument must be a string");
+  }
+  attributeValue = removeInvalidXmlCharacters(attributeValue);
+  return escapeXmlSpecialCharacters(attributeValue, {
+    isAttributeValue: true
   });
 }
-__name(sanitizeText, "sanitizeText");
-function generateCellNumber(columnIndex, rowNumber) {
-  return "".concat(generateColumnLetter(columnIndex)).concat(rowNumber);
-}
-__name(generateCellNumber, "generateCellNumber");
-var LETTERS_COUNT = 26;
-function generateColumnLetter(columnIndex) {
-  if (typeof columnIndex !== "number") {
-    return "";
+__name(sanitizeAttributeValue, "sanitizeAttributeValue");
+function sanitizeAttributeName(attributeName) {
+  if (typeof attributeName !== "string") {
+    throw new TypeError("Argument must be a string");
   }
-  var prefix2 = Math.floor(columnIndex / LETTERS_COUNT);
-  var letter = String.fromCharCode(97 + columnIndex % LETTERS_COUNT).toUpperCase();
-  if (prefix2 === 0) {
+  attributeName = removeInvalidXmlCharacters(attributeName);
+  return attributeName.replace(/[^a-zA-Z_0-9-.:]/g, "").replace(/^[^a-zA-Z_]+/, "");
+}
+__name(sanitizeAttributeName, "sanitizeAttributeName");
+function getAttributesString(attributes) {
+  return Object.keys(attributes).map(function(name2) {
+    return "".concat(sanitizeAttributeName(name2), '="').concat(sanitizeAttributeValue(String(attributes[name2])), '"');
+  }).reduce(function(combined, part) {
+    return combined + " " + part;
+  }, "");
+}
+__name(getAttributesString, "getAttributesString");
+function getOpeningTagMarkup(tagName, attributes) {
+  return "<" + tagName + (attributes ? getAttributesString(attributes) : "") + ">";
+}
+__name(getOpeningTagMarkup, "getOpeningTagMarkup");
+function getClosingTagMarkup(tagName) {
+  return "</" + tagName + ">";
+}
+__name(getClosingTagMarkup, "getClosingTagMarkup");
+function getSelfClosingTagMarkup(tagName, attributes) {
+  return getOpeningTagMarkup(tagName, attributes).slice(0, -1) + "/>";
+}
+__name(getSelfClosingTagMarkup, "getSelfClosingTagMarkup");
+function _createForOfIteratorHelperLoose$b(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$e(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$b, "_createForOfIteratorHelperLoose$b");
+function _unsupportedIterableToArray$e(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$e(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$e(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$e, "_unsupportedIterableToArray$e");
+function _arrayLikeToArray$e(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$e, "_arrayLikeToArray$e");
+function getElementXml(fileName, tagName, attributes, innerXml, index2, properties2, sheetOptionsOrSheetsOptions, features2) {
+  for (var _iterator = _createForOfIteratorHelperLoose$b(features2), _step; !(_step = _iterator()).done; ) {
+    var feature = _step.value;
+    var transform5 = feature.files && feature.files.transform && feature.files.transform[fileName];
+    if (transform5) {
+      if (transform5.transformElementAttributes) {
+        attributes = transform5.transformElementAttributes(tagName, attributes || NO_ATTRIBUTES, index2, sheetOptionsOrSheetsOptions, properties2);
+        if (attributes === void 0) {
+          throw new Error("`transformElementAttributes()` can't return `undefined`");
+        }
+      }
+      if (transform5.transformElementContent) {
+        innerXml = transform5.transformElementContent(tagName, innerXml || null, index2, sheetOptionsOrSheetsOptions, properties2);
+        if (innerXml === void 0) {
+          throw new Error("`transformElementContent()` can't return `undefined`");
+        }
+      }
+    }
+  }
+  if (innerXml) {
+    return getOpeningTagMarkup(tagName, attributes) + innerXml + getClosingTagMarkup(tagName);
+  } else {
+    return getSelfClosingTagMarkup(tagName, attributes);
+  }
+}
+__name(getElementXml, "getElementXml");
+var NO_ATTRIBUTES = {};
+function generateWorkbookXml(_ref) {
+  var sheetIdsAndNames = _ref.sheetIdsAndNames, features2 = _ref.features, sheetsOptions = _ref.sheetsOptions;
+  var tag = /* @__PURE__ */ __name(function tag2(tagName, attributes, innerXml, index2) {
+    return getElementXml("xl/workbook.xml", tagName, attributes, innerXml, index2, EMPTY_OBJECT, sheetsOptions, features2);
+  }, "tag");
+  var xml2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mx="http://schemas.microsoft.com/office/mac/excel/2008/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mv="urn:schemas-microsoft-com:mac:vml" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">' + // The order of elements is dictated by the XLSX spec.
+  //
+  // <workbookPr/>
+  tag("workbookPr") + // <bookViews/>
+  tag("bookViews", null, tag("workbookView", null, null, 0)) + // <sheets/>
+  tag("sheets", null, sheetIdsAndNames.map(function(_ref2, i2) {
+    var sheetId = _ref2.sheetId, sheetName = _ref2.sheetName;
+    return tag("sheet", {
+      "r:id": "rId".concat(sheetId),
+      sheetId,
+      name: sheetName
+    }, null, i2);
+  }).join("")) + // <definedNames/>
+  tag("definedNames") + // <calcPr/>
+  tag("calcPr") + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/workbook.xml", features2, sheetsOptions) + "</workbook>";
+  xml2 = transformContent(xml2, "xl/workbook.xml", features2, sheetsOptions);
+  return xml2;
+}
+__name(generateWorkbookXml, "generateWorkbookXml");
+var EMPTY_OBJECT = {};
+function generateWorkbookXmlRels(_ref) {
+  var sheetIds = _ref.sheetIds, features2 = _ref.features, sheetsOptions = _ref.sheetsOptions;
+  var xml2 = '<?xml version="1.0" ?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheetIds.map(function(id2) {
+    return '<Relationship Id="rId'.concat(id2, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet').concat(id2, '.xml"/>');
+  }).join("") + '<Relationship Id="rId'.concat(sheetIds.length + 1, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>') + '<Relationship Id="rId'.concat(sheetIds.length + 2, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>') + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/_rels/workbook.xml.rels", features2, sheetsOptions) + "</Relationships>";
+  xml2 = transformContent(xml2, "xl/_rels/workbook.xml.rels", features2, sheetsOptions);
+  return xml2;
+}
+__name(generateWorkbookXmlRels, "generateWorkbookXmlRels");
+function generateRelsXml(_ref) {
+  var features2 = _ref.features, sheetsOptions = _ref.sheetsOptions;
+  var xml2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId-workbook-1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("_rels/.rels", features2, sheetsOptions) + "</Relationships>";
+  xml2 = transformContent(xml2, "_rels/.rels", features2, sheetsOptions);
+  return xml2;
+}
+__name(generateRelsXml, "generateRelsXml");
+function generateContentTypesXml(_ref) {
+  var sheetIds = _ref.sheetIds, features2 = _ref.features, sheetsOptions = _ref.sheetsOptions;
+  var xml2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default ContentType="application/xml" Extension="xml"/><Default ContentType="application/vnd.openxmlformats-package.relationships+xml" Extension="rels"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml" PartName="/xl/workbook.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml" PartName="/xl/sharedStrings.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml" PartName="/xl/styles.xml"/>' + sheetIds.map(function(sheetId) {
+    return '<Override ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml" PartName="/xl/worksheets/sheet'.concat(sheetId, '.xml"/>');
+  }).join("") + sheetIds.map(function(sheetId) {
+    return getDrawingContentTypeXml(sheetId);
+  }).join("") + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("[Content_Types].xml", features2, sheetsOptions) + "</Types>";
+  xml2 = transformContent(xml2, "[Content_Types].xml", features2, sheetsOptions);
+  return xml2;
+}
+__name(generateContentTypesXml, "generateContentTypesXml");
+function getDrawingContentTypeXml(sheetId) {
+  return '<Override ContentType="application/vnd.openxmlformats-officedocument.drawing+xml" PartName="/xl/drawings/drawing'.concat(sheetId, '.xml"/>');
+}
+__name(getDrawingContentTypeXml, "getDrawingContentTypeXml");
+function generateDrawingXml(_ref) {
+  var sheetIndex = _ref.sheetIndex, sheetId = _ref.sheetId, sheetOptions = _ref.sheetOptions, features2 = _ref.features;
+  var xml2 = DRAWING_XML_START + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/drawings/drawing{id}.xml", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  }) + DRAWING_XML_END;
+  xml2 = transformContent(xml2, "xl/drawings/drawing{id}.xml", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  });
+  return xml2;
+}
+__name(generateDrawingXml, "generateDrawingXml");
+var DRAWING_XML_START = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">';
+var DRAWING_XML_END = "</xdr:wsDr>";
+function generateDrawingXmlRels(_ref) {
+  var sheetIndex = _ref.sheetIndex, sheetId = _ref.sheetId, sheetOptions = _ref.sheetOptions, features2 = _ref.features;
+  var xml2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/drawings/_rels/drawing{id}.xml.rels", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  }) + "</Relationships>";
+  xml2 = transformContent(xml2, "xl/drawings/_rels/drawing{id}.xml.rels", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  });
+  return xml2;
+}
+__name(generateDrawingXmlRels, "generateDrawingXmlRels");
+function getCellAddress(rowIndex, columnIndex) {
+  return "".concat(getAlphabeticCodeForNumber(columnIndex + 1)).concat(rowIndex + 1);
+}
+__name(getCellAddress, "getCellAddress");
+var LETTERS_COUNT = 26;
+function getAlphabeticCodeForNumber(number2) {
+  var letterIndex = (number2 - 1) % LETTERS_COUNT;
+  var higherOrderLettersNumber = Math.floor((number2 - 1) / LETTERS_COUNT);
+  var letter = String.fromCharCode(letterIndex + 97).toUpperCase();
+  if (higherOrderLettersNumber === 0) {
     return letter;
   }
-  return generateColumnLetter(prefix2 - 1) + letter;
+  return getAlphabeticCodeForNumber(higherOrderLettersNumber) + letter;
 }
-__name(generateColumnLetter, "generateColumnLetter");
-var daysBeforeUnixEpoch = 70 * 365 + 19;
-var hour = 60 * 60 * 1e3;
-var day = 24 * hour;
-function convertDateToExcelSerial(date) {
-  return date.getTime() / day + daysBeforeUnixEpoch;
+__name(getAlphabeticCodeForNumber, "getAlphabeticCodeForNumber");
+function _slicedToArray$2(r2, e2) {
+  return _arrayWithHoles$2(r2) || _iterableToArrayLimit$2(r2, e2) || _unsupportedIterableToArray$d(r2, e2) || _nonIterableRest$2();
 }
-__name(convertDateToExcelSerial, "convertDateToExcelSerial");
-function _slicedToArray$1(arr, i2) {
-  return _arrayWithHoles$1(arr) || _iterableToArrayLimit$1(arr, i2) || _unsupportedIterableToArray$6(arr, i2) || _nonIterableRest$1();
+__name(_slicedToArray$2, "_slicedToArray$2");
+function _nonIterableRest$2() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_nonIterableRest$2, "_nonIterableRest$2");
+function _unsupportedIterableToArray$d(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$d(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$d(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$d, "_unsupportedIterableToArray$d");
+function _arrayLikeToArray$d(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$d, "_arrayLikeToArray$d");
+function _iterableToArrayLimit$2(r2, l2) {
+  var t2 = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (null != t2) {
+    var e2, n2, i2, u2, a2 = [], f2 = true, o2 = false;
+    try {
+      if (i2 = (t2 = t2.call(r2)).next, 0 === l2) ;
+      else for (; !(f2 = (e2 = i2.call(t2)).done) && (a2.push(e2.value), a2.length !== l2); f2 = true) ;
+    } catch (r3) {
+      o2 = true, n2 = r3;
+    } finally {
+      try {
+        if (!f2 && null != t2["return"] && (u2 = t2["return"](), Object(u2) !== u2)) return;
+      } finally {
+        if (o2) throw n2;
+      }
+    }
+    return a2;
+  }
+}
+__name(_iterableToArrayLimit$2, "_iterableToArrayLimit$2");
+function _arrayWithHoles$2(r2) {
+  if (Array.isArray(r2)) return r2;
+}
+__name(_arrayWithHoles$2, "_arrayWithHoles$2");
+function generateDimension(tag, sheetData) {
+  var _getDimensions = getDimensions(sheetData), _getDimensions2 = _slicedToArray$2(_getDimensions, 2), rowCount = _getDimensions2[0], columnCount = _getDimensions2[1];
+  if (!rowCount || !columnCount) {
+    return "";
+  }
+  return '<dimension ref="'.concat(getCellAddress(0, 0), ":").concat(getCellAddress(rowCount - 1, columnCount - 1), '"/>');
+}
+__name(generateDimension, "generateDimension");
+function getDimensions(sheetData) {
+  var rowCount = sheetData.length;
+  var columnCount = 0;
+  var rowIndex = 0;
+  while (rowIndex < rowCount) {
+    if (columnCount < sheetData[rowIndex].length) {
+      columnCount = sheetData[rowIndex].length;
+    }
+    rowIndex++;
+  }
+  return [rowCount, columnCount];
+}
+__name(getDimensions, "getDimensions");
+function generateSheetViews(tag, viewProperties, sheetIndex) {
+  if (!hasView(viewProperties)) {
+    return "";
+  }
+  var showGridLines = viewProperties.showGridLines, rightToLeft = viewProperties.rightToLeft, zoomScale = viewProperties.zoomScale;
+  var sheetViewAttributes = {
+    tabSelected: sheetIndex === 0 ? 1 : 0,
+    // The first sheet is selected by default.
+    workbookViewId: 0
+  };
+  if (showGridLines === false) {
+    sheetViewAttributes.showGridLines = false;
+  }
+  if (rightToLeft) {
+    sheetViewAttributes.rightToLeft = 1;
+  }
+  if (typeof zoomScale === "number") {
+    sheetViewAttributes.zoomScale = Math.round(zoomScale * 100);
+  }
+  var sheetViewXml = tag("sheetView", sheetViewAttributes, null, 0);
+  return tag("sheetViews", null, sheetViewXml);
+}
+__name(generateSheetViews, "generateSheetViews");
+function hasView(_ref) {
+  var showGridLines = _ref.showGridLines, rightToLeft = _ref.rightToLeft, zoomScale = _ref.zoomScale;
+  return showGridLines === false || rightToLeft || typeof zoomScale === "number";
+}
+__name(hasView, "hasView");
+function generateColumnDescription(tag, column, index2) {
+  if (!column) {
+    return "";
+  }
+  var width = column.width;
+  if (!width) {
+    return "";
+  }
+  var columnNumber = index2 + 1;
+  var attributes = {
+    min: columnNumber,
+    max: columnNumber,
+    width,
+    customWidth: 1
+  };
+  return tag("col", attributes, null, index2);
+}
+__name(generateColumnDescription, "generateColumnDescription");
+function generateColumnsDescription(tag, columns) {
+  if (columns) {
+    var columnsXml = columns.map(function(column, index2) {
+      return generateColumnDescription(tag, column, index2);
+    }).join("");
+    if (columnsXml) {
+      return tag("cols", null, columnsXml);
+    }
+  }
+  return "";
+}
+__name(generateColumnsDescription, "generateColumnsDescription");
+function sanitizeTextContent(textContent) {
+  if (typeof textContent !== "string") {
+    throw new TypeError("Argument must be a string");
+  }
+  textContent = removeInvalidXmlCharacters(textContent);
+  return escapeXmlSpecialCharacters(textContent, {
+    isAttributeValue: false
+  });
+}
+__name(sanitizeTextContent, "sanitizeTextContent");
+var ONE_DAY_OFFSET_IN_EXCEL = 1;
+var NUMBER_OF_LEAP_YEARS_BETWEEN_1900_AND_1970 = 17;
+var DAY = 24 * 60 * 60 * 1e3;
+var DAYS_IN_YEAR = 365;
+function convertDateToSerialNumber(date) {
+  var daysBeforeUnixEpoch = 0 + ONE_DAY_OFFSET_IN_EXCEL + ((1970 - 1900) * DAYS_IN_YEAR + NUMBER_OF_LEAP_YEARS_BETWEEN_1900_AND_1970);
+  var serial = date.getTime() / DAY + daysBeforeUnixEpoch;
+  if (serial >= 60) {
+    serial++;
+  }
+  return serial;
+}
+__name(convertDateToSerialNumber, "convertDateToSerialNumber");
+function _slicedToArray$1(r2, e2) {
+  return _arrayWithHoles$1(r2) || _iterableToArrayLimit$1(r2, e2) || _unsupportedIterableToArray$c(r2, e2) || _nonIterableRest$1();
 }
 __name(_slicedToArray$1, "_slicedToArray$1");
 function _nonIterableRest$1() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 __name(_nonIterableRest$1, "_nonIterableRest$1");
-function _unsupportedIterableToArray$6(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$6(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$6(o2, minLen);
-}
-__name(_unsupportedIterableToArray$6, "_unsupportedIterableToArray$6");
-function _arrayLikeToArray$6(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
+function _unsupportedIterableToArray$c(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$c(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$c(r2, a2) : void 0;
   }
-  return arr2;
 }
-__name(_arrayLikeToArray$6, "_arrayLikeToArray$6");
-function _iterableToArrayLimit$1(arr, i2) {
-  var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"];
-  if (_i == null) return;
-  var _arr = [];
-  var _n = true;
-  var _d2 = false;
-  var _s, _e;
-  try {
-    for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
-      _arr.push(_s.value);
-      if (i2 && _arr.length === i2) break;
-    }
-  } catch (err2) {
-    _d2 = true;
-    _e = err2;
-  } finally {
+__name(_unsupportedIterableToArray$c, "_unsupportedIterableToArray$c");
+function _arrayLikeToArray$c(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$c, "_arrayLikeToArray$c");
+function _iterableToArrayLimit$1(r2, l2) {
+  var t2 = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (null != t2) {
+    var e2, n2, i2, u2, a2 = [], f2 = true, o2 = false;
     try {
-      if (!_n && _i["return"] != null) _i["return"]();
+      if (i2 = (t2 = t2.call(r2)).next, 0 === l2) ;
+      else for (; !(f2 = (e2 = i2.call(t2)).done) && (a2.push(e2.value), a2.length !== l2); f2 = true) ;
+    } catch (r3) {
+      o2 = true, n2 = r3;
     } finally {
-      if (_d2) throw _e;
+      try {
+        if (!f2 && null != t2["return"] && (u2 = t2["return"](), Object(u2) !== u2)) return;
+      } finally {
+        if (o2) throw n2;
+      }
     }
+    return a2;
   }
-  return _arr;
 }
 __name(_iterableToArrayLimit$1, "_iterableToArrayLimit$1");
-function _arrayWithHoles$1(arr) {
-  if (Array.isArray(arr)) return arr;
+function _arrayWithHoles$1(r2) {
+  if (Array.isArray(r2)) return r2;
 }
 __name(_arrayWithHoles$1, "_arrayWithHoles$1");
-function generateCell(rowNumber, columnIndex, value, type2, cellStyleId, getSharedString) {
+function generateCell(tag, _ref, index2, rowIndex) {
+  var value = _ref.value, type2 = _ref.type, cellStyleId = _ref.cellStyleId, findOrCreateSharedString = _ref.findOrCreateSharedString;
   if (value === null) {
-    if (!cellStyleId) {
+    if (cellStyleId === void 0) {
       return "";
     }
   }
-  var xml2 = '<c r="'.concat(generateCellNumber(columnIndex, rowNumber), '"');
-  if (cellStyleId) {
-    xml2 += ' s="'.concat(cellStyleId, '"');
+  var getCellCoordinatesInfo = /* @__PURE__ */ __name(function getCellCoordinatesInfo2() {
+    return " in row ".concat(rowIndex + 1, " colum ").concat(index2 + 1);
+  }, "getCellCoordinatesInfo");
+  var throwInvalidCellTypeError = /* @__PURE__ */ __name(function throwInvalidCellTypeError2(type3) {
+    throw new Error("Invalid cell type".concat(getCellCoordinatesInfo(), ": ").concat(type3 && type3.name || type3));
+  }, "throwInvalidCellTypeError");
+  var cellAttributes = {
+    // Cell address. Example: "A1", "B2", etc.
+    r: getCellAddress(rowIndex, index2)
+  };
+  if (cellStyleId !== void 0) {
+    cellAttributes.s = String(cellStyleId);
   }
   if (value === null) {
-    return xml2 + "/>";
+    return tag("c", cellAttributes, null, index2);
   }
-  if (type2 === Date && !cellStyleId) {
-    throw new Error('No "format" has been specified for a Date cell');
+  if (type2 === Date && cellStyleId === void 0) {
+    throw new Error("No `format` for `Date`".concat(getCellCoordinatesInfo(), ". Perhaps set a global `dateFormat`"));
   }
-  value = getXlsxValue(type2, value, getSharedString);
-  type2 = getXlsxType(type2);
-  if (type2) {
-    xml2 += ' t="'.concat(type2, '"');
+  var valueTextContent = getValueTextContent(type2, value, findOrCreateSharedString, getCellCoordinatesInfo, throwInvalidCellTypeError);
+  var typeAttribute = getTypeAttribute(type2, throwInvalidCellTypeError);
+  if (typeAttribute) {
+    cellAttributes.t = typeAttribute;
   }
-  var _getOpeningAndClosing = getOpeningAndClosingTags(type2), _getOpeningAndClosing2 = _slicedToArray$1(_getOpeningAndClosing, 2), openingTags = _getOpeningAndClosing2[0], closingTags = _getOpeningAndClosing2[1];
-  return xml2 + ">" + openingTags + value + closingTags + "</c>";
+  var _getOpeningAndClosing = getOpeningAndClosingTags(type2), _getOpeningAndClosing2 = _slicedToArray$1(_getOpeningAndClosing, 2), valueOpeningTags = _getOpeningAndClosing2[0], valueClosingTags = _getOpeningAndClosing2[1];
+  var cellXml = valueOpeningTags + valueTextContent + valueClosingTags;
+  return tag("c", cellAttributes, cellXml, index2);
 }
 __name(generateCell, "generateCell");
-function getXlsxType(type2) {
+function getTypeAttribute(type2, throwInvalidCellTypeError) {
   switch (type2) {
     case String:
       return "s";
+    // I don't know why did I comment out the use of "inlineStr" XLSX type.
+    // Perhaps there were some issues with it. Or perhaps there weren't and everyone else just uses "s".
     // // "inlineStr" type is used instead of "s" to avoid creating a "shared strings" index.
     // return 'inlineStr'
     case Number:
@@ -75147,76 +76414,139 @@ function getXlsxType(type2) {
     case Boolean:
       return "b";
     case "Formula":
-      return "f";
+      return;
     default:
-      throw new Error("Unknown schema type: ".concat(type2 && type2.name || type2));
+      throwInvalidCellTypeError(type2);
   }
 }
-__name(getXlsxType, "getXlsxType");
-function getXlsxValue(type2, value, getSharedString) {
+__name(getTypeAttribute, "getTypeAttribute");
+function getValueTextContent(type2, value, findOrCreateSharedString, getCellCoordinatesInfo, throwInvalidCellTypeError) {
+  var throwInvalidCellValueTypeError = /* @__PURE__ */ __name(function throwInvalidCellValueTypeError2(expected) {
+    throw new Error("Invalid cell value".concat(getCellCoordinatesInfo(), ": ").concat(value, ". Expected a ").concat(expected));
+  }, "throwInvalidCellValueTypeError");
   switch (type2) {
     case String:
-      if (typeof value !== "string") {
-        throw new Error("Invalid cell value: ".concat(value, ". Expected a string"));
+      if (typeof value === "string") {
+        return findOrCreateSharedString(value);
       }
-      return getSharedString(value);
+      throwInvalidCellValueTypeError("string");
     case Number:
-      if (typeof value !== "number") {
-        throw new Error("Invalid cell value: ".concat(value, ". Expected a number"));
+      if (typeof value === "number") {
+        return String(value);
       }
-      return String(value);
+      throwInvalidCellValueTypeError("number");
     case Date:
-      if (!(value instanceof Date)) {
-        throw new Error("Invalid cell value: ".concat(value, ". Expected a Date"));
+      if (value instanceof Date) {
+        return String(convertDateToSerialNumber(value));
       }
-      return String(convertDateToExcelSerial(value));
+      throwInvalidCellValueTypeError("Date");
     case Boolean:
-      if (typeof value !== "boolean") {
-        throw new Error("Invalid cell value: ".concat(value, ". Expected a boolean"));
+      if (typeof value === "boolean") {
+        return value ? "1" : "0";
       }
-      return value ? "1" : "0";
+      throwInvalidCellValueTypeError("boolean");
     case "Formula":
-      if (typeof value !== "string") {
-        throw new Error("Invalid cell value: ".concat(value, ". Expected a string"));
+      if (typeof value === "string") {
+        return sanitizeTextContent(value);
       }
-      return sanitizeText(value);
+      throwInvalidCellValueTypeError("string");
     default:
-      throw new Error("Unknown schema type: ".concat(type2 && type2.name || type2));
+      throwInvalidCellTypeError(type2);
   }
 }
-__name(getXlsxValue, "getXlsxValue");
+__name(getValueTextContent, "getValueTextContent");
 var TAG_BRACKET_LEFT_REGEXP = /</g;
-function getOpeningAndClosingTags(xlsxType) {
-  var openingTags = getOpeningTags(xlsxType);
-  var closingTags = openingTags.replace(TAG_BRACKET_LEFT_REGEXP, "</");
-  return [openingTags, closingTags];
+function getOpeningAndClosingTags(type2) {
+  var openingTags = getOpeningTags(type2);
+  return [
+    // Opening tags.
+    openingTags,
+    // Closing tags.
+    openingTags.replace(TAG_BRACKET_LEFT_REGEXP, "</")
+  ];
 }
 __name(getOpeningAndClosingTags, "getOpeningAndClosingTags");
-function getOpeningTags(xlsxType) {
-  switch (xlsxType) {
-    case "inlineStr":
-      return "<is><t>";
-    case "f":
+function getOpeningTags(type2) {
+  switch (type2) {
+    // case 'inlineStr':
+    //   return '<is><t>'
+    case "Formula":
       return "<f>";
     default:
       return "<v>";
   }
 }
 __name(getOpeningTags, "getOpeningTags");
-function getCellStyleProperties(cell) {
-  var align = cell.align, alignVertical = cell.alignVertical, textRotation = cell.textRotation, wrap2 = cell.wrap, fontFamily = cell.fontFamily, fontSize = cell.fontSize, fontWeight = cell.fontWeight, fontStyle = cell.fontStyle, color2 = cell.color, backgroundColor = cell.backgroundColor, borderColor = cell.borderColor, borderStyle = cell.borderStyle, leftBorderColor = cell.leftBorderColor, leftBorderStyle = cell.leftBorderStyle, rightBorderColor = cell.rightBorderColor, rightBorderStyle = cell.rightBorderStyle, topBorderColor = cell.topBorderColor, topBorderStyle = cell.topBorderStyle, bottomBorderColor = cell.bottomBorderColor, bottomBorderStyle = cell.bottomBorderStyle;
-  if (align || alignVertical || textRotation || wrap2 || fontFamily || fontSize || fontWeight || fontStyle || color2 || backgroundColor || borderColor || borderStyle || leftBorderColor || leftBorderStyle || rightBorderColor || rightBorderStyle || topBorderColor || topBorderStyle || bottomBorderColor || bottomBorderStyle) {
+function hasAlignment(_ref) {
+  var align = _ref.align, alignVertical = _ref.alignVertical, textRotation = _ref.textRotation, indent2 = _ref.indent, wrap2 = _ref.wrap;
+  return Boolean(align || alignVertical || typeof textRotation === "number" || indent2 || wrap2);
+}
+__name(hasAlignment, "hasAlignment");
+function hasBorder(_ref) {
+  var borderColor = _ref.borderColor, borderStyle = _ref.borderStyle, leftBorderColor = _ref.leftBorderColor, leftBorderStyle = _ref.leftBorderStyle, rightBorderColor = _ref.rightBorderColor, rightBorderStyle = _ref.rightBorderStyle, topBorderColor = _ref.topBorderColor, topBorderStyle = _ref.topBorderStyle, bottomBorderColor = _ref.bottomBorderColor, bottomBorderStyle = _ref.bottomBorderStyle;
+  return Boolean(borderColor || borderStyle || leftBorderColor || leftBorderStyle || rightBorderColor || rightBorderStyle || topBorderColor || topBorderStyle || bottomBorderColor || bottomBorderStyle);
+}
+__name(hasBorder, "hasBorder");
+function hasFill(_ref) {
+  var backgroundColor = _ref.backgroundColor, fillPatternStyle = _ref.fillPatternStyle, fillPatternColor = _ref.fillPatternColor;
+  return Boolean(backgroundColor || fillPatternStyle && fillPatternColor);
+}
+__name(hasFill, "hasFill");
+function hasFont(_ref) {
+  var fontFamily = _ref.fontFamily, fontSize = _ref.fontSize, fontWeight = _ref.fontWeight, fontStyle = _ref.fontStyle, textDecoration = _ref.textDecoration, textColor = _ref.textColor;
+  return Boolean(fontFamily || typeof fontSize === "number" || fontWeight || fontStyle || textDecoration && Object.keys(textDecoration).length > 0 || textColor);
+}
+__name(hasFont, "hasFont");
+function getCellStyleProperties(cell, features2) {
+  var align = cell.align, alignVertical = cell.alignVertical, textRotation = cell.textRotation, indent2 = cell.indent, wrap2 = cell.wrap, fontFamily = cell.fontFamily, fontSize = cell.fontSize, fontWeight = cell.fontWeight, fontStyle = cell.fontStyle, textDecoration = cell.textDecoration, textColor = cell.textColor, backgroundColor = cell.backgroundColor, fillPatternStyle = cell.fillPatternStyle, fillPatternColor = cell.fillPatternColor, borderColor = cell.borderColor, borderStyle = cell.borderStyle, leftBorderColor = cell.leftBorderColor, leftBorderStyle = cell.leftBorderStyle, rightBorderColor = cell.rightBorderColor, rightBorderStyle = cell.rightBorderStyle, topBorderColor = cell.topBorderColor, topBorderStyle = cell.topBorderStyle, bottomBorderColor = cell.bottomBorderColor, bottomBorderStyle = cell.bottomBorderStyle;
+  if (hasAlignment({
+    align,
+    alignVertical,
+    textRotation,
+    indent: indent2,
+    wrap: wrap2
+  }) || hasFont({
+    fontFamily,
+    fontSize,
+    fontWeight,
+    fontStyle,
+    textDecoration,
+    textColor
+  }) || hasFill({
+    backgroundColor,
+    fillPatternStyle,
+    fillPatternColor
+  }) || hasBorder({
+    borderColor,
+    borderStyle,
+    leftBorderColor,
+    leftBorderStyle,
+    rightBorderColor,
+    rightBorderStyle,
+    topBorderColor,
+    topBorderStyle,
+    bottomBorderColor,
+    bottomBorderStyle
+  })) {
     return omitUndefinedProperties({
+      // alignment
       align,
       alignVertical,
       textRotation,
+      indent: indent2,
       wrap: wrap2,
+      // font
       fontFamily,
       fontSize,
       fontWeight,
       fontStyle,
-      color: color2,
+      textDecoration,
+      textColor,
+      // fill
       backgroundColor,
+      fillPatternStyle,
+      fillPatternColor,
+      // border
       borderColor,
       borderStyle,
       leftBorderColor,
@@ -75241,70 +76571,179 @@ function omitUndefinedProperties(object) {
   return filteredObject;
 }
 __name(omitUndefinedProperties, "omitUndefinedProperties");
-function _typeof(obj) {
-  "@babel/helpers - typeof";
-  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(obj2) {
-    return typeof obj2;
-  } : function(obj2) {
-    return obj2 && "function" == typeof Symbol && obj2.constructor === Symbol && obj2 !== Symbol.prototype ? "symbol" : typeof obj2;
-  }, _typeof(obj);
+var objectConstructor = {}.constructor;
+function isObject2(object) {
+  return object !== void 0 && object !== null && object.constructor === objectConstructor;
 }
-__name(_typeof, "_typeof");
-function generateRow(row, rowIndex, _ref) {
-  var getStyle2 = _ref.getStyle, getSharedString = _ref.getSharedString, customFont = _ref.customFont, dateFormat = _ref.dateFormat, usesSchema = _ref.usesSchema;
-  var rowNumber = rowIndex + 1;
+__name(isObject2, "isObject");
+function isCellObject(cell) {
+  return isObject2(cell);
+}
+__name(isCellObject, "isCellObject");
+function _typeof$4(o2) {
+  "@babel/helpers - typeof";
+  return _typeof$4 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+    return typeof o3;
+  } : function(o3) {
+    return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
+  }, _typeof$4(o2);
+}
+__name(_typeof$4, "_typeof$4");
+function ownKeys$7(e2, r2) {
+  var t2 = Object.keys(e2);
+  if (Object.getOwnPropertySymbols) {
+    var o2 = Object.getOwnPropertySymbols(e2);
+    r2 && (o2 = o2.filter(function(r3) {
+      return Object.getOwnPropertyDescriptor(e2, r3).enumerable;
+    })), t2.push.apply(t2, o2);
+  }
+  return t2;
+}
+__name(ownKeys$7, "ownKeys$7");
+function _objectSpread$4(e2) {
+  for (var r2 = 1; r2 < arguments.length; r2++) {
+    var t2 = null != arguments[r2] ? arguments[r2] : {};
+    r2 % 2 ? ownKeys$7(Object(t2), true).forEach(function(r3) {
+      _defineProperty$6(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$7(Object(t2)).forEach(function(r3) {
+      Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
+    });
+  }
+  return e2;
+}
+__name(_objectSpread$4, "_objectSpread$4");
+function _defineProperty$6(e2, r2, t2) {
+  return (r2 = _toPropertyKey$5(r2)) in e2 ? Object.defineProperty(e2, r2, { value: t2, enumerable: true, configurable: true, writable: true }) : e2[r2] = t2, e2;
+}
+__name(_defineProperty$6, "_defineProperty$6");
+function _toPropertyKey$5(t2) {
+  var i2 = _toPrimitive$5(t2, "string");
+  return "symbol" == _typeof$4(i2) ? i2 : i2 + "";
+}
+__name(_toPropertyKey$5, "_toPropertyKey$5");
+function _toPrimitive$5(t2, r2) {
+  if ("object" != _typeof$4(t2) || !t2) return t2;
+  var e2 = t2[Symbol.toPrimitive];
+  if (void 0 !== e2) {
+    var i2 = e2.call(t2, r2);
+    if ("object" != _typeof$4(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r2 ? String : Number)(t2);
+}
+__name(_toPrimitive$5, "_toPrimitive$5");
+function _createForOfIteratorHelperLoose$a(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$b(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$a, "_createForOfIteratorHelperLoose$a");
+function _unsupportedIterableToArray$b(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$b(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$b(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$b, "_unsupportedIterableToArray$b");
+function _arrayLikeToArray$b(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$b, "_arrayLikeToArray$b");
+function generateRow(tag, row, index2, parameters) {
   var rowHeight;
-  var rowCells = row.map(function(cell, columnIndex) {
-    if (cell === void 0 || cell === null) {
-      return "";
-    }
-    var height = cell.height;
-    var cellStyleProperties = getCellStyleProperties(cell);
-    var type2 = cell.type, value = cell.value, format2 = cell.format;
-    if (isEmpty2(value)) {
-      value = null;
-    } else {
-      if (type2 === void 0) {
-        if (!usesSchema) {
-          type2 = detectValueType(value);
-        }
-        if (type2 === void 0) {
-          type2 = String;
-          value = String(value);
+  for (var _iterator = _createForOfIteratorHelperLoose$a(row), _step; !(_step = _iterator()).done; ) {
+    var cell = _step.value;
+    if (isCellObject(cell)) {
+      if (cell.height) {
+        if (rowHeight === void 0 || rowHeight < cell.height) {
+          rowHeight = cell.height;
         }
       }
     }
-    if (format2) {
-      if (type2 !== Date && type2 !== Number && type2 !== "Formula") {
-        throw new Error('`format` can only be used on `Date`, `Number` or `"Formula"` cells');
-      }
-    } else {
-      if (type2 === Date) {
-        format2 = dateFormat;
-      }
-    }
-    var cellStyleId;
-    if (format2 || customFont || cellStyleProperties) {
-      cellStyleId = getStyle2(cellStyleProperties || {}, {
-        format: format2
-      });
-    }
-    if (height) {
-      if (rowHeight === void 0 || rowHeight < height) {
-        rowHeight = height;
-      }
-    }
-    return generateCell(rowNumber, columnIndex, value, type2, cellStyleId, getSharedString);
-  }).join("");
-  return '<row r="'.concat(rowNumber, '"') + (rowHeight ? ' ht="'.concat(rowHeight, '" customHeight="1"') : "") + ">" + rowCells + "</row>";
+  }
+  var rowIndex = index2;
+  var cellXmls = row.map(function(cell2, index3) {
+    return getCellXml(tag, cell2, index3, rowIndex, parameters);
+  });
+  var rowAttributes = {
+    // Add an optional `r` attribute, which represents a 1-based row number.
+    r: index2 + 1
+  };
+  if (rowHeight) {
+    rowAttributes.ht = rowHeight;
+    rowAttributes.customHeight = 1;
+  }
+  return tag("row", rowAttributes, cellXmls.join(""), index2);
 }
 __name(generateRow, "generateRow");
+function getCellXml(tag, cell, index2, rowIndex, _ref) {
+  var findOrCreateCellStyle = _ref.findOrCreateCellStyle, findOrCreateSharedString = _ref.findOrCreateSharedString, hasDefaultFont = _ref.hasDefaultFont, dateFormat = _ref.dateFormat;
+  if (isEmpty2(cell)) {
+    return "";
+  }
+  var cellObject = isCellObject(cell) ? cell : {
+    value: cell
+  };
+  var cellStyleProperties = getCellStyleProperties(cellObject);
+  var type2 = cellObject.type, value = cellObject.value, format2 = cellObject.format;
+  if (isEmpty2(value)) {
+    value = null;
+  } else {
+    if (type2 === void 0) {
+      type2 = detectValueType(value);
+      if (type2 === void 0) {
+        type2 = String;
+        value = String(value);
+      }
+    }
+  }
+  if (format2) {
+    var getCellCoordinatesInfo = /* @__PURE__ */ __name(function getCellCoordinatesInfo2() {
+      return " in row ".concat(rowIndex + 1, " column ").concat(index2 + 1);
+    }, "getCellCoordinatesInfo");
+    if (type2 !== Date && type2 !== Number && type2 !== String && type2 !== "Formula") {
+      throw new Error("`format` not supported for cell".concat(getCellCoordinatesInfo()));
+    }
+    if (type2 === String && format2 !== "@") {
+      throw new Error("Unsupported `format` for text cell".concat(getCellCoordinatesInfo(), ": ").concat(format2));
+    }
+  } else {
+    if (type2 === Date) {
+      format2 = dateFormat;
+    }
+  }
+  var hasFormat = Boolean(format2);
+  var hasCellStyle = Boolean(cellStyleProperties);
+  var cellStyleId;
+  if (hasDefaultFont || hasFormat || hasCellStyle) {
+    cellStyleId = findOrCreateCellStyle(_objectSpread$4({
+      format: format2
+    }, cellStyleProperties));
+  }
+  return generateCell(tag, {
+    value,
+    type: type2,
+    cellStyleId,
+    findOrCreateSharedString
+  }, index2, rowIndex);
+}
+__name(getCellXml, "getCellXml");
 function isEmpty2(value) {
   return value === void 0 || value === null || value === "";
 }
 __name(isEmpty2, "isEmpty");
 function detectValueType(value) {
-  switch (_typeof(value)) {
+  switch (_typeof$4(value)) {
     case "string":
       return String;
     case "number":
@@ -75318,173 +76757,42 @@ function detectValueType(value) {
   }
 }
 __name(detectValueType, "detectValueType");
-function ownKeys$3(object, enumerableOnly) {
-  var keys3 = Object.keys(object);
-  if (Object.getOwnPropertySymbols) {
-    var symbols2 = Object.getOwnPropertySymbols(object);
-    enumerableOnly && (symbols2 = symbols2.filter(function(sym) {
-      return Object.getOwnPropertyDescriptor(object, sym).enumerable;
-    })), keys3.push.apply(keys3, symbols2);
-  }
-  return keys3;
-}
-__name(ownKeys$3, "ownKeys$3");
-function _objectSpread(target) {
-  for (var i2 = 1; i2 < arguments.length; i2++) {
-    var source = null != arguments[i2] ? arguments[i2] : {};
-    i2 % 2 ? ownKeys$3(Object(source), true).forEach(function(key) {
-      _defineProperty$2(target, key, source[key]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys$3(Object(source)).forEach(function(key) {
-      Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
-    });
-  }
-  return target;
-}
-__name(_objectSpread, "_objectSpread");
-function _defineProperty$2(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
-  } else {
-    obj[key] = value;
-  }
-  return obj;
-}
-__name(_defineProperty$2, "_defineProperty$2");
-function _createForOfIteratorHelperLoose$4(o2, allowArrayLike) {
-  var it = typeof Symbol !== "undefined" && o2[Symbol.iterator] || o2["@@iterator"];
-  if (it) return (it = it.call(o2)).next.bind(it);
-  if (Array.isArray(o2) || (it = _unsupportedIterableToArray$5(o2)) || allowArrayLike) {
-    if (it) o2 = it;
-    var i2 = 0;
-    return function() {
-      if (i2 >= o2.length) return { done: true };
-      return { done: false, value: o2[i2++] };
-    };
-  }
-  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-__name(_createForOfIteratorHelperLoose$4, "_createForOfIteratorHelperLoose$4");
-function _unsupportedIterableToArray$5(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$5(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$5(o2, minLen);
-}
-__name(_unsupportedIterableToArray$5, "_unsupportedIterableToArray$5");
-function _arrayLikeToArray$5(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
-  }
-  return arr2;
-}
-__name(_arrayLikeToArray$5, "_arrayLikeToArray$5");
-function generateRows(data, _ref) {
-  var schema2 = _ref.schema, headerStyle = _ref.headerStyle, getStyle2 = _ref.getStyle, getSharedString = _ref.getSharedString, customFont = _ref.customFont, dateFormat = _ref.dateFormat;
-  if (schema2) {
-    var header = [];
-    for (var _iterator = _createForOfIteratorHelperLoose$4(schema2), _step; !(_step = _iterator()).done; ) {
-      var column = _step.value;
-      if (column.column) {
-        header = [schema2.map(function(column2) {
-          return _objectSpread({
-            type: String,
-            value: column2.column,
-            align: column2.align
-          }, headerStyle || DEFAULT_HEADER_STYLE);
-        })];
-        break;
-      }
-    }
-    data = header.concat(data.map(function(row) {
-      return schema2.map(function(column2) {
-        return _objectSpread(_objectSpread({}, column2), {}, {
-          value: column2.value(row)
-        });
-      });
-    }));
-  }
-  return data.map(function(row, index2) {
-    return generateRow(row, index2, {
-      getStyle: getStyle2,
-      getSharedString,
-      customFont,
-      dateFormat,
-      usesSchema: schema2 !== void 0
-    });
+function generateSheetData(tag, sheetData, parameters) {
+  var sheetDataXml = sheetData.map(function(row, index2) {
+    return generateRow(tag, row, index2, parameters);
   }).join("");
+  return tag("sheetData", null, sheetDataXml);
 }
-__name(generateRows, "generateRows");
-var DEFAULT_HEADER_STYLE = {
-  fontWeight: "bold"
-};
-var DATE_COLUMN_DEFAULT_WIDTH = 14;
-function generateColumnDescription(column, index2) {
-  if (!column) {
-    return "";
-  }
-  if (column.type === Date && !column.width) {
-    column.width = DATE_COLUMN_DEFAULT_WIDTH;
-  }
-  if (!column.width) {
-    return "";
-  }
-  var columnNumber = index2 + 1;
-  return '<col min="'.concat(columnNumber, '" max="').concat(columnNumber, '" width="').concat(column.width, '" customWidth="1"/>');
-}
-__name(generateColumnDescription, "generateColumnDescription");
-function generateColumnsDescription(_ref) {
-  var schema2 = _ref.schema, columns = _ref.columns;
-  if (schema2 || columns) {
-    var description2 = (schema2 || columns).map(generateColumnDescription).join("");
-    if (description2) {
-      return "<cols>".concat(description2, "</cols>");
-    }
-  }
-  return "";
-}
-__name(generateColumnsDescription, "generateColumnsDescription");
-function processMergedCells(data, _ref) {
-  var schema2 = _ref.schema;
+__name(generateSheetData, "generateSheetData");
+function processMergedCells(sheetData, features2) {
   var mergedCells = [];
-  if (schema2) {
-    return {
-      data,
-      mergedCells
-    };
-  }
-  var _cloneData = /* @__PURE__ */ __name(function cloneData() {
-    data = data.slice();
+  var _cloneSheetData = /* @__PURE__ */ __name(function cloneSheetData() {
+    sheetData = sheetData.slice();
     var i2 = 0;
-    while (i2 < data.length) {
-      data[i2] = data[i2].slice();
+    while (i2 < sheetData.length) {
+      sheetData[i2] = sheetData[i2].slice();
       i2++;
     }
-    _cloneData = /* @__PURE__ */ __name(function cloneData2() {
-      return data;
-    }, "cloneData");
-    return data;
-  }, "cloneData");
+    _cloneSheetData = /* @__PURE__ */ __name(function cloneSheetData2() {
+      return sheetData;
+    }, "cloneSheetData");
+    return sheetData;
+  }, "cloneSheetData");
   var rowIndex = 0;
-  while (rowIndex < data.length) {
-    var row = data[rowIndex];
+  while (rowIndex < sheetData.length) {
+    var row = sheetData[rowIndex];
     var columnIndex = 0;
     while (columnIndex < row.length) {
       var cell = row[columnIndex];
       if (cell) {
-        var _cell$span = cell.span, span = _cell$span === void 0 ? 1 : _cell$span, _cell$rowSpan = cell.rowSpan, rowSpan = _cell$rowSpan === void 0 ? 1 : _cell$rowSpan;
-        if (span > 1 || rowSpan > 1) {
-          processSpanningCells({
-            data,
-            rowIndex,
-            columnIndex,
-            span,
-            rowSpan,
-            cloneData: _cloneData
-          });
-          mergedCells.push([[rowIndex, columnIndex], [rowIndex + (rowSpan ? rowSpan - 1 : 0), columnIndex + (span ? span - 1 : 0)]]);
+        var _cell$rowSpan = cell.rowSpan, rowSpan = _cell$rowSpan === void 0 ? 1 : _cell$rowSpan;
+        var columnSpan = typeof cell.span === "number" ? cell.span : cell.columnSpan;
+        if (typeof columnSpan !== "number") {
+          columnSpan = 1;
+        }
+        if (columnSpan > 1 || rowSpan > 1) {
+          processSpanningCells(sheetData, rowIndex, columnIndex, columnSpan, rowSpan, _cloneSheetData);
+          mergedCells.push([[rowIndex, columnIndex], [rowIndex + (rowSpan ? rowSpan - 1 : 0), columnIndex + (columnSpan ? columnSpan - 1 : 0)]]);
         }
       }
       columnIndex++;
@@ -75492,28 +76800,27 @@ function processMergedCells(data, _ref) {
     rowIndex++;
   }
   return {
-    data,
+    sheetData,
     mergedCells
   };
 }
 __name(processMergedCells, "processMergedCells");
-function processSpanningCells(_ref2) {
-  var data = _ref2.data, rowIndex = _ref2.rowIndex, columnIndex = _ref2.columnIndex, span = _ref2.span, rowSpan = _ref2.rowSpan, cloneData = _ref2.cloneData;
-  var cellStyleProperties = getCellStyleProperties(data[rowIndex][columnIndex]);
+function processSpanningCells(sheetData, rowIndex, columnIndex, columnSpan, rowSpan, cloneSheetData, features2) {
+  var cellStyleProperties = getCellStyleProperties(sheetData[rowIndex][columnIndex]);
   if (cellStyleProperties) {
-    data = cloneData();
+    sheetData = cloneSheetData();
   }
   var i2 = rowIndex;
   while (i2 <= rowIndex + (rowSpan - 1)) {
     var j2 = columnIndex;
-    while (j2 <= columnIndex + (span - 1)) {
-      var cell = data[i2][j2];
+    while (j2 <= columnIndex + (columnSpan - 1)) {
+      var cell = sheetData[i2][j2];
       if (i2 > rowIndex || j2 > columnIndex) {
         if (cell !== null && cell !== void 0) {
-          throw new Error("[write-excel-file] When using `span` or `rowSpan` parameters, all hidden overlapped cells should be represented by `null`s or `undefined`s. Cell at row ".concat(rowIndex + 1, " and column ").concat(columnIndex + 1, " is configured with `span` ").concat(span, " and `rowSpan` ").concat(rowSpan, ". Cell at row ").concat(i2 + 1, " and column ").concat(j2 + 1, " is neither `null` nor `undefined`: ").concat(JSON.stringify(cell)));
+          throw new Error("When a cell has `columnSpan` or `rowSpan`, any overshadowed cells must be `null` or `undefined`. Cell in row ".concat(rowIndex + 1, " column ").concat(columnIndex + 1, " has `columnSpan` ").concat(columnSpan, " and `rowSpan` ").concat(rowSpan, ". Cell in row ").concat(i2 + 1, " column ").concat(j2 + 1, " is neither `null` nor `undefined`: ").concat(JSON.stringify(cell)));
         }
         if (cellStyleProperties) {
-          data[i2][j2] = cellStyleProperties;
+          sheetData[i2][j2] = cellStyleProperties;
         }
       }
       j2++;
@@ -75522,80 +76829,70 @@ function processSpanningCells(_ref2) {
   }
 }
 __name(processSpanningCells, "processSpanningCells");
-function _slicedToArray(arr, i2) {
-  return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i2) || _unsupportedIterableToArray$4(arr, i2) || _nonIterableRest();
+function _slicedToArray(r2, e2) {
+  return _arrayWithHoles(r2) || _iterableToArrayLimit(r2, e2) || _unsupportedIterableToArray$a(r2, e2) || _nonIterableRest();
 }
 __name(_slicedToArray, "_slicedToArray");
 function _nonIterableRest() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 __name(_nonIterableRest, "_nonIterableRest");
-function _unsupportedIterableToArray$4(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$4(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$4(o2, minLen);
-}
-__name(_unsupportedIterableToArray$4, "_unsupportedIterableToArray$4");
-function _arrayLikeToArray$4(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
+function _unsupportedIterableToArray$a(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$a(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$a(r2, a2) : void 0;
   }
-  return arr2;
 }
-__name(_arrayLikeToArray$4, "_arrayLikeToArray$4");
-function _iterableToArrayLimit(arr, i2) {
-  var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"];
-  if (_i == null) return;
-  var _arr = [];
-  var _n = true;
-  var _d2 = false;
-  var _s, _e;
-  try {
-    for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
-      _arr.push(_s.value);
-      if (i2 && _arr.length === i2) break;
-    }
-  } catch (err2) {
-    _d2 = true;
-    _e = err2;
-  } finally {
+__name(_unsupportedIterableToArray$a, "_unsupportedIterableToArray$a");
+function _arrayLikeToArray$a(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$a, "_arrayLikeToArray$a");
+function _iterableToArrayLimit(r2, l2) {
+  var t2 = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (null != t2) {
+    var e2, n2, i2, u2, a2 = [], f2 = true, o2 = false;
     try {
-      if (!_n && _i["return"] != null) _i["return"]();
+      if (i2 = (t2 = t2.call(r2)).next, 0 === l2) ;
+      else for (; !(f2 = (e2 = i2.call(t2)).done) && (a2.push(e2.value), a2.length !== l2); f2 = true) ;
+    } catch (r3) {
+      o2 = true, n2 = r3;
     } finally {
-      if (_d2) throw _e;
+      try {
+        if (!f2 && null != t2["return"] && (u2 = t2["return"](), Object(u2) !== u2)) return;
+      } finally {
+        if (o2) throw n2;
+      }
     }
+    return a2;
   }
-  return _arr;
 }
 __name(_iterableToArrayLimit, "_iterableToArrayLimit");
-function _arrayWithHoles(arr) {
-  if (Array.isArray(arr)) return arr;
+function _arrayWithHoles(r2) {
+  if (Array.isArray(r2)) return r2;
 }
 __name(_arrayWithHoles, "_arrayWithHoles");
-function generateMergedCellsDescription(mergedCells) {
+function generateMergedCellsDescription(tag, mergedCells) {
   if (mergedCells.length === 0) {
     return "";
   }
-  return '<mergeCells count="'.concat(mergedCells.length, '">') + mergedCells.map(function(_ref) {
+  var mergeCellsXml = mergedCells.map(function(_ref, index2) {
     var _ref2 = _slicedToArray(_ref, 2), from = _ref2[0], to = _ref2[1];
-    var coordinates = generateCellNumber(from[1], from[0] + 1) + ":" + generateCellNumber(to[1], to[0] + 1);
-    return '<mergeCell ref="'.concat(coordinates, '"/>');
-  }).join("") + "</mergeCells>";
+    var ref2 = getCellAddress(from[0], from[1]) + ":" + getCellAddress(to[0], to[1]);
+    return tag("mergeCell", {
+      ref: ref2
+    }, null, index2);
+  }).join("");
+  return tag("mergeCells", {
+    count: mergedCells.length
+  }, mergeCellsXml);
 }
 __name(generateMergedCellsDescription, "generateMergedCellsDescription");
-function sanitizeAttributeValue(string2) {
-  return escapeXmlCharacters(removeInvalidXmlCharacters(string2), {
-    attribute: true
-  });
-}
-__name(sanitizeAttributeValue, "sanitizeAttributeValue");
-function generateLayout(_ref) {
-  var sheetId = _ref.sheetId, orientation = _ref.orientation;
-  var layout = "";
+function generatePageMargins(tag, _ref) {
+  var orientation = _ref.orientation;
   if (orientation) {
     var marginLeft = 0.7;
     var marginRight = 0.7;
@@ -75603,362 +76900,250 @@ function generateLayout(_ref) {
     var marginBottom = 0.75;
     var header = 0.3;
     var footer2 = 0.3;
-    layout += "<pageMargins";
-    layout += ' left="'.concat(marginLeft, '"');
-    layout += ' right="'.concat(marginRight, '"');
-    layout += ' top="'.concat(marginTop, '"');
-    layout += ' bottom="'.concat(marginBottom, '"');
-    layout += ' header="'.concat(header, '"');
-    layout += ' footer="'.concat(footer2, '"');
-    layout += "/>";
+    return tag("pageMargins", {
+      left: marginLeft,
+      right: marginRight,
+      top: marginTop,
+      bottom: marginBottom,
+      header,
+      footer: footer2
+    });
   }
+  return "";
+}
+__name(generatePageMargins, "generatePageMargins");
+function generatePageSetup(tag, _ref) {
+  var orientation = _ref.orientation;
   if (orientation) {
     var paperSize = 9;
-    layout += "<pageSetup";
-    layout += ' paperSize="'.concat(paperSize, '"');
-    layout += ' orientation="'.concat(sanitizeAttributeValue(orientation), '"');
-    layout += ' r:id="rId'.concat(sheetId, '"');
-    layout += "/>";
+    return tag("pageSetup", {
+      paperSize,
+      orientation: sanitizeAttributeValue(orientation)
+    });
   }
-  return layout;
+  return "";
 }
-__name(generateLayout, "generateLayout");
-function generateViews(_ref) {
-  var stickyRowsCount = _ref.stickyRowsCount, stickyColumnsCount = _ref.stickyColumnsCount;
-  if (!stickyRowsCount && !stickyColumnsCount) {
-    return "";
-  }
-  var views = "";
-  views += "<sheetViews>";
-  views += '<sheetView tabSelected="1" workbookViewId="0">';
-  views += '<pane ySplit="'.concat(stickyRowsCount || 0, '" xSplit="').concat(stickyColumnsCount || 0, '" topLeftCell="').concat(generateCellNumber(stickyColumnsCount || 0, (stickyRowsCount || 0) + 1), '" activePane="bottomRight" state="frozen"/>');
-  views += "</sheetView>";
-  views += "</sheetViews>";
-  return views;
-}
-__name(generateViews, "generateViews");
-var WORKSHEET_TEMPLATE = '<?xml version="1.0" ?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mv="urn:schemas-microsoft-com:mac:vml" xmlns:mx="http://schemas.microsoft.com/office/mac/excel/2008/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">{views}{columnsDescription}<sheetData>{data}</sheetData>{mergedCellsDescription}{layout}</worksheet>';
-function generateWorksheet(data_, _ref) {
-  var schema2 = _ref.schema, columns = _ref.columns, headerStyle = _ref.headerStyle, getStyle2 = _ref.getStyle, getSharedString = _ref.getSharedString, customFont = _ref.customFont, dateFormat = _ref.dateFormat, orientation = _ref.orientation, stickyRowsCount = _ref.stickyRowsCount, stickyColumnsCount = _ref.stickyColumnsCount, sheetId = _ref.sheetId;
-  validateData(data_, {
-    schema: schema2
+__name(generatePageSetup, "generatePageSetup");
+function generateDrawingReference(tag) {
+  return tag("drawing", {
+    "r:id": "rId-drawing-1"
   });
-  var _processMergedCells = processMergedCells(data_, {
-    schema: schema2
-  }), data = _processMergedCells.data, mergedCells = _processMergedCells.mergedCells;
-  return WORKSHEET_TEMPLATE.replace("{data}", generateRows(data, {
-    schema: schema2,
-    headerStyle,
-    getStyle: getStyle2,
-    getSharedString,
-    customFont,
+}
+__name(generateDrawingReference, "generateDrawingReference");
+function generateSheetXml(sheetXmlParameters, _ref, features2) {
+  var sheetData_ = sheetXmlParameters.sheetData, sheetOptions = sheetXmlParameters.sheetOptions, sheetIndex = sheetXmlParameters.sheetIndex, sheetId = sheetXmlParameters.sheetId, hasDefaultFont = sheetXmlParameters.hasDefaultFont, findOrCreateCellStyle = sheetXmlParameters.findOrCreateCellStyle, findOrCreateSharedString = sheetXmlParameters.findOrCreateSharedString;
+  var columns = sheetOptions.columns, dateFormat = sheetOptions.dateFormat, orientation = sheetOptions.orientation, showGridLines = sheetOptions.showGridLines, rightToLeft = sheetOptions.rightToLeft, zoomScale = sheetOptions.zoomScale;
+  var _processMergedCells = processMergedCells(sheetData_), sheetData = _processMergedCells.sheetData, mergedCells = _processMergedCells.mergedCells;
+  var tagFunctionProperties = {
+    sheetIndex,
+    sheetId
+  };
+  var tag = /* @__PURE__ */ __name(function tag2(tagName, attributes, innerXml, index2) {
+    return getElementXml("xl/worksheets/sheet{id}.xml", tagName, attributes, innerXml, index2, tagFunctionProperties, sheetOptions, features2);
+  }, "tag");
+  var xml2 = '<?xml version="1.0" ?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mv="urn:schemas-microsoft-com:mac:vml" xmlns:mx="http://schemas.microsoft.com/office/mac/excel/2008/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">' + // The order of elements is dictated by the XLSX spec.
+  //
+  // `<dimension/>`
+  generateDimension(tag, sheetData) + // `<sheetViews/>`
+  generateSheetViews(tag, {
+    showGridLines,
+    rightToLeft,
+    zoomScale
+  }, sheetIndex) + // `<cols/>`
+  generateColumnsDescription(tag, columns) + // `<sheetData/>`
+  generateSheetData(tag, sheetData, {
+    findOrCreateCellStyle,
+    findOrCreateSharedString,
+    hasDefaultFont,
     dateFormat
-  })).replace("{views}", generateViews({
-    stickyRowsCount,
-    stickyColumnsCount
-  })).replace("{columnsDescription}", generateColumnsDescription({
-    schema: schema2,
-    columns
-  })).replace("{mergedCellsDescription}", generateMergedCellsDescription(mergedCells)).replace("{layout}", generateLayout({
-    sheetId,
+  }) + // `<mergeCells/>`
+  generateMergedCellsDescription(tag, mergedCells) + // `<pageMargins/>`
+  generatePageMargins(tag, {
     orientation
-  }));
+  }) + // `<pageSetup/>`
+  generatePageSetup(tag, {
+    orientation
+  }) + // `<drawing/>`
+  generateDrawingReference(tag) + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/worksheets/sheet{id}.xml", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  }) + "</worksheet>";
+  xml2 = transformContent(xml2, "xl/worksheets/sheet{id}.xml", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  });
+  return xml2;
 }
-__name(generateWorksheet, "generateWorksheet");
-function validateData(data, _ref2) {
-  var schema2 = _ref2.schema;
-  if (schema2) {
-    if (!Array.isArray(data)) {
-      throw new TypeError("Expected an array of objects");
-    }
-  } else {
-    if (!Array.isArray(data)) {
-      throw new TypeError("Expected an array of arrays");
-    }
-    if (data.length > 0) {
-      if (!Array.isArray(data[0])) {
-        throw new TypeError("Expected an array of arrays");
-      }
-    }
-  }
+__name(generateSheetXml, "generateSheetXml");
+function generateSheetXmlRels(_ref) {
+  var sheetIndex = _ref.sheetIndex, sheetId = _ref.sheetId, sheetOptions = _ref.sheetOptions, features2 = _ref.features;
+  var xml2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + // Each sheet has at most one "drawing", so a globally-unique drawing ID is assumed to be the sheet ID.
+  getDrawingRelationshipXml(sheetId) + // Apply any plugins that insert additional content to this XML.
+  getAdditionalContent("xl/worksheets/_rels/sheet{id}.xml.rels", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  }) + "</Relationships>";
+  xml2 = transformContent(xml2, "xl/worksheets/_rels/sheet{id}.xml.rels", features2, sheetOptions, {
+    sheetIndex,
+    sheetId
+  });
+  return xml2;
 }
-__name(validateData, "validateData");
-function _createForOfIteratorHelperLoose$3(o2, allowArrayLike) {
-  var it = typeof Symbol !== "undefined" && o2[Symbol.iterator] || o2["@@iterator"];
-  if (it) return (it = it.call(o2)).next.bind(it);
-  if (Array.isArray(o2) || (it = _unsupportedIterableToArray$3(o2)) || allowArrayLike) {
-    if (it) o2 = it;
-    var i2 = 0;
+__name(generateSheetXmlRels, "generateSheetXmlRels");
+function getDrawingRelationshipXml(sheetId) {
+  return '<Relationship Id="rId-drawing-1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing'.concat(sheetId, '.xml"/>');
+}
+__name(getDrawingRelationshipXml, "getDrawingRelationshipXml");
+function _createForOfIteratorHelperLoose$9(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$9(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
     return function() {
-      if (i2 >= o2.length) return { done: true };
-      return { done: false, value: o2[i2++] };
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
     };
   }
   throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-__name(_createForOfIteratorHelperLoose$3, "_createForOfIteratorHelperLoose$3");
-function _unsupportedIterableToArray$3(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$3(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$3(o2, minLen);
+__name(_createForOfIteratorHelperLoose$9, "_createForOfIteratorHelperLoose$9");
+function _unsupportedIterableToArray$9(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$9(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$9(r2, a2) : void 0;
+  }
 }
-__name(_unsupportedIterableToArray$3, "_unsupportedIterableToArray$3");
-function _arrayLikeToArray$3(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
-  }
-  return arr2;
+__name(_unsupportedIterableToArray$9, "_unsupportedIterableToArray$9");
+function _arrayLikeToArray$9(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
 }
-__name(_arrayLikeToArray$3, "_arrayLikeToArray$3");
-var FORMAT_ID_STARTS_FROM = 100;
-function initStyles(_ref) {
-  var defaultFontFamily = _ref.fontFamily, defaultFontSize = _ref.fontSize;
-  var customFont = Boolean(defaultFontFamily || defaultFontSize);
-  if (defaultFontFamily === void 0) {
-    defaultFontFamily = "Calibri";
+__name(_arrayLikeToArray$9, "_arrayLikeToArray$9");
+function generateSharedStringsXml(sharedStrings) {
+  var xml2 = '<?xml version="1.0"?>';
+  xml2 += '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  for (var _iterator = _createForOfIteratorHelperLoose$9(sharedStrings), _step; !(_step = _iterator()).done; ) {
+    var string2 = _step.value;
+    var attributes = string2.trim().length === string2.length ? "" : ' xml:space="preserve"';
+    xml2 += "<si><t".concat(attributes, ">");
+    xml2 += sanitizeTextContent(string2);
+    xml2 += "</t></si>";
   }
-  if (defaultFontSize === void 0) {
-    defaultFontSize = 12;
-  }
-  var formats = [];
-  var formatsIndex = {};
-  var styles2 = [];
-  var stylesIndex = {};
-  var fonts2 = [];
-  var fontsIndex = {};
-  var fills = [];
-  var fillsIndex = {};
-  var borders = [];
-  var bordersIndex = {};
-  fonts2.push({
-    size: defaultFontSize,
-    family: defaultFontFamily,
-    custom: customFont
-  });
-  fontsIndex["-:-"] = 0;
-  fills.push({});
-  fillsIndex["-"] = 0;
-  borders.push({
-    left: {},
-    right: {},
-    top: {},
-    bottom: {}
-  });
-  bordersIndex["-:-/-:-/-:-/-:-"] = 0;
-  fills.push({
-    gray125: true
-  });
-  function getStyle2(_ref2, _ref3) {
-    var align = _ref2.align, alignVertical = _ref2.alignVertical, textRotation = _ref2.textRotation, wrap2 = _ref2.wrap, fontFamily = _ref2.fontFamily, fontSize = _ref2.fontSize, fontWeight = _ref2.fontWeight, fontStyle = _ref2.fontStyle, color2 = _ref2.color, backgroundColor = _ref2.backgroundColor, borderColor = _ref2.borderColor, borderStyle = _ref2.borderStyle, leftBorderColor = _ref2.leftBorderColor, leftBorderStyle = _ref2.leftBorderStyle, rightBorderColor = _ref2.rightBorderColor, rightBorderStyle = _ref2.rightBorderStyle, topBorderColor = _ref2.topBorderColor, topBorderStyle = _ref2.topBorderStyle, bottomBorderColor = _ref2.bottomBorderColor, bottomBorderStyle = _ref2.bottomBorderStyle;
-    var format2 = _ref3.format;
-    var fontKey = "".concat(fontFamily || "-", ":").concat(fontSize || "-", ":").concat(fontWeight || "-", ":").concat(fontStyle || "-", ":").concat(color2 || "-");
-    var fillKey = backgroundColor || "-";
-    var borderKey = "".concat(topBorderColor || borderColor || "-", ":").concat(topBorderStyle || borderStyle || "-") + "/" + "".concat(rightBorderColor || borderColor || "-", ":").concat(rightBorderStyle || borderStyle || "-") + "/" + "".concat(bottomBorderColor || borderColor || "-", ":").concat(bottomBorderStyle || borderStyle || "-") + "/" + "".concat(leftBorderColor || borderColor || "-", ":").concat(leftBorderStyle || borderStyle || "-");
-    var key = "".concat(align || "-", "/").concat(alignVertical || "-", "/").concat(textRotation || "-", "/").concat(format2 || "-", "/").concat(wrap2 || "-", "/").concat(fontKey, "/").concat(fillKey, "/").concat(borderKey);
-    var styleId = stylesIndex[key];
-    if (styleId !== void 0) {
-      return styleId;
-    }
-    var formatId;
-    if (format2) {
-      formatId = formatsIndex[format2];
-      if (formatId === void 0) {
-        formatId = formatsIndex[format2] = String(FORMAT_ID_STARTS_FROM + formats.length);
-        formats.push(format2);
-      }
-    }
-    var fontId = customFont ? 0 : void 0;
-    if (fontFamily || fontSize || fontWeight || fontStyle || color2) {
-      fontId = fontsIndex[fontKey];
-      if (fontId === void 0) {
-        fontId = fontsIndex[fontKey] = String(fonts2.length);
-        fonts2.push({
-          custom: true,
-          size: fontSize || defaultFontSize,
-          family: fontFamily || defaultFontFamily,
-          weight: fontWeight,
-          style: fontStyle,
-          color: color2
-        });
-      }
-    }
-    var fillId;
-    if (backgroundColor) {
-      fillId = fillsIndex[fillKey];
-      if (fillId === void 0) {
-        fillId = fillsIndex[fillKey] = String(fills.length);
-        fills.push({
-          color: backgroundColor
-        });
-      }
-    }
-    var borderId;
-    if (borderColor || borderStyle || leftBorderColor || leftBorderStyle || rightBorderColor || rightBorderStyle || topBorderColor || topBorderStyle || bottomBorderColor || bottomBorderStyle) {
-      borderId = bordersIndex[borderKey];
-      if (borderId === void 0) {
-        borderId = bordersIndex[borderKey] = String(borders.length);
-        borders.push({
-          left: {
-            style: leftBorderStyle || borderStyle,
-            color: leftBorderColor || borderColor
-          },
-          right: {
-            style: rightBorderStyle || borderStyle,
-            color: rightBorderColor || borderColor
-          },
-          top: {
-            style: topBorderStyle || borderStyle,
-            color: topBorderColor || borderColor
-          },
-          bottom: {
-            style: bottomBorderStyle || borderStyle,
-            color: bottomBorderColor || borderColor
-          }
-        });
-      }
-    }
-    styles2.push({
-      fontId,
-      fillId,
-      borderId,
-      align,
-      alignVertical,
-      textRotation,
-      wrap: wrap2,
-      formatId
-    });
-    return stylesIndex[key] = String(styles2.length - 1);
-  }
-  __name(getStyle2, "getStyle");
-  getStyle2({}, {});
-  return {
-    getStylesXml: /* @__PURE__ */ __name(function getStylesXml() {
-      return generateXml$1({
-        formats,
-        styles: styles2,
-        fonts: fonts2,
-        fills,
-        borders
-      });
-    }, "getStylesXml"),
-    getStyle: getStyle2
-  };
-}
-__name(initStyles, "initStyles");
-function generateXml$1(_ref4) {
-  var formats = _ref4.formats, styles2 = _ref4.styles, fonts2 = _ref4.fonts, fills = _ref4.fills, borders = _ref4.borders;
-  var xml2 = '<?xml version="1.0" ?>';
-  xml2 += '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
-  if (formats.length > 0) {
-    xml2 += '<numFmts count="'.concat(formats.length, '">');
-    for (var i2 = 0; i2 < formats.length; i2++) {
-      xml2 += '<numFmt numFmtId="'.concat(FORMAT_ID_STARTS_FROM + i2, '" formatCode="').concat(sanitizeAttributeValue(formats[i2]), '"/>');
-    }
-    xml2 += "</numFmts>";
-  }
-  xml2 += '<fonts count="'.concat(fonts2.length, '">');
-  for (var _iterator = _createForOfIteratorHelperLoose$3(fonts2), _step; !(_step = _iterator()).done; ) {
-    var font = _step.value;
-    var size3 = font.size, family = font.family, color2 = font.color, weight = font.weight, style2 = font.style, custom = font.custom;
-    xml2 += "<font>";
-    xml2 += '<sz val="'.concat(size3, '"/>');
-    xml2 += "<color ".concat(color2 ? 'rgb="' + sanitizeAttributeValue(getColor(color2)) + '"' : 'theme="1"', "/>");
-    xml2 += '<name val="'.concat(sanitizeAttributeValue(family), '"/>');
-    xml2 += '<family val="2"/>';
-    if (!custom) {
-      xml2 += '<scheme val="minor"/>';
-    }
-    if (weight === "bold") {
-      xml2 += "<b/>";
-    }
-    if (style2 === "italic") {
-      xml2 += "<i/>";
-    }
-    xml2 += "</font>";
-  }
-  xml2 += "</fonts>";
-  xml2 += '<fills count="'.concat(fills.length, '">');
-  for (var _iterator2 = _createForOfIteratorHelperLoose$3(fills), _step2; !(_step2 = _iterator2()).done; ) {
-    var fill = _step2.value;
-    var _color = fill.color, gray125 = fill.gray125;
-    xml2 += "<fill>";
-    if (_color) {
-      xml2 += '<patternFill patternType="solid">';
-      xml2 += '<fgColor rgb="'.concat(sanitizeAttributeValue(getColor(_color)), '"/>');
-      xml2 += '<bgColor indexed="64"/>';
-      xml2 += "</patternFill>";
-    } else if (gray125) {
-      xml2 += '<patternFill patternType="gray125"/>';
-    } else {
-      xml2 += '<patternFill patternType="none"/>';
-    }
-    xml2 += "</fill>";
-  }
-  xml2 += "</fills>";
-  xml2 += '<borders count="'.concat(borders.length, '">');
-  for (var _iterator3 = _createForOfIteratorHelperLoose$3(borders), _step3; !(_step3 = _iterator3()).done; ) {
-    var border = _step3.value;
-    var left2 = border.left, right2 = border.right, top2 = border.top, bottom2 = border.bottom;
-    var getBorderXml = /* @__PURE__ */ __name(function getBorderXml2(direction, _ref5) {
-      var style3 = _ref5.style, color3 = _ref5.color;
-      if (color3 && !style3) {
-        style3 = "thin";
-      }
-      var hasChildren = color3 ? true : false;
-      return "<".concat(direction) + (style3 ? ' style="'.concat(sanitizeAttributeValue(style3), '"') : "") + (hasChildren ? ">" : "/>") + (color3 ? '<color rgb="'.concat(sanitizeAttributeValue(getColor(color3)), '"/>') : "") + (hasChildren ? "</".concat(direction, ">") : "");
-    }, "getBorderXml");
-    xml2 += "<border>";
-    xml2 += getBorderXml("left", left2);
-    xml2 += getBorderXml("right", right2);
-    xml2 += getBorderXml("top", top2);
-    xml2 += getBorderXml("bottom", bottom2);
-    xml2 += "<diagonal/>";
-    xml2 += "</border>";
-  }
-  xml2 += "</borders>";
-  xml2 += '<cellXfs count="'.concat(styles2.length, '">');
-  for (var _iterator4 = _createForOfIteratorHelperLoose$3(styles2), _step4; !(_step4 = _iterator4()).done; ) {
-    var cellStyle = _step4.value;
-    var fontId = cellStyle.fontId, fillId = cellStyle.fillId, borderId = cellStyle.borderId, align = cellStyle.align, alignVertical = cellStyle.alignVertical, textRotation = cellStyle.textRotation, wrap2 = cellStyle.wrap, formatId = cellStyle.formatId;
-    xml2 += "<xf " + [
-      formatId !== void 0 ? 'numFmtId="'.concat(formatId, '"') : void 0,
-      formatId !== void 0 ? 'applyNumberFormat="1"' : void 0,
-      fontId !== void 0 ? 'fontId="'.concat(fontId, '"') : void 0,
-      fontId !== void 0 ? 'applyFont="1"' : void 0,
-      fillId !== void 0 ? 'fillId="'.concat(fillId, '"') : void 0,
-      fillId !== void 0 ? 'applyFill="1"' : void 0,
-      borderId !== void 0 ? 'borderId="'.concat(borderId, '"') : void 0,
-      borderId !== void 0 ? 'applyBorder="1"' : void 0,
-      align || alignVertical || textRotation || wrap2 ? 'applyAlignment="1"' : void 0
-      // 'xfId="0"'
-    ].filter(function(_2) {
-      return _2;
-    }).join(" ") + ">" + // Possible horizontal alignment values:
-    //  left, center, right, fill, justify, center_across, distributed.
-    // Possible vertical alignment values:
-    //  top, vcenter, bottom, vjustify, vdistributed.
-    // https://xlsxwriter.readthedocs.io/format.html#set_align
-    (align || alignVertical || textRotation || wrap2 ? "<alignment" + (align ? ' horizontal="'.concat(sanitizeAttributeValue(align), '"') : "") + (alignVertical ? ' vertical="'.concat(sanitizeAttributeValue(alignVertical), '"') : "") + (wrap2 ? ' wrapText="1"' : "") + (textRotation ? ' textRotation="'.concat(getTextRotation(validateTextRotation(textRotation)), '"') : "") + "/>" : "") + "</xf>";
-  }
-  xml2 += "</cellXfs>";
-  xml2 += "</styleSheet>";
+  xml2 += "</sst>";
   return xml2;
 }
-__name(generateXml$1, "generateXml$1");
-function getColor(color2) {
+__name(generateSharedStringsXml, "generateSharedStringsXml");
+function getXlsxColorForHexColor(color2) {
   if (color2[0] !== "#") {
-    throw new Error('Color "'.concat(color2, '" must start with a "#"'));
+    throw new Error('Color must start with "#": '.concat(color2));
   }
   return "FF".concat(color2.slice("#".length).toUpperCase());
 }
-__name(getColor, "getColor");
+__name(getXlsxColorForHexColor, "getXlsxColorForHexColor");
+function getFillXml(fill) {
+  var _ref = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, conditionalFormatting2 = _ref.conditionalFormatting;
+  var backgroundColor = fill.backgroundColor, fillPatternStyle = fill.fillPatternStyle, fillPatternColor = fill.fillPatternColor;
+  var isSolidFill = !fillPatternStyle || fillPatternStyle === "solid";
+  if (!hasFill(fill)) {
+    return '<fill><patternFill patternType="none"/></fill>';
+  }
+  var xml2 = "<fill>";
+  xml2 += '<patternFill patternType="'.concat(isSolidFill ? "solid" : fillPatternStyle, '">');
+  xml2 += '<fgColor rgb="'.concat(sanitizeAttributeValue(getXlsxColorForHexColor(isSolidFill ? backgroundColor : fillPatternColor)), '"/>');
+  xml2 += "<bgColor ".concat(isSolidFill && !conditionalFormatting2 ? 'indexed="64"' : 'rgb="' + sanitizeAttributeValue(getXlsxColorForHexColor(backgroundColor)) + '"', "/>");
+  xml2 += "</patternFill>";
+  xml2 += "</fill>";
+  return xml2;
+}
+__name(getFillXml, "getFillXml");
+function getBorderXml(_ref) {
+  var borderColor = _ref.borderColor, borderStyle = _ref.borderStyle, leftBorderColor = _ref.leftBorderColor, leftBorderStyle = _ref.leftBorderStyle, rightBorderColor = _ref.rightBorderColor, rightBorderStyle = _ref.rightBorderStyle, topBorderColor = _ref.topBorderColor, topBorderStyle = _ref.topBorderStyle, bottomBorderColor = _ref.bottomBorderColor, bottomBorderStyle = _ref.bottomBorderStyle;
+  var left2 = {
+    style: leftBorderStyle || borderStyle,
+    color: leftBorderColor || borderColor
+  };
+  var right2 = {
+    style: rightBorderStyle || borderStyle,
+    color: rightBorderColor || borderColor
+  };
+  var top2 = {
+    style: topBorderStyle || borderStyle,
+    color: topBorderColor || borderColor
+  };
+  var bottom2 = {
+    style: bottomBorderStyle || borderStyle,
+    color: bottomBorderColor || borderColor
+  };
+  var xml2 = "<border>";
+  xml2 += getSideBorderXml("left", left2);
+  xml2 += getSideBorderXml("right", right2);
+  xml2 += getSideBorderXml("top", top2);
+  xml2 += getSideBorderXml("bottom", bottom2);
+  xml2 += "<diagonal/>";
+  xml2 += "</border>";
+  return xml2;
+}
+__name(getBorderXml, "getBorderXml");
+function getSideBorderXml(side, _ref2) {
+  var style2 = _ref2.style, color2 = _ref2.color;
+  if (color2 && !style2) {
+    style2 = "thin";
+  }
+  var hasChildren = Boolean(color2);
+  return "<".concat(side) + (style2 ? ' style="'.concat(sanitizeAttributeValue(style2), '"') : "") + (hasChildren ? ">" : "/>") + (color2 ? '<color rgb="'.concat(sanitizeAttributeValue(getXlsxColorForHexColor(color2)), '"/>') : "") + (hasChildren ? "</".concat(side, ">") : "");
+}
+__name(getSideBorderXml, "getSideBorderXml");
+function getFontXml(font) {
+  var _ref = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+  _ref.isDefaultGenericFont;
+  var fontFamily = font.fontFamily, fontSize = font.fontSize, fontWeight = font.fontWeight, fontStyle = font.fontStyle, textDecoration = font.textDecoration, textColor = font.textColor;
+  var xml2 = "<font>";
+  if (fontFamily) {
+    xml2 += '<name val="'.concat(sanitizeAttributeValue(fontFamily), '"/>');
+  }
+  if (typeof fontSize === "number") {
+    xml2 += '<sz val="'.concat(fontSize, '"/>');
+  }
+  xml2 += '<family val="2"/>';
+  if (!(fontFamily || typeof fontSize === "number")) {
+    xml2 += '<scheme val="minor"/>';
+  }
+  if (fontWeight === "bold") {
+    xml2 += "<b/>";
+  }
+  if (fontStyle === "italic") {
+    xml2 += "<i/>";
+  }
+  if (textDecoration) {
+    if (textDecoration.strikethrough) {
+      xml2 += "<strike/>";
+    }
+    if (textDecoration.underline) {
+      xml2 += "<u/>";
+    } else if (textDecoration.doubleUnderline) {
+      xml2 += '<u val="double"/>';
+    }
+  }
+  if (textColor) {
+    xml2 += '<color rgb="'.concat(sanitizeAttributeValue(getXlsxColorForHexColor(textColor)), '"/>');
+  } else {
+    xml2 += '<color theme="1"/>';
+  }
+  xml2 += "</font>";
+  return xml2;
+}
+__name(getFontXml, "getFontXml");
+function getAlignmentXml(_ref) {
+  var align = _ref.align, alignVertical = _ref.alignVertical, textRotation = _ref.textRotation, indent2 = _ref.indent, wrap2 = _ref.wrap;
+  return "<alignment" + (align ? ' horizontal="'.concat(sanitizeAttributeValue(align), '"') : "") + (alignVertical ? ' vertical="'.concat(sanitizeAttributeValue(alignVertical), '"') : "") + (textRotation ? ' textRotation="'.concat(getTextRotation(validateTextRotation(textRotation)), '"') : "") + (indent2 ? ' indent="'.concat(sanitizeAttributeValue(String(indent2)), '"') : "") + (wrap2 ? ' wrapText="1"' : "") + "/>";
+}
+__name(getAlignmentXml, "getAlignmentXml");
 function validateTextRotation(textRotation) {
   if (!(textRotation >= -90 && textRotation <= 90)) {
-    throw new Error("Unsupported text rotation angle: ".concat(textRotation, ". Values from -90 to 90 are supported."));
+    throw new Error("Invalid text rotation angle: ".concat(textRotation, ". Must be -90 to 90"));
   }
   return textRotation;
 }
@@ -75970,285 +77155,2104 @@ function getTextRotation(textRotation) {
   return textRotation;
 }
 __name(getTextRotation, "getTextRotation");
-function _createForOfIteratorHelperLoose$2(o2, allowArrayLike) {
-  var it = typeof Symbol !== "undefined" && o2[Symbol.iterator] || o2["@@iterator"];
-  if (it) return (it = it.call(o2)).next.bind(it);
-  if (Array.isArray(o2) || (it = _unsupportedIterableToArray$2(o2)) || allowArrayLike) {
-    if (it) o2 = it;
-    var i2 = 0;
+function _createForOfIteratorHelperLoose$8(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$8(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
     return function() {
-      if (i2 >= o2.length) return { done: true };
-      return { done: false, value: o2[i2++] };
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$8, "_createForOfIteratorHelperLoose$8");
+function _unsupportedIterableToArray$8(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$8(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$8(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$8, "_unsupportedIterableToArray$8");
+function _arrayLikeToArray$8(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$8, "_arrayLikeToArray$8");
+function getBuiltInFormatId(formatCode) {
+  return FORMAT_CODE_DICTIONARY[formatCode];
+}
+__name(getBuiltInFormatId, "getBuiltInFormatId");
+var BUILT_IN_FORMAT_CODES = [
+  "General",
+  // 0: Default format
+  "0",
+  // 1: Integer
+  "0.00",
+  // 2: Two decimal places
+  "#,##0",
+  // 3: Thousands separator
+  "#,##0.00",
+  ,
+  ,
+  ,
+  ,
+  // Not specified
+  "0%",
+  // 9: Percentage (integer)
+  "0.00%",
+  // 10: Percentage (two decimals)
+  "0.00E+00",
+  // 11: Scientific notation
+  "# ?/?",
+  // 12: Fraction
+  "# ??/??",
+  // 13: Fraction
+  "mm-dd-yy",
+  // 14: Short Date
+  "d-mmm-yy",
+  // 15: Date
+  "d-mmm",
+  // 16: Date
+  "mmm-yy",
+  // 17: Date
+  "h:mm AM/PM",
+  // 18: Time
+  "h:mm:ss AM/PM",
+  // 19: Time
+  "h:mm",
+  // 20: Time
+  "h:mm:ss",
+  // 21: Time
+  "m/d/yy h:mm",
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  // Not specified
+  "#,##0 ;(#,##0)",
+  // 37: Number with parentheses for negatives
+  "#,##0 ;[Red](#,##0)",
+  // 38: Red negatives
+  "#,##0.00;(#,##0.00)",
+  // 39: Two decimals with parentheses for negatives
+  "#,##0.00;[Red](#,##0.00)",
+  ,
+  ,
+  ,
+  ,
+  // Not specified
+  "mm:ss",
+  // 45: Elapsed / time
+  "[h]:mm:ss",
+  // 46: Elapsed hours
+  "mmss.0",
+  // 47: Sub-second time
+  "##0.0E+0",
+  // 48: Scientific notation
+  "@"
+  // 49: Text format
+];
+var BUILT_IN_FORMAT_CODES_ALTERNATIVES_IN_EXCEL = [
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  "m/d/yyyy",
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  "m/d/yyyy h:mm",
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  "#,##0_);(#,##0)",
+  // ID 37: formats numbers as whole integers with thousands separators, wrapping negative numbers in parentheses while reserving matching trailing space on positive numbers for vertical alignment. Difference: Uses _)  (space width of a closing parenthesis) instead of a literal space ( ) for positive alignment.
+  "#,##0_);[Red](#,##0)",
+  // ID 38: integer format with thousands separators that displays negative numbers in red parentheses. Difference: Uses _) instead of a literal space ( ) for positive alignment.
+  "#,##0.00_);(#,##0.00)",
+  // ID 39: formats numbers with a thousands separator and two decimal places, wrapping negative numbers in parentheses instead of using a minus sign. Difference: Adds _) padding to the positive section (the spec omits alignment padding entirely).
+  "#,##0.00_);[Red](#,##0.00)",
+  ,
+  ,
+  ,
+  ,
+  ,
+  ,
+  "mm:ss.0"
+  // , // ID 47: displays a numeric time value as two-digit minutes, two-digit seconds, and tenths of a second without a colon separator. Difference: Includes a colon (:) separator between minutes and seconds.
+  // ,
+  // ,
+  // ,
+  // ,
+  // ,
+  // ,
+  // ,
+  // 'yyyy/mm/dd' // ID 55: Korean locale-specific built-in format. Difference: uses slashes (/) instead of hyphens (-).
+];
+var FORMAT_CODE_COLLECTIONS = [
+  BUILT_IN_FORMAT_CODES,
+  BUILT_IN_FORMAT_CODES_ALTERNATIVES_IN_EXCEL
+  // ZH_TW_FORMAT_CODES,
+  // ZH_CN_FORMAT_CODES,
+  // JA_JP_FORMAT_CODES,
+  // KO_KR_FORMAT_CODES,
+  // TH_TH_FORMAT_CODES
+];
+var FORMAT_CODE_DICTIONARY = {};
+for (var _i = 0, _FORMAT_CODE_COLLECTI = FORMAT_CODE_COLLECTIONS; _i < _FORMAT_CODE_COLLECTI.length; _i++) {
+  var formatCodesCollection = _FORMAT_CODE_COLLECTI[_i];
+  var formatId = 0;
+  for (var _iterator = _createForOfIteratorHelperLoose$8(formatCodesCollection), _step; !(_step = _iterator()).done; ) {
+    var formatCode = _step.value;
+    if (formatCode) {
+      FORMAT_CODE_DICTIONARY[formatCode] = formatId;
+    }
+    formatId++;
+  }
+}
+function _typeof$3(o2) {
+  "@babel/helpers - typeof";
+  return _typeof$3 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+    return typeof o3;
+  } : function(o3) {
+    return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
+  }, _typeof$3(o2);
+}
+__name(_typeof$3, "_typeof$3");
+function ownKeys$6(e2, r2) {
+  var t2 = Object.keys(e2);
+  if (Object.getOwnPropertySymbols) {
+    var o2 = Object.getOwnPropertySymbols(e2);
+    r2 && (o2 = o2.filter(function(r3) {
+      return Object.getOwnPropertyDescriptor(e2, r3).enumerable;
+    })), t2.push.apply(t2, o2);
+  }
+  return t2;
+}
+__name(ownKeys$6, "ownKeys$6");
+function _objectSpread$3(e2) {
+  for (var r2 = 1; r2 < arguments.length; r2++) {
+    var t2 = null != arguments[r2] ? arguments[r2] : {};
+    r2 % 2 ? ownKeys$6(Object(t2), true).forEach(function(r3) {
+      _defineProperty$5(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$6(Object(t2)).forEach(function(r3) {
+      Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
+    });
+  }
+  return e2;
+}
+__name(_objectSpread$3, "_objectSpread$3");
+function _defineProperty$5(e2, r2, t2) {
+  return (r2 = _toPropertyKey$4(r2)) in e2 ? Object.defineProperty(e2, r2, { value: t2, enumerable: true, configurable: true, writable: true }) : e2[r2] = t2, e2;
+}
+__name(_defineProperty$5, "_defineProperty$5");
+function _toPropertyKey$4(t2) {
+  var i2 = _toPrimitive$4(t2, "string");
+  return "symbol" == _typeof$3(i2) ? i2 : i2 + "";
+}
+__name(_toPropertyKey$4, "_toPropertyKey$4");
+function _toPrimitive$4(t2, r2) {
+  if ("object" != _typeof$3(t2) || !t2) return t2;
+  var e2 = t2[Symbol.toPrimitive];
+  if (void 0 !== e2) {
+    var i2 = e2.call(t2, r2);
+    if ("object" != _typeof$3(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r2 ? String : Number)(t2);
+}
+__name(_toPrimitive$4, "_toPrimitive$4");
+var FORMAT_ID_STARTS_FROM = 164;
+function initializeStyles(defaultFont) {
+  var formats = [];
+  var formatIdByFormat = {};
+  var styles2 = [];
+  var stylesIndex = {};
+  var fonts2 = [];
+  var fontIdByFontKey = {};
+  var fills = [];
+  var fillIdByFillKey = {};
+  var borders = [];
+  var borderIdByBorderKey = {};
+  var defaultFontId = fonts2.length;
+  fontIdByFontKey[getKey(defaultFont)] = defaultFontId;
+  fonts2.push(defaultFont || {});
+  var defaultFill = {};
+  fillIdByFillKey[getKey(defaultFill)] = fills.length;
+  fills.push(defaultFill);
+  var defaultBorder = {};
+  borderIdByBorderKey[getKey(defaultBorder)] = borders.length;
+  borders.push(defaultBorder);
+  var gray125Fill = {
+    gray125: true
+  };
+  fills.push(gray125Fill);
+  function findOrCreateCellStyle(cellStyle) {
+    var format2 = cellStyle.format, align = cellStyle.align, alignVertical = cellStyle.alignVertical, textRotation = cellStyle.textRotation, indent2 = cellStyle.indent, wrap2 = cellStyle.wrap, fontFamily = cellStyle.fontFamily, fontSize = cellStyle.fontSize, fontWeight = cellStyle.fontWeight, fontStyle = cellStyle.fontStyle, textDecoration = cellStyle.textDecoration, textColor = cellStyle.textColor, backgroundColor = cellStyle.backgroundColor, fillPatternStyle = cellStyle.fillPatternStyle, fillPatternColor = cellStyle.fillPatternColor, borderColor = cellStyle.borderColor, borderStyle = cellStyle.borderStyle, leftBorderColor = cellStyle.leftBorderColor, leftBorderStyle = cellStyle.leftBorderStyle, rightBorderColor = cellStyle.rightBorderColor, rightBorderStyle = cellStyle.rightBorderStyle, topBorderColor = cellStyle.topBorderColor, topBorderStyle = cellStyle.topBorderStyle, bottomBorderColor = cellStyle.bottomBorderColor, bottomBorderStyle = cellStyle.bottomBorderStyle;
+    var font = {
+      fontFamily,
+      fontSize,
+      fontWeight,
+      fontStyle,
+      textDecoration,
+      textColor
+    };
+    var fill = {
+      backgroundColor,
+      fillPatternStyle,
+      fillPatternColor
+    };
+    var border = {
+      borderColor,
+      borderStyle,
+      leftBorderColor,
+      leftBorderStyle,
+      rightBorderColor,
+      rightBorderStyle,
+      topBorderColor,
+      topBorderStyle,
+      bottomBorderColor,
+      bottomBorderStyle
+    };
+    var alignment = {
+      align,
+      alignVertical,
+      textRotation,
+      indent: indent2,
+      wrap: wrap2
+    };
+    var formatKey = getKey(format2);
+    var fontKey = getKey(font);
+    var fillKey = getKey(fill);
+    var borderKey = getKey(border);
+    var styleKey = getKey(cellStyle);
+    var addStyle = /* @__PURE__ */ __name(function addStyle2() {
+      var formatId;
+      if (format2) {
+        formatId = getBuiltInFormatId(format2);
+        if (formatId === void 0) {
+          formatId = formatIdByFormat[formatKey];
+        }
+        if (formatId === void 0) {
+          formatId = FORMAT_ID_STARTS_FROM + formats.length;
+          formatIdByFormat[formatKey] = formatId;
+          formats.push(format2);
+        }
+      }
+      var fontId;
+      if (hasFont(font)) {
+        fontId = fontIdByFontKey[fontKey];
+        if (fontId === void 0) {
+          fontId = fonts2.length;
+          fontIdByFontKey[fontKey] = fontId;
+          fonts2.push(_objectSpread$3(_objectSpread$3({}, font), {}, {
+            fontSize: font.fontSize || defaultFont && defaultFont.fontSize,
+            fontFamily: font.fontFamily || defaultFont && defaultFont.fontFamily
+          }));
+        }
+      } else if (defaultFont) {
+        fontId = defaultFontId;
+      }
+      var fillId;
+      if (hasFill(fill)) {
+        fillId = fillIdByFillKey[fillKey];
+        if (fillId === void 0) {
+          fillId = fills.length;
+          fillIdByFillKey[fillKey] = fillId;
+          fills.push({
+            backgroundColor,
+            fillPatternStyle,
+            fillPatternColor
+          });
+        }
+      }
+      var borderId;
+      if (hasBorder(border)) {
+        borderId = borderIdByBorderKey[borderKey];
+        if (borderId === void 0) {
+          borderId = borders.length;
+          borderIdByBorderKey[borderKey] = borderId;
+          borders.push(border);
+        }
+      }
+      var styleId = styles2.length;
+      stylesIndex[styleKey] = styleId;
+      styles2.push({
+        formatId,
+        fontId,
+        fillId,
+        borderId,
+        alignment
+      });
+      return styleId;
+    }, "addStyle");
+    if (stylesIndex[styleKey] !== void 0) {
+      return stylesIndex[styleKey];
+    }
+    return addStyle();
+  }
+  __name(findOrCreateCellStyle, "findOrCreateCellStyle");
+  findOrCreateCellStyle({});
+  return {
+    getCellStyles: /* @__PURE__ */ __name(function getCellStyles() {
+      return {
+        formats,
+        styles: styles2,
+        fonts: fonts2,
+        fills,
+        borders
+      };
+    }, "getCellStyles"),
+    findOrCreateCellStyle
+  };
+}
+__name(initializeStyles, "initializeStyles");
+function getKey(object) {
+  return JSON.stringify(object);
+}
+__name(getKey, "getKey");
+function _createForOfIteratorHelperLoose$7(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$7(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$7, "_createForOfIteratorHelperLoose$7");
+function _unsupportedIterableToArray$7(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$7(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$7(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$7, "_unsupportedIterableToArray$7");
+function _arrayLikeToArray$7(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$7, "_arrayLikeToArray$7");
+function generateStylesXml(cellStyles, sheetsOptions, features2) {
+  var formats = cellStyles.formats, styles2 = cellStyles.styles, fonts2 = cellStyles.fonts, fills = cellStyles.fills, borders = cellStyles.borders;
+  var xml2 = '<?xml version="1.0" ?>';
+  xml2 += '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  if (formats.length > 0) {
+    xml2 += '<numFmts count="'.concat(formats.length, '">');
+    for (var i2 = 0; i2 < formats.length; i2++) {
+      xml2 += '<numFmt numFmtId="'.concat(FORMAT_ID_STARTS_FROM + i2, '" formatCode="').concat(sanitizeAttributeValue(formats[i2]), '"/>');
+    }
+    xml2 += "</numFmts>";
+  }
+  xml2 += '<fonts count="'.concat(fonts2.length, '">');
+  for (var _iterator = _createForOfIteratorHelperLoose$7(fonts2), _step; !(_step = _iterator()).done; ) {
+    var font = _step.value;
+    xml2 += getFontXml(font);
+  }
+  xml2 += "</fonts>";
+  xml2 += '<fills count="'.concat(fills.length, '">');
+  for (var _iterator2 = _createForOfIteratorHelperLoose$7(fills), _step2; !(_step2 = _iterator2()).done; ) {
+    var fill = _step2.value;
+    if (fill.gray125) {
+      xml2 += "<fill>";
+      xml2 += '<patternFill patternType="gray125"/>';
+      xml2 += "</fill>";
+    } else {
+      xml2 += getFillXml(fill);
+    }
+  }
+  xml2 += "</fills>";
+  xml2 += '<borders count="'.concat(borders.length, '">');
+  for (var _iterator3 = _createForOfIteratorHelperLoose$7(borders), _step3; !(_step3 = _iterator3()).done; ) {
+    var border = _step3.value;
+    xml2 += getBorderXml(border);
+  }
+  xml2 += "</borders>";
+  xml2 += '<cellXfs count="'.concat(styles2.length, '">');
+  for (var _iterator4 = _createForOfIteratorHelperLoose$7(styles2), _step4; !(_step4 = _iterator4()).done; ) {
+    var cellStyle = _step4.value;
+    var fontId = cellStyle.fontId, fillId = cellStyle.fillId, borderId = cellStyle.borderId, alignment = cellStyle.alignment, formatId = cellStyle.formatId;
+    xml2 += "<xf " + [
+      formatId === void 0 ? void 0 : 'numFmtId="'.concat(formatId, '" applyNumberFormat="1"'),
+      fontId === void 0 ? void 0 : 'fontId="'.concat(fontId, '" applyFont="1"'),
+      fillId === void 0 ? void 0 : 'fillId="'.concat(fillId, '" applyFill="1"'),
+      borderId === void 0 ? void 0 : 'borderId="'.concat(borderId, '" applyBorder="1"'),
+      hasAlignment(alignment) ? 'applyAlignment="1"' : void 0
+      // 'xfId="0"'
+    ].filter(function(_2) {
+      return _2;
+    }).join(" ") + ">" + // Possible horizontal alignment values:
+    //  left, center, right, fill, justify, center_across, distributed.
+    // Possible vertical alignment values:
+    //  top, vcenter, bottom, vjustify, vdistributed.
+    // https://xlsxwriter.readthedocs.io/format.html#set_align
+    (hasAlignment(alignment) ? getAlignmentXml(alignment) : "") + "</xf>";
+  }
+  xml2 += "</cellXfs>";
+  xml2 += getAdditionalContent("xl/styles.xml", features2, sheetsOptions);
+  xml2 += "</styleSheet>";
+  xml2 = transformContent(xml2, "xl/styles.xml", features2, sheetsOptions);
+  return xml2;
+}
+__name(generateStylesXml, "generateStylesXml");
+function isColumnsForMapping(columns) {
+  return columns && columns.some(function(column) {
+    return typeof (column.cell || column.value) === "function";
+  });
+}
+__name(isColumnsForMapping, "isColumnsForMapping");
+function mapObjectsToDataRows(objects, columns) {
+  var headerRow;
+  if (columns.some(function(column) {
+    return column.header;
+  })) {
+    headerRow = columns.map(function(_ref) {
+      var header = _ref.header;
+      return header || null;
+    });
+  }
+  return (headerRow ? [headerRow] : []).concat(objects.map(function(object, objectIndex) {
+    return columns.map(function(_ref2) {
+      var cell = _ref2.cell, value = _ref2.value, type2 = _ref2.type;
+      return cell ? cell(object, objectIndex) : {
+        type: type2,
+        value: value(object, objectIndex)
+      };
+    });
+  }));
+}
+__name(mapObjectsToDataRows, "mapObjectsToDataRows");
+var _excluded$1 = ["data", "objects"];
+function _objectWithoutProperties$1(e2, t2) {
+  if (null == e2) return {};
+  var o2, r2, i2 = _objectWithoutPropertiesLoose$1(e2, t2);
+  if (Object.getOwnPropertySymbols) {
+    var n2 = Object.getOwnPropertySymbols(e2);
+    for (r2 = 0; r2 < n2.length; r2++) o2 = n2[r2], -1 === t2.indexOf(o2) && {}.propertyIsEnumerable.call(e2, o2) && (i2[o2] = e2[o2]);
+  }
+  return i2;
+}
+__name(_objectWithoutProperties$1, "_objectWithoutProperties$1");
+function _objectWithoutPropertiesLoose$1(r2, e2) {
+  if (null == r2) return {};
+  var t2 = {};
+  for (var n2 in r2) if ({}.hasOwnProperty.call(r2, n2)) {
+    if (-1 !== e2.indexOf(n2)) continue;
+    t2[n2] = r2[n2];
+  }
+  return t2;
+}
+__name(_objectWithoutPropertiesLoose$1, "_objectWithoutPropertiesLoose$1");
+function getArguments(arg1, arg2, arg3) {
+  if (Array.isArray(arg1)) {
+    if (isDataRows(arg1)) {
+      if (Array.isArray(arg1[0]) && arg1[0].length > 0 && Array.isArray(arg1[0][0])) {
+        throw new Error("To write multiple sheets, pass an array of sheet objects");
+      }
+      return singleSheet(arg1, null, arg2, arg3);
+    }
+    if (isObject2(arg1[0])) {
+      if (isObject2(arg2) && isColumnsForMapping(arg2.columns)) {
+        return singleSheet(null, arg1, arg2, arg3);
+      }
+      return {
+        sheets: arg1.map(function(_ref, i2) {
+          var data = _ref.data, objects = _ref.objects, sheetOptions = _objectWithoutProperties$1(_ref, _excluded$1);
+          if (!data) {
+            throw new Error("No `data` for sheet #".concat(i2 + 1));
+          }
+          if (sheetOptions.schema) {
+            throw new Error("Rename `schema` parameter to `columns`");
+          }
+          return {
+            data: objects ? mapObjectsToDataRows(objects, sheetOptions.columns) : data,
+            // In case of `objects`, don't remove `columns` property from `sheetOptions`
+            // because it's still required later to apply the column `width`.
+            options: sheetOptions
+          };
+        }),
+        options: arg2 || {}
+      };
+    }
+  }
+  throw new Error("Invalid argument");
+}
+__name(getArguments, "getArguments");
+function isDataRows(array) {
+  return array.length === 0 || Array.isArray(array[0]);
+}
+__name(isDataRows, "isDataRows");
+function singleSheet(data, objects, sheetOptions, options2) {
+  return {
+    sheets: [{
+      data: objects ? mapObjectsToDataRows(objects, sheetOptions.columns) : data,
+      // Don't remove `columns` property from `sheetOptions` because it's still
+      // required later to apply the column `width`.
+      options: sheetOptions || {}
+    }],
+    options: options2 || {}
+  };
+}
+__name(singleSheet, "singleSheet");
+function findElementsNonRecursive_(xml2) {
+  var _ref = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, tagName = _ref.tagName, stopAfterFirstMatch = _ref.stopAfterFirstMatch;
+  var openingTagRegExp = new RegExp(getOpeningTagRegExpPattern(tagName), stopAfterFirstMatch ? void 0 : "g");
+  var results = [];
+  var openingTagMatch;
+  while ((openingTagMatch = openingTagRegExp.exec(xml2)) !== null) {
+    var openingTag = openingTagMatch[0];
+    var openingTagName = tagName || openingTagMatch[1];
+    var attributes = {};
+    var attributeRegExp = new RegExp('\\s+([^\\s=>]+)(?:="([^\\s=>]+)")', "g");
+    var attributeMatch = void 0;
+    while ((attributeMatch = attributeRegExp.exec(openingTag)) !== null) {
+      attributes[attributeMatch[1]] = attributeMatch[2];
+    }
+    var result = {
+      tagName: openingTagName,
+      // openingTagMarkup: openingTag,
+      openingTagStartIndex: openingTagMatch.index,
+      openingTagEndIndex: openingTagMatch.index + openingTag.length - 1,
+      openingTagAttributes: attributes,
+      selfClosingTag: false,
+      // closingTagMarkup: undefined,
+      closingTagStartIndex: void 0,
+      closingTagEndIndex: void 0
+    };
+    if (openingTag[openingTag.length - 2] === "/") {
+      result.selfClosingTag = true;
+    } else {
+      var closingTagPosition = findClosingTagPosition(xml2, result.openingTagEndIndex + 1, openingTagName);
+      if (!closingTagPosition) {
+        throw new Error("Invalid XML: No closing tag: </".concat(openingTagName, ">"));
+      }
+      result.closingTagStartIndex = closingTagPosition[0];
+      result.closingTagEndIndex = closingTagPosition[1];
+    }
+    results.push(result);
+    if (stopAfterFirstMatch) {
+      break;
+    }
+    if (result.selfClosingTag) {
+      openingTagRegExp.lastIndex = result.openingTagEndIndex + 1;
+    } else {
+      openingTagRegExp.lastIndex = result.closingTagEndIndex + 1;
+    }
+  }
+  return results;
+}
+__name(findElementsNonRecursive_, "findElementsNonRecursive_");
+function findClosingTagPosition(xml2, startFromIndex, tagName) {
+  var openingOrClosingTagRegExp = new RegExp("<(/)?" + tagName + "(?:\\s+[^>]+|/)?>", "g");
+  openingOrClosingTagRegExp.lastIndex = startFromIndex;
+  var nestingLevel = 0;
+  var openingOrClosingTagMatch;
+  while ((openingOrClosingTagMatch = openingOrClosingTagRegExp.exec(xml2)) !== null) {
+    var openingOrClosingTag = openingOrClosingTagMatch[0];
+    var closingTagMarker = openingOrClosingTagMatch[1];
+    if (closingTagMarker) {
+      if (nestingLevel > 0) {
+        nestingLevel--;
+      } else {
+        return [openingOrClosingTagMatch.index, openingOrClosingTagMatch.index + openingOrClosingTag.length - 1];
+      }
+    } else {
+      nestingLevel++;
+    }
+  }
+}
+__name(findClosingTagPosition, "findClosingTagPosition");
+function getOpeningTagRegExpPattern(tagName) {
+  return "<" + (tagName || "([^\\s/>]+)") + "(?:\\s+[^>]+|/)?>";
+}
+__name(getOpeningTagRegExpPattern, "getOpeningTagRegExpPattern");
+function findElement(xml2, tagName) {
+  var elements = findElementsNonRecursive_(xml2, {
+    tagName,
+    stopAfterFirstMatch: true
+  });
+  return elements[0];
+}
+__name(findElement, "findElement");
+function setMarkupInsideElement(xml2, element2, replacementXml) {
+  if (replacementXml) {
+    if (element2.selfClosingTag) {
+      return xml2.slice(0, element2.openingTagEndIndex - "/".length) + ">" + replacementXml + "</" + element2.tagName + ">" + xml2.slice(element2.openingTagEndIndex + 1);
+    }
+    return xml2.slice(0, element2.openingTagEndIndex + 1) + replacementXml + xml2.slice(element2.closingTagStartIndex);
+  } else {
+    if (element2.selfClosingTag) {
+      return xml2;
+    }
+    return xml2.slice(0, element2.openingTagEndIndex) + "/>" + xml2.slice(element2.closingTagEndIndex + 1);
+  }
+}
+__name(setMarkupInsideElement, "setMarkupInsideElement");
+function appendMarkupInsideElement(xml2, element2, addedXml) {
+  if (element2.selfClosingTag) {
+    return setMarkupInsideElement(xml2, element2, addedXml);
+  }
+  return xml2.slice(0, element2.closingTagStartIndex) + addedXml + xml2.slice(element2.closingTagStartIndex);
+}
+__name(appendMarkupInsideElement, "appendMarkupInsideElement");
+function getMarkupInsideElement(xml2, element2) {
+  if (element2.selfClosingTag) {
+    return "";
+  }
+  return xml2.substring(element2.openingTagEndIndex + 1, element2.closingTagStartIndex);
+}
+__name(getMarkupInsideElement, "getMarkupInsideElement");
+function applyEnclosingElementOffset(element2, enclosingElement) {
+  var enclosingElementOffset = enclosingElement.openingTagEndIndex + 1;
+  element2.openingTagStartIndex += enclosingElementOffset;
+  element2.openingTagEndIndex += enclosingElementOffset;
+  if (!element2.selfClosingTag) {
+    element2.closingTagStartIndex += enclosingElementOffset;
+    element2.closingTagEndIndex += enclosingElementOffset;
+  }
+}
+__name(applyEnclosingElementOffset, "applyEnclosingElementOffset");
+function _createForOfIteratorHelperLoose$6(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$6(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$6, "_createForOfIteratorHelperLoose$6");
+function _unsupportedIterableToArray$6(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$6(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$6(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$6, "_unsupportedIterableToArray$6");
+function _arrayLikeToArray$6(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$6, "_arrayLikeToArray$6");
+function getChildElements(xml2, element2) {
+  var children = findElementsNonRecursive_(getMarkupInsideElement(xml2, element2));
+  for (var _iterator = _createForOfIteratorHelperLoose$6(children), _step; !(_step = _iterator()).done; ) {
+    var child = _step.value;
+    applyEnclosingElementOffset(child, element2);
+  }
+  return children;
+}
+__name(getChildElements, "getChildElements");
+function prependMarkupInsideElement(xml2, element2, addedXml) {
+  if (element2.selfClosingTag) {
+    return setMarkupInsideElement(xml2, element2, addedXml);
+  }
+  return xml2.slice(0, element2.openingTagEndIndex + 1) + addedXml + xml2.slice(element2.openingTagEndIndex + 1);
+}
+__name(prependMarkupInsideElement, "prependMarkupInsideElement");
+const ORDER_OF_SIBLINGS = {
+  // This is what Google AI returned for a search query: "xlsx workbook.xml elements order".
+  // They say, this order is defined in `CT_Workbook` schema of ECMA-376 specification.
+  "xl/workbook.xml": [["workbook", [
+    "workbookPr",
+    // (Workbook Properties)
+    "bookViews",
+    // (Book Views)
+    "sheets",
+    // (List of sheets)
+    "pivotCaches",
+    // (If applicable)
+    "definedNames",
+    // (Named ranges)
+    "calcPr"
+    // (Calculation properties)
+  ]]],
+  // This is what Google AI returned for a search query: "xlsx styles.xml elements order".
+  // They say, this order is defined in `CT_Stylesheet` schema of ECMA-376 specification.
+  "xl/styles.xml": [["styleSheet", [
+    "numFmts",
+    // Defines custom number formats.
+    "fonts",
+    // Contains font definitions (font name, size, color).
+    "fills",
+    // Defines cell background colors/patterns.
+    "borders",
+    // Defines cell borders.
+    "cellStyleXfs",
+    // Master cell styles (usually style 0 is "Normal").
+    "cellXfs",
+    // Actual cell formatting definitions (<xf>) referenced by cells.
+    "cellStyles",
+    // Connects named styles to cellStyleXfs.
+    "dxfs",
+    // Differential formats (conditional formatting).
+    "tableStyles"
+    // Table-specific styles.
+  ]]],
+  // This is what Google AI returned for a search query: "xlsx sheet.xml elements order".
+  // They say, this order is defined in `CT_Worksheet` schema of ECMA-376 specification.
+  "xl/worksheets/sheet{id}.xml": [["worksheet", [
+    "sheetPr",
+    // Sheet properties (e.g., tab color, filter configurations).
+    "dimension",
+    // Defines the range of used cells (e.g., ref="A1:C10").
+    "sheetViews",
+    // View settings like freeze panes, zoom level, and whether the sheet is selected.
+    "sheetFormatPr",
+    // Default row height and column width properties.
+    "cols",
+    // Defines column-specific properties (width, hidden status).
+    "sheetData",
+    // (Required) The main container for cell data, rows, and values.
+    "sheetCalcPr",
+    // Calculation properties.
+    "sheetProtection",
+    // Sheet-level security and locked status.
+    "protectedRanges",
+    // Specific ranges that are protected.
+    "scenarios",
+    // Worksheet scenarios.
+    "autoFilter",
+    // Filter range definitions.
+    "sortState",
+    // Current sort information.
+    "dataConsolidate",
+    // Data consolidation settings.
+    "customSheetViews",
+    // Custom view settings.
+    "mergeCells",
+    // Defines ranges of merged cells.
+    "phoneticPr",
+    // Phonetic information properties.
+    "conditionalFormatting",
+    // Rules for formatting based on cell values.
+    "dataValidations",
+    // Data entry rules and dropdowns.
+    "hyperlinks",
+    // Links to external sites or other sheet locations.
+    "printOptions",
+    // Defines specific printing preferences, such as centering, gridlines, and headings.
+    "pageMargins",
+    // Defines the white space between the worksheet data and the edges of the printed page.
+    "pageSetup",
+    // Printing and layout settings.
+    "headerFooter",
+    // Sheet header and footer content.
+    "rowBreaks",
+    // Manual page breaks.
+    "colBreaks",
+    // Manual page breaks.
+    "drawing",
+    // References to graphics or charts (points to drawing.xml).
+    "legacyDrawing",
+    // References to legacy objects like comments or form controls.
+    "picture",
+    // Background image properties.
+    "oleObjects",
+    // Embedded OLE objects.
+    "controls",
+    // Form or ActiveX controls.
+    "tableParts",
+    // Links to defined Excel tables within the sheet.
+    "extLst"
+    // Extension list for future-proofing and custom metadata.
+  ]]]
+};
+function getOrderOfSiblings(fileName) {
+  var orderOfSiblings = ORDER_OF_SIBLINGS[fileName];
+  if (!orderOfSiblings) {
+    return;
+  }
+  for (var _len = arguments.length, parentTagNames = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+    parentTagNames[_key - 1] = arguments[_key];
+  }
+  if (parentTagNames.length === 0) {
+    throw new Error("Parent element tag name(s) required");
+  }
+  var _loop = /* @__PURE__ */ __name(function _loop2() {
+    var tagName = _parentTagNames[_i];
+    var orderOfSiblingsMatchingElement = orderOfSiblings.find(function(element2) {
+      if (Array.isArray(element2)) {
+        return element2[0] === tagName;
+      } else {
+        return element2 === tagName;
+      }
+    });
+    if (!orderOfSiblingsMatchingElement) {
+      return {
+        v: void 0
+      };
+    }
+    if (Array.isArray(orderOfSiblingsMatchingElement)) {
+      orderOfSiblings = orderOfSiblingsMatchingElement[1];
+    } else {
+      return {
+        v: void 0
+      };
+    }
+  }, "_loop"), _ret;
+  for (var _i = 0, _parentTagNames = parentTagNames; _i < _parentTagNames.length; _i++) {
+    _ret = _loop();
+    if (_ret) return _ret.v;
+  }
+  if (orderOfSiblings) {
+    return orderOfSiblings.map(function(element2) {
+      if (Array.isArray(element2)) {
+        return element2[0];
+      } else {
+        return element2;
+      }
+    });
+  }
+}
+__name(getOrderOfSiblings, "getOrderOfSiblings");
+function _createForOfIteratorHelperLoose$5(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$5(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$5, "_createForOfIteratorHelperLoose$5");
+function _unsupportedIterableToArray$5(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$5(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$5(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$5, "_unsupportedIterableToArray$5");
+function _arrayLikeToArray$5(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$5, "_arrayLikeToArray$5");
+function insertElementMarkupAccordingToOrderOfSiblings(xml2, elementMarkup, orderOfSiblings) {
+  for (var _len = arguments.length, parentElementTagNames = new Array(_len > 3 ? _len - 3 : 0), _key = 3; _key < _len; _key++) {
+    parentElementTagNames[_key - 3] = arguments[_key];
+  }
+  if (typeof orderOfSiblings === "string") {
+    var fileName = elementMarkup;
+    var topParentElementTagName = orderOfSiblings;
+    elementMarkup = parentElementTagNames.pop();
+    parentElementTagNames.unshift(topParentElementTagName);
+    orderOfSiblings = getOrderOfSiblings.apply(void 0, [fileName].concat(parentElementTagNames));
+  } else {
+    parentElementTagNames.reverse();
+  }
+  if (parentElementTagNames.length === 0) {
+    throw new Error("Parent element tag name(s) required");
+  }
+  var parentElement;
+  var _loop = /* @__PURE__ */ __name(function _loop3() {
+    var parentElementTagName = _parentElementTagName[_i];
+    if (parentElement) {
+      parentElement = getChildElements(xml2, parentElement).find(function(_2) {
+        return _2.tagName === parentElementTagName;
+      });
+    } else {
+      parentElement = findElement(xml2, parentElementTagName);
+    }
+    if (!parentElement) {
+      throw new Error("Element not found: <".concat(parentElementTagName, ">"));
+    }
+  }, "_loop");
+  for (var _i = 0, _parentElementTagName = parentElementTagNames; _i < _parentElementTagName.length; _i++) {
+    _loop();
+  }
+  var elementTagNameMatch = elementMarkup.match(TAG_NAME_REG_EXP);
+  if (!elementTagNameMatch) {
+    throw new Error("No tag name found in: ".concat(elementMarkup));
+  }
+  var elementTagName = elementTagNameMatch[1];
+  if (!orderOfSiblings || orderOfSiblings.length < 2) {
+    return appendMarkupInsideElement(xml2, parentElement, elementMarkup);
+  }
+  var children = getChildElements(xml2, parentElement);
+  if (children.length === 0) {
+    return appendMarkupInsideElement(xml2, parentElement, elementMarkup);
+  }
+  var elementTagNameOrder = orderOfSiblings.indexOf(elementTagName);
+  if (elementTagNameOrder < 0) {
+    return appendMarkupInsideElement(xml2, parentElement, elementMarkup);
+  }
+  var tagNamesBeforeElement = orderOfSiblings.slice(0, elementTagNameOrder).reverse();
+  var _loop2 = /* @__PURE__ */ __name(function _loop22() {
+    var tagName = _step.value;
+    var precedingElement = children.find(function(_2) {
+      return _2.tagName === tagName;
+    });
+    if (precedingElement) {
+      return {
+        v: xml2.slice(0, precedingElement.selfClosingTag ? precedingElement.openingTagEndIndex + 1 : precedingElement.closingTagEndIndex + 1) + elementMarkup + xml2.slice(precedingElement.selfClosingTag ? precedingElement.openingTagEndIndex + 1 : precedingElement.closingTagEndIndex + 1)
+      };
+    }
+  }, "_loop2"), _ret;
+  for (var _iterator = _createForOfIteratorHelperLoose$5(tagNamesBeforeElement), _step; !(_step = _iterator()).done; ) {
+    _ret = _loop2();
+    if (_ret) return _ret.v;
+  }
+  return prependMarkupInsideElement(xml2, parentElement, elementMarkup);
+}
+__name(insertElementMarkupAccordingToOrderOfSiblings, "insertElementMarkupAccordingToOrderOfSiblings");
+var TAG_NAME_REG_EXP = new RegExp(getOpeningTagRegExpPattern());
+function _createForOfIteratorHelperLoose$4(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$4(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$4, "_createForOfIteratorHelperLoose$4");
+function _unsupportedIterableToArray$4(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$4(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$4(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$4, "_unsupportedIterableToArray$4");
+function _arrayLikeToArray$4(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$4, "_arrayLikeToArray$4");
+const conditionalFormatting = {
+  files: {
+    transform: {
+      "xl/worksheets/sheet{id}.xml": {
+        // For some weird reason, Excel 2007 demands `<conditionalFormatting/>` element to go before `<drawing/>` element.
+        // Because `<drawing/>` element is added before any of the `insert()`s of any features,
+        // this feature has to use a `transform()` function instead of an `insert()` function.
+        transform: /* @__PURE__ */ __name(function transform2(xml2, sheetOptions, _ref) {
+          _ref.sheetIndex;
+          _ref.sheetId;
+          var conditionalFormatting2 = sheetOptions.conditionalFormatting;
+          if (conditionalFormatting2) {
+            var conditionalFormattingRulesXml = getConditionalFormattingRulesXml(conditionalFormatting2);
+            return insertElementMarkupAccordingToOrderOfSiblings(xml2, "xl/worksheets/sheet{id}.xml", "worksheet", conditionalFormattingRulesXml);
+          }
+          return xml2;
+        }, "transform")
+      },
+      "xl/styles.xml": {
+        insert: /* @__PURE__ */ __name(function insert(sheetsOptions) {
+          var sheetsConditionalFormatting = sheetsOptions.map(function(sheetOptions) {
+            return sheetOptions.conditionalFormatting;
+          });
+          if (sheetsConditionalFormatting.some(Boolean)) {
+            return getConditionalFormattingStylesXml(sheetsConditionalFormatting);
+          }
+        }, "insert")
+      }
+    }
+  }
+};
+function getConditionalFormattingRulesXml(conditionalFormattingRules) {
+  var xml2 = "";
+  var i2 = 0;
+  for (var _iterator = _createForOfIteratorHelperLoose$4(conditionalFormattingRules), _step; !(_step = _iterator()).done; ) {
+    var conditionalFormattingRule = _step.value;
+    var _conditionalFormattin = conditionalFormattingRule.cellRange, from = _conditionalFormattin.from, to = _conditionalFormattin.to, _conditionalFormattin2 = conditionalFormattingRule.condition, formula = _conditionalFormattin2.formula, operator = _conditionalFormattin2.operator, value = _conditionalFormattin2.value, value2 = _conditionalFormattin2.value2;
+    var cellRange = getCellAddress(from.row - 1, from.column - 1) + ":" + getCellAddress(to.row - 1, to.column - 1);
+    xml2 += '<conditionalFormatting sqref="'.concat(cellRange, '">');
+    var priority = i2 + 1;
+    var dxfId = conditionalFormattingRule._globalIndex;
+    if (formula) {
+      xml2 += '<cfRule type="expression" dxfId="'.concat(dxfId, '" priority="').concat(priority, '">');
+      xml2 += "<formula>".concat(sanitizeTextContent(formula), "</formula>");
+      xml2 += "</cfRule>";
+    } else if (operator) {
+      xml2 += '<cfRule type="cellIs" operator="'.concat(getXlsxOperatorName(operator), '" dxfId="').concat(dxfId, '" priority="').concat(priority, '">');
+      xml2 += "<formula>".concat(sanitizeTextContent(formatValue(value)), "</formula>");
+      if (getXlsxOperatorName(operator) === "between") {
+        xml2 += "<formula>".concat(sanitizeTextContent(formatValue(value2)), "</formula>");
+      }
+      xml2 += "</cfRule>";
+    } else {
+      throw new Error("Invalid conditional formatting rule:\n".concat(JSON.stringify(conditionalFormattingRule, null, 2)));
+    }
+    xml2 += "</conditionalFormatting>";
+    i2++;
+  }
+  return xml2;
+}
+__name(getConditionalFormattingRulesXml, "getConditionalFormattingRulesXml");
+function formatValue(value) {
+  if (typeof value === "string") {
+    return '"' + value + '"';
+  }
+  return String(value);
+}
+__name(formatValue, "formatValue");
+function getXlsxOperatorName(operator) {
+  switch (operator) {
+    case "<":
+      return "lessThan";
+    case ">":
+      return "greaterThan";
+    case "<=":
+      return "lessThanOrEqual";
+    case ">=":
+      return "greaterThanOrEqual";
+    case "=":
+      return "equal";
+    case "!=":
+      return "notEqual";
+    case "...":
+      return "between";
+    default:
+      throw new Error("Unknown conditional formatting operator: ".concat(operator));
+  }
+}
+__name(getXlsxOperatorName, "getXlsxOperatorName");
+function getConditionalFormattingStylesXml(sheetsConditionalFormatting) {
+  var totalConditionalFormattingRulesCount = 0;
+  for (var _iterator2 = _createForOfIteratorHelperLoose$4(sheetsConditionalFormatting), _step2; !(_step2 = _iterator2()).done; ) {
+    var conditionalFormattingOfSheet = _step2.value;
+    if (conditionalFormattingOfSheet) {
+      totalConditionalFormattingRulesCount += conditionalFormattingOfSheet.length;
+    }
+  }
+  var xml2 = "";
+  xml2 += '<dxfs count="'.concat(totalConditionalFormattingRulesCount, '">');
+  for (var _iterator3 = _createForOfIteratorHelperLoose$4(sheetsConditionalFormatting), _step3; !(_step3 = _iterator3()).done; ) {
+    var _conditionalFormattingOfSheet = _step3.value;
+    if (_conditionalFormattingOfSheet) {
+      for (var _iterator4 = _createForOfIteratorHelperLoose$4(_conditionalFormattingOfSheet), _step4; !(_step4 = _iterator4()).done; ) {
+        var conditionalFormattingRule = _step4.value;
+        var _conditionalFormattin3 = conditionalFormattingRule.style, fontFamily = _conditionalFormattin3.fontFamily, fontSize = _conditionalFormattin3.fontSize, fontWeight = _conditionalFormattin3.fontWeight, fontStyle = _conditionalFormattin3.fontStyle, textDecoration = _conditionalFormattin3.textDecoration, textColor = _conditionalFormattin3.textColor, backgroundColor = _conditionalFormattin3.backgroundColor, fillPatternStyle = _conditionalFormattin3.fillPatternStyle, fillPatternColor = _conditionalFormattin3.fillPatternColor, borderColor = _conditionalFormattin3.borderColor, borderStyle = _conditionalFormattin3.borderStyle, leftBorderColor = _conditionalFormattin3.leftBorderColor, leftBorderStyle = _conditionalFormattin3.leftBorderStyle, rightBorderColor = _conditionalFormattin3.rightBorderColor, rightBorderStyle = _conditionalFormattin3.rightBorderStyle, topBorderColor = _conditionalFormattin3.topBorderColor, topBorderStyle = _conditionalFormattin3.topBorderStyle, bottomBorderColor = _conditionalFormattin3.bottomBorderColor, bottomBorderStyle = _conditionalFormattin3.bottomBorderStyle;
+        xml2 += "<dxf>";
+        var font = {
+          fontFamily,
+          fontSize,
+          fontWeight,
+          fontStyle,
+          textDecoration,
+          textColor
+        };
+        if (hasFont(font)) {
+          if (fontFamily) {
+            throw new Error("Conditional formatting: `fontFamily` not allowed");
+          }
+          if (typeof fontSize === "number") {
+            throw new Error("Conditional formatting: `fontSize` not allowed");
+          }
+          xml2 += getFontXml(font);
+        }
+        var fill = {
+          backgroundColor,
+          fillPatternStyle,
+          fillPatternColor
+        };
+        if (hasFill(fill)) {
+          xml2 += getFillXml(fill, {
+            conditionalFormatting: true
+          });
+        }
+        var border = {
+          borderColor,
+          borderStyle,
+          leftBorderColor,
+          leftBorderStyle,
+          rightBorderColor,
+          rightBorderStyle,
+          topBorderColor,
+          topBorderStyle,
+          bottomBorderColor,
+          bottomBorderStyle
+        };
+        if (hasBorder(border)) {
+          xml2 += getBorderXml(border);
+        }
+        xml2 += "</dxf>";
+      }
+    }
+  }
+  xml2 += "</dxfs>";
+  return xml2;
+}
+__name(getConditionalFormattingStylesXml, "getConditionalFormattingStylesXml");
+function getFileExtensionForContentType(contentType) {
+  if (!contentType) {
+    throw new Error("`contentType` required");
+  }
+  var extension2 = contentType.toLowerCase().replace(/.*\//, "");
+  if (!extension2) {
+    throw new Error("Unsupported `contentType`: " + contentType);
+  }
+  return extension2;
+}
+__name(getFileExtensionForContentType, "getFileExtensionForContentType");
+function _typeof$2(o2) {
+  "@babel/helpers - typeof";
+  return _typeof$2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+    return typeof o3;
+  } : function(o3) {
+    return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
+  }, _typeof$2(o2);
+}
+__name(_typeof$2, "_typeof$2");
+function _createForOfIteratorHelperLoose$3(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$3(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
+    };
+  }
+  throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_createForOfIteratorHelperLoose$3, "_createForOfIteratorHelperLoose$3");
+function _toConsumableArray(r2) {
+  return _arrayWithoutHoles(r2) || _iterableToArray(r2) || _unsupportedIterableToArray$3(r2) || _nonIterableSpread();
+}
+__name(_toConsumableArray, "_toConsumableArray");
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+__name(_nonIterableSpread, "_nonIterableSpread");
+function _unsupportedIterableToArray$3(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$3(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$3(r2, a2) : void 0;
+  }
+}
+__name(_unsupportedIterableToArray$3, "_unsupportedIterableToArray$3");
+function _iterableToArray(r2) {
+  if ("undefined" != typeof Symbol && null != r2[Symbol.iterator] || null != r2["@@iterator"]) return Array.from(r2);
+}
+__name(_iterableToArray, "_iterableToArray");
+function _arrayWithoutHoles(r2) {
+  if (Array.isArray(r2)) return _arrayLikeToArray$3(r2);
+}
+__name(_arrayWithoutHoles, "_arrayWithoutHoles");
+function _arrayLikeToArray$3(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
+}
+__name(_arrayLikeToArray$3, "_arrayLikeToArray$3");
+function ownKeys$5(e2, r2) {
+  var t2 = Object.keys(e2);
+  if (Object.getOwnPropertySymbols) {
+    var o2 = Object.getOwnPropertySymbols(e2);
+    r2 && (o2 = o2.filter(function(r3) {
+      return Object.getOwnPropertyDescriptor(e2, r3).enumerable;
+    })), t2.push.apply(t2, o2);
+  }
+  return t2;
+}
+__name(ownKeys$5, "ownKeys$5");
+function _objectSpread$2(e2) {
+  for (var r2 = 1; r2 < arguments.length; r2++) {
+    var t2 = null != arguments[r2] ? arguments[r2] : {};
+    r2 % 2 ? ownKeys$5(Object(t2), true).forEach(function(r3) {
+      _defineProperty$4(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$5(Object(t2)).forEach(function(r3) {
+      Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
+    });
+  }
+  return e2;
+}
+__name(_objectSpread$2, "_objectSpread$2");
+function _defineProperty$4(e2, r2, t2) {
+  return (r2 = _toPropertyKey$3(r2)) in e2 ? Object.defineProperty(e2, r2, { value: t2, enumerable: true, configurable: true, writable: true }) : e2[r2] = t2, e2;
+}
+__name(_defineProperty$4, "_defineProperty$4");
+function _toPropertyKey$3(t2) {
+  var i2 = _toPrimitive$3(t2, "string");
+  return "symbol" == _typeof$2(i2) ? i2 : i2 + "";
+}
+__name(_toPropertyKey$3, "_toPropertyKey$3");
+function _toPrimitive$3(t2, r2) {
+  if ("object" != _typeof$2(t2) || !t2) return t2;
+  var e2 = t2[Symbol.toPrimitive];
+  if (void 0 !== e2) {
+    var i2 = e2.call(t2, r2);
+    if ("object" != _typeof$2(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r2 ? String : Number)(t2);
+}
+__name(_toPrimitive$3, "_toPrimitive$3");
+const images = {
+  files: {
+    transform: {
+      "[Content_Types].xml": {
+        insert: /* @__PURE__ */ __name(function insert2(sheetsOptions) {
+          var sheetsImages = sheetsOptions.map(function(sheetOptions) {
+            return sheetOptions.images;
+          });
+          if (sheetsImages.some(Boolean)) {
+            return getContentTypesXml(sheetsImages);
+          }
+        }, "insert")
+      },
+      "xl/drawings/drawing{id}.xml": {
+        insert: /* @__PURE__ */ __name(function insert3(sheetOptions, _ref) {
+          _ref.sheetIndex;
+          _ref.sheetId;
+          var images2 = sheetOptions.images;
+          if (images2) {
+            return getImagesDrawingXml({
+              images: images2
+            });
+          }
+        }, "insert")
+      },
+      "xl/drawings/_rels/drawing{id}.xml.rels": {
+        insert: /* @__PURE__ */ __name(function insert4(sheetOptions, _ref2) {
+          var sheetIndex = _ref2.sheetIndex;
+          _ref2.sheetId;
+          var images2 = sheetOptions.images;
+          if (images2) {
+            return getImagesDrawingXmlRels({
+              images: images2,
+              sheetIndex
+            });
+          }
+        }, "insert")
+      }
+    },
+    write: {
+      files: /* @__PURE__ */ __name(function files(sheetsOptions, _ref3) {
+        _ref3.read;
+        var sheetsImages = sheetsOptions.map(function(sheetOptions) {
+          return sheetOptions.images;
+        });
+        if (sheetsImages.some(Boolean)) {
+          return sheetsImages.map(function(images2, sheetIndex) {
+            if (images2) {
+              return images2.reduce(function(imagesContent, image2, imageIndex) {
+                return _objectSpread$2(_objectSpread$2({}, imagesContent), {}, _defineProperty$4({}, "xl/media/".concat(getImageFileName(image2, {
+                  sheetIndex,
+                  imageIndex
+                })), image2.content));
+              }, {});
+            }
+            return {};
+          }).reduce(function(allImagesContent, sheetImagesContent) {
+            return _objectSpread$2(_objectSpread$2({}, allImagesContent), sheetImagesContent);
+          }, {});
+        }
+      }, "files")
+    }
+  }
+};
+function getContentTypesXml(sheetsImages) {
+  var imagesFromAllSheets = sheetsImages.reduce(function(all2, images2) {
+    return [].concat(_toConsumableArray(all2), _toConsumableArray(images2 || []));
+  }, []);
+  var xml2 = "";
+  for (var _iterator = _createForOfIteratorHelperLoose$3(getFileExtensionContentTypes(imagesFromAllSheets)), _step; !(_step = _iterator()).done; ) {
+    var _step$value = _step.value, fileExtension = _step$value.fileExtension, contentType = _step$value.contentType;
+    xml2 += '<Default Extension="'.concat(fileExtension, '" ContentType="').concat(contentType, '"/>');
+  }
+  return xml2;
+}
+__name(getContentTypesXml, "getContentTypesXml");
+function getFileExtensionContentTypes(images2) {
+  var fileExtensionContentTypes = [];
+  var addFileExtensionContentType = /* @__PURE__ */ __name(function addFileExtensionContentType2(image3) {
+    var fileExtension = getFileExtensionForContentType(image3.contentType);
+    var existingFileExtensionContentType = fileExtensionContentTypes.find(function(_2) {
+      return _2.fileExtension === fileExtension;
+    });
+    if (!existingFileExtensionContentType) {
+      fileExtensionContentTypes.push({
+        fileExtension,
+        contentType: image3.contentType
+      });
+    }
+  }, "addFileExtensionContentType");
+  for (var _iterator2 = _createForOfIteratorHelperLoose$3(images2), _step2; !(_step2 = _iterator2()).done; ) {
+    var image2 = _step2.value;
+    addFileExtensionContentType(image2);
+  }
+  return fileExtensionContentTypes;
+}
+__name(getFileExtensionContentTypes, "getFileExtensionContentTypes");
+function getImageFileName(image2, _ref4) {
+  var sheetIndex = _ref4.sheetIndex, imageIndex = _ref4.imageIndex;
+  var sheetNumber = sheetIndex + 1;
+  var imageNumber = imageIndex + 1;
+  return "sheet".concat(sheetNumber, "-image").concat(imageNumber, ".").concat(getFileExtensionForContentType(image2.contentType));
+}
+__name(getImageFileName, "getImageFileName");
+function getImagesDrawingXml(_ref5) {
+  var images2 = _ref5.images;
+  var xml2 = "";
+  var i2 = 0;
+  var _loop = /* @__PURE__ */ __name(function _loop2() {
+    var image2 = _step3.value;
+    var imageId = i2 + 1;
+    var pxToEmu = /* @__PURE__ */ __name(function pxToEmu2(px) {
+      return pxToEmu_(px, image2.dpi);
+    }, "pxToEmu");
+    xml2 += "<xdr:oneCellAnchor>";
+    xml2 += "<xdr:from>";
+    xml2 += "<xdr:col>".concat(image2.anchor.column - 1, "</xdr:col>");
+    xml2 += "<xdr:colOff>".concat(typeof image2.offsetX === "number" ? pxToEmu(image2.offsetX) : 0, "</xdr:colOff>");
+    xml2 += "<xdr:row>".concat(image2.anchor.row - 1, "</xdr:row>");
+    xml2 += "<xdr:rowOff>".concat(typeof image2.offsetY === "number" ? pxToEmu(image2.offsetY) : 0, "</xdr:rowOff>");
+    xml2 += "</xdr:from>";
+    xml2 += '<xdr:ext cx="'.concat(pxToEmu(image2.width), '" cy="').concat(pxToEmu(image2.height), '"/>');
+    xml2 += "<xdr:pic>";
+    xml2 += "<xdr:nvPicPr>";
+    xml2 += '<xdr:cNvPr id="'.concat(imageId, '" name="').concat(image2.title ? sanitizeAttributeValue(image2.title) : "Picture " + imageId, '" descr="').concat(image2.description ? sanitizeAttributeValue(image2.description) : "", '"/>');
+    xml2 += "<xdr:cNvPicPr>";
+    xml2 += '<a:picLocks noChangeAspect="1"/>';
+    xml2 += "</xdr:cNvPicPr>";
+    xml2 += "</xdr:nvPicPr>";
+    xml2 += "<xdr:blipFill>";
+    xml2 += '<a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId-image-'.concat(imageId, '" cstate="print"/>');
+    xml2 += "<a:stretch>";
+    xml2 += "<a:fillRect/>";
+    xml2 += "</a:stretch>";
+    xml2 += "</xdr:blipFill>";
+    xml2 += "<xdr:spPr>";
+    xml2 += '<a:prstGeom prst="rect">';
+    xml2 += "<a:avLst/>";
+    xml2 += "</a:prstGeom>";
+    xml2 += "</xdr:spPr>";
+    xml2 += "</xdr:pic>";
+    xml2 += "<xdr:clientData/>";
+    xml2 += "</xdr:oneCellAnchor>";
+    i2++;
+  }, "_loop");
+  for (var _iterator3 = _createForOfIteratorHelperLoose$3(images2), _step3; !(_step3 = _iterator3()).done; ) {
+    _loop();
+  }
+  return xml2;
+}
+__name(getImagesDrawingXml, "getImagesDrawingXml");
+function getImagesDrawingXmlRels(_ref6) {
+  var images2 = _ref6.images, sheetIndex = _ref6.sheetIndex;
+  return images2.map(function(image2, i2) {
+    var imageId = i2 + 1;
+    return '<Relationship Id="rId-image-'.concat(imageId, '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/').concat(getImageFileName(image2, {
+      sheetIndex,
+      imageIndex: i2
+    }), '"/>');
+  }).join("");
+}
+__name(getImagesDrawingXmlRels, "getImagesDrawingXmlRels");
+var DEFAULT_DISPLAY_DPI = 96;
+var DEFAULT_IMAGE_DPI = 96;
+function pxToEmu_(px, imageDpi) {
+  var displayDpi = DEFAULT_DISPLAY_DPI;
+  return Math.round(px * 9525 * (DEFAULT_DISPLAY_DPI / displayDpi) * (DEFAULT_IMAGE_DPI / imageDpi));
+}
+__name(pxToEmu_, "pxToEmu_");
+function replaceElement(xml2, element2, replacementXml) {
+  if (element2.selfClosingTag) {
+    return xml2.slice(0, element2.openingTagStartIndex) + replacementXml + xml2.slice(element2.openingTagEndIndex + 1);
+  }
+  return xml2.slice(0, element2.openingTagStartIndex) + replacementXml + xml2.slice(element2.closingTagEndIndex + 1);
+}
+__name(replaceElement, "replaceElement");
+function findElementInsideElement(xml2, tagName, enclosingElement) {
+  var element2 = findElement(getMarkupInsideElement(xml2, enclosingElement), tagName);
+  if (element2) {
+    applyEnclosingElementOffset(element2, enclosingElement);
+    return element2;
+  }
+}
+__name(findElementInsideElement, "findElementInsideElement");
+const stickyRowsOrColumns = {
+  files: {
+    transform: {
+      "xl/worksheets/sheet{id}.xml": {
+        transform: /* @__PURE__ */ __name(function transform3(xml2, sheetOptions, _ref) {
+          var sheetIndex = _ref.sheetIndex, sheetId = _ref.sheetId;
+          if (hasStickyRowsOrColumns(sheetOptions)) {
+            var stickyRowsCount = sheetOptions.stickyRowsCount, stickyColumnsCount = sheetOptions.stickyColumnsCount;
+            var paneAttributes = {
+              // The vertical position of the split, in 1/20th of a point (twips),
+              // or, when frozen, the number of visible rows in the top pane(s).
+              ySplit: stickyRowsCount || 0,
+              // The horizontal position of the split, in 1/20th of a point (twips),
+              // or, when frozen, the number of visible columns in the left pane(s).
+              xSplit: stickyColumnsCount || 0,
+              // The visible cell in the top-left corner of the bottom-right pane.
+              topLeftCell: getCellAddress(stickyRowsCount || 0, stickyColumnsCount || 0),
+              // `activePane` defines which pane is active in a "split" or "frozen" `state`.
+              // Possible values: "bottomLeft", "bottomRight", "topLeft", "topRight".
+              activePane: "bottomRight",
+              // `state: "frozen"` indicates that the panes are frozen, meaning the split area
+              // (usually top rows or leftmost columns) remains fixed while the rest of the sheet scrolls.
+              // Other possible values:
+              // "split" — Indicates that the window is split into separate panes that can be scrolled independently, but are not locked in place.
+              // "frozenSplit" — A combination used in specific scenarios (often by Excel itself) to manage complex freezing.
+              state: "frozen"
+            };
+            var sheetViewElement = findElement(xml2, "sheetView");
+            if (sheetViewElement) {
+              var paneElement = findElementInsideElement(xml2, "pane", sheetViewElement);
+              var paneXml = getSelfClosingTagMarkup("pane", paneAttributes);
+              if (paneElement) {
+                xml2 = replaceElement(xml2, paneElement, paneXml);
+              } else {
+                xml2 = appendMarkupInsideElement(xml2, sheetViewElement, paneXml);
+              }
+            } else {
+              var sheetViewsElement = findElement(xml2, "sheetViews");
+              if (sheetViewsElement) {
+                throw new Error("xl/worksheets/sheet".concat(sheetId, ".xml: <sheetView/> not found"));
+              }
+              var sheetViewAttributes = {
+                tabSelected: sheetIndex === 0 ? 1 : 0,
+                // The first sheet is selected by default.
+                workbookViewId: 0
+              };
+              var sheetViewsXml = getOpeningTagMarkup("sheetViews") + getOpeningTagMarkup("sheetView", sheetViewAttributes) + getSelfClosingTagMarkup("pane", paneAttributes) + getClosingTagMarkup("sheetView") + getClosingTagMarkup("sheetViews");
+              findElement(xml2, "worksheet");
+              xml2 = insertElementMarkupAccordingToOrderOfSiblings(xml2, "xl/worksheets/sheet{id}.xml", "worksheet", sheetViewsXml);
+            }
+          }
+          return xml2;
+        }, "transform")
+      },
+      "xl/workbook.xml": {
+        transform: /* @__PURE__ */ __name(function transform4(xml2, sheetsOptions) {
+          if (sheetsOptions.some(hasStickyRowsOrColumns)) {
+            var workbookViewElement = findElement(xml2, "workbookView");
+            if (!workbookViewElement) {
+              var bookViewsElement = findElement(xml2, "bookViews");
+              if (bookViewsElement) {
+                throw new Error("xl/workbook.xml: <workbookView/> not found");
+              }
+              return insertElementMarkupAccordingToOrderOfSiblings(xml2, "xl/workbook.xml", "workbook", "<bookViews><workbookView/></bookViews>");
+            }
+          }
+          return xml2;
+        }, "transform")
+      }
+    }
+  }
+};
+function hasStickyRowsOrColumns(sheetOptions) {
+  return Boolean(sheetOptions.stickyRowsCount) || Boolean(sheetOptions.stickyColumnsCount);
+}
+__name(hasStickyRowsOrColumns, "hasStickyRowsOrColumns");
+function getFeatures(customFeatures, sheetsData) {
+  var features2 = [];
+  features2.push(conditionalFormatting);
+  features2.push(images);
+  features2.push(stickyRowsOrColumns);
+  if (customFeatures) {
+    customFeatures.forEach(validateFeature);
+    features2 = features2.concat(customFeatures);
+  }
+  return features2;
+}
+__name(getFeatures, "getFeatures");
+var TRANSFORMABLE_FILES = ["[Content_Types].xml", "_rels/.rels", "xl/styles.xml", "xl/workbook.xml", "xl/_rels/workbook.xml.rels", "xl/worksheets/sheet{id}.xml", "xl/worksheets/_rels/sheet{id}.xml.rels", "xl/drawings/drawing{id}.xml", "xl/drawings/_rels/drawing{id}.xml.rels"];
+function validateFeature(feature) {
+  if (feature.files && feature.files.transform) {
+    for (var _i = 0, _Object$keys = Object.keys(feature.files.transform); _i < _Object$keys.length; _i++) {
+      var key = _Object$keys[_i];
+      if (TRANSFORMABLE_FILES.indexOf(key) < 0) {
+        throw new Error("Unknown file to transform: ".concat(key));
+      }
+    }
+  }
+}
+__name(validateFeature, "validateFeature");
+function initializeSharedStrings() {
+  var sharedStrings = [];
+  var sharedStringIdByString = /* @__PURE__ */ Object.create(null);
+  return {
+    getSharedStrings: /* @__PURE__ */ __name(function getSharedStrings() {
+      return sharedStrings;
+    }, "getSharedStrings"),
+    findOrCreateSharedString: /* @__PURE__ */ __name(function findOrCreateSharedString(string2) {
+      var id2 = sharedStringIdByString[string2];
+      if (id2 === void 0) {
+        id2 = sharedStrings.length;
+        sharedStringIdByString[string2] = id2;
+        sharedStrings.push(string2);
+      }
+      return id2;
+    }, "findOrCreateSharedString")
+  };
+}
+__name(initializeSharedStrings, "initializeSharedStrings");
+function _createForOfIteratorHelperLoose$2(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$2(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
+    return function() {
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
     };
   }
   throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 __name(_createForOfIteratorHelperLoose$2, "_createForOfIteratorHelperLoose$2");
-function _unsupportedIterableToArray$2(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$2(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$2(o2, minLen);
+function _unsupportedIterableToArray$2(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$2(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$2(r2, a2) : void 0;
+  }
 }
 __name(_unsupportedIterableToArray$2, "_unsupportedIterableToArray$2");
-function _arrayLikeToArray$2(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
-  }
-  return arr2;
+function _arrayLikeToArray$2(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
 }
 __name(_arrayLikeToArray$2, "_arrayLikeToArray$2");
-function initSharedStrings() {
-  var sharedStrings = [];
-  var sharedStringsIndex = {};
-  return {
-    getSharedStringsXml: /* @__PURE__ */ __name(function getSharedStringsXml() {
-      return generateXml(sharedStrings);
-    }, "getSharedStringsXml"),
-    getSharedString: /* @__PURE__ */ __name(function getSharedString(string2) {
-      var id2 = sharedStringsIndex[string2];
-      if (id2 === void 0) {
-        id2 = String(sharedStrings.length);
-        sharedStringsIndex[string2] = id2;
-        sharedStrings.push(string2);
-      }
-      return id2;
-    }, "getSharedString")
-  };
-}
-__name(initSharedStrings, "initSharedStrings");
-function generateXml(sharedStrings) {
-  var xml2 = '<?xml version="1.0"?>';
-  xml2 += '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
-  for (var _iterator = _createForOfIteratorHelperLoose$2(sharedStrings), _step; !(_step = _iterator()).done; ) {
-    var string2 = _step.value;
-    var attributes = string2.trim().length === string2.length ? "" : ' xml:space="preserve"';
-    xml2 += "<si><t".concat(attributes, ">");
-    xml2 += sanitizeText(string2);
-    xml2 += "</t></si>";
+function validateSheetNames(sheetNames) {
+  for (var _iterator = _createForOfIteratorHelperLoose$2(sheetNames), _step; !(_step = _iterator()).done; ) {
+    var sheetName = _step.value;
+    validateSheetName(sheetName);
   }
-  xml2 += "</sst>";
-  return xml2;
+  validateSheetNamesUniqueness(sheetNames);
 }
-__name(generateXml, "generateXml");
+__name(validateSheetNames, "validateSheetNames");
 var ILLEGAL_CHARACTERS_IN_SHEET_NAME = /[\[\]\/\\:*?]+/;
 function validateSheetName(sheetName) {
   if (!sheetName) {
-    throw new Error("Sheet name can't be empty");
+    throw new Error('Sheet name is ""');
   }
   if (sheetName.length > 31) {
-    throw new Error('Sheet name "'.concat(sheetName, `" can't be longer than 31 characters`));
+    throw new Error('Sheet name too long (> 31): "'.concat(sheetName, '"'));
   }
   if (ILLEGAL_CHARACTERS_IN_SHEET_NAME.test(sheetName)) {
-    throw new Error('Sheet name "'.concat(sheetName, '" contains illegal characters: []/\\:*?'));
+    throw new Error('Sheet name has illegal chars: "'.concat(sheetName, '"'));
+  }
+  if (sheetName[0] === "'" || sheetName[sheetName.length - 1] === "'") {
+    throw new Error('Sheet name starts or ends with an apostrophe: "'.concat(sheetName, '"'));
   }
 }
 __name(validateSheetName, "validateSheetName");
-function _createForOfIteratorHelperLoose$1(o2, allowArrayLike) {
-  var it = typeof Symbol !== "undefined" && o2[Symbol.iterator] || o2["@@iterator"];
-  if (it) return (it = it.call(o2)).next.bind(it);
-  if (Array.isArray(o2) || (it = _unsupportedIterableToArray$1(o2)) || allowArrayLike) {
-    if (it) o2 = it;
-    var i2 = 0;
+function validateSheetNamesUniqueness(sheetNames) {
+  var lowerCaseSheetNames = sheetNames.map(function(_2) {
+    return _2.toLowerCase();
+  });
+  var i2 = 0;
+  while (i2 < sheetNames.length) {
+    if (lowerCaseSheetNames.indexOf(sheetNames[i2].toLowerCase()) !== i2) {
+      throw new Error('Duplicate sheet name: "'.concat(sheetNames[i2], '"'));
+    }
+    i2++;
+  }
+}
+__name(validateSheetNamesUniqueness, "validateSheetNamesUniqueness");
+function initializeSheets(sheetsData, sheetsOptions, globalOptions) {
+  var _initializeSharedStri = initializeSharedStrings(), getSharedStrings = _initializeSharedStri.getSharedStrings, findOrCreateSharedString = _initializeSharedStri.findOrCreateSharedString;
+  var defaultFont = getDefaultFont(globalOptions);
+  var _initializeStyles = initializeStyles(defaultFont), getCellStyles = _initializeStyles.getCellStyles, findOrCreateCellStyle = _initializeStyles.findOrCreateCellStyle;
+  var sheetNames = sheetsOptions.map(function(sheetOptions) {
+    return sheetOptions.sheet;
+  });
+  validateSheetNames(sheetNames);
+  var sheetXmlParameters = [];
+  var sheetIndex = 0;
+  while (sheetIndex < sheetNames.length) {
+    sheetXmlParameters.push({
+      sheetData: sheetsData[sheetIndex],
+      sheetOptions: sheetsOptions[sheetIndex],
+      sheetIndex,
+      sheetId: getSheetId(sheetIndex),
+      hasDefaultFont: Boolean(defaultFont),
+      // hasDefaultFont: Boolean(sheetsDefaultFonts[sheetIndex]),
+      // findOrCreateCellStyle: (style) => findOrCreateCellStyle(style, sheetIndex),
+      findOrCreateCellStyle,
+      findOrCreateSharedString
+    });
+    sheetIndex++;
+  }
+  return {
+    sheets: sheetNames.map(function(sheetName, _i) {
+      var sheetIndex2 = _i;
+      return {
+        sheetId: getSheetId(sheetIndex2),
+        sheetName,
+        sheetXmlParameters: sheetXmlParameters[sheetIndex2]
+      };
+    }),
+    getSharedStrings,
+    getCellStyles
+  };
+}
+__name(initializeSheets, "initializeSheets");
+function getSheetId(sheetIndex) {
+  return String(sheetIndex + 1);
+}
+__name(getSheetId, "getSheetId");
+function getDefaultFont(globalOptions) {
+  var fontFamily = globalOptions.fontFamily, fontSize = globalOptions.fontSize;
+  if (fontFamily || typeof fontSize === "number") {
+    return {
+      fontFamily,
+      fontSize
+    };
+  }
+}
+__name(getDefaultFont, "getDefaultFont");
+function _typeof$1(o2) {
+  "@babel/helpers - typeof";
+  return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+    return typeof o3;
+  } : function(o3) {
+    return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
+  }, _typeof$1(o2);
+}
+__name(_typeof$1, "_typeof$1");
+function ownKeys$4(e2, r2) {
+  var t2 = Object.keys(e2);
+  if (Object.getOwnPropertySymbols) {
+    var o2 = Object.getOwnPropertySymbols(e2);
+    r2 && (o2 = o2.filter(function(r3) {
+      return Object.getOwnPropertyDescriptor(e2, r3).enumerable;
+    })), t2.push.apply(t2, o2);
+  }
+  return t2;
+}
+__name(ownKeys$4, "ownKeys$4");
+function _objectSpread$1(e2) {
+  for (var r2 = 1; r2 < arguments.length; r2++) {
+    var t2 = null != arguments[r2] ? arguments[r2] : {};
+    r2 % 2 ? ownKeys$4(Object(t2), true).forEach(function(r3) {
+      _defineProperty$3(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$4(Object(t2)).forEach(function(r3) {
+      Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
+    });
+  }
+  return e2;
+}
+__name(_objectSpread$1, "_objectSpread$1");
+function _defineProperty$3(e2, r2, t2) {
+  return (r2 = _toPropertyKey$2(r2)) in e2 ? Object.defineProperty(e2, r2, { value: t2, enumerable: true, configurable: true, writable: true }) : e2[r2] = t2, e2;
+}
+__name(_defineProperty$3, "_defineProperty$3");
+function _toPropertyKey$2(t2) {
+  var i2 = _toPrimitive$2(t2, "string");
+  return "symbol" == _typeof$1(i2) ? i2 : i2 + "";
+}
+__name(_toPropertyKey$2, "_toPropertyKey$2");
+function _toPrimitive$2(t2, r2) {
+  if ("object" != _typeof$1(t2) || !t2) return t2;
+  var e2 = t2[Symbol.toPrimitive];
+  if (void 0 !== e2) {
+    var i2 = e2.call(t2, r2);
+    if ("object" != _typeof$1(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r2 ? String : Number)(t2);
+}
+__name(_toPrimitive$2, "_toPrimitive$2");
+function _createForOfIteratorHelperLoose$1(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray$1(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
     return function() {
-      if (i2 >= o2.length) return { done: true };
-      return { done: false, value: o2[i2++] };
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
     };
   }
   throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 __name(_createForOfIteratorHelperLoose$1, "_createForOfIteratorHelperLoose$1");
-function _unsupportedIterableToArray$1(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray$1(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray$1(o2, minLen);
+function _unsupportedIterableToArray$1(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray$1(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray$1(r2, a2) : void 0;
+  }
 }
 __name(_unsupportedIterableToArray$1, "_unsupportedIterableToArray$1");
-function _arrayLikeToArray$1(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
-  }
-  return arr2;
+function _arrayLikeToArray$1(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
 }
 __name(_arrayLikeToArray$1, "_arrayLikeToArray$1");
-function generateSheets(_ref) {
-  var data = _ref.data, sheetName = _ref.sheetName, sheetNames = _ref.sheetNames, schema2 = _ref.schema, columns = _ref.columns, headerStyle = _ref.headerStyle, fontFamily = _ref.fontFamily, fontSize = _ref.fontSize, orientation = _ref.orientation, stickyRowsCount = _ref.stickyRowsCount, stickyColumnsCount = _ref.stickyColumnsCount, dateFormat = _ref.dateFormat;
-  var _initSharedStrings = initSharedStrings(), getSharedStringsXml = _initSharedStrings.getSharedStringsXml, getSharedString = _initSharedStrings.getSharedString;
-  var _initStyles = initStyles({
-    fontFamily,
-    fontSize
-  }), getStylesXml = _initStyles.getStylesXml, getStyle2 = _initStyles.getStyle;
-  if (sheetNames) {
-    if (columns) {
-      if (!Array.isArray(columns[0])) {
-        throw new Error('In a "write multiple sheets" scenario, `columns` parameter must be an array of `columns` for each sheet.');
+function getWrittenFiles(features2, sheetsOptions, _ref) {
+  var read2 = _ref.read;
+  var writtenFiles = {};
+  for (var _iterator = _createForOfIteratorHelperLoose$1(features2), _step; !(_step = _iterator()).done; ) {
+    var feature = _step.value;
+    if (feature.files && feature.files.write) {
+      if (feature.files.write.files) {
+        var files2 = feature.files.write.files(sheetsOptions, {
+          read: read2
+        });
+        if (files2) {
+          writtenFiles = _objectSpread$1(_objectSpread$1({}, writtenFiles), files2);
+        }
       }
     }
   }
-  if (!sheetNames) {
-    sheetNames = [sheetName || "Sheet1"];
-    data = [data];
-    if (columns) {
-      columns = [columns];
-    }
-    if (schema2) {
-      schema2 = [schema2];
-    }
-  }
-  for (var _iterator = _createForOfIteratorHelperLoose$1(sheetNames), _step; !(_step = _iterator()).done; ) {
-    var _sheetName = _step.value;
-    validateSheetName(_sheetName);
-  }
-  var worksheets = [];
-  var sheetIndex = 0;
-  for (var _iterator2 = _createForOfIteratorHelperLoose$1(sheetNames), _step2; !(_step2 = _iterator2()).done; ) {
-    _step2.value;
-    worksheets.push(generateWorksheet(data[sheetIndex], {
-      schema: schema2 && schema2[sheetIndex],
-      columns: columns && columns[sheetIndex],
-      headerStyle,
-      getStyle: getStyle2,
-      getSharedString,
-      customFont: fontFamily || fontSize,
-      dateFormat,
-      orientation,
-      stickyRowsCount,
-      stickyColumnsCount,
-      sheetId: sheetIndex + 1
-    }));
-    sheetIndex++;
-  }
-  return {
-    sheets: sheetNames.map(function(sheetName2, i2) {
-      return {
-        id: i2 + 1,
-        name: sheetName2,
-        data: worksheets[i2]
-      };
-    }),
-    getSharedStringsXml,
-    getStylesXml
-  };
+  return writtenFiles;
 }
-__name(generateSheets, "generateSheets");
-var _excluded$1 = ["fileName"];
-function _createForOfIteratorHelperLoose(o2, allowArrayLike) {
-  var it = typeof Symbol !== "undefined" && o2[Symbol.iterator] || o2["@@iterator"];
-  if (it) return (it = it.call(o2)).next.bind(it);
-  if (Array.isArray(o2) || (it = _unsupportedIterableToArray(o2)) || allowArrayLike) {
-    if (it) o2 = it;
-    var i2 = 0;
+__name(getWrittenFiles, "getWrittenFiles");
+function _typeof(o2) {
+  "@babel/helpers - typeof";
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o3) {
+    return typeof o3;
+  } : function(o3) {
+    return o3 && "function" == typeof Symbol && o3.constructor === Symbol && o3 !== Symbol.prototype ? "symbol" : typeof o3;
+  }, _typeof(o2);
+}
+__name(_typeof, "_typeof");
+function ownKeys$3(e2, r2) {
+  var t2 = Object.keys(e2);
+  if (Object.getOwnPropertySymbols) {
+    var o2 = Object.getOwnPropertySymbols(e2);
+    r2 && (o2 = o2.filter(function(r3) {
+      return Object.getOwnPropertyDescriptor(e2, r3).enumerable;
+    })), t2.push.apply(t2, o2);
+  }
+  return t2;
+}
+__name(ownKeys$3, "ownKeys$3");
+function _objectSpread(e2) {
+  for (var r2 = 1; r2 < arguments.length; r2++) {
+    var t2 = null != arguments[r2] ? arguments[r2] : {};
+    r2 % 2 ? ownKeys$3(Object(t2), true).forEach(function(r3) {
+      _defineProperty$2(e2, r3, t2[r3]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e2, Object.getOwnPropertyDescriptors(t2)) : ownKeys$3(Object(t2)).forEach(function(r3) {
+      Object.defineProperty(e2, r3, Object.getOwnPropertyDescriptor(t2, r3));
+    });
+  }
+  return e2;
+}
+__name(_objectSpread, "_objectSpread");
+function _defineProperty$2(e2, r2, t2) {
+  return (r2 = _toPropertyKey$1(r2)) in e2 ? Object.defineProperty(e2, r2, { value: t2, enumerable: true, configurable: true, writable: true }) : e2[r2] = t2, e2;
+}
+__name(_defineProperty$2, "_defineProperty$2");
+function _toPropertyKey$1(t2) {
+  var i2 = _toPrimitive$1(t2, "string");
+  return "symbol" == _typeof(i2) ? i2 : i2 + "";
+}
+__name(_toPropertyKey$1, "_toPropertyKey$1");
+function _toPrimitive$1(t2, r2) {
+  if ("object" != _typeof(t2) || !t2) return t2;
+  var e2 = t2[Symbol.toPrimitive];
+  if (void 0 !== e2) {
+    var i2 = e2.call(t2, r2);
+    if ("object" != _typeof(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r2 ? String : Number)(t2);
+}
+__name(_toPrimitive$1, "_toPrimitive$1");
+function _createForOfIteratorHelperLoose(r2, e2) {
+  var t2 = "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (t2) return (t2 = t2.call(r2)).next.bind(t2);
+  if (Array.isArray(r2) || (t2 = _unsupportedIterableToArray(r2)) || e2) {
+    t2 && (r2 = t2);
+    var o2 = 0;
     return function() {
-      if (i2 >= o2.length) return { done: true };
-      return { done: false, value: o2[i2++] };
+      return o2 >= r2.length ? { done: true } : { done: false, value: r2[o2++] };
     };
   }
   throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 __name(_createForOfIteratorHelperLoose, "_createForOfIteratorHelperLoose");
-function _unsupportedIterableToArray(o2, minLen) {
-  if (!o2) return;
-  if (typeof o2 === "string") return _arrayLikeToArray(o2, minLen);
-  var n2 = Object.prototype.toString.call(o2).slice(8, -1);
-  if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
-  if (n2 === "Map" || n2 === "Set") return Array.from(o2);
-  if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray(o2, minLen);
+function _unsupportedIterableToArray(r2, a2) {
+  if (r2) {
+    if ("string" == typeof r2) return _arrayLikeToArray(r2, a2);
+    var t2 = {}.toString.call(r2).slice(8, -1);
+    return "Object" === t2 && r2.constructor && (t2 = r2.constructor.name), "Map" === t2 || "Set" === t2 ? Array.from(r2) : "Arguments" === t2 || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t2) ? _arrayLikeToArray(r2, a2) : void 0;
+  }
 }
 __name(_unsupportedIterableToArray, "_unsupportedIterableToArray");
-function _arrayLikeToArray(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-  for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-    arr2[i2] = arr[i2];
-  }
-  return arr2;
+function _arrayLikeToArray(r2, a2) {
+  (null == a2 || a2 > r2.length) && (a2 = r2.length);
+  for (var e2 = 0, n2 = Array(a2); e2 < a2; e2++) n2[e2] = r2[e2];
+  return n2;
 }
 __name(_arrayLikeToArray, "_arrayLikeToArray");
-function _objectWithoutProperties$1(source, excluded) {
-  if (source == null) return {};
-  var target = _objectWithoutPropertiesLoose$1(source, excluded);
-  var key, i2;
-  if (Object.getOwnPropertySymbols) {
-    var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
-    for (i2 = 0; i2 < sourceSymbolKeys.length; i2++) {
-      key = sourceSymbolKeys[i2];
-      if (excluded.indexOf(key) >= 0) continue;
-      if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
-      target[key] = source[key];
-    }
-  }
-  return target;
-}
-__name(_objectWithoutProperties$1, "_objectWithoutProperties$1");
-function _objectWithoutPropertiesLoose$1(source, excluded) {
-  if (source == null) return {};
-  var target = {};
-  var sourceKeys = Object.keys(source);
-  var key, i2;
-  for (i2 = 0; i2 < sourceKeys.length; i2++) {
-    key = sourceKeys[i2];
-    if (excluded.indexOf(key) >= 0) continue;
-    target[key] = source[key];
-  }
-  return target;
-}
-__name(_objectWithoutPropertiesLoose$1, "_objectWithoutPropertiesLoose$1");
-function writeXlsxFile(data) {
-  var _ref = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, fileName = _ref.fileName, rest = _objectWithoutProperties$1(_ref, _excluded$1);
-  return generateXlsxFile(data, rest).then(function(blob) {
-    if (fileName) {
-      return FileSaver.saveAs(blob, fileName);
-    }
-    return blob;
+function generateXlsxFileContents(arg1, arg2, arg3) {
+  var _getArguments = getArguments(arg1, arg2, arg3), sheetsDataAndOptions = _getArguments.sheets, options2 = _getArguments.options;
+  var sheetsData = sheetsDataAndOptions.map(function(sheet) {
+    return sheet.data;
   });
-}
-__name(writeXlsxFile, "writeXlsxFile");
-function generateXlsxFile(data, _ref2) {
-  var sheetName = _ref2.sheet, sheetNames = _ref2.sheets, schema2 = _ref2.schema, columns = _ref2.columns, headerStyle = _ref2.headerStyle, fontFamily = _ref2.fontFamily, fontSize = _ref2.fontSize, orientation = _ref2.orientation, stickyRowsCount = _ref2.stickyRowsCount, stickyColumnsCount = _ref2.stickyColumnsCount, dateFormat = _ref2.dateFormat;
-  var zip = new JSZip();
-  zip.file("_rels/.rels", rels);
-  zip.file("[Content_Types].xml", contentTypes);
-  var _generateSheets = generateSheets({
-    data,
-    sheetName,
-    sheetNames,
-    schema: schema2,
-    columns,
-    headerStyle,
-    fontFamily,
-    fontSize,
-    orientation,
-    stickyRowsCount,
-    stickyColumnsCount,
-    dateFormat
-  }), sheets = _generateSheets.sheets, getSharedStringsXml = _generateSheets.getSharedStringsXml, getStylesXml = _generateSheets.getStylesXml;
-  var xl = zip.folder("xl");
-  xl.file("_rels/workbook.xml.rels", generateWorkbookXmlRels({
-    sheets
-  }));
-  xl.file("workbook.xml", generateWorkbookXml({
-    sheets,
-    stickyRowsCount,
-    stickyColumnsCount
-  }));
-  xl.file("styles.xml", getStylesXml());
-  xl.file("sharedStrings.xml", getSharedStringsXml());
+  var sheetsOptions = sheetsDataAndOptions.map(function(sheet) {
+    return sheet.options;
+  });
+  sheetsOptions = setSheetNames(sheetsOptions);
+  sheetsOptions = setConditionalFormattingRulesGlobalIndexes(sheetsOptions);
+  var features2 = getFeatures(options2.features);
+  var files2 = {};
+  var readFile = /* @__PURE__ */ __name(function readFile2(path2) {
+    return files2[path2];
+  }, "readFile");
+  var writeFiles = /* @__PURE__ */ __name(function writeFiles2(filesToWrite) {
+    for (var _i = 0, _Object$keys = Object.keys(filesToWrite); _i < _Object$keys.length; _i++) {
+      var path2 = _Object$keys[_i];
+      validateFilePath(path2);
+      validateFileContent(path2, filesToWrite[path2]);
+      files2[path2] = filesToWrite[path2];
+    }
+  }, "writeFiles");
+  var _initializeSheets = initializeSheets(sheetsData, sheetsOptions, options2), sheets = _initializeSheets.sheets, getSharedStrings = _initializeSheets.getSharedStrings, getCellStyles = _initializeSheets.getCellStyles;
+  files2["[Content_Types].xml"] = generateContentTypesXml({
+    sheetIds: sheets.map(function(_2) {
+      return _2.sheetId;
+    }),
+    features: features2,
+    sheetsOptions
+  });
+  files2["_rels/.rels"] = generateRelsXml({
+    features: features2,
+    sheetsOptions
+  });
+  files2["xl/_rels/workbook.xml.rels"] = generateWorkbookXmlRels({
+    sheetIds: sheets.map(function(_2) {
+      return _2.sheetId;
+    }),
+    features: features2,
+    sheetsOptions
+  });
+  files2["xl/workbook.xml"] = generateWorkbookXml({
+    sheetIdsAndNames: sheets.map(function(_ref) {
+      var sheetId2 = _ref.sheetId, sheetName = _ref.sheetName;
+      return {
+        sheetId: sheetId2,
+        sheetName
+      };
+    }),
+    features: features2,
+    sheetsOptions
+  });
+  var sheetIndex = 0;
   for (var _iterator = _createForOfIteratorHelperLoose(sheets), _step; !(_step = _iterator()).done; ) {
-    var _step$value = _step.value, id2 = _step$value.id, _data = _step$value.data;
-    xl.file("worksheets/sheet".concat(id2, ".xml"), _data);
+    var _step$value = _step.value, sheetId = _step$value.sheetId, sheetXmlParameters = _step$value.sheetXmlParameters;
+    var sheetOptions = sheetsOptions[sheetIndex];
+    var sheetXml = generateSheetXml(sheetXmlParameters, {}, features2);
+    files2["xl/worksheets/sheet".concat(sheetId, ".xml")] = sheetXml;
+    files2["xl/worksheets/_rels/sheet".concat(sheetId, ".xml.rels")] = generateSheetXmlRels({
+      sheetIndex,
+      sheetId,
+      sheetOptions,
+      features: features2
+    });
+    files2["xl/drawings/drawing".concat(sheetId, ".xml")] = generateDrawingXml({
+      sheetIndex,
+      sheetId,
+      sheetOptions,
+      features: features2
+    });
+    files2["xl/drawings/_rels/drawing".concat(sheetId, ".xml.rels")] = generateDrawingXmlRels({
+      sheetIndex,
+      sheetId,
+      sheetOptions,
+      features: features2
+    });
+    sheetIndex++;
   }
-  return zip.generateAsync({
-    type: "blob",
-    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  writeFiles(getWrittenFiles(features2, sheetsOptions, {
+    read: readFile
+  }));
+  files2["xl/styles.xml"] = generateStylesXml(getCellStyles(), sheetsOptions, features2);
+  files2["xl/sharedStrings.xml"] = generateSharedStringsXml(getSharedStrings());
+  removeUnusedDrawings(files2, sheets);
+  return files2;
+}
+__name(generateXlsxFileContents, "generateXlsxFileContents");
+function removeUnusedDrawings(files2, sheets) {
+  for (var _iterator2 = _createForOfIteratorHelperLoose(sheets), _step2; !(_step2 = _iterator2()).done; ) {
+    var sheetId = _step2.value.sheetId;
+    if (files2["xl/drawings/drawing".concat(sheetId, ".xml")] === DRAWING_XML_START + DRAWING_XML_END) {
+      delete files2["xl/drawings/drawing".concat(sheetId, ".xml")];
+      delete files2["xl/drawings/_rels/drawing".concat(sheetId, ".xml.rels")];
+      if (!removeSubstring(files2, "xl/worksheets/sheet".concat(sheetId, ".xml"), generateDrawingReference(getSelfClosingTagMarkup))) {
+        throw new Error(COULD_NOT_REMOVE_UNUSED_DRAWINGS);
+      }
+      removeSubstring(files2, "xl/worksheets/_rels/sheet".concat(sheetId, ".xml.rels"), getDrawingRelationshipXml(sheetId));
+      removeSubstring(files2, "[Content_Types].xml", getDrawingContentTypeXml(sheetId));
+    }
+  }
+}
+__name(removeUnusedDrawings, "removeUnusedDrawings");
+var COULD_NOT_REMOVE_UNUSED_DRAWINGS = "Couldn't remove unused drawings";
+function removeSubstring(files2, key, substring) {
+  if (!files2[key]) {
+    throw new Error("File not found: ".concat(key));
+  }
+  if (files2[key].indexOf(substring) < 0) {
+    throw new Error('Substring "'.concat(substring, '" not found in "').concat(key, '"'));
+  }
+  var stringBeforeRemoval = files2[key];
+  var stringAfterRemoval = stringBeforeRemoval.replace(substring, "");
+  files2[key] = stringAfterRemoval;
+  return stringBeforeRemoval !== stringAfterRemoval;
+}
+__name(removeSubstring, "removeSubstring");
+function validateFilePath(path2) {
+  if (path2[0] === "/") {
+    throw new Error("File path must not start with a slash (/)");
+  }
+}
+__name(validateFilePath, "validateFilePath");
+function validateFileContent(path2, content2) {
+  if (!content2) {
+    throw new Error("File `content` not specified: ".concat(path2));
+  }
+}
+__name(validateFileContent, "validateFileContent");
+function setSheetNames(sheetsOptions) {
+  return sheetsOptions.map(function(sheetOptions, sheetIndex) {
+    return _objectSpread(_objectSpread({}, sheetOptions), {}, {
+      sheet: sheetOptions.sheet || "Sheet".concat(sheetIndex + 1)
+    });
   });
+}
+__name(setSheetNames, "setSheetNames");
+function setConditionalFormattingRulesGlobalIndexes(sheetsOptions) {
+  var globalIndex = 0;
+  return sheetsOptions.map(function(sheetOptions) {
+    return _objectSpread(_objectSpread({}, sheetOptions), {}, {
+      conditionalFormatting: sheetOptions.conditionalFormatting && sheetOptions.conditionalFormatting.map(function(conditionalFormattingRule) {
+        return _objectSpread(_objectSpread({}, conditionalFormattingRule), {}, {
+          // `++` operator returns the value before the increment.
+          _globalIndex: globalIndex++
+        });
+      })
+    });
+  });
+}
+__name(setConditionalFormattingRulesGlobalIndexes, "setConditionalFormattingRulesGlobalIndexes");
+function generateXlsxFile(arg1, arg2, arg3, convertFileContentToUint8Array2, createZipArchiveAsArrayBuffer) {
+  return convertFilesContentToUint8Arrays(
+    // Generate the files inside the `.xlsx` file.
+    generateXlsxFileContents(arg1, arg2, arg3),
+    convertFileContentToUint8Array2
+  ).then(
+    // Create a `.zip` archive with the files.
+    // An `.xlsx` file is just a `.zip` archive with an `.xlsx` file extension.
+    createZipArchiveAsArrayBuffer
+  );
 }
 __name(generateXlsxFile, "generateXlsxFile");
+function generateXlsxFileSync(arg1, arg2, arg3, convertFileContentToUint8Array2) {
+  return generateXlsxFile(arg1, arg2, arg3, convertFileContentToUint8Array2, zipToArrayBufferSync);
+}
+__name(generateXlsxFileSync, "generateXlsxFileSync");
+function generateXlsxFileAsync(arg1, arg2, arg3, convertFileContentToUint8Array2) {
+  return generateXlsxFile(arg1, arg2, arg3, convertFileContentToUint8Array2, zipToArrayBuffer);
+}
+__name(generateXlsxFileAsync, "generateXlsxFileAsync");
+function convertFileContentToUint8Array(fileContent) {
+  if (fileContent instanceof File) {
+    return fileContent.arrayBuffer().then(arrayBufferToUint8Array);
+  }
+  if (fileContent instanceof Blob) {
+    return fileContent.arrayBuffer().then(arrayBufferToUint8Array);
+  }
+  if (fileContent instanceof ArrayBuffer) {
+    return Promise.resolve(arrayBufferToUint8Array(fileContent));
+  }
+  throw new Error("Unsupported file content type. Expected: `File`, `Blob` or `ArrayBuffer`");
+}
+__name(convertFileContentToUint8Array, "convertFileContentToUint8Array");
+function arrayBufferToUint8Array(arrayBuffer) {
+  return new Uint8Array(arrayBuffer);
+}
+__name(arrayBufferToUint8Array, "arrayBufferToUint8Array");
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a2 = document.createElement("a");
+  a2.style.display = "none";
+  a2.href = url;
+  a2.download = filename;
+  document.body.appendChild(a2);
+  a2.click();
+  setTimeout(function() {
+    URL.revokeObjectURL(url);
+    document.body.removeChild(a2);
+  }, 100);
+}
+__name(downloadBlob, "downloadBlob");
+function writeXlsxFile(arg1, arg2, arg3) {
+  var dontUseWorkers = arg2 && arg2.worker === false || arg3 && arg3.worker === false;
+  var createBlob = /* @__PURE__ */ __name(function createBlob2() {
+    return (dontUseWorkers ? generateXlsxFileSync : generateXlsxFileAsync)(arg1, arg2, arg3, convertFileContentToUint8Array).then(convertArrayBufferToXlsxBlob);
+  }, "createBlob");
+  return {
+    toBlob: createBlob,
+    toFile: /* @__PURE__ */ __name(function toFile(fileName) {
+      return createBlob().then(function(blob) {
+        downloadBlob(blob, fileName);
+      });
+    }, "toFile")
+  };
+}
+__name(writeXlsxFile, "writeXlsxFile");
 function getNewName(list2, targetName) {
   const usedNumbers = [];
   for (let i2 = 0; i2 < list2.length; i2++) {
@@ -76287,11 +79291,10 @@ const helperText = [
   `4. Return to the interface from which you dowloaded this template.`,
   `5. Upload the completed file.`
 ];
-const helperSchema = [
+const helperColumns = [
   {
-    column: void 0,
     type: String,
-    value: /* @__PURE__ */ __name((student) => student, "value"),
+    value: /* @__PURE__ */ __name((line) => line, "value"),
     width: 200
   }
 ];
@@ -76644,27 +79647,31 @@ const Uploader = /* @__PURE__ */ __name(({
           ) || "Example";
           const handleDownloadXlsxFile = /* @__PURE__ */ __name(() => __async(void 0, null, function* () {
             var _a3;
-            const dataDictionarySchema = [
-              { value: /* @__PURE__ */ __name((f2) => f2.displayName || f2.path, "value"), column: `Column Name` },
+            const boldHeader = /* @__PURE__ */ __name((value) => ({ value, fontWeight: "bold" }), "boldHeader");
+            const dataDictionaryColumns = [
+              {
+                value: /* @__PURE__ */ __name((f2) => f2.displayName || f2.path, "value"),
+                header: boldHeader(`Column Name`)
+              },
               // {
               //   value: f => f.isUnique ? "Unique" : "",
-              //   column: `Unique?`
+              //   header: boldHeader(`Unique?`)
               // },
               {
                 value: /* @__PURE__ */ __name((f2) => f2.isRequired ? "Required" : "Optional", "value"),
-                column: `Required?`
+                header: boldHeader(`Required?`)
               },
               {
                 value: /* @__PURE__ */ __name((f2) => f2.type === "dropdown" ? "text" : f2.type || "text", "value"),
-                column: `Data Type`
+                header: boldHeader(`Data Type`)
               },
               {
                 value: /* @__PURE__ */ __name((f2) => f2.description, "value"),
-                column: `Notes`
+                header: boldHeader(`Notes`)
               },
               {
                 value: /* @__PURE__ */ __name((f2) => f2.example || f2.defaultValue || "", "value"),
-                column: `Example Data`
+                header: boldHeader(`Example Data`)
               }
             ];
             const mainExampleData = {};
@@ -76672,26 +79679,35 @@ const Uploader = /* @__PURE__ */ __name(({
               ...validateAgainstSchema2.fields,
               ...(_a3 = validateAgainstSchema2.exampleDownloadFields) != null ? _a3 : []
             ];
-            const mainSchema = fieldsToUse.map((f2) => {
+            const mainColumns = fieldsToUse.map((f2) => {
               mainExampleData[f2.displayName || f2.path] = f2.example || f2.defaultValue;
               return {
-                column: f2.displayName || f2.path,
+                header: boldHeader(f2.displayName || f2.path),
                 value: /* @__PURE__ */ __name((v2) => {
                   return v2[f2.displayName || f2.path];
                 }, "value")
               };
             });
-            const blobFile = yield writeXlsxFile(
-              [[mainExampleData], fieldsToUse, helperText],
-              {
-                headerStyle: {
-                  fontWeight: "bold"
-                },
-                schema: [mainSchema, dataDictionarySchema, helperSchema],
-                sheets: [nameToUse, "Column Info", "Upload Instructions"],
-                filePath: "file.xlsx"
-              }
-            );
+            const sheets = [
+              [nameToUse, [mainExampleData], mainColumns],
+              ["Column Info", fieldsToUse, dataDictionaryColumns],
+              ["Upload Instructions", helperText, helperColumns]
+            ].map(([sheet, objects, columns]) => {
+              const textColumns = columns.map((column) => __spreadProps(__spreadValues({}, column), {
+                value: /* @__PURE__ */ __name((object, index2) => {
+                  const value = column.value(object, index2);
+                  return value === void 0 || value === null || value === "" ? null : String(value);
+                }, "value")
+              }));
+              return {
+                sheet,
+                columns: textColumns,
+                data: mapObjectsToDataRows(objects, textColumns)
+              };
+            });
+            const blobFile = yield writeXlsxFile(sheets, {
+              worker: false
+            }).toBlob();
             downloadFile(blobFile, `${nameToUse}.xlsx`, "xlsx");
           }), "handleDownloadXlsxFile");
           acc.exampleFiles = [
@@ -76879,11 +79895,11 @@ const Uploader = /* @__PURE__ */ __name(({
             let acceptedFiles = [];
             for (const file of _acceptedFiles) {
               if ((validateAgainstSchema2 || autoUnzip) && isZipFile(file)) {
-                const files = yield filterFilesInZip(
+                const files2 = yield filterFilesInZip(
                   file,
                   ((_a3 = simpleAccept == null ? void 0 : simpleAccept.split(", ")) == null ? void 0 : _a3.map((acc) => acc.startsWith(".") ? acc : "." + acc)) || []
                 );
-                acceptedFiles.push(...files.map((f2) => f2.originFileObj));
+                acceptedFiles.push(...files2.map((f2) => f2.originFileObj));
               } else {
                 acceptedFiles.push(file);
               }
@@ -76984,7 +80000,7 @@ const Uploader = /* @__PURE__ */ __name(({
                     toKeep.push(file);
                     let csvValidationIssue = _csvValidationIssue;
                     if (csvValidationIssue) {
-                      if (isObject$1(csvValidationIssue)) {
+                      if (isObject$2(csvValidationIssue)) {
                         dispatch(
                           initialize2(
                             `editableCellTable${cleanedAccepted.length > 1 ? `-${i2}` : ""}`,
@@ -83165,7 +86181,7 @@ function isRangeOrPositionWithinRange(rangeOrPositionToCheck, containingRange, m
   if (rangeOrPositionToCheck === void 0 || rangeOrPositionToCheck === null || containingRange === void 0 || containingRange === null) {
     return false;
   }
-  if (isObject$1(rangeOrPositionToCheck)) {
+  if (isObject$2(rangeOrPositionToCheck)) {
     return isRangeWithinRange(
       rangeOrPositionToCheck,
       containingRange,
@@ -83466,8 +86482,8 @@ function getRangeAngles(range2, rangeMax) {
     totalAngle,
     endAngle,
     centerAngle: startAngle + totalAngle / 2,
-    locationAngles: range2.locations && range2.locations.map((location2) => {
-      return getRangeAngles(location2, rangeMax);
+    locationAngles: range2.locations && range2.locations.map((location) => {
+      return getRangeAngles(location, rangeMax);
     })
   };
 }
@@ -85039,10 +88055,10 @@ function tidyUpAnnotation(_annotation, {
     circular: circular2,
     name: annotation.name
   });
-  annotation.locations && annotation.locations.forEach((location2) => {
+  annotation.locations && annotation.locations.forEach((location) => {
     coerceLocation({
       isProtein: isProtein2,
-      location: location2,
+      location,
       convertAnnotationsFromAAIndices,
       size: size3,
       messages,
@@ -85088,7 +88104,7 @@ function tidyUpAnnotation(_annotation, {
 }
 __name(tidyUpAnnotation, "tidyUpAnnotation");
 function coerceLocation({
-  location: location2,
+  location,
   convertAnnotationsFromAAIndices,
   size: size3,
   isProtein: isProtein2,
@@ -85096,29 +88112,29 @@ function coerceLocation({
   circular: circular2,
   name: name2
 }) {
-  location2.start = parseInt(location2.start, 10);
-  location2.end = parseInt(location2.end, 10);
+  location.start = parseInt(location.start, 10);
+  location.end = parseInt(location.end, 10);
   if (convertAnnotationsFromAAIndices) {
-    location2.start = location2.start * 3;
-    location2.end = location2.end * 3 + 2;
+    location.start = location.start * 3;
+    location.end = location.end * 3 + 2;
   }
-  if (location2.start < 0 || !(location2.start <= size3 - 1) || location2.start > size3 - 1) {
+  if (location.start < 0 || !(location.start <= size3 - 1) || location.start > size3 - 1) {
     messages.push(
-      "Invalid annotation start: " + location2.start + " detected for " + location2.name + " and set to size: " + size3
+      "Invalid annotation start: " + location.start + " detected for " + location.name + " and set to size: " + size3
     );
-    location2.start = Math.max(0, size3 - (isProtein2 ? 3 : 1));
+    location.start = Math.max(0, size3 - (isProtein2 ? 3 : 1));
   }
-  if (location2.end < 0 || !(location2.end <= size3 - 1) || location2.end > size3 - 1) {
+  if (location.end < 0 || !(location.end <= size3 - 1) || location.end > size3 - 1) {
     messages.push(
-      "Invalid annotation end:  " + location2.end + " detected for " + location2.name + " and set to seq size: " + size3
+      "Invalid annotation end:  " + location.end + " detected for " + location.name + " and set to seq size: " + size3
     );
-    location2.end = Math.max(0, size3 - 1);
+    location.end = Math.max(0, size3 - 1);
   }
-  if (location2.start > location2.end && circular2 === false) {
+  if (location.start > location.end && circular2 === false) {
     messages.push(
       "Invalid circular annotation detected for " + name2 + ". end set to 1"
     );
-    location2.end = size3;
+    location.end = size3;
   }
 }
 __name(coerceLocation, "coerceLocation");
@@ -85837,7 +88853,7 @@ function adjustAnnotationsToRotation(annotationsToBeAdjusted, positionToRotateTo
   return map$3(annotationsToBeAdjusted, (annotation) => {
     return __spreadProps(__spreadValues({}, adjustRangeToRotation(annotation, positionToRotateTo, maxLength)), {
       locations: annotation.locations ? annotation.locations.map(
-        (location2) => adjustRangeToRotation(location2, positionToRotateTo, maxLength)
+        (location) => adjustRangeToRotation(location, positionToRotateTo, maxLength)
       ) : void 0
     });
   }).filter((range2) => !!range2);
@@ -94123,10 +97139,10 @@ function getReverseComplementAnnotation(annotation, sequenceLength) {
     forward: !annotation.forward,
     strand: annotation.strand === 1 ? -1 : 1
   }, annotation.locations && {
-    locations: annotation.locations.map((location2) => {
+    locations: annotation.locations.map((location) => {
       return {
-        start: sequenceLength - (location2.end + 1),
-        end: sequenceLength - (location2.start + 1)
+        start: sequenceLength - (location.end + 1),
+        end: sequenceLength - (location.start + 1)
       };
     })
   }));
@@ -94215,14 +97231,14 @@ function mapAnnotationsToRows(annotations, sequenceLength, bpsPerRow, { splitFor
       splitForwardReverse
     });
     if (containsLocations) {
-      annotation.locations.forEach((location2) => {
+      annotation.locations.forEach((location) => {
         mapAnnotationToRows({
           annotation,
           sequenceLength,
           bpsPerRow,
           annotationsToRowsMap,
           yOffsetLevelMap,
-          location: location2,
+          location,
           splitForwardReverse
         });
       });
@@ -94243,12 +97259,12 @@ function mapAnnotationToRows({
   bpsPerRow,
   annotationsToRowsMap,
   yOffsetLevelMap,
-  location: location2,
+  location,
   containsLocations,
   splitForwardReverse
 }) {
   const ranges = splitRangeIntoTwoPartsIfItIsCircular(
-    location2 || annotation,
+    location || annotation,
     sequenceLength
   );
   ranges.forEach((range2, index2) => {
@@ -94274,7 +97290,7 @@ function mapAnnotationToRows({
           }
         });
       } else {
-        if (location2) {
+        if (location) {
           annotationsForRow.forEach((ann) => {
             if (ann.id === annotation.id) {
               yOffset = ann.yOffset;
@@ -94303,7 +97319,7 @@ function mapAnnotationToRows({
         annotation,
         start: start2,
         end: end2
-      }, containsLocations && { containsLocations }), location2 && { isJoinedLocation: !!location2 }), {
+      }, containsLocations && { containsLocations }), location && { isJoinedLocation: !!location }), {
         yOffset,
         enclosingRangeType: range2.type
         //either "beginning", "end" or "beginningAndEnd"
@@ -95143,10 +98159,10 @@ function convertOldSequenceDataToNewDataType(oldTeselagenJson, opts2) {
       if (feature.locations && feature.locations[0]) {
         if (feature.locations.length > 1) {
           for (let i2 = 1; i2 < feature.locations.length; i2++) {
-            const location2 = feature.locations[i2];
+            const location = feature.locations[i2];
             const clonedFeature = JSON.parse(JSON.stringify(feature));
-            clonedFeature.start = location2.start;
-            clonedFeature.end = location2.end;
+            clonedFeature.start = location.start;
+            clonedFeature.end = location.end;
             delete clonedFeature.locations;
             oldTeselagenJson.features.push(clonedFeature);
           }
@@ -95162,9 +98178,9 @@ function convertOldSequenceDataToNewDataType(oldTeselagenJson, opts2) {
         feature.start = feature.locations[0].start;
         feature.end = feature.locations[feature.locations.length - 1].end;
         if (feature.locations.length > 1) {
-          const locationError = feature.locations.some((location2) => {
+          const locationError = feature.locations.some((location) => {
             return !isRangeWithinRange(
-              location2,
+              location,
               feature,
               oldTeselagenJson.sequence.length
             );
@@ -95229,12 +98245,12 @@ function parseFeatureLocation(locStr, isProtein2, inclusive1BasedStart, inclusiv
   for (let i2 = 0; i2 < positionsArray.length; i2 += 2) {
     const start2 = parseInt(positionsArray[i2], 10) - (inclusive1BasedStart ? 0 : 1);
     const end2 = parseInt(positionsArray[i2 + 1], 10) - (inclusive1BasedEnd ? 0 : 1);
-    const location2 = {
+    const location = {
       start: start2,
       end: end2
     };
     locArray.push(
-      isProtein2 ? convertAACaretPositionOrRangeToDna(location2) : location2
+      isProtein2 ? convertAACaretPositionOrRangeToDna(location) : location
     );
   }
   if (isCircular && sequenceLength) {
@@ -96346,9 +99362,9 @@ function validateEntityName$1(name2) {
   if (name2[0] === "#") {
     throw new Error(`[EntityReplacer] Invalid character '#' in entity name: "${name2}"`);
   }
-  for (const ch of name2) {
-    if (SPECIAL_CHARS.has(ch)) {
-      throw new Error(`[EntityReplacer] Invalid character '${ch}' in entity name: "${name2}"`);
+  for (const ch3 of name2) {
+    if (SPECIAL_CHARS.has(ch3)) {
+      throw new Error(`[EntityReplacer] Invalid character '${ch3}' in entity name: "${name2}"`);
     }
   }
   return name2;
@@ -99456,8 +102472,8 @@ const parseXml = /* @__PURE__ */ __name(function(xmlData) {
   const docTypeReader = new DocTypeReader(options2.processEntities);
   const xmlLen = xmlData.length;
   for (let i2 = 0; i2 < xmlLen; i2++) {
-    const ch = xmlData[i2];
-    if (ch === "<") {
+    const ch3 = xmlData[i2];
+    if (ch3 === "<") {
       const c1 = xmlData.charCodeAt(i2 + 1);
       if (c1 === 47) {
         const closeIndex = findClosingIndex(xmlData, ">", i2, "Closing Tag is not closed.");
@@ -105388,8 +108404,8 @@ function unescape(stringVal) {
 }
 __name(unescape, "unescape");
 function _escape(regex, s2) {
-  return String(s2).replace(regex, (ch) => {
-    const hex = ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0");
+  return String(s2).replace(regex, (ch3) => {
+    const hex = ch3.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0");
     return `%${hex}`;
   });
 }
@@ -105793,8 +108809,8 @@ const _Parser = class _Parser {
       if (otherFeature) {
         const pname = containerAttributes.Parent;
         if (!ids2.filter((id2) => postSet(this._completedReferences, id2, `Parent,${toId}`)).length) {
-          otherFeature.forEach((location2) => {
-            location2[pname].push(feature);
+          otherFeature.forEach((location) => {
+            location[pname].push(feature);
           });
         }
       } else {
@@ -105814,8 +108830,8 @@ const _Parser = class _Parser {
       if (otherFeature) {
         const pname = containerAttributes.Derives_from;
         if (!ids2.filter((id2) => postSet(this._completedReferences, id2, `Derives_from,${toId}`)).length) {
-          otherFeature.forEach((location2) => {
-            location2[pname].push(feature);
+          otherFeature.forEach((location) => {
+            location[pname].push(feature);
           });
         }
       } else {
@@ -106677,7 +109693,7 @@ var z64hs = /* @__PURE__ */ __name(function(d2, b3, l2, z2, sc, su, off) {
   return [sc, su, off, 0];
 }, "z64hs");
 function unzipSync(data, opts2) {
-  var files = {};
+  var files2 = {};
   var e2 = data.length - 22;
   for (; b4(data, e2) != 101010256; --e2) {
     if (!e2 || data.length - e2 > 65558)
@@ -106701,14 +109717,14 @@ function unzipSync(data, opts2) {
     o2 = no;
     {
       if (!c_2)
-        files[fn4] = slc(data, b3, b3 + sc);
+        files2[fn4] = slc(data, b3, b3 + sc);
       else if (c_2 == 8)
-        files[fn4] = inflateSync(data.subarray(b3, b3 + sc), { out: new u8(su) });
+        files2[fn4] = inflateSync(data.subarray(b3, b3 + sc), { out: new u8(su) });
       else
         err(14, "unknown compression type " + c_2);
     }
   }
-  return files;
+  return files2;
 }
 __name(unzipSync, "unzipSync");
 function validateFastqSet(header, sequence2, plusSign, quality) {
@@ -107075,7 +110091,7 @@ function jsonToGenbank(_serSeq, options2) {
     serSeq.features = map$3(serSeq.features).concat(
       flatMap(pragmasAndTypes, ({ pragma, type: type2 }) => {
         return flatMap(serSeq[type2], (ann) => {
-          if (!isObject$1(ann)) {
+          if (!isObject$2(ann)) {
             return [];
           }
           if (type2 === "primers") {
@@ -107169,10 +110185,10 @@ __name(createGenbankLocus, "createGenbankLocus");
 function getCurrentDateString() {
   let date = /* @__PURE__ */ new Date();
   date = date.toString().split(" ");
-  const day2 = date[2];
+  const day = date[2];
   const month = date[1].toUpperCase();
   const year = date[3];
-  return day2 + "-" + month + "-" + year;
+  return day + "-" + month + "-" + year;
 }
 __name(getCurrentDateString, "getCurrentDateString");
 const standardLineLength = 79;
@@ -111615,9 +114631,9 @@ const withCombine = /* @__PURE__ */ __name((id2, source, combine2) => {
     `;
 }, "withCombine");
 const onDragUpdate = /* @__PURE__ */ __name((update2) => {
-  const location2 = update2.destination;
-  if (location2) {
-    return withLocation(update2.source, location2);
+  const location = update2.destination;
+  if (location) {
+    return withLocation(update2.source, location);
   }
   const combine2 = update2.combine;
   if (combine2) {
@@ -111636,12 +114652,12 @@ const onDragEnd = /* @__PURE__ */ __name((result) => {
       ${returnedToStart(result.source)}
     `;
   }
-  const location2 = result.destination;
+  const location = result.destination;
   const combine2 = result.combine;
-  if (location2) {
+  if (location) {
     return `
       You have dropped the item.
-      ${withLocation(result.source, location2)}
+      ${withLocation(result.source, location)}
     `;
   }
   if (combine2) {
@@ -111841,8 +114857,8 @@ var moveToNextCombine = /* @__PURE__ */ __name((_ref) => {
   if (!destination.isCombineEnabled) {
     return null;
   }
-  const location2 = tryGetDestination(previousImpact);
-  if (!location2) {
+  const location = tryGetDestination(previousImpact);
+  if (!location) {
     return null;
   }
   function getImpact(target) {
@@ -112176,12 +115192,12 @@ var fromReorder = /* @__PURE__ */ __name((_ref) => {
     isMovingForward,
     isInHomeList,
     insideDestination,
-    location: location2
+    location
   } = _ref;
   if (!insideDestination.length) {
     return null;
   }
-  const currentIndex = location2.index;
+  const currentIndex = location.index;
   const proposedIndex = isMovingForward ? currentIndex + 1 : currentIndex - 1;
   const firstIndex = insideDestination[0].descriptor.index;
   const lastIndex = insideDestination[insideDestination.length - 1].descriptor.index;
@@ -114461,16 +117477,16 @@ var getPublisher = /* @__PURE__ */ __name((getResponders, announce) => {
     });
   }, "start2");
   const update2 = /* @__PURE__ */ __name((critical, impact) => {
-    const location2 = tryGetDestination(impact);
+    const location = tryGetDestination(impact);
     const combine2 = tryGetCombine(impact);
     !dragging ? invariant() : void 0;
     const hasCriticalChanged = !isCriticalEqual(critical, dragging.lastCritical);
     if (hasCriticalChanged) {
       dragging.lastCritical = critical;
     }
-    const hasLocationChanged = !areLocationsEqual(dragging.lastLocation, location2);
+    const hasLocationChanged = !areLocationsEqual(dragging.lastLocation, location);
     if (hasLocationChanged) {
-      dragging.lastLocation = location2;
+      dragging.lastLocation = location;
     }
     const hasGroupingChanged = !isCombineEqual(dragging.lastCombine, combine2);
     if (hasGroupingChanged) {
@@ -114481,7 +117497,7 @@ var getPublisher = /* @__PURE__ */ __name((getResponders, announce) => {
     }
     const data = __spreadProps(__spreadValues({}, getDragStart(critical, dragging.mode)), {
       combine: combine2,
-      destination: location2
+      destination: location
     });
     asyncMarshal.add(() => {
       withTimings("onDragUpdate", () => execute(getResponders().onDragUpdate, data, announce, preset$1.onDragUpdate));
@@ -117443,7 +120459,7 @@ function getDraggingStyle(dragging) {
   const isCombining = Boolean(combineWith);
   const shouldAnimate = getShouldDraggingAnimate(dragging);
   const isDropAnimating = Boolean(dropping);
-  const transform2 = isDropAnimating ? transforms.drop(offset22, isCombining) : transforms.moveTo(offset22);
+  const transform5 = isDropAnimating ? transforms.drop(offset22, isCombining) : transforms.moveTo(offset22);
   const style2 = {
     position: "fixed",
     top: box.marginBox.top,
@@ -117452,7 +120468,7 @@ function getDraggingStyle(dragging) {
     width: box.borderBox.width,
     height: box.borderBox.height,
     transition: getDraggingTransition(shouldAnimate, dropping),
-    transform: transform2,
+    transform: transform5,
     opacity: getDraggingOpacity(isCombining, isDropAnimating),
     zIndex: isDropAnimating ? zIndexOptions.dropAnimating : zIndexOptions.dragging,
     pointerEvents: "none"
@@ -123040,16 +126056,16 @@ function PositionAnnotationOnCircle(_I) {
   ]);
   const sAngleDegs = sAngle * 360 / Math.PI / 2;
   const eAngleDegs = eAngle * 360 / Math.PI / 2;
-  let transform2;
+  let transform5;
   let revTransform;
   if (forward) {
-    transform2 = `translate(0,${-height}) rotate(${sAngleDegs},0,${height})`;
+    transform5 = `translate(0,${-height}) rotate(${sAngleDegs},0,${height})`;
   } else {
-    transform2 = `scale(-1,1) translate(0,${-height}) rotate(${-eAngleDegs},0,${height}) `;
+    transform5 = `scale(-1,1) translate(0,${-height}) rotate(${-eAngleDegs},0,${height}) `;
     revTransform = ` rotate(${eAngleDegs},0,${height}) scale(-1,1) rotate(${sAngleDegs}, 0,${height})`;
   }
-  const props = __spreadValues({ transform: transform2 }, rest);
-  if (!children) return { transform: transform2, revTransform };
+  const props = __spreadValues({ transform: transform5 }, rest);
+  if (!children) return { transform: transform5, revTransform };
   return React$1.cloneElement(children, props);
 }
 __name(PositionAnnotationOnCircle, "PositionAnnotationOnCircle");
@@ -123898,7 +126914,7 @@ function drawAnnotations(props) {
     showCicularViewInternalLabels,
     // reverseAnnotations, //set true when drawing annotations that use the drawDirectedPiePiece function because that function returns things that need to be flipped
     // editorName,
-    getColor: getColor2,
+    getColor,
     useStartAngle,
     //use the startAngle instead of the centerAngle to position the labels
     onClick = noop$7,
@@ -124071,7 +127087,7 @@ function drawAnnotations(props) {
       }, labelOptions);
     }
     if (!hideAnnotation) {
-      const annotationColor = getColor2 ? getColor2(annotation) : annotation.color || "#ac68cc";
+      const annotationColor = getColor ? getColor(annotation) : annotation.color || "#ac68cc";
       DrawAnnotation.displayName = annotationType + "--- DrawAnnotation";
       const CompToUse = noHover ? DrawAnnotationInner : DrawAnnotation;
       svgGroup.push(
@@ -124167,7 +127183,7 @@ function DrawAnnotationInner({
     containsLocations,
     ellipsizedName: ellipsizedNameLocation
   }, i2) {
-    const { transform: transform2, revTransform } = PositionAnnotationOnCircle({
+    const { transform: transform5, revTransform } = PositionAnnotationOnCircle({
       sAngle: useCenter ? centerAngle : startAngle2,
       eAngle: useCenter ? centerAngle : endAngle2,
       height: addHeight ? annotationRadius : void 0,
@@ -124176,7 +127192,7 @@ function DrawAnnotationInner({
     return /* @__PURE__ */ React$1.createElement(
       "g",
       __spreadValues(__spreadProps(__spreadValues({
-        transform: transform2,
+        transform: transform5,
         "data-title": noTitle ? null : titleText
       }, avoidOverlapWith), {
         key: isNotLocation ? "notLocation" : "location--" + annotation.id + "--" + i2
@@ -127661,7 +130677,7 @@ function showFileDialog({ multiple = false, onSelect }) {
 }
 __name(showFileDialog, "showFileDialog");
 const name$1 = "@opencloning/tg-oss-ove";
-const version = "2.0.3";
+const version = "2.0.4";
 const license = "MIT";
 const main = "./src/index.js";
 const types$1 = "./index.d.ts";
@@ -128500,8 +131516,8 @@ const fileCommandDefs = __spreadValues(__spreadProps(__spreadValues({
     handler: /* @__PURE__ */ __name((props) => {
       showFileDialog({
         multiple: false,
-        onSelect: /* @__PURE__ */ __name((files) => {
-          props.importSequenceFromFile(files[0]);
+        onSelect: /* @__PURE__ */ __name((files2) => {
+          props.importSequenceFromFile(files2[0]);
         }, "onSelect")
       });
     }, "handler")
@@ -132365,9 +135381,9 @@ const commonConfigResolver = {
     if (value != null) return V.toVector(value);
   },
   transform(value, _k, config) {
-    const transform2 = value || config.shared.transform;
-    this.hasCustomTransform = !!transform2;
-    return transform2 || identity3;
+    const transform5 = value || config.shared.transform;
+    this.hasCustomTransform = !!transform5;
+    return transform5 || identity3;
   },
   threshold(value) {
     return V.toVector(value, 0);
@@ -132919,14 +135935,14 @@ function parse$1(newConfig, gestureKey, _config = {}) {
     eventOptions,
     window: window2,
     enabled,
-    transform: transform2
+    transform: transform5
   } = _ref, rest = _objectWithoutProperties(_ref, _excluded);
   _config.shared = resolveWith({
     target,
     eventOptions,
     window: window2,
     enabled,
-    transform: transform2
+    transform: transform5
   }, sharedConfigResolver);
   if (gestureKey) {
     const resolver2 = ConfigResolverMap.get(gestureKey);
@@ -135562,7 +138578,7 @@ function Caret({
   if (!isNumber$1(startAngle)) {
     console.error("we've got a problem!");
   }
-  const { transform: transform2 } = PositionAnnotationOnCircle({
+  const { transform: transform5 } = PositionAnnotationOnCircle({
     sAngle: startAngle,
     eAngle: endAngle,
     height: 0
@@ -135571,7 +138587,7 @@ function Caret({
     "g",
     {
       onClick,
-      transform: transform2,
+      transform: transform5,
       className: className + " veCaret " + draggableClassnames.caret
     },
     /* @__PURE__ */ React$1.createElement("title", null, selectionMessage || getSelectionMessage({
@@ -135905,7 +138921,7 @@ function SelectionLayer({
     isProtein: isProtein2,
     showAminoAcidUnitAsCodon
   });
-  const { transform: transform2 } = PositionAnnotationOnCircle({
+  const { transform: transform5 } = PositionAnnotationOnCircle({
     sAngle: startAngle,
     eAngle: endAngle,
     height: 0
@@ -135932,7 +138948,7 @@ function SelectionLayer({
     /* @__PURE__ */ React$1.createElement(
       "path",
       {
-        transform: transform2,
+        transform: transform5,
         className: "selectionLayer",
         style: __spreadValues({ opacity: 0.3 }, style2),
         d: section.path.print(),
@@ -140348,9 +143364,9 @@ const _AlignmentTool = class _AlignmentTool extends React$1.Component {
         //   })
       });
     }), "sendSelectedDataToBackendForAlignment"));
-    __publicField(this, "handleFileUpload", /* @__PURE__ */ __name((files, onChange) => {
+    __publicField(this, "handleFileUpload", /* @__PURE__ */ __name((files2, onChange) => {
       const { array } = this.props;
-      flatMap(files, (file) => __async(this, null, function* () {
+      flatMap(files2, (file) => __async(this, null, function* () {
         const results = yield anyToJson(file.originalFileObj, {
           fileName: file.name,
           acceptParts: true
@@ -145879,7 +148895,7 @@ const importTool = compose(
       IconWrapperProps: {
         multiple: false,
         style: {},
-        onDrop: /* @__PURE__ */ __name((files) => importSequenceFromFile2(files[0]), "onDrop")
+        onDrop: /* @__PURE__ */ __name((files2) => importSequenceFromFile2(files2[0]), "onDrop")
       },
       tooltip: "Click or drag to import and view files (.fasta .gb .dna)"
     }, toolbarItemProps))
@@ -147309,11 +150325,11 @@ __name(StatusBarItem, "StatusBarItem");
 const _DropHandler = class _DropHandler extends React$1.Component {
   constructor() {
     super(...arguments);
-    __publicField(this, "handleDrop", /* @__PURE__ */ __name((files) => {
-      if (!files || !files.length) {
+    __publicField(this, "handleDrop", /* @__PURE__ */ __name((files2) => {
+      if (!files2 || !files2.length) {
         return window.toastr.warning("Unrecognized File Type");
       }
-      this.props.importSequenceFromFile(files[0]);
+      this.props.importSequenceFromFile(files2[0]);
     }, "handleDrop"));
   }
   render() {
@@ -148414,9 +151430,9 @@ const AddLaddersDialog = compose(
       accept: [".json"],
       readBeforeUpload: true,
       style: { maxWidth: 400 },
-      beforeUpload: /* @__PURE__ */ __name((files) => __async(this, null, function* () {
+      beforeUpload: /* @__PURE__ */ __name((files2) => __async(this, null, function* () {
         try {
-          const newLadder = JSON.parse(files[0].parsedString);
+          const newLadder = JSON.parse(files2[0].parsedString);
           if (!newLadder) {
             throw new Error(
               "No new ladder found. Use the example file for the proper JSON format"
@@ -151091,7 +154107,7 @@ function difference(object, base) {
   function changes(object2, base2) {
     return transform(object2, function(result, value, key) {
       if (!isEqual$3(value, base2[key])) {
-        result[key] = isObject$1(value) && isObject$1(base2[key]) ? changes(value, base2[key]) : value;
+        result[key] = isObject$2(value) && isObject$2(base2[key]) ? changes(value, base2[key]) : value;
       }
     });
   }
@@ -153713,7 +156729,7 @@ const attention = {
 };
 function resolveAllAttention(events2, context2) {
   let index2 = -1;
-  let open2;
+  let open;
   let group;
   let text2;
   let openingSequence;
@@ -153723,22 +156739,22 @@ function resolveAllAttention(events2, context2) {
   let offset3;
   while (++index2 < events2.length) {
     if (events2[index2][0] === "enter" && events2[index2][1].type === "attentionSequence" && events2[index2][1]._close) {
-      open2 = index2;
-      while (open2--) {
-        if (events2[open2][0] === "exit" && events2[open2][1].type === "attentionSequence" && events2[open2][1]._open && // If the markers are the same:
-        context2.sliceSerialize(events2[open2][1]).charCodeAt(0) === context2.sliceSerialize(events2[index2][1]).charCodeAt(0)) {
-          if ((events2[open2][1]._close || events2[index2][1]._open) && (events2[index2][1].end.offset - events2[index2][1].start.offset) % 3 && !((events2[open2][1].end.offset - events2[open2][1].start.offset + events2[index2][1].end.offset - events2[index2][1].start.offset) % 3)) {
+      open = index2;
+      while (open--) {
+        if (events2[open][0] === "exit" && events2[open][1].type === "attentionSequence" && events2[open][1]._open && // If the markers are the same:
+        context2.sliceSerialize(events2[open][1]).charCodeAt(0) === context2.sliceSerialize(events2[index2][1]).charCodeAt(0)) {
+          if ((events2[open][1]._close || events2[index2][1]._open) && (events2[index2][1].end.offset - events2[index2][1].start.offset) % 3 && !((events2[open][1].end.offset - events2[open][1].start.offset + events2[index2][1].end.offset - events2[index2][1].start.offset) % 3)) {
             continue;
           }
-          use = events2[open2][1].end.offset - events2[open2][1].start.offset > 1 && events2[index2][1].end.offset - events2[index2][1].start.offset > 1 ? 2 : 1;
-          const start2 = __spreadValues({}, events2[open2][1].end);
+          use = events2[open][1].end.offset - events2[open][1].start.offset > 1 && events2[index2][1].end.offset - events2[index2][1].start.offset > 1 ? 2 : 1;
+          const start2 = __spreadValues({}, events2[open][1].end);
           const end2 = __spreadValues({}, events2[index2][1].start);
           movePoint(start2, -use);
           movePoint(end2, use);
           openingSequence = {
             type: use > 1 ? "strongSequence" : "emphasisSequence",
             start: start2,
-            end: __spreadValues({}, events2[open2][1].end)
+            end: __spreadValues({}, events2[open][1].end)
           };
           closingSequence = {
             type: use > 1 ? "strongSequence" : "emphasisSequence",
@@ -153747,7 +156763,7 @@ function resolveAllAttention(events2, context2) {
           };
           text2 = {
             type: use > 1 ? "strongText" : "emphasisText",
-            start: __spreadValues({}, events2[open2][1].end),
+            start: __spreadValues({}, events2[open][1].end),
             end: __spreadValues({}, events2[index2][1].start)
           };
           group = {
@@ -153755,14 +156771,14 @@ function resolveAllAttention(events2, context2) {
             start: __spreadValues({}, openingSequence.start),
             end: __spreadValues({}, closingSequence.end)
           };
-          events2[open2][1].end = __spreadValues({}, openingSequence.start);
+          events2[open][1].end = __spreadValues({}, openingSequence.start);
           events2[index2][1].start = __spreadValues({}, closingSequence.end);
           nextEvents = [];
-          if (events2[open2][1].end.offset - events2[open2][1].start.offset) {
-            nextEvents = push(nextEvents, [["enter", events2[open2][1], context2], ["exit", events2[open2][1], context2]]);
+          if (events2[open][1].end.offset - events2[open][1].start.offset) {
+            nextEvents = push(nextEvents, [["enter", events2[open][1], context2], ["exit", events2[open][1], context2]]);
           }
           nextEvents = push(nextEvents, [["enter", group, context2], ["enter", openingSequence, context2], ["exit", openingSequence, context2], ["enter", text2, context2]]);
-          nextEvents = push(nextEvents, resolveAll(context2.parser.constructs.insideSpan.null, events2.slice(open2 + 1, index2), context2));
+          nextEvents = push(nextEvents, resolveAll(context2.parser.constructs.insideSpan.null, events2.slice(open + 1, index2), context2));
           nextEvents = push(nextEvents, [["exit", text2, context2], ["enter", closingSequence, context2], ["exit", closingSequence, context2], ["exit", group, context2]]);
           if (events2[index2][1].end.offset - events2[index2][1].start.offset) {
             offset3 = 2;
@@ -153770,8 +156786,8 @@ function resolveAllAttention(events2, context2) {
           } else {
             offset3 = 0;
           }
-          splice2(events2, open2 - 1, index2 - open2 + 3, nextEvents);
-          index2 = open2 + nextEvents.length - offset3 - 2;
+          splice2(events2, open - 1, index2 - open + 3, nextEvents);
+          index2 = open + nextEvents.length - offset3 - 2;
           break;
         }
       }
@@ -153805,10 +156821,10 @@ function tokenizeAttention(effects, ok2) {
     }
     const token = effects.exit("attentionSequence");
     const after = classifyCharacter(code2);
-    const open2 = !after || after === 2 && before || attentionMarkers2.includes(code2);
+    const open = !after || after === 2 && before || attentionMarkers2.includes(code2);
     const close = !before || before === 2 && after || attentionMarkers2.includes(previous2);
-    token._open = Boolean(marker === 42 ? open2 : open2 && (before || !close));
-    token._close = Boolean(marker === 42 ? close : close && (after || !open2));
+    token._open = Boolean(marker === 42 ? open : open && (before || !close));
+    token._close = Boolean(marker === 42 ? close : close && (after || !open));
     return ok2(code2);
   }
   __name(inside, "inside");
@@ -153833,10 +156849,10 @@ function tokenizeAutolink(effects, ok2, nok) {
     effects.consume(code2);
     effects.exit("autolinkMarker");
     effects.enter("autolinkProtocol");
-    return open2;
+    return open;
   }
   __name(start2, "start");
-  function open2(code2) {
+  function open(code2) {
     if (asciiAlpha(code2)) {
       effects.consume(code2);
       return schemeOrEmailAtext;
@@ -153846,7 +156862,7 @@ function tokenizeAutolink(effects, ok2, nok) {
     }
     return emailAtext(code2);
   }
-  __name(open2, "open");
+  __name(open, "open");
   function schemeOrEmailAtext(code2) {
     if (code2 === 43 || code2 === 45 || code2 === 46 || asciiAlphanumeric(code2)) {
       size3 = 1;
@@ -154050,10 +157066,10 @@ function tokenizeCharacterReference(effects, ok2, nok) {
     effects.enter("characterReferenceMarker");
     effects.consume(code2);
     effects.exit("characterReferenceMarker");
-    return open2;
+    return open;
   }
   __name(start2, "start");
-  function open2(code2) {
+  function open(code2) {
     if (code2 === 35) {
       effects.enter("characterReferenceMarkerNumeric");
       effects.consume(code2);
@@ -154065,7 +157081,7 @@ function tokenizeCharacterReference(effects, ok2, nok) {
     test = asciiAlphanumeric;
     return value(code2);
   }
-  __name(open2, "open");
+  __name(open, "open");
   function numeric(code2) {
     if (code2 === 88 || code2 === 120) {
       effects.enter("characterReferenceMarkerHexadecimal");
@@ -155487,10 +158503,10 @@ function tokenizeHtmlFlow(effects, ok2, nok) {
     effects.enter("htmlFlow");
     effects.enter("htmlFlowData");
     effects.consume(code2);
-    return open2;
+    return open;
   }
   __name(before, "before");
-  function open2(code2) {
+  function open(code2) {
     if (code2 === 33) {
       effects.consume(code2);
       return declarationOpen;
@@ -155512,7 +158528,7 @@ function tokenizeHtmlFlow(effects, ok2, nok) {
     }
     return nok(code2);
   }
-  __name(open2, "open");
+  __name(open, "open");
   function declarationOpen(code2) {
     if (code2 === 45) {
       effects.consume(code2);
@@ -155870,10 +158886,10 @@ function tokenizeHtmlText(effects, ok2, nok) {
     effects.enter("htmlText");
     effects.enter("htmlTextData");
     effects.consume(code2);
-    return open2;
+    return open;
   }
   __name(start2, "start");
-  function open2(code2) {
+  function open(code2) {
     if (code2 === 33) {
       effects.consume(code2);
       return declarationOpen;
@@ -155892,7 +158908,7 @@ function tokenizeHtmlText(effects, ok2, nok) {
     }
     return nok(code2);
   }
-  __name(open2, "open");
+  __name(open, "open");
   function declarationOpen(code2) {
     if (code2 === 45) {
       effects.consume(code2);
@@ -156227,12 +159243,12 @@ function resolveToLabelEnd(events2, context2) {
   let index2 = events2.length;
   let offset3 = 0;
   let token;
-  let open2;
+  let open;
   let close;
   let media;
   while (index2--) {
     token = events2[index2][1];
-    if (open2) {
+    if (open) {
       if (token.type === "link" || token.type === "labelLink" && token._inactive) {
         break;
       }
@@ -156241,7 +159257,7 @@ function resolveToLabelEnd(events2, context2) {
       }
     } else if (close) {
       if (events2[index2][0] === "enter" && (token.type === "labelImage" || token.type === "labelLink") && !token._balanced) {
-        open2 = index2;
+        open = index2;
         if (token.type !== "labelLink") {
           offset3 = 2;
           break;
@@ -156252,28 +159268,28 @@ function resolveToLabelEnd(events2, context2) {
     }
   }
   const group = {
-    type: events2[open2][1].type === "labelLink" ? "link" : "image",
-    start: __spreadValues({}, events2[open2][1].start),
+    type: events2[open][1].type === "labelLink" ? "link" : "image",
+    start: __spreadValues({}, events2[open][1].start),
     end: __spreadValues({}, events2[events2.length - 1][1].end)
   };
   const label = {
     type: "label",
-    start: __spreadValues({}, events2[open2][1].start),
+    start: __spreadValues({}, events2[open][1].start),
     end: __spreadValues({}, events2[close][1].end)
   };
   const text2 = {
     type: "labelText",
-    start: __spreadValues({}, events2[open2 + offset3 + 2][1].end),
+    start: __spreadValues({}, events2[open + offset3 + 2][1].end),
     end: __spreadValues({}, events2[close - 2][1].start)
   };
   media = [["enter", group, context2], ["enter", label, context2]];
-  media = push(media, events2.slice(open2 + 1, open2 + offset3 + 3));
+  media = push(media, events2.slice(open + 1, open + offset3 + 3));
   media = push(media, [["enter", text2, context2]]);
-  media = push(media, resolveAll(context2.parser.constructs.insideSpan.null, events2.slice(open2 + offset3 + 4, close - 3), context2));
+  media = push(media, resolveAll(context2.parser.constructs.insideSpan.null, events2.slice(open + offset3 + 4, close - 3), context2));
   media = push(media, [["exit", text2, context2], events2[close - 2], events2[close - 1], ["exit", label, context2]]);
   media = push(media, events2.slice(close + 1));
   media = push(media, [["exit", group, context2]]);
-  splice2(events2, open2, events2.length, media);
+  splice2(events2, open, events2.length, media);
   return events2;
 }
 __name(resolveToLabelEnd, "resolveToLabelEnd");
@@ -156439,10 +159455,10 @@ function tokenizeLabelStartImage(effects, ok2, nok) {
     effects.enter("labelImageMarker");
     effects.consume(code2);
     effects.exit("labelImageMarker");
-    return open2;
+    return open;
   }
   __name(start2, "start");
-  function open2(code2) {
+  function open(code2) {
     if (code2 === 91) {
       effects.enter("labelMarker");
       effects.consume(code2);
@@ -156452,7 +159468,7 @@ function tokenizeLabelStartImage(effects, ok2, nok) {
     }
     return nok(code2);
   }
-  __name(open2, "open");
+  __name(open, "open");
   function after(code2) {
     return code2 === 94 && "_hiddenFootnoteSupport" in self2.parser.constructs ? nok(code2) : ok2(code2);
   }
@@ -157758,12 +160774,12 @@ function compiler(options2) {
   }
   __name(prepareList, "prepareList");
   function opener(create2, and) {
-    return open2;
-    function open2(token) {
+    return open;
+    function open(token) {
       enter2.call(this, create2(token), token);
       if (and) and.call(this, token);
     }
-    __name(open2, "open");
+    __name(open, "open");
   }
   __name(opener, "opener");
   function buffer2() {
@@ -157797,18 +160813,18 @@ function compiler(options2) {
   __name(closer, "closer");
   function exit2(token, onExitError) {
     const node2 = this.stack.pop();
-    const open2 = this.tokenStack.pop();
-    if (!open2) {
+    const open = this.tokenStack.pop();
+    if (!open) {
       throw new Error("Cannot close `" + token.type + "` (" + stringifyPosition({
         start: token.start,
         end: token.end
       }) + "): it’s not open");
-    } else if (open2[0].type !== token.type) {
+    } else if (open[0].type !== token.type) {
       if (onExitError) {
-        onExitError.call(this, token, open2[0]);
+        onExitError.call(this, token, open[0]);
       } else {
-        const handler = open2[1] || defaultOnError;
-        handler.call(this, token, open2[0]);
+        const handler = open[1] || defaultOnError;
+        handler.call(this, token, open[0]);
       }
     }
     node2.position.end = point(token.end);
@@ -161222,7 +164238,7 @@ function Markdown(options2) {
       )
     };
   }
-  visit(hastTree, transform2);
+  visit(hastTree, transform5);
   return toJsxRuntime(hastTree, {
     Fragment: jsxRuntimeExports.Fragment,
     components,
@@ -161232,7 +164248,7 @@ function Markdown(options2) {
     passKeys: true,
     passNode: true
   });
-  function transform2(node2, index2, parent2) {
+  function transform5(node2, index2, parent2) {
     if (node2.type === "raw" && parent2 && typeof index2 === "number") {
       if (skipHtml) {
         parent2.children.splice(index2, 1);
@@ -161268,7 +164284,7 @@ function Markdown(options2) {
       }
     }
   }
-  __name(transform2, "transform");
+  __name(transform5, "transform");
 }
 __name(Markdown, "Markdown");
 function defaultUrlTransform(value) {
@@ -162752,12 +165768,12 @@ function emphasis(node2, _2, state2, info) {
     }, tracker.current()))
   );
   const betweenHead = between.charCodeAt(0);
-  const open2 = encodeInfo(
+  const open = encodeInfo(
     info.before.charCodeAt(info.before.length - 1),
     betweenHead,
     marker
   );
-  if (open2.inside) {
+  if (open.inside) {
     between = encodeCharacterReference(betweenHead) + between.slice(1);
   }
   const betweenTail = between.charCodeAt(between.length - 1);
@@ -162769,7 +165785,7 @@ function emphasis(node2, _2, state2, info) {
   exit2();
   state2.attentionEncodeSurroundingInfo = {
     after: close.outside,
-    before: open2.outside
+    before: open.outside
   };
   return before + between + after;
 }
@@ -163282,12 +166298,12 @@ function strong(node2, _2, state2, info) {
     }, tracker.current()))
   );
   const betweenHead = between.charCodeAt(0);
-  const open2 = encodeInfo(
+  const open = encodeInfo(
     info.before.charCodeAt(info.before.length - 1),
     betweenHead,
     marker
   );
-  if (open2.inside) {
+  if (open.inside) {
     between = encodeCharacterReference(betweenHead) + between.slice(1);
   }
   const betweenTail = between.charCodeAt(between.length - 1);
@@ -163299,7 +166315,7 @@ function strong(node2, _2, state2, info) {
   exit2();
   state2.attentionEncodeSurroundingInfo = {
     after: close.outside,
-    before: open2.outside
+    before: open.outside
   };
   return before + between + after;
 }
@@ -164307,30 +167323,30 @@ function gfmStrikethrough(options2) {
     let index2 = -1;
     while (++index2 < events2.length) {
       if (events2[index2][0] === "enter" && events2[index2][1].type === "strikethroughSequenceTemporary" && events2[index2][1]._close) {
-        let open2 = index2;
-        while (open2--) {
-          if (events2[open2][0] === "exit" && events2[open2][1].type === "strikethroughSequenceTemporary" && events2[open2][1]._open && // If the sizes are the same:
-          events2[index2][1].end.offset - events2[index2][1].start.offset === events2[open2][1].end.offset - events2[open2][1].start.offset) {
+        let open = index2;
+        while (open--) {
+          if (events2[open][0] === "exit" && events2[open][1].type === "strikethroughSequenceTemporary" && events2[open][1]._open && // If the sizes are the same:
+          events2[index2][1].end.offset - events2[index2][1].start.offset === events2[open][1].end.offset - events2[open][1].start.offset) {
             events2[index2][1].type = "strikethroughSequence";
-            events2[open2][1].type = "strikethroughSequence";
+            events2[open][1].type = "strikethroughSequence";
             const strikethrough2 = {
               type: "strikethrough",
-              start: Object.assign({}, events2[open2][1].start),
+              start: Object.assign({}, events2[open][1].start),
               end: Object.assign({}, events2[index2][1].end)
             };
             const text2 = {
               type: "strikethroughText",
-              start: Object.assign({}, events2[open2][1].end),
+              start: Object.assign({}, events2[open][1].end),
               end: Object.assign({}, events2[index2][1].start)
             };
-            const nextEvents = [["enter", strikethrough2, context2], ["enter", events2[open2][1], context2], ["exit", events2[open2][1], context2], ["enter", text2, context2]];
+            const nextEvents = [["enter", strikethrough2, context2], ["enter", events2[open][1], context2], ["exit", events2[open][1], context2], ["enter", text2, context2]];
             const insideSpan2 = context2.parser.constructs.insideSpan.null;
             if (insideSpan2) {
-              splice2(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events2.slice(open2 + 1, index2), context2));
+              splice2(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events2.slice(open + 1, index2), context2));
             }
             splice2(nextEvents, nextEvents.length, 0, [["exit", text2, context2], ["enter", events2[index2][1], context2], ["exit", events2[index2][1], context2], ["exit", strikethrough2, context2]]);
-            splice2(events2, open2 - 1, index2 - open2 + 3, nextEvents);
-            index2 = open2 + nextEvents.length - 2;
+            splice2(events2, open - 1, index2 - open + 3, nextEvents);
+            index2 = open + nextEvents.length - 2;
             break;
           }
         }
@@ -164905,8 +167921,8 @@ function gfmTaskListItem() {
 __name(gfmTaskListItem, "gfmTaskListItem");
 function tokenizeTasklistCheck(effects, ok2, nok) {
   const self2 = this;
-  return open2;
-  function open2(code2) {
+  return open;
+  function open(code2) {
     if (
       // Exit if there’s stuff before.
       self2.previous !== null || // Exit if not in the first content that is the first child of a list
@@ -164921,7 +167937,7 @@ function tokenizeTasklistCheck(effects, ok2, nok) {
     effects.exit("taskListCheckMarker");
     return inside;
   }
-  __name(open2, "open");
+  __name(open, "open");
   function inside(code2) {
     if (markdownLineEndingOrSpace(code2)) {
       effects.enter("taskListCheckValueUnchecked");
@@ -170326,7 +173342,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B871gcKk.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-COfmUgBh.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-Wa6sFLtN.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-i3dHY0ks.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CnFLlL5c.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B871gcKk.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-COfmUgBh.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-Wa6sFLtN.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-i3dHY0ks.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-DauIMnDU.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
