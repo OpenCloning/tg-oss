@@ -3,6 +3,6 @@
   "packages/file-utils": "1.0.2",
   "packages/sequence-utils": "1.0.2",
   "packages/bio-parsers": "1.0.3",
-  "packages/ui": "1.0.3",
-  "packages/ove": "2.0.3"
+  "packages/ui": "1.0.4",
+  "packages/ove": "2.0.4"
 }
