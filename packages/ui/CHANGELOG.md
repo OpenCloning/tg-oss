@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.3...tg-oss-ui-v1.0.4) (2026-12-10)
+
+
+### Dependencies
+
+* **ui:** upgrade write-excel-file to v4 ([#19](https://github.com/OpenCloning/tg-oss/issues/19)) ([dd861e5](https://github.com/OpenCloning/tg-oss/commit/dd861e56380a0c40fad76544c551f8757433e64b))
+
 ## [1.0.3](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.2...tg-oss-ui-v1.0.3) (2026-12-01)
 
 

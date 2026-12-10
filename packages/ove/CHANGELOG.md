@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.4](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.3...tg-oss-ove-v2.0.4) (2026-12-10)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @opencloning/tg-oss-ui bumped to 1.0.4
+
 ## [2.0.3](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.2...tg-oss-ove-v2.0.3) (2026-12-01)
 
 
