@@ -5,6 +5,7 @@ import proteinMSA from "./exampleData/msaAlignment_protein.json";
 import pairwiseAlignment from "./exampleData/pairwiseAlignment.json";
 import sangerAlignment from "./exampleData/sangerAlignment.json";
 import msaAlignmentWithGaps from "./exampleData/msaAlignment_withGaps.json";
+import msaAlignmentNoTrackIds from "./exampleData/msaAlignment_noTrackIds.json";
 import { addAlignment, AlignmentView /* updateEditor */ } from "../../src/";
 import { useToggle } from "./utils/useToggle";
 import {
@@ -43,6 +44,7 @@ const bpSelectOptions = [
   },
   { label: "Sanger Alignment", value: sangerAlignment.id },
   { label: "MSA with gaps", value: msaAlignmentWithGaps.id },
+  { label: "MSA without track ids", value: msaAlignmentNoTrackIds.id },
   { label: "Protein MSA", value: proteinMSA.id }
 ];
 
@@ -57,6 +59,7 @@ export default props => {
     addAlignment(store, pairwiseAlignment2);
     addAlignment(store, sangerAlignment);
     addAlignment(store, msaAlignmentWithGaps);
+    addAlignment(store, msaAlignmentNoTrackIds);
     addAlignment(store, proteinMSA);
   }, []);
 
