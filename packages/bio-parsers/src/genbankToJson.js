@@ -656,8 +656,16 @@ function genbankToJson(string, options = {}) {
       }
     }
     const key = lineArr[0];
+    if (key === "__proto__") {
+      // assigning it would replace the prototype of the notes object
+      addMessage("Warning: This qualifier has been ignored: " + line.trim());
+      currentFeatureNote = undefined;
+      return;
+    }
     const currentNotes = getCurrentFeature().notes;
-    if (currentNotes[key]) {
+    // own properties only: a qualifier named like an Object.prototype member
+    // (e.g. /constructor) would otherwise find the inherited function
+    if (Object.hasOwn(currentNotes, key)) {
       //array already exists, so push value into it
       currentNotes[key].push(val);
     } else {
