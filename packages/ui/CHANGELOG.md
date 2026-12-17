@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.4...tg-oss-ui-v2.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* upgrade Blueprint from v3 to v6 ([#26](https://github.com/OpenCloning/tg-oss/issues/26))
+
+### Features
+
+* upgrade Blueprint from v3 to v6 ([#26](https://github.com/OpenCloning/tg-oss/issues/26)) ([1b86cd1](https://github.com/OpenCloning/tg-oss/commit/1b86cd1f2e96c68e87adaf632871223e0567368a))
+
 ## [1.0.4](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.3...tg-oss-ui-v1.0.4) (2026-12-10)
 
 
