@@ -1,5 +1,5 @@
 import { Suggest } from "@blueprintjs/select";
-import { Keys } from "@blueprintjs/core";
+import { Classes, Keys } from "@blueprintjs/core";
 import React, { useCallback, useMemo, useRef } from "react";
 import classNames from "classnames";
 import { itemListPredicate } from "../TgSelect";
@@ -9,9 +9,9 @@ const itemRenderer = (i = "", { index, handleClick, modifiers }) => (
     onClick={handleClick}
     key={index}
     className={classNames(
-      "tg-select-option bp3-menu-item bp3-fill bp3-text-overflow-ellipsis",
+      `tg-select-option ${Classes.MENU_ITEM} ${Classes.FILL} ${Classes.TEXT_OVERFLOW_ELLIPSIS}`,
       {
-        "bp3-active": modifiers.active
+        [Classes.ACTIVE]: modifiers.active
       }
     )}
   >
@@ -60,7 +60,6 @@ const TgSuggest = ({
       className: classNames("tg-select", {
         "tg-single-select": !multi
       }),
-      wrapperTagName: "div",
       usePortal: false,
       canEscapeKeyClose: true,
       ..._popoverProps

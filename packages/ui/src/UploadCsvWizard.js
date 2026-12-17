@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { reduxForm, change, formValueSelector, destroy } from "redux-form";
-import { Callout, Icon, Intent, Tab, Tabs } from "@blueprintjs/core";
+import { Classes, Callout, Icon, Intent, Tab, Tabs } from "@blueprintjs/core";
 import immer from "immer";
 import "./UploadCsvWizard.css";
 import { isFunction } from "lodash-es";
@@ -199,7 +199,7 @@ export const SimpleInsertDataDialog = compose(
   );
   return (
     <>
-      <div className="bp3-dialog-body">
+      <div className={Classes.DIALOG_BODY}>
         <InputField
           isRequired
           rightElement={
@@ -328,7 +328,7 @@ const UploadCsvWizardDialogInner = reduxForm()(({
       {!doAllFilesHaveSameHeaders && (
         <SimpleStepViz style={{ marginTop: 8 }} steps={steps} />
       )}
-      <div className="bp3-dialog-body">{inner}</div>
+      <div className={Classes.DIALOG_BODY}>{inner}</div>
       <DialogFooter
         text={
           !hasSubmitted

@@ -68,6 +68,7 @@ class ToolbarItem extends React.Component {
 
         {Icon && !renderIconAbove && (
           <Tooltip
+            position="bottom" // Blueprint 3 flipped these to the bottom, out of the editor's top edge
             disabled={tooltipDisabled}
             portalClassName="ve-toolbar-item-popover"
             content={tooltipToDisplay}
@@ -93,7 +94,11 @@ class ToolbarItem extends React.Component {
           </Tooltip>
         )}
         {Dropdown && !noDropdownIcon ? (
-          <Tooltip disabled={tooltipDisabled} content={dropdowntooltip}>
+          <Tooltip
+            position="bottom"
+            disabled={tooltipDisabled}
+            content={dropdowntooltip}
+          >
             <div
               className={
                 (isOpen ? " isOpen " : "") +
@@ -108,13 +113,13 @@ class ToolbarItem extends React.Component {
               ) : isOpen ? (
                 <BpIcon
                   data-test={toolName + "Dropdown"}
-                  iconSize={13}
+                  size={13}
                   icon="caret-up"
                 />
               ) : (
                 <BpIcon
                   data-test={toolName + "Dropdown"}
-                  iconSize={13}
+                  size={13}
                   icon="caret-down"
                 />
               )}
@@ -179,9 +184,10 @@ class ToolbarItem extends React.Component {
           canEscapeKeyClose
           minimal
           position={Position.BOTTOM}
-          target={target}
           content={content}
-        />
+        >
+          {target}
+        </Popover>
       </div>
     );
   }

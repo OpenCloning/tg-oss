@@ -6,7 +6,7 @@
 // the matching files; tg-oss-ui's style.css puts the styles it needs back on its own elements only.
 //
 // A selector is page-level if it has no class, id or attribute (outside parentheses) and isn't
-// :root. Selectors like ".bp3-dark a" or "body.bp3-overlay-open" are kept: they only apply where
+// :root. Selectors like ".bp6-dark a" or "body.bp6-overlay-open" are kept: they only apply where
 // Blueprint has put a class.
 
 import type { AtRule, Plugin, Rule } from "postcss";

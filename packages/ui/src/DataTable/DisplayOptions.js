@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { noop } from "lodash-es";
-import { Button, Menu, Classes, Popover, Switch } from "@blueprintjs/core";
+import {
+  Button,
+  Menu,
+  Classes,
+  HTMLSelect,
+  Popover,
+  Switch
+} from "@blueprintjs/core";
 import InfoHelper from "../InfoHelper";
 import DraggableColumnOptions from "./DraggableColumnOptions";
 import { dragNoticeEl } from "./dragNoticeEl";
@@ -51,28 +58,24 @@ const DisplayOptions = ({
             <h5 style={{ marginBottom: 10, fontWeight: "bold" }}>
               Display Density:
             </h5>
-            <div className={Classes.SELECT + " tg-table-display-density"}>
-              <select
-                onChange={changeTableDensity}
-                value={
-                  extraCompact ? "extraCompact" : compact ? "compact" : "normal"
-                }
-              >
-                <option className={Classes.POPOVER_DISMISS} value="normal">
-                  Comfortable
-                </option>
-                {/* TODO: as you can see we're calling what was "compact" Normal now */}
-                <option className={Classes.POPOVER_DISMISS} value="compact">
-                  Normal
-                </option>
-                <option
-                  className={Classes.POPOVER_DISMISS}
-                  value="extraCompact"
-                >
-                  Compact
-                </option>
-              </select>
-            </div>
+            <HTMLSelect
+              className="tg-table-display-density"
+              onChange={changeTableDensity}
+              value={
+                extraCompact ? "extraCompact" : compact ? "compact" : "normal"
+              }
+            >
+              <option className={Classes.POPOVER_DISMISS} value="normal">
+                Comfortable
+              </option>
+              {/* TODO: as you can see we're calling what was "compact" Normal now */}
+              <option className={Classes.POPOVER_DISMISS} value="compact">
+                Normal
+              </option>
+              <option className={Classes.POPOVER_DISMISS} value="extraCompact">
+                Compact
+              </option>
+            </HTMLSelect>
             <h5
               style={{
                 fontWeight: "bold",

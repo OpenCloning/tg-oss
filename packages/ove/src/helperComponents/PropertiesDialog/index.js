@@ -1,5 +1,5 @@
 import React from "react";
-import { Tab, Tabs, Tag } from "@blueprintjs/core";
+import { Tab, Tabs, TabsExpander, Tag } from "@blueprintjs/core";
 import { flatMap, isNumber, startCase } from "lodash-es";
 import FeatureProperties from "./FeatureProperties";
 import GeneralProperties from "./GeneralProperties";
@@ -176,9 +176,9 @@ export const PropertiesDialog = props => {
             selectedTabId={tabId}
             onChange={propertiesViewTabUpdate}
           >
-            <Tabs.Expander />
+            <TabsExpander />
             {propertiesTabs}
-            <Tabs.Expander />
+            <TabsExpander />
           </Tabs>
         ) : (
           <div style={{ margin: 20, fontSize: 20 }}>

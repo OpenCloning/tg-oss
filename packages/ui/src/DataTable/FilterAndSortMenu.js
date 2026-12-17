@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { DateInput, DateRangeInput } from "@blueprintjs/datetime";
 import { camelCase, startCase } from "lodash-es";
-import classNames from "classnames";
 import {
   Menu,
   Intent,
@@ -9,11 +8,17 @@ import {
   InputGroup,
   Classes,
   NumericInput,
-  MenuItem
+  MenuItem,
+  HTMLSelect
 } from "@blueprintjs/core";
 import dayjs from "dayjs";
 
 import getDayjsFormatter from "../utils/getDayjsFormatter";
+import {
+  dateInputLocale,
+  fromDateInputValue,
+  toDateInputValue
+} from "../utils/dateInputUtils";
 import { onEnterHelper } from "../utils/handlerHelpers";
 import DialogFooter from "../DialogFooter";
 import TgSelect from "../TgSelect";
@@ -131,23 +136,22 @@ const FilterAndSortMenu = ({
   return (
     <Menu className="data-table-header-menu">
       <div className="custom-menu-item">
-        <div className={classNames(Classes.SELECT, Classes.FILL)}>
-          <select
-            onChange={function (e) {
-              const ccSelectedFilter = camelCase(e.target.value);
-              handleFilterChange(ccSelectedFilter);
-            }}
-            value={ccSelectedFilter}
-          >
-            {filterMenuItems.map(function (menuItem, index) {
-              return (
-                <option key={index} value={camelCase(menuItem)}>
-                  {menuItem}
-                </option>
-              );
-            })}
-          </select>
-        </div>
+        <HTMLSelect
+          fill
+          onChange={function (e) {
+            const ccSelectedFilter = camelCase(e.target.value);
+            handleFilterChange(ccSelectedFilter);
+          }}
+          value={ccSelectedFilter}
+        >
+          {filterMenuItems.map(function (menuItem, index) {
+            return (
+              <option key={index} value={camelCase(menuItem)}>
+                {menuItem}
+              </option>
+            );
+          })}
+        </HTMLSelect>
       </div>
       <div className="custom-menu-item">
         <FilterInput
@@ -296,11 +300,12 @@ const FilterInput = ({
       inputGroup = (
         <div className="custom-menu-item">
           <DateInput
-            value={filterValue ? dayjs(filterValue).toDate() : undefined}
+            locale={dateInputLocale}
+            value={toDateInputValue(filterValue)}
             {...getDayjsFormatter("L")}
             {...dateMinMaxHelpers}
-            onChange={selectedDates => {
-              handleFilterValueChange(selectedDates);
+            onChange={isoString => {
+              handleFilterValueChange(fromDateInputValue(isoString));
             }}
           />
         </div>
@@ -318,6 +323,7 @@ const FilterInput = ({
       inputGroup = (
         <div className="custom-menu-item">
           <DateRangeInput
+            locale={dateInputLocale}
             value={
               filterValueToUse && filterValueToUse[0] && filterValueToUse[1]
                 ? [new Date(filterValueToUse[0]), new Date(filterValueToUse[1])]

@@ -1,20 +1,78 @@
-import { Position, Toaster, Intent, Classes } from "@blueprintjs/core";
+import { Position, OverlayToaster, Intent, Classes } from "@blueprintjs/core";
 import classNames from "classnames";
 
-const TopToaster = Toaster.create({
+const CLEAR_ALL_CLASS = "tg-clear-all-toasts";
+
+// With more than one toast on screen, add a "Clear all" button next to the top one.
+const maybeAddClearAll = () => {
+  // wipe any existing clear all buttons
+  const existingClearAllButtons = document.querySelectorAll(
+    `.${CLEAR_ALL_CLASS}`
+  );
+  existingClearAllButtons.forEach(button => {
+    button.remove();
+  });
+  const activeToasts = document.querySelectorAll(
+    `.${Classes.TOAST}:not(.${Classes.TOAST}-exit)`
+  );
+  if (activeToasts.length > 1) {
+    // add custom clear all button
+
+    const topToaster = document.querySelector(`.${Classes.TOAST}`);
+    if (!topToaster) return;
+    const closeButton = document.createElement("div");
+    closeButton.classList.add(
+      Classes.BUTTON,
+      Classes.LARGE,
+      Classes.INTENT_PRIMARY,
+      CLEAR_ALL_CLASS
+    );
+    closeButton.innerText = "Clear all";
+    closeButton.onclick = window.__tgClearAllToasts;
+    // position the button to the right of the message
+    closeButton.style.position = "absolute";
+    closeButton.style.right = "-100px";
+
+    topToaster.appendChild(closeButton);
+  }
+};
+
+// OverlayToaster renders asynchronously and queues toasts shown in quick
+// succession, so we can't tell from show() when a toast is in the DOM: watch
+// the toaster's container instead. Returns a promise of the toaster.
+const createToaster = props => {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  new MutationObserver(records => {
+    const isClearAllButton = node => node.classList?.contains(CLEAR_ALL_CLASS);
+    const toastsChanged = records.some(
+      r =>
+        ![...r.addedNodes].every(isClearAllButton) ||
+        ![...r.removedNodes].every(isClearAllButton)
+    );
+    if (toastsChanged) maybeAddClearAll();
+  }).observe(container, { childList: true, subtree: true });
+  return OverlayToaster.create(props, { container });
+};
+
+const TopToaster = createToaster({
   className: "top-toaster",
   position: Position.TOP
 });
 
-const BottomToaster = Toaster.create({
+const BottomToaster = createToaster({
   className: "bottom-toaster",
   position: Position.BOTTOM
 });
 
 window.__tgClearAllToasts = () => {
-  TopToaster.clear();
-  BottomToaster.clear();
+  TopToaster.then(toaster => toaster.clear());
+  BottomToaster.then(toaster => toaster.clear());
 };
+
+// Keys are generated here rather than by the toaster, so that a toast can be
+// dismissed (and its key returned) before the toaster has rendered.
+let keyCounter = 0;
 
 let counter = 5000;
 const generateToast = intent => (message, options) => {
@@ -36,70 +94,42 @@ const generateToast = intent => (message, options) => {
     console.error("Toastr warning message: ", message);
   }
 
-  const maybeAddClearAll = () => {
-    // wipe any existing clear all buttons
-    const existingClearAllButtons =
-      document.querySelectorAll(`.tg-clear-all-toasts`);
-    existingClearAllButtons.forEach(button => {
-      button.remove();
-    });
-    const activeToasts = document.querySelectorAll(
-      `.bp3-toast:not(.bp3-toast-exit)`
-    );
-    if (activeToasts.length > 1) {
-      // add custom clear all button
-
-      const topToaster = document.querySelector(`.bp3-toast`);
-      if (!topToaster) return;
-      const closeButton = document.createElement("div");
-      closeButton.classList.add(
-        Classes.BUTTON,
-        Classes.LARGE,
-        Classes.INTENT_PRIMARY,
-        "tg-clear-all-toasts"
-      );
-      closeButton.innerText = "Clear all";
-      closeButton.onclick = window.__tgClearAllToasts;
-      // position the button to the right of the message
-      closeButton.style.position = "absolute";
-      closeButton.style.right = "-100px";
-
-      topToaster.appendChild(closeButton);
-    }
-  };
-  const uniqKey = toastToUse.show(
-    {
-      intent,
-      message,
-      onDismiss: () => {
-        if (options.onDismiss) {
-          options.onDismiss();
-        }
-        setTimeout(() => {
-          maybeAddClearAll();
-        }, 0);
+  const uniqKey = options.key || `tg-toast-${++keyCounter}`;
+  const shown = toastToUse.then(toaster => {
+    toaster.show(
+      {
+        intent,
+        message,
+        onDismiss: () => {
+          if (options.onDismiss) {
+            options.onDismiss();
+          }
+          setTimeout(() => {
+            maybeAddClearAll();
+          }, 0);
+        },
+        timeout:
+          options.timeout ||
+          updatedTimeout ||
+          (!window.Cypress &&
+          (intent === Intent.DANGER || intent === Intent.WARNING)
+            ? 60000
+            : undefined),
+        action: options.action,
+        icon: options.icon,
+        className: classNames("preserve-newline", options.className)
       },
-      timeout:
-        options.timeout ||
-        updatedTimeout ||
-        (!window.Cypress &&
-        (intent === Intent.DANGER || intent === Intent.WARNING)
-          ? 60000
-          : undefined),
-      action: options.action,
-      icon: options.icon,
-      className: classNames("preserve-newline", options.className)
-    },
-    options.key
-  );
-  setTimeout(() => {
-    maybeAddClearAll();
-  }, 0);
+      uniqKey
+    );
+    return toaster;
+  });
   function clear() {
-    toastToUse.dismiss(uniqKey);
-    setTimeout(() => {
-      maybeAddClearAll();
-    }, 0);
+    shown.then(toaster => {
+      toaster.dismiss(uniqKey);
+      setTimeout(() => {
+        maybeAddClearAll();
+      }, 0);
+    });
   }
   clear.key = uniqKey;
   return clear;

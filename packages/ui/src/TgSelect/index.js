@@ -1,5 +1,5 @@
 import { MultiSelect, getCreateNewItem } from "@blueprintjs/select";
-import { Keys, Button, MenuItem, Tag } from "@blueprintjs/core";
+import { Classes, Keys, Button, MenuItem, Tag } from "@blueprintjs/core";
 import React, { useEffect, useState } from "react";
 import { filter, isEqual } from "lodash-es";
 import classNames from "classnames";
@@ -45,10 +45,10 @@ class TgSelect extends React.Component {
         onClick={modifiers.disabled ? undefined : onClick}
         key={index}
         className={classNames(
-          "tg-select-option bp3-menu-item bp3-fill bp3-text-overflow-ellipsis",
+          `tg-select-option ${Classes.MENU_ITEM} ${Classes.FILL} ${Classes.TEXT_OVERFLOW_ELLIPSIS}`,
           {
-            "bp3-active": modifiers.active,
-            "bp3-disabled": modifiers.disabled
+            [Classes.ACTIVE]: modifiers.active,
+            [Classes.DISABLED]: modifiers.disabled
           }
         )}
       >
@@ -356,7 +356,6 @@ class TgSelect extends React.Component {
             "do-not-fill-width": doNotFillWidth,
             "tg-small": small
           }),
-          wrapperTagName: "div",
           canEscapeKeyClose: true,
           onInteraction: this.onInteraction,
           isOpen: mustHaveQueryToOpen

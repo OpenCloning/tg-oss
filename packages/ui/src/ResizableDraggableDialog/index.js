@@ -10,24 +10,28 @@ export default class ResizableDraggableDialog extends React.Component {
   componentDidMount() {
     window.addEventListener("resize", this.onWindowResize);
     this.setDefaults();
-    setTimeout(() => {
-      this.setDefaults();
-      try {
-        const el = this.containerEl.querySelector(".bp3-dialog-body");
-        this.resizeObs = new ResizeObserver(
-          debounce(() => {
-            this.setDefaults({ doNotSetXOrWidth: true });
-          })
-        );
-        this.resizeObs.observe(el);
-      } catch (e) {
-        console.warn(
-          `1214124599 Error setting up resize observer on dialog :`,
-          e
-        );
-      }
-    }, 0);
   }
+  // Blueprint renders the dialog's content after this component mounts, so the
+  // dialog is sized to its body (and follows it) once the content is there.
+  handleDialogOpening = node => {
+    this.setDefaults();
+    try {
+      const el = this.containerEl.querySelector(`.${Classes.DIALOG_BODY}`);
+      this.resizeObs?.disconnect();
+      this.resizeObs = new ResizeObserver(
+        debounce(() => {
+          this.setDefaults({ doNotSetXOrWidth: true });
+        })
+      );
+      this.resizeObs.observe(el);
+    } catch (e) {
+      console.warn(
+        `1214124599 Error setting up resize observer on dialog :`,
+        e
+      );
+    }
+    this.props.onOpening?.(node);
+  };
   state = {
     x: 0,
     y: 0,
@@ -43,7 +47,7 @@ export default class ResizableDraggableDialog extends React.Component {
     if (height) {
       heightToUse = height;
     } else {
-      heightToUse = (document.querySelector(".bp3-dialog-body") || {})
+      heightToUse = (document.querySelector(`.${Classes.DIALOG_BODY}`) || {})
         .scrollHeight;
       if (heightToUse) {
         heightToUse = heightToUse + 60;
@@ -102,7 +106,7 @@ export default class ResizableDraggableDialog extends React.Component {
         style={{ top: 0, left: 0, position: "fixed" }}
       >
         <Rnd
-          cancel=".bp3-dialog-close-button"
+          cancel={`.${Classes.DIALOG_CLOSE_BUTTON}`}
           enableResizing={{
             bottomLeft: true,
             bottomRight: true,
@@ -134,6 +138,7 @@ export default class ResizableDraggableDialog extends React.Component {
             usePortal={false}
             canEscapeKeyClose={true}
             {...rest}
+            onOpening={this.handleDialogOpening}
             title={
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Icon

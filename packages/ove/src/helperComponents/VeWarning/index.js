@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon, Tooltip } from "@blueprintjs/core";
+import { Classes, Icon, Tooltip } from "@blueprintjs/core";
 import "./style.css";
 
 function VeWarning(props) {
@@ -9,7 +9,7 @@ function VeWarning(props) {
       <Tooltip
         position="bottom"
         intent="warning"
-        popoverClassName="bp3-popover-content-sizing"
+        popoverClassName={Classes.POPOVER_CONTENT_SIZING}
         content={tooltip}
       >
         <Icon size={20} intent="warning" icon="warning-sign" />

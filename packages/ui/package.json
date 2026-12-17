@@ -18,10 +18,10 @@
     "./style.css": "./style.css"
   },
   "dependencies": {
-    "@blueprintjs/core": "3.54.0",
-    "@blueprintjs/datetime": "^3.24.1",
-    "@blueprintjs/icons": "3.33.0",
-    "@blueprintjs/select": "3.18.11",
+    "@blueprintjs/core": "^6.25.0",
+    "@blueprintjs/datetime": "^6.3.7",
+    "@blueprintjs/icons": "^6.17.0",
+    "@blueprintjs/select": "^6.4.7",
     "@dnd-kit/core": "^6.1.0",
     "@dnd-kit/modifiers": "^7.0.0",
     "@dnd-kit/sortable": "^8.0.0",
@@ -30,6 +30,7 @@
     "@teselagen/react-table": "6.10.18",
     "classnames": "^2.3.2",
     "color": "^3.2.1",
+    "date-fns": "^2.28.0",
     "dayjs": "^1.10.4",
     "fuse.js": "^6.6.2",
     "immer": "^9.0.15",

@@ -161,7 +161,7 @@ const fileCommandDefs = {
     component: props => () => {
       return (
         <div
-          className="bp3-menu-item"
+          className={Classes.MENU_ITEM}
           style={{
             padding: 3,
             paddingLeft: 30

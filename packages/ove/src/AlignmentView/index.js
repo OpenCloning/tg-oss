@@ -1676,7 +1676,10 @@ export const AlignmentView = props => {
               >
                 {additionalTopLeftEl}
                 {handleBackButtonClicked && (
-                  <Tooltip content="Back to Pairwise Alignment Overview">
+                  <Tooltip
+                    position="top"
+                    content="Back to Pairwise Alignment Overview"
+                  >
                     <Button
                       icon="arrow-left"
                       onClick={() => {

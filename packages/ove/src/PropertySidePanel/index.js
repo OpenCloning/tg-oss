@@ -4,7 +4,7 @@ import {
   calculateAminoAcidFrequency,
   aminoAcidShortNames
 } from "./calculateAminoAcidFrequency";
-import { Button } from "@blueprintjs/core";
+import { Classes, Button } from "@blueprintjs/core";
 import {
   scrollToAlignmentSelection,
   updateCaretPosition
@@ -125,7 +125,7 @@ export default ({ properties, setProperties, style }) => {
         ></div>
         <HeaderItem title="Track Properties" />
 
-        <div className="bp3-tab-panel">
+        <div className={Classes.TAB_PANEL}>
           <RowItem item={name} title="Name" />
           <RowItem item={isProtein ? proteinSize : size} title="Length" />
           <RowItem

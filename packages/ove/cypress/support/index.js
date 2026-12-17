@@ -324,7 +324,7 @@ Cypress.Commands.add("scrollAlignmentToPercent", percent => {
   window.Cypress.scrollAlignmentToPercent(percent);
 });
 Cypress.Commands.add("closeDialog", () => {
-  cy.get(`.bp3-dialog [aria-label="Close"]`).click();
+  cy.get(`.bp6-dialog [aria-label="Close"]`).click();
 });
 Cypress.Commands.add("replaceSelection", sequenceString => {
   cy.get(`.veRowViewSelectionLayer.notCaret[title^="Selecting"]`)
@@ -333,10 +333,10 @@ Cypress.Commands.add("replaceSelection", sequenceString => {
   cy.get(`.veRowViewSelectionLayer.notCaret[title^="Selecting"]`)
     .first()
     .trigger("contextmenu", { force: true });
-  cy.contains(".bp3-menu-item", "Replace").click();
+  cy.contains(".bp6-menu-item", "Replace").click();
   // eslint-disable-next-line cypress/no-unnecessary-waiting
   cy.wait(200);
-  cy.contains(".bp3-menu-item", "Replace").should("not.exist");
+  cy.contains(".bp6-menu-item", "Replace").should("not.exist");
   cy.get(".sequenceInputBubble input").type(
     (Cypress.config("isInteractive") ? "" : "            ") +
       `${sequenceString}{enter}`
@@ -351,23 +351,23 @@ Cypress.Commands.add("deleteSelection", () => {
 });
 
 Cypress.Commands.add("waitForDialogClose", ({ timeout } = {}) => {
-  cy.get(".bp3-dialog", {
+  cy.get(".bp6-dialog", {
     timeout: timeout || 40000
   }).should("not.exist");
 });
 
 Cypress.Commands.add("waitForMenuClose", ({ timeout } = {}) => {
-  cy.get(".bp3-menu", {
+  cy.get(".bp6-menu", {
     timeout: timeout || 40000
   }).should("not.exist");
 });
 
 Cypress.Commands.add("closeDialog", ({ timeout } = {}) => {
-  cy.get(".bp3-dialog-close-button").click();
+  cy.get(".bp6-dialog-close-button").click();
   cy.waitForDialogClose({ timeout: timeout || 40000 });
 });
 Cypress.Commands.add("hideMenu", () => {
-  cy.get(".bp3-popover").invoke("hide");
+  cy.get(".bp6-popover").invoke("hide");
 });
 
 Cypress.Commands.add("closeToasts", () => {
@@ -378,7 +378,7 @@ Cypress.Commands.add("closeToasts", () => {
 // A closed toast stays in the DOM during its exit animation, so only look at live ones.
 // Waits for the toast to appear, which also asserts its text.
 Cypress.Commands.add("closeToast", text => {
-  cy.contains(".bp3-toast:not(.bp3-toast-exit)", text)
-    .find(".bp3-icon-cross")
+  cy.contains(".bp6-toast:not(.bp6-toast-exit)", text)
+    .find(`button[aria-label="Close"]`)
     .click();
 });

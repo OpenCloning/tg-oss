@@ -6,7 +6,7 @@ import {
   Intent,
   Icon,
   Tooltip,
-  ContextMenu
+  showContextMenu as showBlueprintContextMenu
 } from "@blueprintjs/core";
 
 import VersionHistoryView from "../VersionHistoryView";
@@ -306,9 +306,9 @@ export class Editor extends React.Component {
     const { previewModeButtonMenu } = this.props;
     event.preventDefault();
     if (previewModeButtonMenu) {
-      ContextMenu.show(previewModeButtonMenu, {
-        left: getClientX(event),
-        top: getClientY(event)
+      showBlueprintContextMenu({
+        content: previewModeButtonMenu,
+        targetOffset: { left: getClientX(event), top: getClientY(event) }
       });
     }
   };

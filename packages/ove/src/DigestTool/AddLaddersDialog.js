@@ -3,7 +3,7 @@ import React from "react";
 import { compose } from "recompose";
 import { reduxForm } from "redux-form";
 import useLadders from "../utils/useLadders";
-import { MenuItem } from "@blueprintjs/core";
+import { Classes, MenuItem } from "@blueprintjs/core";
 import { downloadFile } from "@opencloning/tg-oss-file-utils";
 import { isArray } from "lodash-es";
 import { hideDialog } from "../GlobalDialogUtils";
@@ -14,7 +14,7 @@ export const AddLaddersDialog = compose(
 )(function AddLaddersDialog({ setSelectedLadder }) {
   const [additionalLadders, setLadders] = useLadders();
   return (
-    <div className="bp3-dialog-body">
+    <div className={Classes.DIALOG_BODY}>
       <FileUploadField
         fileLimit={1}
         threeDotMenuItems={

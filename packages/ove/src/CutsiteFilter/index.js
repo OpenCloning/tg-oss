@@ -186,7 +186,7 @@ export function CutsiteFilter(props) {
           htmlTitle="Hide this enzyme"
           className="veHideEnzymeBtn"
           style={{ paddingTop: 5 }}
-          iconSize={14}
+          size={14}
           icon="eye-off"
         />
       )}
@@ -297,6 +297,7 @@ export function CutsiteFilter(props) {
           additionalRightEl={
             showAndOr ? (
               <Tooltip
+                position="top"
                 modifiers={popoverOverflowModifiers}
                 content={
                   isEnzymeFilterAnd

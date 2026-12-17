@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, Divider } from "@blueprintjs/core";
+import { Classes, Card, Divider } from "@blueprintjs/core";
 import DividerWithText from "../../../src/DividerWithText";
 
 export default function DividerWithTextDemo() {
@@ -41,7 +41,7 @@ export default function DividerWithTextDemo() {
 
       <Card
         style={{ marginTop: 20, backgroundColor: "#30404D", color: "white" }}
-        className="bp3-dark"
+        className={Classes.DARK}
       >
         <h3>Dark Theme</h3>
         <p>Divider in dark theme</p>

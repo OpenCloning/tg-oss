@@ -31,10 +31,10 @@ describe("isPageLevelSelector", () => {
   });
   it("is false with a class, id or attribute, and for :root", () => {
     for (const sel of [
-      ".bp3-button",
-      "a .bp3-icon",
-      ".bp3-dark a",
-      "body.bp3-overlay-open",
+      ".bp6-button",
+      "a .bp6-icon",
+      ".bp6-dark a",
+      "body.bp6-overlay-open",
       "body:not(.drag-active) .tg-header",
       "#demo",
       "[data-tippy-root]",
@@ -49,9 +49,9 @@ describe("stripGlobalCss", () => {
   it("removes page-level rules and selectors, keeps the rest", () => {
     expect(
       strip(
-        "html { a: 1 } p, .bp3-text { b: 2 } .bp3-dark a { c: 3 } @media print { body { d: 4 } }"
+        "html { a: 1 } p, .bp6-text { b: 2 } .bp6-dark a { c: 3 } @media print { body { d: 4 } }"
       )
-    ).toBe(".bp3-text { b: 2 } .bp3-dark a { c: 3 } @media print { }");
+    ).toBe(".bp6-text { b: 2 } .bp6-dark a { c: 3 } @media print { }");
   });
   it("leaves keyframes alone", () => {
     expect(strip("@keyframes k { from { a: 1 } to { a: 2 } }")).toBe(

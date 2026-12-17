@@ -5,8 +5,8 @@ import {
   MenuItem,
   MenuDivider,
   Tooltip,
-  KeyCombo,
-  ContextMenu,
+  KeyComboTag,
+  showContextMenu as showBlueprintContextMenu,
   Menu,
   Classes,
   Icon
@@ -46,7 +46,9 @@ export function MenuItemLink({ text, onClick, icon, navTo, active, disabled }) {
         })}
       >
         {icon && <Icon icon={icon} />}
-        <div className="bp3-text-overflow-ellipsis bp3-fill">{text}</div>
+        <div className={`${Classes.TEXT_OVERFLOW_ELLIPSIS} ${Classes.FILL}`}>
+          {text}
+        </div>
       </Link>
     </li>
   );
@@ -237,7 +239,9 @@ export const DynamicMenuItem = ({
         {...omit(item, unwantedAttrs)}
         context={context}
         icon={item.icon || item.iconName}
-        labelElement={item.hotkey && <KeyCombo minimal combo={item.hotkey} />}
+        labelElement={
+          item.hotkey && <KeyComboTag minimal combo={item.hotkey} />
+        }
         text={item.text}
       >
         {item.submenu
@@ -258,7 +262,11 @@ export const DynamicMenuItem = ({
   }
 
   if (item.tooltip) {
-    out = <Tooltip content={item.tooltip}>{out}</Tooltip>;
+    out = (
+      <Tooltip position="top" content={item.tooltip}>
+        {out}
+      </Tooltip>
+    );
   }
 
   return item.hidden ? null : out;
@@ -336,7 +344,7 @@ export function showCommandContextMenu(
  *   for a normal divider, or some label text for a labeled one
  * icon: name of icon to show (optional)
  * label: right-aligned label, used mostly for shortcuts (optional)
- * hotkey: right-aligned label formatted with <KeyCombo> (optional)
+ * hotkey: right-aligned label formatted with <KeyComboTag> (optional)
  * tooltip: tooltip text to use (optional)
  * submenu: nested menu structure describing submenu (i.e. array of item objects),
  *   or array of MenuItem elements
@@ -386,13 +394,15 @@ export function showContextMenu(
   const MenuComponent = menuComp;
   event.persist && event.persist();
   // Render a context menu at the passed event's position
-  ContextMenu.show(
-    <MenuComponent>
-      {createDynamicMenu(menuDef, enhancers, context)}
-    </MenuComponent>,
-    { left: event.clientX, top: event.clientY },
+  showBlueprintContextMenu({
+    content: (
+      <MenuComponent>
+        {createDynamicMenu(menuDef, enhancers, context)}
+      </MenuComponent>
+    ),
+    targetOffset: { left: event.clientX, top: event.clientY },
     onClose
-  );
+  });
   event.stopPropagation && event.stopPropagation();
   event.preventDefault && event.preventDefault();
 }
@@ -427,7 +437,11 @@ export function doesSearchValMatchText(searchVal, justText) {
 export const MenuItemWithTooltip = ({ tooltip, ...rest }) => {
   let out = <MenuItem {...rest}></MenuItem>;
   if (tooltip) {
-    out = <Tooltip content={tooltip}>{out}</Tooltip>;
+    out = (
+      <Tooltip position="top" content={tooltip}>
+        {out}
+      </Tooltip>
+    );
   }
   return out;
 };

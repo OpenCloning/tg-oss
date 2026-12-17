@@ -1,5 +1,5 @@
 import React from "react";
-import { Popover, Button, Tooltip, Icon } from "@blueprintjs/core";
+import { Classes, Popover, Button, Tooltip, Icon } from "@blueprintjs/core";
 import classnames from "classnames";
 import "./style.css";
 import { popoverOverflowModifiers } from "..";
@@ -28,7 +28,7 @@ export default ({
     color,
     disabled
   };
-  if (!isButton) iconProps.iconSize = size;
+  if (!isButton) iconProps.size = size;
 
   const IconInner = <IconToUse {...iconProps} {...rest} />;
   let toReturn;
@@ -36,7 +36,7 @@ export default ({
     disabled:
       disabled ||
       (!isPopover && window.Cypress && !window.Cypress.allowInfoHelperTooltips),
-    popoverClassName: "tg-info-helper-popover bp3-tooltip",
+    popoverClassName: `tg-info-helper-popover ${Classes.TOOLTIP}`,
     content: content || children,
     modifiers: popoverOverflowModifiers,
     ...popoverProps
@@ -51,9 +51,13 @@ export default ({
       </React.Fragment>
     );
   } else if (isPopover) {
-    toReturn = <Popover {...toolTipOrPopoverProps} target={IconInner} />;
+    toReturn = <Popover {...toolTipOrPopoverProps}>{IconInner}</Popover>;
   } else {
-    toReturn = <Tooltip {...toolTipOrPopoverProps} target={IconInner} />;
+    toReturn = (
+      <Tooltip position="top" {...toolTipOrPopoverProps}>
+        {IconInner}
+      </Tooltip>
+    );
   }
   const El = isInline ? "span" : "div";
   return (

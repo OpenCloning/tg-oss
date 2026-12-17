@@ -20,7 +20,7 @@ import {
   getReverseComplementSequenceAndAnnotations,
   rotateSequenceDataToPosition
 } from "@opencloning/tg-oss-sequence-utils";
-import { Intent } from "@blueprintjs/core";
+import { Classes, Intent } from "@blueprintjs/core";
 import {
   convertRangeTo0Based,
   getRangeLength,
@@ -100,7 +100,7 @@ async function getSaveDialogEl() {
     });
 
     const id = setInterval(() => {
-      const componentToPrint = document.querySelector(".bp3-dialog");
+      const componentToPrint = document.querySelector(`.${Classes.DIALOG}`);
       if (componentToPrint) {
         clearInterval(id);
         resolve(componentToPrint);
@@ -116,7 +116,7 @@ async function getSaveDialogEl() {
 const generatePngFromPrintDialog = async props => {
   const saveDialog = await getSaveDialogEl(props);
 
-  const printArea = saveDialog.querySelector(".bp3-dialog-body");
+  const printArea = saveDialog.querySelector(`.${Classes.DIALOG_BODY}`);
 
   let result;
   try {

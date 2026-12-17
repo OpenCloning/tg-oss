@@ -9,11 +9,11 @@ describe("zoomLinearView.spec", function () {
     cy.get(".S").should("not.exist");
     cy.get(".cutsiteLabelSelectionLayer").should("not.exist");
 
-    cy.get(".veZoomLinearSlider .bp3-slider-handle").realMouseDown();
-    cy.get(".veZoomLinearSlider .bp3-icon-plus").realMouseMove(0, 0, {
+    cy.get(".veZoomLinearSlider .bp6-slider-handle").realMouseDown();
+    cy.get(".veZoomLinearSlider .bp6-icon-plus").realMouseMove(0, 0, {
       position: "center"
     });
-    cy.get(".veZoomLinearSlider .bp3-icon-plus").realMouseUp();
+    cy.get(".veZoomLinearSlider .bp6-icon-plus").realMouseUp();
     cy.get(".ve-monospace-font").contains("gacgt").should("exist");
     cy.get(".S").should("exist");
     cy.get(".cutsiteLabelSelectionLayer").should("exist");
@@ -51,7 +51,7 @@ describe("zoomLinearView.spec", function () {
     cy.get(".veLinearView .veRowItemWrapper").scrollTo(500, 0);
     shouldBeScrolledOutOfView(".veRowViewFeature:contains(dbl term):first");
 
-    cy.get(".veZoomLinearSlider .bp3-icon-minus").click();
+    cy.get(".veZoomLinearSlider .bp6-icon-minus").click();
     cy.get(".veRowViewFeature:contains(dbl term):first").should("be.visible");
   });
   it(
@@ -62,7 +62,7 @@ describe("zoomLinearView.spec", function () {
 
 function pressZoom(times) {
   for (let i = 0; i < times; i++) {
-    cy.get(".veZoomLinearSlider .bp3-icon-plus").click();
+    cy.get(".veZoomLinearSlider .bp6-icon-plus").click();
   }
 }
 

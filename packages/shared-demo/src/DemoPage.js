@@ -80,6 +80,7 @@ const DemoPage = ({ moduleName, demos, showComponentList }) => {
               @opencloning/tg-oss-{`${moduleName}`}
             </a>
             <Tooltip
+              position="top"
               content={darkTheme ? "Light Theme" : "Dark Theme"}
               key="theme"
             >

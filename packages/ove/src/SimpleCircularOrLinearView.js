@@ -175,7 +175,7 @@ export default props => {
 
             {withChoosePreviewType && (
               <ButtonGroup>
-                <Tooltip content="Circular View">
+                <Tooltip position="top" content="Circular View">
                   <Button
                     minimal={minimalPreviewTypeBtns}
                     className="tgPreviewTypeCircular"
@@ -185,7 +185,7 @@ export default props => {
                     icon="circle"
                   ></Button>
                 </Tooltip>
-                <Tooltip content="Linear View">
+                <Tooltip position="top" content="Linear View">
                   <Button
                     minimal={minimalPreviewTypeBtns}
                     className="tgPreviewTypeLinear"
@@ -195,7 +195,7 @@ export default props => {
                     icon="layout-linear"
                   ></Button>
                 </Tooltip>
-                <Tooltip content="Sequence View">
+                <Tooltip position="top" content="Sequence View">
                   <Button
                     minimal={minimalPreviewTypeBtns}
                     className="tgPreviewTypeRow"
@@ -284,7 +284,7 @@ export default props => {
 
 const DownloadBtn = withHandlers({ exportSequenceToFile })(props => {
   return (
-    <Tooltip content="Download">
+    <Tooltip position="top" content="Download">
       <Button
         className="veDownloadButton"
         style={{ marginRight: 10 }}
@@ -314,7 +314,10 @@ const DownloadBtn = withHandlers({ exportSequenceToFile })(props => {
 });
 const FullscreenBtn = ({ setFullscreen, isFullscreen }) => {
   return (
-    <Tooltip content={`${isFullscreen ? "Close " : ""}Fullscreen`}>
+    <Tooltip
+      position="top"
+      content={`${isFullscreen ? "Close " : ""}Fullscreen`}
+    >
       <Button
         className="veFullscreenButton"
         style={{ marginLeft: 10, marginRight: 10 }}
@@ -336,7 +339,11 @@ const VisibilityOptions = ({
   setPopoverOpen
 }) => {
   return (
-    <Tooltip disabled={isPopoverOpen} content="Visibility Options">
+    <Tooltip
+      position="top"
+      disabled={isPopoverOpen}
+      content="Visibility Options"
+    >
       <Popover
         minimal
         onInteraction={isOpen => {

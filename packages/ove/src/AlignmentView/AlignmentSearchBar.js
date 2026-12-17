@@ -451,8 +451,9 @@ export function AlignmentSearchBar(props) {
               />
             </div>
           }
-          target={<Button minimal icon="wrench" data-tip="Options" />}
-        />
+        >
+          <Button minimal icon="wrench" data-tip="Options" />
+        </Popover>
       )}
       {matchCounter}
       <Button
@@ -540,7 +541,7 @@ export function AlignmentSearchBar(props) {
           autoFocus={false}
           enforceFocus={false}
           modifiers={{
-            arrow: false
+            arrow: { enabled: false }
           }}
           position={Position.BOTTOM}
           isOpen={annotationPopoverOpen}
@@ -550,8 +551,9 @@ export function AlignmentSearchBar(props) {
               onClickMatch={handleFeatureClick}
             />
           }
-          target={inputEl}
-        />
+        >
+          {inputEl}
+        </Popover>
       )}
 
       {isExpanded && (
@@ -794,6 +796,7 @@ function FindOptionsPanel({
         }
       >
         <Tooltip
+          position="top"
           disabled={matches.length <= MAX_MATCHES_DISPLAYED}
           content={`Disabled because there are >${MAX_MATCHES_DISPLAYED} matches`}
         >

@@ -42,12 +42,12 @@ const itemUpload = props => {
         <div>
           {props.active ? `${props.value}%` : null}
           {props.error ? (
-            <Tooltip content={props.error} usePortal={true}>
+            <Tooltip position="top" content={props.error} usePortal={true}>
               <Icon icon="error" intent={Intent.DANGER} />
             </Tooltip>
           ) : null}
           {props.saved ? (
-            <Tooltip content={"File Saved"} usePortal={true}>
+            <Tooltip position="top" content={"File Saved"} usePortal={true}>
               <Icon icon="saved" intent={Intent.SUCCESS} />
             </Tooltip>
           ) : null}

@@ -1,6 +1,7 @@
 /* Copyright (C) 2018 TeselaGen Biotechnology, Inc. */
 import React, { useMemo, useRef } from "react";
-import { Dialog, useHotkeys } from "@blueprintjs/core";
+import { Classes, Dialog, useHotkeys } from "@blueprintjs/core";
+import { Classes as SelectClasses } from "@blueprintjs/select";
 import { noop, isFunction } from "lodash-es";
 import { ResizableDraggableDialog } from ".";
 
@@ -26,7 +27,11 @@ export default (topLevelDialogProps = {}) =>
                 !document.activeElement.closest(".tg-allow-dialog-form-enter")
               ) {
                 //don't do this if you're in any type of bp multi select by default
-                if (document.activeElement.closest(".bp3-multi-select"))
+                if (
+                  document.activeElement.closest(
+                    `.${SelectClasses.MULTISELECT}`
+                  )
+                )
                   return doNotTriggerClick();
                 //don't do this if there is an explicit class saying not to
                 if (
@@ -37,13 +42,15 @@ export default (topLevelDialogProps = {}) =>
                 if (document.activeElement.type === "textarea")
                   return doNotTriggerClick();
               }
-              const parentEl = r.current?.closest(".bp3-dialog-container");
+              const parentEl = r.current?.closest(
+                `.${Classes.DIALOG_CONTAINER}`
+              );
               function triggerClick() {
                 parentEl?.querySelector(`button[type='submit']`).click();
               }
 
               const dialogs = document.querySelectorAll(
-                ".bp3-dialog-container"
+                `.${Classes.DIALOG_CONTAINER}`
               );
               const numDialogs = dialogs?.length;
 

@@ -16,7 +16,7 @@ export const openColumn = ({ onDoubleClick, history }) => ({
   ...viewColumn,
   render: (val, record, rowInfo) => {
     return (
-      <Tooltip content="Open">
+      <Tooltip position="top" content="Open">
         <Button
           onClick={e => {
             e.stopPropagation();
@@ -42,7 +42,7 @@ export const multiViewColumn = {
       true
     );
     return (
-      <Tooltip content={allVisible ? "Hide All" : "Show All"}>
+      <Tooltip position="top" content={allVisible ? "Hide All" : "Show All"}>
         <Button
           className={`showHideAllButton-${allVisible ? "visible" : "hidden"}`}
           minimal
@@ -74,7 +74,7 @@ export const multiViewColumn = {
     }
     const isVisible = recordIdToIsVisibleMap[record.id];
     return (
-      <Tooltip content={isVisible ? "Hide" : "Show"}>
+      <Tooltip position="top" content={isVisible ? "Hide" : "Show"}>
         <Button
           onClick={e => {
             e.stopPropagation();
