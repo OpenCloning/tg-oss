@@ -89,6 +89,21 @@ import {
 // the track name column can be dragged narrower, but never below this
 const MIN_NAME_DIV_WIDTH = 50;
 
+// tracks may have neither an id nor a hash (e.g. sequencing reads), then only
+// the track object itself identifies them
+const getTrackKey = track =>
+  track?.sequenceData?.id ?? track?.sequenceData?.hash;
+
+// re-renders only the side panel when the selection in easyStore changes
+const PropertySidePanelWithSelection = view(
+  ({ easyStore, properties, ...rest }) => (
+    <PropertySidePanel
+      properties={{ ...properties, selection: easyStore.selectionLayer }}
+      {...rest}
+    />
+  )
+);
+
 let charWidthInLinearViewDefault = 12;
 try {
   const newVal = JSON.parse(
@@ -201,9 +216,11 @@ export const AlignmentView = props => {
     easyStore.current.viewportWidth = width ? width - nameDivWidth : 400;
   }, [width, nameDivWidth]);
 
+  // the selection is not kept here: the side panel reads it from easyStore
+  // (see PropertySidePanelWithSelection), so that dragging a selection does
+  // not re-render the whole alignment on every mouse move
   const [propertySidePanel, setPropertySidePanel] = useState({
     isOpen: false,
-    selection: null,
     track: null,
     isPairwise: false
   });
@@ -383,7 +400,11 @@ export const AlignmentView = props => {
     }
   }, [charWidthInLinearView, getMinCharWidth, isFullyZoomedOut]);
 
-  const debouncedAlignmentRunUpdate = debounce(alignmentRunUpdate, 1000);
+  // memoized: a new debounce on every render would not debounce anything
+  const debouncedAlignmentRunUpdate = useMemo(
+    () => debounce(alignmentRunUpdate, 1000),
+    [alignmentRunUpdate]
+  );
 
   const caretPositionUpdate = useCallback(
     position => {
@@ -499,13 +520,6 @@ export const AlignmentView = props => {
         )
       };
       callback(callbackVals);
-
-      setPropertySidePanel(prev => {
-        return {
-          ...prev,
-          selection: easyStore.current.selectionLayer
-        };
-      });
     },
     [
       caretPositionUpdate,
@@ -536,23 +550,29 @@ export const AlignmentView = props => {
     };
   }, [updateSelectionOrCaret]);
 
-  const setVerticalScrollRange = throttle(() => {
-    if (
-      InfiniteScroller.current &&
-      InfiniteScroller.current.getFractionalVisibleRange &&
-      easyStore.current
-    ) {
-      let [start, end] = InfiniteScroller.current.getFractionalVisibleRange();
-      if (hasTemplate) {
-        end = end + 1;
-      }
-      if (
-        easyStore.current.verticalVisibleRange.start !== start ||
-        easyStore.current.verticalVisibleRange.end !== end
-      )
-        easyStore.current.verticalVisibleRange = { start, end };
-    }
-  }, 100);
+  // memoized so that the throttle is kept across renders
+  const setVerticalScrollRange = useMemo(
+    () =>
+      throttle(() => {
+        if (
+          InfiniteScroller.current &&
+          InfiniteScroller.current.getFractionalVisibleRange &&
+          easyStore.current
+        ) {
+          let [start, end] =
+            InfiniteScroller.current.getFractionalVisibleRange();
+          if (hasTemplate) {
+            end = end + 1;
+          }
+          if (
+            easyStore.current.verticalVisibleRange.start !== start ||
+            easyStore.current.verticalVisibleRange.end !== end
+          )
+            easyStore.current.verticalVisibleRange = { start, end };
+        }
+      }, 100),
+    [hasTemplate]
+  );
 
   useEffect(() => {
     setTimeout(() => {
@@ -767,11 +787,11 @@ export const AlignmentView = props => {
         color: "gray"
       }));
 
-    const trackIdentifier = track?.sequenceData.id ? "id" : "hash";
     const selectedTrack = propertySidePanel?.track;
     const isTrackSelected =
-      selectedTrack?.sequenceData[trackIdentifier] ===
-      track?.sequenceData[trackIdentifier];
+      selectedTrack === track ||
+      (getTrackKey(track) !== undefined &&
+        getTrackKey(selectedTrack) === getTrackKey(track));
 
     let aaIdentity;
     let aaIdenticalPosition;
@@ -811,7 +831,6 @@ export const AlignmentView = props => {
           setPropertySidePanel(prev => {
             return {
               ...prev,
-              selection: easyStore.current.selectionLayer,
               track,
               isPairwise
             };
@@ -1072,9 +1091,14 @@ export const AlignmentView = props => {
     );
   };
 
-  const handleResize = throttle(([e]) => {
-    setWidth(e.contentRect.width);
-  }, 200);
+  // memoized so that the throttle is kept across renders
+  const handleResize = useMemo(
+    () =>
+      throttle(([e]) => {
+        setWidth(e.contentRect.width);
+      }, 200),
+    []
+  );
 
   const removeMinimapHighlightForMouseLeave = () => {
     const minimapLaneEl = document.querySelector(`.minimapLane.lane-hovered`);
@@ -1931,7 +1955,8 @@ export const AlignmentView = props => {
           </div>
         </ResizeSensor>
         {propertySidePanel.isOpen && (
-          <PropertySidePanel
+          <PropertySidePanelWithSelection
+            easyStore={easyStore.current}
             properties={propertySidePanel}
             setProperties={setPropertySidePanel}
             style={{

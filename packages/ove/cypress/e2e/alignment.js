@@ -271,6 +271,23 @@ describe("alignment", function () {
       ).to.equal(true);
     });
   });
+  it("tracks without an id or a hash are not shown as selected until clicked", function () {
+    cy.visit("#/Alignment?alignmentDataId=msaAlignment_noTrackIds");
+    cy.get(`[data-alignment-track-index="2"]`);
+    cy.get(".alignmentViewTrackContainer.isTrackSelected").should("not.exist");
+    cy.get(`[data-alignment-track-index="1"] .alignmentTrackName`).click();
+    cy.get(".alignmentViewTrackContainer.isTrackSelected")
+      .should("have.length", 1)
+      .and("have.attr", "data-alignment-track-index", "1");
+  });
+  it("the track properties panel shows the current selection", function () {
+    cy.visit("#/Alignment?alignmentDataId=msaAlignment_noTrackIds");
+    cy.get(`[data-alignment-track-index="1"] .alignmentTrackName`).click();
+    cy.get(`.showTrackPropertiesBtn`).click();
+    cy.contains(".ove-sidebar-container .property-region", "1 - 90");
+    cy.selectAlignmentRange(5, 20);
+    cy.contains(".ove-sidebar-container .property-region", "5 - 20");
+  });
 });
 
 Cypress.on("uncaught:exception", (err, runnable) => {
