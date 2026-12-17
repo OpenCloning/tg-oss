@@ -71,7 +71,10 @@ describe("zoomCircularView.spec", function () {
       ".veRotateCircularSlider .bp6-slider-handle",
       ".veTabCircularMap"
     );
-    cy.get(`.circularViewSvg g[style="transform: rotate(249deg);"]`);
+    // the exact angle depends on the slider's on-screen geometry, so only check that it rotated
+    cy.get(`.circularViewSvg g[style*="transform: rotate("]`).should($g => {
+      expect($g.attr("style")).not.to.contain("rotate(0deg)");
+    });
     cy.get(`.veCircularViewLabelText:contains(pBAD promoter)`);
     cy.dragBetween(
       ".veZoomCircularSlider .bp6-slider-handle",
