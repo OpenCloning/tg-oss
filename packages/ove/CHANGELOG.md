@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.5](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.4...tg-oss-ove-v2.0.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **ove:** alignment tracks shown as selected on load and slow selection ([#22](https://github.com/OpenCloning/tg-oss/issues/22)) ([0c5c8ed](https://github.com/OpenCloning/tg-oss/commit/0c5c8ed0d392d902a0d959d1c75180c50bdddafc))
+
 ## [2.0.4](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ove-v2.0.3...tg-oss-ove-v2.0.4) (2026-12-10)
 
 
