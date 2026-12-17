@@ -1,1 +1,1 @@
-export default function useElementWidth(): (((n: any) => void) | undefined)[];
+export default function useElementWidth({ throttleMs }?: {}): (((n: any) => void) | undefined)[];
