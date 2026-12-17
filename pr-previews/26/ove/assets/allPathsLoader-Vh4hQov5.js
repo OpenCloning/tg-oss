@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./allPaths-BG7j1eWX.js","./index-ChNqlZb0.js","./index-BrdnFIgX.js","./index-CHCseuAc.js","./index-Bx3L3Sd4.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./allPaths-BeiTH8Ac.js","./index-ChNqlZb0.js","./index-BrdnFIgX.js","./index-kD_bEW2c.js","./index-Bx3L3Sd4.css"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 var __async = (__this, __arguments, generator) => {
@@ -21,12 +21,12 @@ var __async = (__this, __arguments, generator) => {
     step((generator = generator.apply(__this, __arguments)).next());
   });
 };
-import { _ as __vitePreload } from "./index-CHCseuAc.js";
+import { _ as __vitePreload } from "./index-kD_bEW2c.js";
 const allPathsLoader = /* @__PURE__ */ __name((name, size) => __async(void 0, null, function* () {
   const { getIconPaths } = yield __vitePreload(() => __async(void 0, null, function* () {
     const { getIconPaths: getIconPaths2 } = yield import(
       /* webpackChunkName: "blueprint-icons-all-paths" */
-      "./allPaths-BG7j1eWX.js"
+      "./allPaths-BeiTH8Ac.js"
     );
     return { getIconPaths: getIconPaths2 };
   }), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url);

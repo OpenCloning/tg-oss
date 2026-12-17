@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { I as IconSvgPaths16 } from "./index-ChNqlZb0.js";
 import { I as IconSvgPaths20 } from "./index-BrdnFIgX.js";
-import { p as pascalCase, I as IconSize } from "./index-CHCseuAc.js";
+import { p as pascalCase, I as IconSize } from "./index-kD_bEW2c.js";
 function getIconPaths(name, size) {
   const key = pascalCase(name);
   return size === IconSize.STANDARD ? IconSvgPaths16[key] : IconSvgPaths20[key];

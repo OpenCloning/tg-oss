@@ -20,7 +20,7 @@ var __async = (__this, __arguments, generator) => {
     step((generator = generator.apply(__this, __arguments)).next());
   });
 };
-import { p as pascalCase, I as IconSize, _ as __vitePreload } from "./index-CHCseuAc.js";
+import { p as pascalCase, I as IconSize, _ as __vitePreload } from "./index-kD_bEW2c.js";
 const splitPathsBySizeLoader = /* @__PURE__ */ __name((name, size) => __async(void 0, null, function* () {
   const key = pascalCase(name);
   let pathsRecord;

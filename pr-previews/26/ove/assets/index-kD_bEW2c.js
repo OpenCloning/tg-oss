@@ -11989,7 +11989,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { allPathsLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-all-paths-loader" */
-          "./allPathsLoader-CrEv0BG2.js"
+          "./allPathsLoader-Vh4hQov5.js"
         );
         return { allPathsLoader };
       }), true ? [] : void 0, import.meta.url)).allPathsLoader;
@@ -11997,7 +11997,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { splitPathsBySizeLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-split-paths-by-size-loader" */
-          "./splitPathsBySizeLoader-DrTEQfgO.js"
+          "./splitPathsBySizeLoader-Bfr5SsDD.js"
         );
         return { splitPathsBySizeLoader };
       }), true ? [] : void 0, import.meta.url)).splitPathsBySizeLoader;
@@ -144154,16 +144154,16 @@ function VectorInteractionHOC(Component) {
             [this.commandEnhancer],
             e3,
             () => {
-              var _a3;
               setTimeout(() => {
+                var _a3;
                 document.body.removeEventListener("cut", this.handleCut);
                 document.body.removeEventListener("copy", this.handleCopy);
+                const active2 = document.activeElement;
+                const focusLostOrInMenu = !active2 || active2 === document.body || ((_a3 = active2.closest(`.${OVERLAY}`)) == null ? void 0 : _a3.querySelector(`.${MENU}`));
+                if (lastFocusedEl && focusLostOrInMenu) {
+                  lastFocusedEl.focus();
+                }
               });
-              const active2 = document.activeElement;
-              const focusLostOrInMenu = !active2 || active2 === document.body || ((_a3 = active2.closest(`.${OVERLAY}`)) == null ? void 0 : _a3.querySelector(`.${MENU}`));
-              if (lastFocusedEl && focusLostOrInMenu) {
-                lastFocusedEl.focus();
-              }
             },
             opts2,
             // context here
