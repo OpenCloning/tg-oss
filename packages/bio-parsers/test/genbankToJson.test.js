@@ -1132,6 +1132,33 @@ ORIGIN
     const result = genbankToJson(string);
     result[0].parsedSequence.sequence.length.should.equal(125);
   });
+
+  it("parses qualifiers named like Object.prototype members, and ignores __proto__", () => {
+    const string = `LOCUS       x                         20 bp    DNA     linear   UNA 01-JAN-2020
+FEATURES             Location/Qualifiers
+     misc_feature    1..10
+                     /label="a"
+                     /constructor="c1"
+                     /constructor="c2"
+                     /toString="t"
+                     /__proto__="p"
+                     /note="n"
+ORIGIN
+        1 aaaaaaaaaa cccccccccc
+//
+`;
+    const result = genbankToJson(string);
+    result[0].success.should.equal(true);
+    const { notes } = result[0].parsedSequence.features[0];
+    notes.constructor.should.deep.equal(["c1", "c2"]);
+    notes.toString.should.deep.equal(["t"]);
+    notes.note.should.deep.equal(["n"]);
+    Object.getPrototypeOf(notes).should.equal(Object.prototype);
+    assert.equal({}.p, undefined);
+    result[0].messages.should.include(
+      'Warning: This qualifier has been ignored: /__proto__="p"'
+    );
+  });
 });
 
 // const string = fs.readFileSync(path.join(__dirname, '../../../..', './testData/genbank (JBEI Private)/46.gb'), "utf8");
