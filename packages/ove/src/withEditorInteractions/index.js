@@ -853,24 +853,25 @@ function VectorInteractionHOC(Component /* options */) {
           () => {
             // Blueprint calls onClose during the click on a menu item, after the item's
             // onClick but before the copy items' clipboard handler (a document click
-            // listener) fires the copy event that these listeners handle.
+            // listener) fires the copy event that these listeners handle, and moves
+            // focus while doing so. So wait for the click to finish.
             setTimeout(() => {
               document.body.removeEventListener("cut", this.handleCut);
               document.body.removeEventListener("copy", this.handleCopy);
+              // The item's action may already have focused something (e.g. the
+              // insert/replace sequence input). Only restore focus if it was lost
+              // (body) or is still in the menu.
+              const active = document.activeElement;
+              const focusLostOrInMenu =
+                !active ||
+                active === document.body ||
+                active
+                  .closest(`.${Classes.OVERLAY}`)
+                  ?.querySelector(`.${Classes.MENU}`);
+              if (lastFocusedEl && focusLostOrInMenu) {
+                lastFocusedEl.focus();
+              }
             });
-            // The item's action may already have focused something (e.g. the
-            // insert/replace sequence input). Only restore focus if it was lost (body)
-            // or is still in the menu.
-            const active = document.activeElement;
-            const focusLostOrInMenu =
-              !active ||
-              active === document.body ||
-              active
-                .closest(`.${Classes.OVERLAY}`)
-                ?.querySelector(`.${Classes.MENU}`);
-            if (lastFocusedEl && focusLostOrInMenu) {
-              lastFocusedEl.focus();
-            }
           },
           opts, // context here
           this.ConnectedMenu

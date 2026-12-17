@@ -17,7 +17,7 @@ describe("virtualDigest", function () {
   });
   it(`should show a warning if too many cutsites are visible`, () => {
     cy.triggerFileCmd("Digest");
-    cy.get(`.bp6-multi-select [data-icon="small-cross"`).click();
+    cy.get(`.bp6-multi-select .bp6-tag-remove`).first().click();
     cy.contains(
       ">50 cut sites detected. Filter out additional restriction enzymes to visualize digest results"
     );

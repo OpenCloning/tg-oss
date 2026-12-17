@@ -89,12 +89,12 @@ describe("menuBar", function () {
     cy.contains(".bp6-menu-item", "Change Circular/Linear").trigger(
       "mouseover"
     );
-    cy.get(
-      ".bp6-menu > :nth-child(1) > .bp6-menu-item > .bp6-icon > svg"
-    ).should("have.attr", "data-icon", "blank");
-    cy.get(
-      ".bp6-menu > :nth-child(2) > .bp6-menu-item > .bp6-icon > svg"
-    ).should("have.attr", "data-icon", "small-tick");
+    cy.contains(".bp6-menu-item", /^Circular$/)
+      .find(".bp6-menu-item-icon svg")
+      .should("have.attr", "data-icon", "blank");
+    cy.contains(".bp6-menu-item", /^Linear$/)
+      .find(".bp6-menu-item-icon svg")
+      .should("have.attr", "data-icon", "small-tick");
   });
   it(`should be able to use the search/shortcut bar to translate the sequence`, () => {
     cy.get(".veRowViewTranslationsContainer")
