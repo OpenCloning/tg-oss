@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import classNames from "classnames";
 import { noop, get, toInteger } from "lodash-es";
-import { Button, Classes } from "@blueprintjs/core";
+import { Button, Classes, HTMLSelect } from "@blueprintjs/core";
 import { onEnterOrBlurHelper } from "../utils/handlerHelpers";
 import { defaultPageSizes } from "./utils/queryParams";
 import { getIdOrCodeOrIndex } from "./utils";
@@ -156,31 +155,28 @@ const PagingTool = ({
         />
       )}
       {!hideSetPageSize && (
-        <div
+        <HTMLSelect
+          minimal
           title="Set Page Size"
-          className={classNames(Classes.SELECT, Classes.MINIMAL)}
+          name="page-size"
+          className="paging-page-size"
+          onChange={setPageSizeHandler}
+          disabled={disabled || disableSetPageSize}
+          value={pageSize}
         >
-          <select
-            name="page-size"
-            className="paging-page-size"
-            onChange={setPageSizeHandler}
-            disabled={disabled || disableSetPageSize}
-            value={pageSize}
-          >
-            {[
-              <option key="page-size-placeholder" disabled value="fake">
-                Size
-              </option>,
-              ...options.map(size => {
-                return (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                );
-              })
-            ]}
-          </select>
-        </div>
+          {[
+            <option key="page-size-placeholder" disabled value="fake">
+              Size
+            </option>,
+            ...options.map(size => {
+              return (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              );
+            })
+          ]}
+        </HTMLSelect>
       )}
       <Button
         onClick={pageBackHandler}

@@ -1,6 +1,6 @@
 import { DialogFooter, wrapDialog } from "@opencloning/tg-oss-ui";
 
-import { Button, Callout, Card } from "@blueprintjs/core";
+import { Classes, Button, Callout, Card } from "@blueprintjs/core";
 
 import { hideDialog } from "../GlobalDialogUtils";
 import SimpleCircularOrLinearView from "../SimpleCircularOrLinearView";
@@ -17,7 +17,7 @@ export const MultipleSeqsDetectedOnImportDialog = wrapDialog({
   const selectedSeqData = tidyUpSequenceData(_selectedSeqData);
   return (
     <div>
-      <div className="bp3-dialog-body">
+      <div className={Classes.DIALOG_BODY}>
         <Callout intent="primary">
           Multiple sequences were detected in the input file. Please choose one
           to continue

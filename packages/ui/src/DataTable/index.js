@@ -35,7 +35,7 @@ import {
   Button,
   Menu,
   MenuItem,
-  ContextMenu,
+  showContextMenu as showBlueprintContextMenu,
   Icon,
   Intent,
   Callout,
@@ -2216,7 +2216,10 @@ const DataTable = ({
           )}
         </Menu>
       );
-      ContextMenu.show(menu, { left: e.clientX, top: e.clientY });
+      showBlueprintContextMenu({
+        content: menu,
+        targetOffset: { left: e.clientX, top: e.clientY }
+      });
     },
     [
       contextMenu,
@@ -2683,6 +2686,7 @@ const DataTable = ({
       return (
         <div style={{ marginRight: 5, marginLeft: "auto" }}>
           <Tooltip
+            position="top"
             content={
               <div>
                 Active filters on hidden columns:
@@ -3066,7 +3070,7 @@ const DataTable = ({
                 <div className="data-table-search-and-clear-filter-container">
                   {leftOfSearchBarItems}
                   {hasFilters ? (
-                    <Tooltip content="Clear Filters">
+                    <Tooltip position="top" content="Clear Filters">
                       <Button
                         minimal
                         intent="danger"

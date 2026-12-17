@@ -55,7 +55,7 @@ function PartToolDropdown({
                 enabled: false
               },
               flip: {
-                boundariesElement: "viewport"
+                options: { rootBoundary: "viewport" }
               }
             }
           }}

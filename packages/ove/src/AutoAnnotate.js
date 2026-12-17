@@ -31,7 +31,7 @@ import {
 import { startCase } from "lodash-es";
 import withEditorProps from "./withEditorProps";
 import { useEffect, useState } from "react";
-import { Colors, Tab, Tabs } from "@blueprintjs/core";
+import { Classes, Colors, Tab, Tabs } from "@blueprintjs/core";
 import { typeField } from "./helperComponents/PropertiesDialog/typeField";
 
 export function autoAnnotateFeatures() {
@@ -104,7 +104,7 @@ export const AutoAnnotateModal = compose(
     );
   }
   return (
-    <div className="bp3-dialog-body">
+    <div className={Classes.DIALOG_BODY}>
       <Tabs
         renderActiveTabPanelOnly
         onChange={setSelectedImportType}

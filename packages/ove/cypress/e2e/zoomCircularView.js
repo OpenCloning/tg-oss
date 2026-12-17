@@ -22,11 +22,11 @@ describe("zoomCircularView.spec", function () {
       `.veLabels .veLabelText:contains(CmR I'm a real long label)`
     ).realClick();
     cy.get("body").should("not.have.class", "sequenceDragging");
-    cy.get(".veZoomCircularSlider .bp3-slider-handle").realMouseDown();
-    cy.get(".veZoomCircularSlider .bp3-icon-plus").realMouseMove(0, 0, {
+    cy.get(".veZoomCircularSlider .bp6-slider-handle").realMouseDown();
+    cy.get(".veZoomCircularSlider .bp6-icon-plus").realMouseMove(0, 0, {
       position: "center"
     });
-    cy.get(".veZoomCircularSlider .bp3-icon-plus").realMouseUp();
+    cy.get(".veZoomCircularSlider .bp6-icon-plus").realMouseUp();
     cy.get(`.veLabels .veLabelText:contains(CmR I'm a real long label)`).should(
       "not.exist"
     );
@@ -41,15 +41,15 @@ describe("zoomCircularView.spec", function () {
       "not.exist"
     );
     //rotate to the end of the sequence
-    cy.get(".veRotateCircularSlider .bp3-slider-handle").realMouseDown();
-    cy.get(".veRotateCircularSlider .bp3-icon-arrow-right").realMouseMove(
+    cy.get(".veRotateCircularSlider .bp6-slider-handle").realMouseDown();
+    cy.get(".veRotateCircularSlider .bp6-icon-arrow-right").realMouseMove(
       0,
       0,
       {
         position: "center"
       }
     );
-    cy.get(".veRotateCircularSlider .bp3-icon-arrow-right").realMouseUp();
+    cy.get(".veRotateCircularSlider .bp6-icon-arrow-right").realMouseUp();
     //new stuff should come in/out of view
     cy.get(".veCircularViewDnaSequence").should("exist");
     cy.get(".ve-dna-letter-5300:contains(a):contains(t)").should("exist");
@@ -68,14 +68,14 @@ describe("zoomCircularView.spec", function () {
       "not.exist"
     );
     cy.dragBetween(
-      ".veRotateCircularSlider .bp3-slider-handle",
+      ".veRotateCircularSlider .bp6-slider-handle",
       ".veTabCircularMap"
     );
     cy.get(`.circularViewSvg g[style="transform: rotate(255deg);"]`);
     cy.get(`.veCircularViewLabelText:contains(pBAD promoter)`);
     cy.dragBetween(
-      ".veZoomCircularSlider .bp3-slider-handle",
-      ".veZoomCircularSlider .bp3-icon-plus"
+      ".veZoomCircularSlider .bp6-slider-handle",
+      ".veZoomCircularSlider .bp6-icon-plus"
     );
     //after zoom in make sure we're not rotated back to the start of the sequence
     cy.get(`.veCircularViewFeature:contains(GFPuv)`).should("exist");
@@ -88,8 +88,8 @@ describe("zoomCircularView.spec", function () {
     //zoom all the way in
     cy.visit("");
     cy.dragBetween(
-      ".veZoomCircularSlider .bp3-slider-handle",
-      ".veZoomCircularSlider .bp3-icon-plus"
+      ".veZoomCircularSlider .bp6-slider-handle",
+      ".veZoomCircularSlider .bp6-icon-plus"
     );
     cy.get(".veCircularViewDnaSequence").should("exist");
     cy.get(".veTabLinearMap").click();
@@ -130,7 +130,7 @@ describe("zoomCircularView.spec", function () {
   //     "not.be.visible"
   //   );
 
-  //   cy.get(".tg-zoom-bar .bp3-icon-minus").click();
+  //   cy.get(".tg-zoom-bar .bp6-icon-minus").click();
   //   cy.get(".veRowViewFeature:contains(dbl term):first").should("be.visible");
   // });
 });

@@ -241,7 +241,7 @@ class MenuBar extends React.Component {
             <Button
               {...dataKeys} //spread all data-* attributes
               key={i}
-              elementRef={n => {
+              ref={n => {
                 if (!n) return;
                 this.n = n;
               }}
@@ -297,7 +297,6 @@ class MenuBar extends React.Component {
               style={{
                 transition: "none"
               }}
-              inline
             >
               {button}
             </Popover>

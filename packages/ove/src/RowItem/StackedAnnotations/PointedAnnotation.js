@@ -322,11 +322,11 @@ function PointedAnnotation(props) {
         (rangeType === (forward ? "start" : "end") ||
           rangeType === "beginningAndEnd") && (
           <Tooltip
+            position="top"
             onInteraction={isOpen => {
               setOpen(isOpen);
             }}
             isOpen={isOpen}
-            wrapperTagName="g"
             targetTagName="g"
             content={partOverhangStart}
           >
@@ -344,11 +344,11 @@ function PointedAnnotation(props) {
         (rangeType === (forward ? "end" : "start") ||
           rangeType === "beginningAndEnd") && (
           <Tooltip
+            position="top"
             onInteraction={isOpen => {
               setOpen2(isOpen);
             }}
             isOpen={isOpen2}
-            wrapperTagName="g"
             targetTagName="g"
             content={partOverhangEnd}
           >

@@ -1,15 +1,15 @@
 import React from "react";
-import { Icon } from "@blueprintjs/core";
+import { Classes, Icon } from "@blueprintjs/core";
 import classNames from "classnames";
 
 export default ({ steps, ...rest }) => (
   <div style={{ display: "flex", justifyContent: "center" }}>
-    <ul className="bp3-breadcrumbs" {...rest}>
+    <ul className={Classes.BREADCRUMBS} {...rest}>
       {steps.map(({ completed, active, text }, i) => (
         <li key={i}>
           <div
-            className={classNames("bp3-breadcrumb", {
-              "bp3-breadcrumb-current": active
+            className={classNames(Classes.BREADCRUMB, {
+              [Classes.BREADCRUMB_CURRENT]: active
             })}
           >
             <Icon icon={completed ? "tick-circle" : undefined} />

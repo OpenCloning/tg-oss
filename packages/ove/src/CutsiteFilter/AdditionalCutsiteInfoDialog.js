@@ -554,7 +554,8 @@ export const addCutsiteGroupClickHandler = ({
         ? undefined
         : e => {
             const isInMultiSelect = e.target.closest(
-              ".bp3-multi-select-popover"
+              // MULTISELECT_POPOVER from @blueprintjs/select, which ove does not depend on
+              `.${Classes.getClassNamespace()}-multi-select-popover`
             );
             if (!forceOpenCutsiteInfo && isInMultiSelect) return true;
             closeDropDown();

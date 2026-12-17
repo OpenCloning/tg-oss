@@ -417,7 +417,7 @@ class AddOrEditAnnotationDialog extends React.Component {
           <FieldArray component={this.renderLocations} name="locations" />
         ) : null}
         <div
-          className="bp3-text-muted bp3-text-small"
+          className={`${Classes.TEXT_MUTED} ${Classes.TEXT_SMALL}`}
           style={{ marginBottom: 15, marginTop: -5, fontStyle: "italic" }}
         >
           {`${

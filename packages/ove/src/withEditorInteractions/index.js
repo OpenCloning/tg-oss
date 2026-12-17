@@ -11,7 +11,7 @@ import {
   getComplementSequenceAndAnnotations
 } from "@opencloning/tg-oss-sequence-utils";
 import { some, map, noop } from "lodash-es";
-import { Menu } from "@blueprintjs/core";
+import { Classes, Menu } from "@blueprintjs/core";
 import { branch } from "recompose";
 
 import { normalizePositionByRangeLength } from "@opencloning/tg-oss-range-utils";
@@ -851,16 +851,23 @@ function VectorInteractionHOC(Component /* options */) {
           [this.commandEnhancer],
           e,
           () => {
-            document.body.removeEventListener("cut", this.handleCut);
-            document.body.removeEventListener("copy", this.handleCopy);
-            // Blueprint calls onClose a frame after the menu item click, so the item's
-            // action may already have focused something (e.g. the insert/replace sequence
-            // input). Only restore focus if it was lost (body) or is still in the menu.
+            // Blueprint calls onClose during the click on a menu item, after the item's
+            // onClick but before the copy items' clipboard handler (a document click
+            // listener) fires the copy event that these listeners handle.
+            setTimeout(() => {
+              document.body.removeEventListener("cut", this.handleCut);
+              document.body.removeEventListener("copy", this.handleCopy);
+            });
+            // The item's action may already have focused something (e.g. the
+            // insert/replace sequence input). Only restore focus if it was lost (body)
+            // or is still in the menu.
             const active = document.activeElement;
             const focusLostOrInMenu =
               !active ||
               active === document.body ||
-              active.closest(".bp3-overlay")?.querySelector(".bp3-menu");
+              active
+                .closest(`.${Classes.OVERLAY}`)
+                ?.querySelector(`.${Classes.MENU}`);
             if (lastFocusedEl && focusLostOrInMenu) {
               lastFocusedEl.focus();
             }

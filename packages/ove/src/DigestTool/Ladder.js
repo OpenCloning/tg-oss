@@ -280,6 +280,7 @@ function Lane({
             }}
           >
             <Tooltip
+              position="top"
               className="ve-digest-fragment-tooltip"
               content={<div>{name}</div>}
             >

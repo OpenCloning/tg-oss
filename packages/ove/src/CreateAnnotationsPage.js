@@ -1,4 +1,5 @@
 import { compose } from "redux";
+import { Classes } from "@blueprintjs/core";
 import pluralize from "pluralize";
 
 import { formName } from "./constants";
@@ -34,7 +35,7 @@ export default compose(
     selectTableRecords(newAnnotations);
   }, [newAnnotations, selectTableRecords]);
   return (
-    <div className="bp3-dialog-body">
+    <div className={Classes.DIALOG_BODY}>
       <div>
         The following {annotationType}
         {newAnnotations.length > 1 ? "s" : ""} will be added:

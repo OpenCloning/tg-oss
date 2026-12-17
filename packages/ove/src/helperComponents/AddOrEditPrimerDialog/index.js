@@ -22,7 +22,7 @@ import { flatMap } from "lodash-es";
 import CaretPositioning, {
   selectionSaveCaretPosition
 } from "./EditCaretPosition";
-import { Menu, MenuItem } from "@blueprintjs/core";
+import { Classes, Menu, MenuItem } from "@blueprintjs/core";
 
 import MeltingTemp from "../../StatusBar/MeltingTemp";
 import { getStructuredBases } from "../../RowItem/StackedAnnotations/getStructuredBases";
@@ -115,7 +115,7 @@ const CustomContentEditable = generateField(function CustomContentEditable({
         ref={inputRef}
         spellCheck="false"
         contentEditable={!disabled}
-        className={classNames("bp3-input tg-custom-sequence-editable", {
+        className={classNames(`${Classes.INPUT} tg-custom-sequence-editable`, {
           hasTempError
         })}
         onInput={emitChange}
@@ -313,7 +313,7 @@ const RenderBases = props => {
 
 const TextInnerWrapper = p => (
   <div
-    className="bp3-text-muted bp3-text-small"
+    className={`${Classes.TEXT_MUTED} ${Classes.TEXT_SMALL}`}
     style={{
       marginBottom: 15,
       marginTop: -5,

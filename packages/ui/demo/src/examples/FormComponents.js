@@ -1,7 +1,7 @@
 import React from "react";
 import { Provider } from "react-redux";
 import { reduxForm } from "redux-form";
-import { Icon, Button, MenuItem } from "@blueprintjs/core";
+import { Classes, Icon, Button, MenuItem } from "@blueprintjs/core";
 import store from "../store";
 import Uploader from "../../../src/FormComponents/Uploader";
 import {
@@ -369,9 +369,7 @@ function FormComponentsDemo({ handleSubmit }) {
             inlineLabel={inlineLabels}
             label="Select Simple with inlineLabel = true"
           />
-          {
-            "<BPSelect onChange value /> component with className bp3-minimal passed (not redux form connected):"
-          }
+          {`<BPSelect onChange value /> component with className ${Classes.MINIMAL} passed (not redux form connected):`}
           <BPSelect
             onChange={onFieldSubmit}
             minimal

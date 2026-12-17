@@ -56,7 +56,11 @@ function Tag({
       </div>
     );
     nameToUse = (
-      <Tooltip content={content} modifiers={popoverOverflowModifiers}>
+      <Tooltip
+        position="top"
+        content={content}
+        modifiers={popoverOverflowModifiers}
+      >
         {nameToUse}
       </Tooltip>
     );

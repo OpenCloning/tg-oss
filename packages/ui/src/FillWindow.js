@@ -1,4 +1,5 @@
 import React from "react";
+import { Classes } from "@blueprintjs/core";
 import { createPortal } from "react-dom";
 import { isFunction } from "lodash-es";
 import rerenderOnWindowResize from "./rerenderOnWindowResize";
@@ -44,7 +45,9 @@ export default class FillWindow extends React.Component {
     const inner = (
       <div
         className={
-          "tg-fillWindow " + (asPortal ? "bp3-portal " : "") + (className || "")
+          "tg-fillWindow " +
+          (asPortal ? `${Classes.PORTAL} ` : "") +
+          (className || "")
         }
         style={{
           ...style,

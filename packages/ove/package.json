@@ -18,7 +18,7 @@
     "./*": "./*"
   },
   "dependencies": {
-    "@blueprintjs/core": "3.54.0",
+    "@blueprintjs/core": "^6.25.0",
     "@hello-pangea/dnd": "16.2.0",
     "@opencloning/tg-oss-bio-parsers": "workspace:*",
     "@opencloning/tg-oss-file-utils": "workspace:*",

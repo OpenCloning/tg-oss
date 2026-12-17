@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from "react";
 import {
+  Classes,
   Switch,
   Button,
   HTMLSelect,
   Dialog,
   useHotkeys,
-  KeyCombo
+  KeyComboTag
 } from "@blueprintjs/core";
 import { lifecycle, mapProps } from "recompose";
 import { omit } from "lodash-es";
@@ -126,7 +127,7 @@ export default function renderToggle({
               transform: "scale(0.8)"
             }}
           >
-            <KeyCombo minimal combo={hotkey} />
+            <KeyComboTag minimal combo={hotkey} />
           </div>
         </>
       )}
@@ -162,7 +163,7 @@ function ShowInfo({ description, info, type }) {
         <div
           key={type + "dialog"}
           style={{ maxWidth: 600, overflow: "auto" }}
-          className="bp3-dialog-body"
+          className={Classes.DIALOG_BODY}
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}

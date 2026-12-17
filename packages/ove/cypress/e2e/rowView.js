@@ -7,7 +7,7 @@ describe("rowView", function () {
     cy.get(
       ".veRowViewSelectionLayer:not(.cutsiteLabelSelectionLayer)"
     ).rightclick();
-    cy.contains(".bp3-menu-item", "Replace").click();
+    cy.contains(".bp6-menu-item", "Replace").click();
     // eslint-disable-next-line cypress/no-unnecessary-waiting
     cy.wait(0);
     cy.get(".sequenceInputBubble input")

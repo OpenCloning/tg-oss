@@ -19,7 +19,11 @@ export const withCommand =
     const tooltip =
       cmd.tooltip || (typeof cmd.isDisabled === "string" && cmd.isDisabled);
     if (tooltip && !cmdOptions.ignoreTooltip) {
-      out = <Tooltip content={tooltip}>{out}</Tooltip>;
+      out = (
+        <Tooltip position="top" content={tooltip}>
+          {out}
+        </Tooltip>
+      );
     }
 
     return cmd.isHidden && !cmdOptions.ignoreHidden ? null : out;

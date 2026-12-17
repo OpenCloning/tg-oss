@@ -19,18 +19,17 @@ export default pureNoFunc(function AlignmentVisibilityTool(props) {
       minimal
       position="bottom"
       content={<VisibilityOptions {...props} />}
-      target={
-        <Button
-          className="tg-alignment-visibility-toggle"
-          small
-          data-tip="Visibility Options"
-          rightIcon="caret-down"
-          intent={Intent.PRIMARY}
-          minimal
-          icon="eye-open"
-        />
-      }
-    />
+    >
+      <Button
+        className="tg-alignment-visibility-toggle"
+        small
+        data-tip="Visibility Options"
+        rightIcon="caret-down"
+        intent={Intent.PRIMARY}
+        minimal
+        icon="eye-open"
+      />
+    </Popover>
   );
 });
 
@@ -77,7 +76,7 @@ function VisibilityOptions({
               icon={
                 visible && !subMenuElements.includes(annotationName)
                   ? "tick"
-                  : ""
+                  : "blank"
               }
               onClick={e => {
                 e.stopPropagation();
@@ -121,7 +120,7 @@ function VisibilityOptions({
                       if (physicalPropertyElements.includes(_annotationName)) {
                         return (
                           <MenuItem
-                            icon={_visible ? "tick" : ""}
+                            icon={_visible ? "tick" : "blank"}
                             onClick={e => {
                               e.stopPropagation();
                               alignmentAnnotationVisibilityToggle({
@@ -144,7 +143,7 @@ function VisibilityOptions({
                             <div style={{ position: "relative" }}>
                               <MenuItem
                                 className={`plot-${_annotationName}`}
-                                icon={_visible ? "tick" : ""}
+                                icon={_visible ? "tick" : "blank"}
                                 onClick={e => {
                                   e.stopPropagation();
                                   alignmentAnnotationVisibilityToggle({

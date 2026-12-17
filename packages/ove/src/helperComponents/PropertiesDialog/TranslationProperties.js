@@ -79,6 +79,7 @@ class TranslationProperties extends React.Component {
           leftOfSearchBarItems={
             !readOnly && (
               <Tooltip
+                position="top"
                 content={
                   translationPropertiesSelectedEntities.length &&
                   translationPropertiesSelectedEntities[0].translationType !==

@@ -62,7 +62,7 @@ export class AlertWrapper extends Component {
     return (
       <Dialog
         title={title}
-        className={(title ? "" : "bp3-alert") + ` ${className || ""}`}
+        className={(title ? "" : Classes.ALERT) + ` ${className || ""}`}
         isOpen={this.state.isOpen}
         intent={intent}
         cancelButtonText={cancelButtonText}
@@ -77,7 +77,7 @@ export class AlertWrapper extends Component {
         })}
       >
         <div
-          className={title ? "bp3-dialog-body" : "bp3-alert-contents"}
+          className={title ? Classes.DIALOG_BODY : Classes.ALERT_CONTENTS}
           style={{ padding: 5 }}
         >
           {content}
@@ -136,7 +136,7 @@ export class AlertWrapper extends Component {
                   )}
                 </React.Fragment>
               ) : undefined,
-            containerClassname: title ? "" : "bp3-alert-footer",
+            containerClassname: title ? "" : Classes.ALERT_FOOTER,
             backText: noCancelButton ? "" : cancelButtonText,
             text: confirmButtonText,
             intent

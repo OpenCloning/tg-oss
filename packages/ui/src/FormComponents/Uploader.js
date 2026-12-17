@@ -164,7 +164,7 @@ const InnerDropZone = ({
         "tg-dropzone-reject": isDragReject, // TODO: the acceptClassName/rejectClassName doesn't work with file extensions (only mimetypes are supported when dragging). Thus we'll just always turn the drop area blue when dragging and let the filtering occur on drop. See https://github.com/react-dropzone/react-dropzone/issues/888#issuecomment-773938074
         "tg-dropzone-accept": isDragAccept,
         "tg-dropzone-disabled": dropzoneDisabled,
-        "bp3-disabled": dropzoneDisabled
+        [Classes.DISABLED]: dropzoneDisabled
       })}
     >
       <input {...getInputProps()} />
@@ -177,7 +177,7 @@ const InnerDropZone = ({
           }
           className="tg-upload-inner"
         >
-          {innerIcon || <Icon icon="upload" iconSize={minimal ? 15 : 30} />}
+          {innerIcon || <Icon icon="upload" size={minimal ? 15 : 30} />}
           {innerText || (minimal ? "Upload" : "Click or drag to upload")}
           {validateAgainstSchema && !noBuildCsvOption && (
             <div
@@ -1272,7 +1272,7 @@ const Uploader = ({
                               })
                             );
                           }}
-                          iconSize={16}
+                          size={16}
                           icon="cross"
                           className="tg-upload-file-list-item-close clickableIcon"
                         />

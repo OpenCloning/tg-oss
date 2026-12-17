@@ -1,5 +1,6 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react";
+import { Classes } from "@blueprintjs/core";
 
 import AdvancedOptions from "./AdvancedOptions";
 
@@ -18,7 +19,9 @@ describe("AdvancedOptions", () => {
     expect(queryByText("Test Content")).toBeNull();
 
     // Check if right caret icon is present (collapsed state)
-    expect(container.querySelector(".bp3-icon-caret-right")).not.toBeNull();
+    expect(
+      container.querySelector(`.${Classes.iconClass("caret-right")}`)
+    ).not.toBeNull();
   });
 
   test("toggles content when clicked", () => {
@@ -35,6 +38,8 @@ describe("AdvancedOptions", () => {
     // After click, content should be visible
     expect(queryByText("Test Content 2")).not.toBeNull();
     // After click, down caret icon should be present (expanded state)
-    expect(container.querySelector(".bp3-icon-caret-down")).not.toBeNull();
+    expect(
+      container.querySelector(`.${Classes.iconClass("caret-down")}`)
+    ).not.toBeNull();
   });
 });

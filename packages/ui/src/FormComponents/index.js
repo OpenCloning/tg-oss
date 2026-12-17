@@ -25,7 +25,8 @@ import {
   FormGroup,
   Button,
   TextArea,
-  Popover
+  Popover,
+  HTMLSelect
 } from "@blueprintjs/core";
 import { DateInput, DateRangeInput } from "@blueprintjs/datetime";
 import useDeepCompareEffect from "use-deep-compare-effect";
@@ -35,6 +36,11 @@ import TgSelect from "../TgSelect";
 import TgSuggest from "../TgSuggest";
 import InfoHelper from "../InfoHelper";
 import getDayjsFormatter from "../utils/getDayjsFormatter";
+import {
+  dateInputLocale,
+  fromDateInputValue,
+  toDateInputValue
+} from "../utils/dateInputUtils";
 import AsyncValidateFieldSpinner from "../AsyncValidateFieldSpinner";
 import {
   AssignDefaultsModeContext,
@@ -265,6 +271,7 @@ const AbstractInput = ({
         <div style={{ zIndex: 10, position: "relative", height: 0, width: 0 }}>
           <div style={{ position: "absolute", left: "0px", top: "0px" }}>
             <Tooltip
+              position="top"
               modifiers={popoverOverflowModifiers}
               content="Allows a Default to be Set. Click to Enter Set Default Mode (or press Shift+D when outside the input field)"
             >
@@ -293,13 +300,14 @@ export const renderBlueprintDateInput = ({
   ...rest
 }) => (
   <DateInput
+    locale={dateInputLocale}
     {...getDayjsFormatter("L")}
     {...removeUnwantedProps(rest)}
-    intent={intent}
-    inputProps={inputProps}
+    inputProps={{ intent, ...inputProps }}
     {...input}
-    value={input.value ? new Date(input.value) : undefined}
-    onChange={function (selectedDate) {
+    value={toDateInputValue(input.value)}
+    onChange={function (isoString) {
+      const selectedDate = fromDateInputValue(isoString);
       input.onChange(selectedDate);
       onFieldSubmit(selectedDate);
     }}
@@ -314,10 +322,11 @@ export const renderBlueprintDateRangeInput = ({
   ...rest
 }) => (
   <DateRangeInput
+    locale={dateInputLocale}
     {...getDayjsFormatter("L")}
     {...removeUnwantedProps(rest)}
-    intent={intent}
-    inputProps={inputProps}
+    startInputProps={{ intent, ...inputProps }}
+    endInputProps={{ intent, ...inputProps }}
     {...input}
     value={
       input.value
@@ -774,80 +783,76 @@ export const renderSelect = ({
   ...rest
 }) => {
   return (
-    <div
-      className={
-        `${minimal && Classes.MINIMAL} ` +
-        classNames(Classes.SELECT, Classes.FILL, className)
-      }
-    >
-      <select
-        {...removeUnwantedProps(rest)}
-        className={`${disabled && Classes.DISABLED} `}
-        value={
-          placeholder && value === ""
+    <HTMLSelect
+      fill
+      minimal={minimal}
+      className={className}
+      {...removeUnwantedProps(rest)}
+      value={
+        hideValue
+          ? ""
+          : placeholder && value === ""
             ? "__placeholder__"
             : typeof value !== "string"
               ? sortify(value) //deterministically sort and stringify the object/number coming in because select fields only support string values
               : value
-        }
-        disabled={disabled}
-        {...(hideValue ? { value: "" } : {})}
-        onChange={function (e) {
-          let val = e.target.value;
-          try {
-            const maybeNewValue = JSON.parse(e.target.value); //try to json parse the string coming in
-            const hasMatchInOriginalOptions = options.find(
-              opt => opt === maybeNewValue || opt.value === maybeNewValue
-            );
-            if (hasMatchInOriginalOptions || isPlainObject(maybeNewValue)) {
-              val = maybeNewValue;
-            }
-          } catch (e) {
-            //empty
-          }
-          onChange(val);
-          onFieldSubmit && onFieldSubmit(val);
-        }}
-      >
-        {placeholder && (
-          <option value="__placeholder__" disabled hidden={hidePlaceHolder}>
-            {placeholder}
-          </option>
-        )}
-        {options.map(function (opt, index) {
-          let label, value;
-          if (typeof opt === "string") {
-            //support passing opts like: ['asdf','awfw']
-            label = opt;
-            value = opt;
-          } else if (isNumber(opt)) {
-            //support passing opts like: [1,2,3,4]
-            label = opt.toString();
-            value = opt;
-          } else if (Array.isArray(opt)) {
-            throw new Error(
-              "the option coming in should be an object, not an array!"
-            );
-          } else {
-            //support passing opts the normal way [{label: 'opt1', value: 'hey'}]
-            label = opt.label;
-            value = opt.value;
-          }
-          return (
-            <option
-              key={index}
-              value={
-                typeof value !== "string"
-                  ? sortify(value) //deterministically sort and stringify the object/number coming in because select fields only support string values
-                  : value
-              }
-            >
-              {label}
-            </option>
+      }
+      disabled={disabled}
+      onChange={function (e) {
+        let val = e.target.value;
+        try {
+          const maybeNewValue = JSON.parse(e.target.value); //try to json parse the string coming in
+          const hasMatchInOriginalOptions = options.find(
+            opt => opt === maybeNewValue || opt.value === maybeNewValue
           );
-        })}
-      </select>
-    </div>
+          if (hasMatchInOriginalOptions || isPlainObject(maybeNewValue)) {
+            val = maybeNewValue;
+          }
+        } catch (e) {
+          //empty
+        }
+        onChange(val);
+        onFieldSubmit && onFieldSubmit(val);
+      }}
+    >
+      {placeholder && (
+        <option value="__placeholder__" disabled hidden={hidePlaceHolder}>
+          {placeholder}
+        </option>
+      )}
+      {options.map(function (opt, index) {
+        let label, value;
+        if (typeof opt === "string") {
+          //support passing opts like: ['asdf','awfw']
+          label = opt;
+          value = opt;
+        } else if (isNumber(opt)) {
+          //support passing opts like: [1,2,3,4]
+          label = opt.toString();
+          value = opt;
+        } else if (Array.isArray(opt)) {
+          throw new Error(
+            "the option coming in should be an object, not an array!"
+          );
+        } else {
+          //support passing opts the normal way [{label: 'opt1', value: 'hey'}]
+          label = opt.label;
+          value = opt.value;
+        }
+        return (
+          <option
+            key={index}
+            value={
+              typeof value !== "string"
+                ? sortify(value) //deterministically sort and stringify the object/number coming in because select fields only support string values
+                : value
+            }
+          >
+            {label}
+          </option>
+        );
+      })}
+    </HTMLSelect>
   );
 };
 

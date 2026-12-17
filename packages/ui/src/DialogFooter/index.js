@@ -58,8 +58,8 @@ function DialogFooter({
               function () {
                 try {
                   divRef.current
-                    .closest(".bp3-dialog")
-                    .querySelector(".bp3-dialog-close-button")
+                    .closest(`.${Classes.DIALOG}`)
+                    .querySelector(`.${Classes.DIALOG_CLOSE_BUTTON}`)
                     .click();
                 } catch (error) {
                   console.error(`error closing dialog:`, error);

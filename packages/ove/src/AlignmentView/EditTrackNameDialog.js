@@ -1,4 +1,5 @@
 import React from "react";
+import { Classes } from "@blueprintjs/core";
 import { DialogFooter, InputField, wrapDialog } from "@opencloning/tg-oss-ui";
 import { compose } from "recompose";
 import { reduxForm } from "redux-form";
@@ -11,7 +12,7 @@ export const EditTrackNameDialog = compose(
 )(function ({ handleSubmit, updateName, hideModal }) {
   return (
     <div>
-      <div className="bp3-dialog-body">
+      <div className={Classes.DIALOG_BODY}>
         <InputField
           autoFocus
           label="New Name"

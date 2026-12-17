@@ -287,7 +287,7 @@ const RenderColumnHeader = ({
                 active: sortUp
               })}
               color={sortUp ? "#106ba3" : undefined}
-              iconSize={extraCompact ? 10 : 12}
+              size={extraCompact ? 10 : 12}
               onClick={e => {
                 setOrder("-" + ccDisplayName, sortUp, e.shiftKey);
               }}
@@ -299,7 +299,7 @@ const RenderColumnHeader = ({
                 active: sortDown
               })}
               color={sortDown ? "#106ba3" : undefined}
-              iconSize={extraCompact ? 10 : 12}
+              size={extraCompact ? 10 : 12}
               onClick={e => {
                 setOrder(ccDisplayName, sortDown, e.shiftKey);
               }}

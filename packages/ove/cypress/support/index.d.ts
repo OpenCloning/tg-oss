@@ -26,20 +26,20 @@ declare namespace Cypress {
     triggerFileCmd(text: string, options: { noEnter: boolean }): void;
 
     /**
-     * waits for .bp3-dialog to not exist
+     * waits for .bp6-dialog to not exist
      * @example
      * cy.waitForDialogClose()
      */
     waitForDialogClose(options: waitForOptions): void;
     /**
-     * waits for .bp3-menu to not exist
+     * waits for .bp6-menu to not exist
      * @example
      * cy.waitForMenuClose()
      */
     waitForMenuClose(options: waitForOptions): void;
 
     /**
-     * closes the dialog and waits for .bp3-dialog to not exist
+     * closes the dialog and waits for .bp6-dialog to not exist
      * @example
      * cy.closeDialog()
      */
@@ -61,7 +61,7 @@ declare namespace Cypress {
     closeToast(text: string): void;
 
     /**
-     * Hides an open .bp3-menu or popover
+     * Hides an open .bp6-menu or popover
      * @example
      * cy.hideMenu()
      */
