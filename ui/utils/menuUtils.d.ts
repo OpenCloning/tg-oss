@@ -1,4 +1,4 @@
-import { Menu } from '../../../../node_modules/@blueprintjs/core';
+import { default as React } from '../../../../node_modules/react';
 export function MenuItemLink({ text, onClick, icon, navTo, active, disabled }: {
     text: any;
     onClick: any;
@@ -8,7 +8,7 @@ export function MenuItemLink({ text, onClick, icon, navTo, active, disabled }: {
     disabled: any;
 }): import("react/jsx-runtime").JSX.Element;
 export function showCommandContextMenu(menuDef: any, commands: any, config: any, event: any, onClose: any, context: any): void;
-export function showContextMenu(menuDef: any, enhancers: any, event: any, onClose: any, context: any, menuComp?: typeof Menu): void;
+export function showContextMenu(menuDef: any, enhancers: any, event: any, onClose: any, context: any, menuComp?: React.FC<import('../../../../node_modules/@blueprintjs/core').MenuProps>): void;
 export function getStringFromReactComponent(comp: any): any;
 export function doesSearchValMatchText(searchVal: any, justText: any): boolean;
 export const EnhancedMenuItem: any;

@@ -3,6 +3,7 @@ export default class ResizableDraggableDialog extends React.Component<any, any, 
     constructor(props: any);
     constructor(props: any, context: any);
     componentDidMount(): void;
+    handleDialogOpening: (node: any) => void;
     resizeObs: ResizeObserver | undefined;
     state: {
         x: number;
