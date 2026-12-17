@@ -49,6 +49,7 @@ yarn workspace @opencloning/tg-oss-ove build:demo    # demo app into demo-dist/o
 yarn build      # every package, dependencies first
 yarn build:umd  # UMD bundles (ove and ui)
 yarn lint
+yarn knip       # unused or undeclared dependencies (also run by the pre-commit hook and CI)
 yarn test       # bun test
 yarn test:coverage  # bun test with coverage, see README#coverage
 ```

@@ -1,0 +1,14 @@
+// Run with `yarn knip` (or `just knip`): the pre-commit hook and CI run it too. It only checks
+// dependencies (unused or not declared: each package must declare what it imports, not rely on
+// yarn hoisting). Configuration hints are off (--no-config-hints in the script) because the
+// packages' `exports` point to built files, which only exist in dist/ (we publish from there).
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    "packages/bio-parsers": {
+      // Browser polyfills of Node built-ins: knip takes `import { Buffer } from "buffer"` for the
+      // built-in, and `events` is required by stream-browserify, which @gmod/gff uses for `stream`.
+      "ignoreDependencies": ["buffer", "events"]
+    }
+  }
+}
