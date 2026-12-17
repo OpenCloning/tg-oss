@@ -67,14 +67,26 @@ describe("zoomCircularView.spec", function () {
     cy.get(`.veCircularViewLabelText:contains(pBAD promoter)`).should(
       "not.exist"
     );
-    cy.dragBetween(
-      ".veRotateCircularSlider .bp6-slider-handle",
-      ".veTabCircularMap"
-    );
-    // the exact angle depends on the slider's on-screen geometry, so only check that it rotated
-    cy.get(`.circularViewSvg g[style*="transform: rotate("]`).should($g => {
-      expect($g.attr("style")).not.to.contain("rotate(0deg)");
+    // Click the slider track 105 (of 360) units right of the handle: a rotation of
+    // 360 - 105 = 255deg, whatever the slider's size on screen.
+    cy.get(".veRotateCircularSlider .bp6-slider-handle").then($handle => {
+      const handle = $handle[0].getBoundingClientRect();
+      const track = Cypress.$(
+        ".veRotateCircularSlider .bp6-slider-track"
+      )[0].getBoundingClientRect();
+      const position = {
+        button: 0,
+        clientX: handle.left + handle.width / 2 + (105 * track.width) / 360,
+        clientY: handle.top + handle.height / 2,
+        force: true
+      };
+      cy.get(".veRotateCircularSlider .bp6-slider-track").trigger(
+        "mousedown",
+        position
+      );
+      cy.document().trigger("mouseup", position);
     });
+    cy.get(`.circularViewSvg g[style="transform: rotate(255deg);"]`);
     cy.get(`.veCircularViewLabelText:contains(pBAD promoter)`);
     cy.dragBetween(
       ".veZoomCircularSlider .bp6-slider-handle",
