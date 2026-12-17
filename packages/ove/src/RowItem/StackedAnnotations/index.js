@@ -136,6 +136,7 @@ function StackedAnnotations(props) {
           gapsBefore={gapsBefore}
           color={annotationColor}
           width={result.width}
+          xStart={result.xStart}
           annotationRange={annotationRange}
           widthInBps={annotationRange.end - annotationRange.start + 1}
           charWidth={charWidth}

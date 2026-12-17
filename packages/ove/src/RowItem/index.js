@@ -369,6 +369,12 @@ export default function RowItem(props) {
 
   const translationCommonProps = {
     CompOverride: Translations,
+    // like Sequence: when scrolling (alignments, zoomed linear view), only the
+    // amino acids in the visible range are drawn
+    scrollData,
+    scrollWidth:
+      ((alignmentData ? alignmentData.sequence : row.sequence) || "").length *
+      charWidth,
     showAminoAcidNumbers: showAminoAcidNumbers,
     showAminoAcidUnitAsCodon: showAminoAcidUnitAsCodon,
     sequenceLength,

@@ -288,6 +288,36 @@ describe("alignment", function () {
     cy.selectAlignmentRange(5, 20);
     cy.contains(".ove-sidebar-container .property-region", "5 - 20");
   });
+  it("draws the translations only around the visible part of the alignment", function () {
+    // the reference of this alignment has several CDS features (7.6 kb), which
+    // would draw ~1650 amino acids if the whole length was drawn
+    cy.visit("#/Alignment?alignmentDataId=39", {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          "alignmentAnnotationVisibility",
+          JSON.stringify({ features: true, cdsFeatureTranslations: true })
+        );
+      }
+    });
+    cy.get(".veAlignmentName");
+    cy.scrollAlignmentToPercent(0.9);
+    const aminoAcids = `[data-alignment-track-index="0"] .translationLayer > g`;
+    cy.get(aminoAcids).should("have.length.within", 1, 200);
+    // the amino acids that are drawn are where the alignment is scrolled to
+    cy.get(".alignmentHolder").then(holderEl => {
+      const holder = holderEl[0].getBoundingClientRect();
+      cy.get(aminoAcids).should(els => {
+        const onScreen = [...els].filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.right > holder.left && r.left < holder.right;
+        });
+        expect(onScreen.length).to.be.greaterThan(20);
+      });
+    });
+    // scrolling to a part without CDS removes them
+    cy.scrollAlignmentToPercent(0.6);
+    cy.get(aminoAcids).should("not.exist");
+  });
 });
 
 Cypress.on("uncaught:exception", (err, runnable) => {

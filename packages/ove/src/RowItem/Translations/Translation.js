@@ -6,6 +6,12 @@ import {
 import AASliver from "./AASliver";
 import { pureNoFunc } from "@opencloning/tg-oss-ui";
 import { proteinAlphabet } from "@opencloning/tg-oss-sequence-utils";
+import { view } from "@risingstack/react-easy-state";
+import { getVisibleStartEnd } from "../../utils/getVisibleStartEnd";
+
+// amino acids this far (in px) outside the visible range are still drawn, so
+// that they are already there when scrolling a little
+const VISIBLE_RANGE_BUFFER = 400;
 
 class Translation extends React.Component {
   state = {
@@ -35,7 +41,10 @@ class Translation extends React.Component {
       sequenceLength,
       getGaps,
       colorType,
-      isProtein
+      isProtein,
+      scrollData,
+      scrollWidth,
+      xStart = 0
     } = this.props;
     const { hasMounted } = this.state;
     const { annotation } = annotationRange;
@@ -56,6 +65,19 @@ class Translation extends React.Component {
       subrangeStartRelativeToAnnotationStart,
       aminoAcids
     );
+
+    // when scrolling (alignments, zoomed linear view), only the amino acids in the
+    // visible range are drawn, like the bases in Sequence
+    let visibleStart = -Infinity;
+    let visibleEnd = Infinity;
+    if (scrollData) {
+      const visibleRange = getVisibleStartEnd({
+        scrollData,
+        width: scrollWidth
+      });
+      visibleStart = visibleRange.visibleStart - VISIBLE_RANGE_BUFFER;
+      visibleEnd = visibleRange.visibleEnd + VISIBLE_RANGE_BUFFER;
+    }
 
     //we then loop over all the amino acids in the sub range and draw them onto the row
     let prevAaSliver;
@@ -117,6 +139,15 @@ class Translation extends React.Component {
         }).gapsInside;
         // var relativeAAPositionInTranslation = annotationRange.start % bpsPerRow + index;
         const relativeAAPositionInTranslation = index;
+        const x =
+          xStart +
+          (relativeAAPositionInTranslation + gapsInsideFeatureStartToBp) *
+            charWidth;
+        if (x + charWidth < visibleStart || x > visibleEnd) {
+          prevAaSliver = aminoAcidSliver;
+          nextAaSliver = aminoAcidsForSubrange[index + 2];
+          return null;
+        }
         const aminoAcid = aminoAcidSliver.aminoAcid || {};
         //get the codonIndices relative to
         const alphVal = proteinAlphabet[aminoAcid.value];
@@ -196,4 +227,5 @@ Part of ${annotation.translationType} Translation from BPs ${
   }
 }
 
-export default pureNoFunc(Translation);
+// view: re-renders when scrollData changes (scrolling), like Sequence and Axis
+export default pureNoFunc(view(Translation));
