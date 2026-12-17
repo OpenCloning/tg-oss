@@ -51,7 +51,6 @@ import {
   updateSelectionOrCaret as _updateSelectionOrCaret,
   editorDragStopped
 } from "../withEditorInteractions/clickAndDragUtils";
-import { ResizeSensor } from "@blueprintjs/core";
 import ReactDraggable from "react-draggable";
 import draggableClassnames from "../constants/draggableClassnames";
 import Caret from "../RowItem/Caret";
@@ -80,6 +79,7 @@ import { coerceInitialValue } from "./coerceInitialValue";
 import { tabHeight } from "../constants";
 import LabileSitesLayer from "./LabileSitesLayer";
 import PropertySidePanel from "../PropertySidePanel";
+import useElementWidth from "../utils/useElementWidth";
 import {
   getAlignedAminoAcidSequenceProps,
   getLabileSites,
@@ -172,7 +172,11 @@ export const AlignmentView = props => {
     ...rest
   } = props;
 
-  const [width, setWidth] = useState(0);
+  // throttled: every change of width re-renders the whole alignment
+  const [alignmentContainerRef, measuredWidth] = useElementWidth({
+    throttleMs: 200
+  });
+  const width = measuredWidth || 0;
   const [nameDivWidth, setNameDivWidth] = useState(140);
   const [charWidthInLinearView, _setCharWidthInLinearView] = useState(
     charWidthInLinearViewDefault
@@ -212,7 +216,7 @@ export const AlignmentView = props => {
   // the visible part of the tracks (used to render only what's in view) is
   // everything right of the name column, so keep it in sync with both widths
   useEffect(() => {
-    // width is 0 until the ResizeSensor reports the real size
+    // width is 0 until the container has been measured
     easyStore.current.viewportWidth = width ? width - nameDivWidth : 400;
   }, [width, nameDivWidth]);
 
@@ -1091,15 +1095,6 @@ export const AlignmentView = props => {
     );
   };
 
-  // memoized so that the throttle is kept across renders
-  const handleResize = useMemo(
-    () =>
-      throttle(([e]) => {
-        setWidth(e.contentRect.width);
-      }, 200),
-    []
-  );
-
   const removeMinimapHighlightForMouseLeave = () => {
     const minimapLaneEl = document.querySelector(`.minimapLane.lane-hovered`);
     if (!minimapLaneEl) return;
@@ -1635,328 +1630,327 @@ export const AlignmentView = props => {
           flexDirection: "row"
         }}
       >
-        <ResizeSensor onResize={handleResize}>
-          <div
-            style={{
-              height: height || (isPairwise ? "auto" : viewportHeight * 0.88),
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              position: "relative",
-              overflowY: "auto",
-              ...style
-              // borderTop: "1px solid black"
-            }}
-            tabIndex={0}
-            className="alignmentView"
+        <div
+          ref={alignmentContainerRef}
+          style={{
+            height: height || (isPairwise ? "auto" : viewportHeight * 0.88),
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            position: "relative",
+            overflowY: "auto",
+            ...style
+            // borderTop: "1px solid black"
+          }}
+          tabIndex={0}
+          className="alignmentView"
+        >
+          <DragDropContext
+            onDragStart={onTrackDragStart}
+            onDragEnd={onTrackDragEnd}
           >
-            <DragDropContext
-              onDragStart={onTrackDragStart}
-              onDragEnd={onTrackDragEnd}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                position: "relative",
+                width: "100%",
+                overflowY: "auto"
+              }}
+              className="alignmentView-top-container"
             >
               <div
                 style={{
+                  paddingTop: "3px",
+                  paddingBottom: "5px",
+                  borderBottom: "1px solid",
                   display: "flex",
-                  flexDirection: "column",
-                  position: "relative",
+                  minHeight: "32px",
                   width: "100%",
-                  overflowY: "auto"
+                  flexWrap: "wrap",
+                  flexDirection: "row",
+                  flex: "0 0 auto"
                 }}
-                className="alignmentView-top-container"
+                className="ve-alignment-top-bar"
               >
-                <div
-                  style={{
-                    paddingTop: "3px",
-                    paddingBottom: "5px",
-                    borderBottom: "1px solid",
-                    display: "flex",
-                    minHeight: "32px",
-                    width: "100%",
-                    flexWrap: "wrap",
-                    flexDirection: "row",
-                    flex: "0 0 auto"
-                  }}
-                  className="ve-alignment-top-bar"
-                >
-                  {additionalTopLeftEl}
-                  {handleBackButtonClicked && (
-                    <Tooltip content="Back to Pairwise Alignment Overview">
-                      <Button
-                        icon="arrow-left"
-                        onClick={() => {
-                          handleBackButtonClicked();
-                          caretPositionUpdate(-1);
-                        }}
-                        small
-                        intent={Intent.PRIMARY}
-                        minimal
-                        style={{ marginRight: 10 }}
-                        className="alignmentViewBackButton"
-                      />
-                    </Tooltip>
-                  )}
-
-                  <div style={{ display: "flex" }}>
-                    <EditableText
-                      disabled={!handleAlignmentRename}
-                      onChange={v => {
-                        setAlignmentName(v);
-                      }}
-                      maxLength={399} //stop the name from being tooo long
-                      value={alignmentName}
-                      onConfirm={async v => {
-                        if (!v) {
-                          setAlignmentName(_alignmentName);
-                          return;
-                        }
-                        if (v === _alignmentName) {
-                          return; //already saved this name
-                        }
-                        setSaveMessage("Alignment Renaming..");
-                        setSaveMessageLoading(true);
-                        await handleAlignmentRename(v, props);
-                        setSaveMessage("Rename Successful");
-                        setSaveMessageLoading(false);
-                        setTimeout(() => {
-                          setSaveMessage(undefined);
-                          setSaveMessageLoading(false);
-                        }, 5000);
-                      }}
-                      selectAllOnFocus={true}
-                      className="veAlignmentName"
-                    />
-                    &nbsp;&nbsp;&nbsp;
-                    <div
-                      className="veAlignmentType"
-                      style={{
-                        paddingTop: "3px",
-                        fontSize: "14px",
-                        color: "grey",
-                        maxWidth: "300px",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap"
-                      }}
-                      data-title={alignmentType || "Unknown Alignment Type"}
-                    >
-                      {alignmentType || "Unknown Alignment Type"}
-                    </div>
-                  </div>
-
-                  {unmappedSeqs && (
-                    <InfoHelper
-                      size={20}
-                      content={
-                        <div>
-                          This alignment had sequences that did not map to the
-                          template sequence:
-                          {unmappedSeqs.map(({ sequenceData }, i) => (
-                            <div key={i}>{sequenceData.name}</div>
-                          ))}
-                        </div>
-                      }
-                      intent="warning"
-                      icon="warning-sign"
-                    />
-                  )}
-                  {!isInPairwiseOverviewView && (
-                    <UncontrolledSliderWithPlusMinusBtns
-                      noWraparound
-                      bindOutsideChangeHelper={bindOutsideChangeHelper.current}
-                      onClick={() => {
-                        setTimeout(scrollToCaret, 0);
-                      }}
-                      minCharWidth={getMinCharWidth()}
-                      onChange={async zoomLvl => {
-                        isZooming.current = true;
-                        setTimeout(() => {
-                          isZooming.current = false;
-                        }, 10);
-                        // zoomLvl is in the range of 0 to 10
-                        const minCharWidth = getMinCharWidth();
-                        const scaleFactor = Math.pow(12 / minCharWidth, 1 / 10);
-                        const newCharWidth =
-                          minCharWidth * Math.pow(scaleFactor, zoomLvl);
-                        await setCharWidthInLinearView({
-                          charWidthInLinearView: newCharWidth
-                        });
-                        await scrollToCaret();
-                        await updateLabelsForInViewFeatures({
-                          rectElement: ".alignmentHolder"
-                        });
-                      }}
-                      coerceInitialValue={coerceInitialValue}
-                      title="Adjust Zoom Level"
-                      style={{ paddingTop: "4px", width: 100 }}
-                      className="veZoomAlignmentSlider ove-slider"
-                      labelRenderer={false}
-                      initialValue={charWidth}
-                      stepSize={0.05} //was 0.01
-                      max={10}
-                      min={0}
-                      clickStepSize={0.5}
-                    />
-                  )}
-                  {!noVisibilityOptions && !isInPairwiseOverviewView && (
-                    <AlignmentVisibilityTool
-                      currentPairwiseAlignmentIndex={
-                        currentPairwiseAlignmentIndex
-                      }
-                      {...alignmentVisibilityToolOptions}
-                    />
-                  )}
-                  <AlignmentSearchBar
-                    alignmentTracks={alignmentTracks}
-                    id={id}
-                    setSearchMatchLayers={setSearchMatchLayers}
-                  />
-                  <FindMismatches
-                    alignmentJson={alignmentTracks}
-                    id={id}
-                    onFilterChange={handleFilterChange}
-                  />
-                  {additionalTopEl}
-                  {saveMessage && (
-                    <div
-                      className="ove-menu-toast"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        marginLeft: "auto",
-                        marginRight: 10
-                      }}
-                    >
-                      {saveMessageLoading ? (
-                        <div>
-                          <Spinner size={15}></Spinner>
-                        </div>
-                      ) : (
-                        <Icon icon="tick-circle" intent="success"></Icon>
-                      )}{" "}
-                      &nbsp;
-                      {saveMessage}
-                    </div>
-                  )}
-                  {!propertySidePanel.isOpen && (
+                {additionalTopLeftEl}
+                {handleBackButtonClicked && (
+                  <Tooltip content="Back to Pairwise Alignment Overview">
                     <Button
-                      small
-                      minimal
-                      className={"showTrackPropertiesBtn"}
-                      icon={"menu-closed"}
-                      intent="primary"
-                      style={{ marginLeft: "auto" }}
+                      icon="arrow-left"
                       onClick={() => {
-                        setPropertySidePanel(prev => {
-                          return {
-                            ...prev,
-                            isOpen: true
-                          };
-                        });
+                        handleBackButtonClicked();
+                        caretPositionUpdate(-1);
                       }}
-                      data-tip={"Show Track Properties"}
-                    ></Button>
-                  )}
+                      small
+                      intent={Intent.PRIMARY}
+                      minimal
+                      style={{ marginRight: 10 }}
+                      className="alignmentViewBackButton"
+                    />
+                  </Tooltip>
+                )}
+
+                <div style={{ display: "flex" }}>
+                  <EditableText
+                    disabled={!handleAlignmentRename}
+                    onChange={v => {
+                      setAlignmentName(v);
+                    }}
+                    maxLength={399} //stop the name from being tooo long
+                    value={alignmentName}
+                    onConfirm={async v => {
+                      if (!v) {
+                        setAlignmentName(_alignmentName);
+                        return;
+                      }
+                      if (v === _alignmentName) {
+                        return; //already saved this name
+                      }
+                      setSaveMessage("Alignment Renaming..");
+                      setSaveMessageLoading(true);
+                      await handleAlignmentRename(v, props);
+                      setSaveMessage("Rename Successful");
+                      setSaveMessageLoading(false);
+                      setTimeout(() => {
+                        setSaveMessage(undefined);
+                        setSaveMessageLoading(false);
+                      }, 5000);
+                    }}
+                    selectAllOnFocus={true}
+                    className="veAlignmentName"
+                  />
+                  &nbsp;&nbsp;&nbsp;
+                  <div
+                    className="veAlignmentType"
+                    style={{
+                      paddingTop: "3px",
+                      fontSize: "14px",
+                      color: "grey",
+                      maxWidth: "300px",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap"
+                    }}
+                    data-title={alignmentType || "Unknown Alignment Type"}
+                  >
+                    {alignmentType || "Unknown Alignment Type"}
+                  </div>
                 </div>
-                {hasTemplate ? (
-                  <>
-                    <div className="alignmentTrackFixedToTop">
-                      {getTrackVis(
-                        [firstTrack],
-                        true,
-                        alignmentTracks,
-                        aminoAcidAlignmentProperties,
-                        labileSites
-                      )}
-                    </div>
+
+                {unmappedSeqs && (
+                  <InfoHelper
+                    size={20}
+                    content={
+                      <div>
+                        This alignment had sequences that did not map to the
+                        template sequence:
+                        {unmappedSeqs.map(({ sequenceData }, i) => (
+                          <div key={i}>{sequenceData.name}</div>
+                        ))}
+                      </div>
+                    }
+                    intent="warning"
+                    icon="warning-sign"
+                  />
+                )}
+                {!isInPairwiseOverviewView && (
+                  <UncontrolledSliderWithPlusMinusBtns
+                    noWraparound
+                    bindOutsideChangeHelper={bindOutsideChangeHelper.current}
+                    onClick={() => {
+                      setTimeout(scrollToCaret, 0);
+                    }}
+                    minCharWidth={getMinCharWidth()}
+                    onChange={async zoomLvl => {
+                      isZooming.current = true;
+                      setTimeout(() => {
+                        isZooming.current = false;
+                      }, 10);
+                      // zoomLvl is in the range of 0 to 10
+                      const minCharWidth = getMinCharWidth();
+                      const scaleFactor = Math.pow(12 / minCharWidth, 1 / 10);
+                      const newCharWidth =
+                        minCharWidth * Math.pow(scaleFactor, zoomLvl);
+                      await setCharWidthInLinearView({
+                        charWidthInLinearView: newCharWidth
+                      });
+                      await scrollToCaret();
+                      await updateLabelsForInViewFeatures({
+                        rectElement: ".alignmentHolder"
+                      });
+                    }}
+                    coerceInitialValue={coerceInitialValue}
+                    title="Adjust Zoom Level"
+                    style={{ paddingTop: "4px", width: 100 }}
+                    className="veZoomAlignmentSlider ove-slider"
+                    labelRenderer={false}
+                    initialValue={charWidth}
+                    stepSize={0.05} //was 0.01
+                    max={10}
+                    min={0}
+                    clickStepSize={0.5}
+                  />
+                )}
+                {!noVisibilityOptions && !isInPairwiseOverviewView && (
+                  <AlignmentVisibilityTool
+                    currentPairwiseAlignmentIndex={
+                      currentPairwiseAlignmentIndex
+                    }
+                    {...alignmentVisibilityToolOptions}
+                  />
+                )}
+                <AlignmentSearchBar
+                  alignmentTracks={alignmentTracks}
+                  id={id}
+                  setSearchMatchLayers={setSearchMatchLayers}
+                />
+                <FindMismatches
+                  alignmentJson={alignmentTracks}
+                  id={id}
+                  onFilterChange={handleFilterChange}
+                />
+                {additionalTopEl}
+                {saveMessage && (
+                  <div
+                    className="ove-menu-toast"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      marginLeft: "auto",
+                      marginRight: 10
+                    }}
+                  >
+                    {saveMessageLoading ? (
+                      <div>
+                        <Spinner size={15}></Spinner>
+                      </div>
+                    ) : (
+                      <Icon icon="tick-circle" intent="success"></Icon>
+                    )}{" "}
+                    &nbsp;
+                    {saveMessage}
+                  </div>
+                )}
+                {!propertySidePanel.isOpen && (
+                  <Button
+                    small
+                    minimal
+                    className={"showTrackPropertiesBtn"}
+                    icon={"menu-closed"}
+                    intent="primary"
+                    style={{ marginLeft: "auto" }}
+                    onClick={() => {
+                      setPropertySidePanel(prev => {
+                        return {
+                          ...prev,
+                          isOpen: true
+                        };
+                      });
+                    }}
+                    data-tip={"Show Track Properties"}
+                  ></Button>
+                )}
+              </div>
+              {hasTemplate ? (
+                <>
+                  <div className="alignmentTrackFixedToTop">
                     {getTrackVis(
-                      otherTracks,
-                      false,
+                      [firstTrack],
+                      true,
                       alignmentTracks,
                       aminoAcidAlignmentProperties,
                       labileSites
                     )}
-                  </>
-                ) : (
-                  getTrackVis(
-                    alignmentTracks,
+                  </div>
+                  {getTrackVis(
+                    otherTracks,
                     false,
                     alignmentTracks,
                     aminoAcidAlignmentProperties,
                     labileSites
-                  )
-                )}
-              </div>
-            </DragDropContext>
-            {!isInPairwiseOverviewView && (
-              <div
-                className="alignmentViewBottomBar"
-                style={{
-                  // flexGrow: 1,
-                  // minHeight: "-webkit-min-content", //https://stackoverflow.com/questions/28029736/how-to-prevent-a-flex-item-from-shrinking-smaller-than-its-content
-                  maxHeight: 210,
-                  marginTop: 4,
-                  paddingTop: 4,
-                  borderTop: "1px solid lightgrey",
-                  display: "flex"
+                  )}
+                </>
+              ) : (
+                getTrackVis(
+                  alignmentTracks,
+                  false,
+                  alignmentTracks,
+                  aminoAcidAlignmentProperties,
+                  labileSites
+                )
+              )}
+            </div>
+          </DragDropContext>
+          {!isInPairwiseOverviewView && (
+            <div
+              className="alignmentViewBottomBar"
+              style={{
+                // flexGrow: 1,
+                // minHeight: "-webkit-min-content", //https://stackoverflow.com/questions/28029736/how-to-prevent-a-flex-item-from-shrinking-smaller-than-its-content
+                maxHeight: 210,
+                marginTop: 4,
+                paddingTop: 4,
+                borderTop: "1px solid lightgrey",
+                display: "flex"
+              }}
+            >
+              <Minimap
+                selectionLayerComp={
+                  <>
+                    <PerformantSelectionLayer
+                      is
+                      hideCarets
+                      className="veAlignmentSelectionLayer veMinimapSelectionLayer"
+                      easyStore={easyStore.current}
+                      sequenceLength={maxLength}
+                      charWidth={getMinCharWidth(true)}
+                      row={{ start: 0, end: maxLength - 1 }}
+                    />
+                    <PerformantCaret
+                      style={{
+                        opacity: 0.2
+                      }}
+                      className="veAlignmentSelectionLayer veMinimapSelectionLayer"
+                      sequenceLength={maxLength}
+                      charWidth={getMinCharWidth(true)}
+                      row={{ start: 0, end: maxLength - 1 }}
+                      easyStore={easyStore.current}
+                    />
+                  </>
+                }
+                alignmentTracks={alignmentTracks}
+                activeFilterType={activeFilterType}
+                dimensions={{
+                  width: Math.max(width, 10) || 10
                 }}
-              >
-                <Minimap
-                  selectionLayerComp={
-                    <>
-                      <PerformantSelectionLayer
-                        is
-                        hideCarets
-                        className="veAlignmentSelectionLayer veMinimapSelectionLayer"
-                        easyStore={easyStore.current}
-                        sequenceLength={maxLength}
-                        charWidth={getMinCharWidth(true)}
-                        row={{ start: 0, end: maxLength - 1 }}
-                      />
-                      <PerformantCaret
-                        style={{
-                          opacity: 0.2
-                        }}
-                        className="veAlignmentSelectionLayer veMinimapSelectionLayer"
-                        sequenceLength={maxLength}
-                        charWidth={getMinCharWidth(true)}
-                        row={{ start: 0, end: maxLength - 1 }}
-                        easyStore={easyStore.current}
-                      />
-                    </>
-                  }
-                  alignmentTracks={alignmentTracks}
-                  activeFilterType={activeFilterType}
-                  dimensions={{
-                    width: Math.max(width, 10) || 10
-                  }}
-                  nameDivOffsetPercent={0}
-                  scrollYToTrack={scrollYToTrack}
-                  onSizeAdjust={onMinimapSizeAdjust}
-                  minSliderSize={minSliderSize}
-                  laneHeight={
-                    minimapLaneHeight || (alignmentTracks.length > 5 ? 10 : 17)
-                  }
-                  laneSpacing={
-                    minimapLaneSpacing || (alignmentTracks.length > 5 ? 2 : 1)
-                  }
-                  easyStore={easyStore.current}
-                  numBpsShownInLinearView={getNumBpsShownInLinearView()}
-                  scrollAlignmentView={false}
-                  onMinimapScrollX={scrollAlignmentToPercent}
-                />
-              </div>
-            )}
-            <GlobalDialog
-            // {...pickedUserDefinedHandlersAndOpts}
-            // dialogOverrides={pick(this.props, [
-            //   "AddOrEditFeatureDialogOverride",
-            //   "AddOrEditPartDialogOverride",
-            //   "AddOrEditPrimerDialogOverride"
-            // ])}
-            />
-          </div>
-        </ResizeSensor>
+                nameDivOffsetPercent={0}
+                scrollYToTrack={scrollYToTrack}
+                onSizeAdjust={onMinimapSizeAdjust}
+                minSliderSize={minSliderSize}
+                laneHeight={
+                  minimapLaneHeight || (alignmentTracks.length > 5 ? 10 : 17)
+                }
+                laneSpacing={
+                  minimapLaneSpacing || (alignmentTracks.length > 5 ? 2 : 1)
+                }
+                easyStore={easyStore.current}
+                numBpsShownInLinearView={getNumBpsShownInLinearView()}
+                scrollAlignmentView={false}
+                onMinimapScrollX={scrollAlignmentToPercent}
+              />
+            </div>
+          )}
+          <GlobalDialog
+          // {...pickedUserDefinedHandlersAndOpts}
+          // dialogOverrides={pick(this.props, [
+          //   "AddOrEditFeatureDialogOverride",
+          //   "AddOrEditPartDialogOverride",
+          //   "AddOrEditPrimerDialogOverride"
+          // ])}
+          />
+        </div>
         {propertySidePanel.isOpen && (
           <PropertySidePanelWithSelection
             easyStore={easyStore.current}
