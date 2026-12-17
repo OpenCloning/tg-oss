@@ -1,13 +1,18 @@
 export default popoverOverflowModifiers;
 declare namespace popoverOverflowModifiers {
     namespace preventOverflow {
-        let boundariesElement: string;
+        namespace options {
+            let rootBoundary: string;
+        }
     }
     namespace hide {
         let enabled: boolean;
     }
     namespace flip {
-        let boundariesElement_1: string;
-        export { boundariesElement_1 as boundariesElement };
+        export namespace options_1 {
+            let rootBoundary_1: string;
+            export { rootBoundary_1 as rootBoundary };
+        }
+        export { options_1 as options };
     }
 }
