@@ -3,4 +3,7 @@
 
 yarn lint-staged --relative
 
+# Unused / unlisted dependencies (see knip.jsonc). Runs on the whole repo, not only the staged files.
+yarn knip
+
 bun test

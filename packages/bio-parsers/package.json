@@ -29,8 +29,5 @@
     "build": "bun ../../tools/scripts/build.mjs",
     "lint": "yarn run -T eslint \"**/*.{ts,tsx,js,jsx}\" package.json --max-warnings=0",
     "test": "cd ../.. && bun test packages/bio-parsers"
-  },
-  "devDependencies": {
-    "@types/events": "^3"
   }
 }

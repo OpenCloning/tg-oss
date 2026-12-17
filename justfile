@@ -64,3 +64,8 @@ e2e-open pkg *args:
 [group('lint')]
 lint pkg="":
     {{ if pkg == "" { "yarn lint" } else { "yarn workspace @opencloning/tg-oss-" + pkg + " lint" } }}
+
+# Unused / unlisted dependencies of every package (knip, see knip.jsonc). Also run by the pre-commit hook and CI.
+[group('lint')]
+knip:
+    yarn knip

@@ -1,5 +1,5 @@
-# Unit tests (bun) and Cypress e2e tests. Both collect coverage, which the last job merges and
-# uploads to Codecov (see codecov.yml).
+# Unit tests (bun), Cypress e2e tests and knip (unused / unlisted dependencies). The tests
+# collect coverage, which the last job merges and uploads to Codecov (see codecov.yml).
 name: CI
 
 on:
@@ -38,6 +38,22 @@ jobs:
         with:
           name: coverage-bun
           path: coverage/lcov.info
+
+  # Unused / unlisted dependencies (see knip.jsonc); the pre-commit hook runs it too
+  knip:
+    name: knip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Enable corepack (Yarn version from package.json)
+        run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Run knip
+        run: yarn knip
 
   cypress-e2e:
     name: cypress-e2e (${{ matrix.package }}${{ matrix.split && format(' {0}/{1}', matrix.group, matrix.split) || '' }})

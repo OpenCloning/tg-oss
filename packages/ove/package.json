@@ -43,8 +43,6 @@
     "pluralize": "^7.0.0",
     "popper.js": "^1.16.1",
     "prop-types": "^15.6.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
     "react-draggable": "4.4.5",
     "react-dropzone": "^11.4.2",
     "react-redux": "^8.0.5",
@@ -57,8 +55,14 @@
     "tg-use-local-storage-state": "^16.0.3",
     "use-debounce": "^8.0.4"
   },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
     "biomsa": "^0.2.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-markdown": "9.0.1",
     "remark-gfm": "^4.0.0",
     "to-regex-range": "5.0.1"
