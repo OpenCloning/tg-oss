@@ -11989,7 +11989,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { allPathsLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-all-paths-loader" */
-          "./allPathsLoader-JVp290tM.js"
+          "./allPathsLoader-CBgaX3FG.js"
         );
         return { allPathsLoader };
       }), true ? [] : void 0, import.meta.url)).allPathsLoader;
@@ -11997,7 +11997,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { splitPathsBySizeLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-split-paths-by-size-loader" */
-          "./splitPathsBySizeLoader-B6oGl1a1.js"
+          "./splitPathsBySizeLoader-DlNAw0fd.js"
         );
         return { splitPathsBySizeLoader };
       }), true ? [] : void 0, import.meta.url)).splitPathsBySizeLoader;
@@ -106977,8 +106977,13 @@ function genbankToJson(string2, options2 = {}) {
       }
     }
     const key = lineArr[0];
+    if (key === "__proto__") {
+      addMessage("Warning: This qualifier has been ignored: " + line.trim());
+      currentFeatureNote = void 0;
+      return;
+    }
     const currentNotes = getCurrentFeature().notes;
-    if (currentNotes[key]) {
+    if (Object.hasOwn(currentNotes, key)) {
       currentNotes[key].push(val);
     } else {
       currentNotes[key] = [val];
