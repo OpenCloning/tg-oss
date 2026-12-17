@@ -40,6 +40,12 @@
   -ms-overflow-style: none; /* Internet Explorer 10+ */
   scrollbar-width: none; /* Firefox */
 }
+/* dragging in the alignment or the minimap selects bases or scrolls, never text
+   (replaces react-draggable's enableUserSelectHack, which restyles the whole page) */
+.alignmentHolder,
+.alignmentMinimap {
+  user-select: none;
+}
 
 .alignmentTrackName {
   background: white;

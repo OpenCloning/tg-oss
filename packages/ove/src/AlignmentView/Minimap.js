@@ -399,6 +399,8 @@ const YellowScrollHandle = view(
           bounds="parent"
           zIndex={105}
           handle=".handle"
+          // see the alignment's Draggable in AlignmentView/index.js
+          enableUserSelectHack={false}
           position={{ x: xScroll, y: 0 }}
           axis="x"
           // onStart={this.onStart}

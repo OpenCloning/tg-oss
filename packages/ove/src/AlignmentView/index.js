@@ -1359,6 +1359,9 @@ export const AlignmentView = props => {
           >
             <ReactDraggable
               nodeRef={veTracksAndAlignmentHolder}
+              // the hack toggles a class on <body> at drag start and stop, which
+              // restyles the whole page; user-select: none in style.css instead
+              enableUserSelectHack={false}
               disabled={isTrackDragging}
               bounds={{ top: 0, left: 0, right: 0, bottom: 0 }}
               onDrag={

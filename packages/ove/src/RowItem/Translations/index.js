@@ -14,7 +14,9 @@ function getExtraInnerCompProps(
     annotationHeight,
     spaceBetweenAnnotations,
     sequenceLength,
-    aminoAcidNumbersHeight
+    aminoAcidNumbersHeight,
+    scrollData,
+    scrollWidth
   }
 ) {
   const anotationHeightNoSpace = annotationHeight - spaceBetweenAnnotations;
@@ -28,7 +30,9 @@ function getExtraInnerCompProps(
     annotationRange,
     isProtein,
     colorType,
-    sequenceLength
+    sequenceLength,
+    scrollData,
+    scrollWidth
   };
 }
 
