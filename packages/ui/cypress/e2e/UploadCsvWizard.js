@@ -419,13 +419,18 @@ josh,,g,false,dna,misc_feature
   it(`error if "id" passed as path in validateAgainstSchema`, done => {
     cy.visit("#/UploadCsvWizard");
 
+    // React re-renders after a render error, so the error can be thrown twice
+    let isDone = false;
     cy.on("uncaught:exception", err => {
       assert(
         err.message.includes(
           `Uploader was passed a validateAgainstSchema with a fields array that contains a field with a path of "id". This is not allowed.`
         )
       );
-      done();
+      if (!isDone) {
+        isDone = true;
+        done();
+      }
       return false;
     });
     cy.tgToggle("idAsPathShouldError");
@@ -645,13 +650,13 @@ a,,desc,,false,dna,misc_feature
     cy.get(
       ".bp6-dialog tr:contains(Sequence BPs) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(lolz)").click();
-    // eslint-disable-next-line cypress/no-unnecessary-waiting
-    cy.wait(200);
+    // the menu of a dropdown that is closing stays in the DOM (and visible)
+    // while it fades out, so wait until only the open dropdown's item is left
+    cy.get(".bp6-menu-item:contains(lolz)").should("have.length", 1).click();
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(typo)").click();
+    cy.get(".bp6-menu-item:contains(typo)").should("have.length", 1).click();
 
     cy.contains("Review and Edit Data").click();
     cy.get(".bp6-button:contains(Add 10 Rows)").eq(1).click();
