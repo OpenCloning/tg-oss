@@ -650,12 +650,13 @@ a,,desc,,false,dna,misc_feature
     cy.get(
       ".bp6-dialog tr:contains(Sequence BPs) .bp6-multi-select-tag-input-input"
     ).click();
-    // the closing menu stays in the DOM, hidden, while it animates out
-    cy.get(".bp6-menu-item:contains(lolz):visible").click();
+    // the menu of a dropdown that is closing stays in the DOM (and visible)
+    // while it fades out, so wait until only the open dropdown's item is left
+    cy.get(".bp6-menu-item:contains(lolz)").should("have.length", 1).click();
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(typo):visible").click();
+    cy.get(".bp6-menu-item:contains(typo)").should("have.length", 1).click();
 
     cy.contains("Review and Edit Data").click();
     cy.get(".bp6-button:contains(Add 10 Rows)").eq(1).click();
@@ -836,7 +837,7 @@ a,,g,false,dna,misc_feature`,
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(name):visible").click();
+    cy.get(".bp6-menu-item:contains(name)").click();
     cy.contains(
       `Are you sure you want to edit the columm mapping? This will clear any changes you've already made to the table data`
     );
@@ -921,12 +922,12 @@ a,,g,false,dna,misc_feature`,
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(lalala):visible").click();
+    cy.get(".bp6-menu-item:contains(lalala)").click();
     cy.get(".bp6-dialog tr:contains(Name):contains(lalala)").click();
     cy.get(
       ".bp6-dialog tr:contains(Sequence BPs) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(zonk):visible").first().click();
+    cy.get(".bp6-menu-item:contains(zonk)").first().click();
     cy.contains("Review and Edit Data").click();
     cy.contains("Finalize Files").first().click();
     cy.contains(`Added Fixed Up Files test4.csv, test5.csv, test6.csv`);
