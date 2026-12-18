@@ -419,13 +419,18 @@ josh,,g,false,dna,misc_feature
   it(`error if "id" passed as path in validateAgainstSchema`, done => {
     cy.visit("#/UploadCsvWizard");
 
+    // React re-renders after a render error, so the error can be thrown twice
+    let isDone = false;
     cy.on("uncaught:exception", err => {
       assert(
         err.message.includes(
           `Uploader was passed a validateAgainstSchema with a fields array that contains a field with a path of "id". This is not allowed.`
         )
       );
-      done();
+      if (!isDone) {
+        isDone = true;
+        done();
+      }
       return false;
     });
     cy.tgToggle("idAsPathShouldError");
@@ -645,13 +650,12 @@ a,,desc,,false,dna,misc_feature
     cy.get(
       ".bp6-dialog tr:contains(Sequence BPs) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(lolz)").click();
-    // eslint-disable-next-line cypress/no-unnecessary-waiting
-    cy.wait(200);
+    // the closing menu stays in the DOM, hidden, while it animates out
+    cy.get(".bp6-menu-item:contains(lolz):visible").click();
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(typo)").click();
+    cy.get(".bp6-menu-item:contains(typo):visible").click();
 
     cy.contains("Review and Edit Data").click();
     cy.get(".bp6-button:contains(Add 10 Rows)").eq(1).click();
@@ -832,7 +836,7 @@ a,,g,false,dna,misc_feature`,
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(name)").click();
+    cy.get(".bp6-menu-item:contains(name):visible").click();
     cy.contains(
       `Are you sure you want to edit the columm mapping? This will clear any changes you've already made to the table data`
     );
@@ -917,12 +921,12 @@ a,,g,false,dna,misc_feature`,
     cy.get(
       ".bp6-dialog tr:contains(Name) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(lalala)").click();
+    cy.get(".bp6-menu-item:contains(lalala):visible").click();
     cy.get(".bp6-dialog tr:contains(Name):contains(lalala)").click();
     cy.get(
       ".bp6-dialog tr:contains(Sequence BPs) .bp6-multi-select-tag-input-input"
     ).click();
-    cy.get(".bp6-menu-item:contains(zonk)").first().click();
+    cy.get(".bp6-menu-item:contains(zonk):visible").first().click();
     cy.contains("Review and Edit Data").click();
     cy.contains("Finalize Files").first().click();
     cy.contains(`Added Fixed Up Files test4.csv, test5.csv, test6.csv`);
