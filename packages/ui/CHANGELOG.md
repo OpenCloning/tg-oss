@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v2.0.0...tg-oss-ui-v2.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* declare react and react-dom as peer dependencies, check dependencies with knip ([#28](https://github.com/OpenCloning/tg-oss/issues/28)) ([8139752](https://github.com/OpenCloning/tg-oss/commit/81397521a90d4584cc9fc070f7888b72b361a61a))
+
 ## [2.0.0](https://github.com/OpenCloning/tg-oss/compare/tg-oss-ui-v1.0.4...tg-oss-ui-v2.0.0) (2026-12-17)
 
 

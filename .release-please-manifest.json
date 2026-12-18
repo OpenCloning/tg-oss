@@ -2,7 +2,7 @@
   "packages/range-utils": "1.0.1",
   "packages/file-utils": "1.0.2",
   "packages/sequence-utils": "1.0.2",
-  "packages/bio-parsers": "1.0.3",
-  "packages/ui": "2.0.0",
-  "packages/ove": "3.0.0"
+  "packages/bio-parsers": "1.0.4",
+  "packages/ui": "2.0.1",
+  "packages/ove": "3.0.1"
 }
