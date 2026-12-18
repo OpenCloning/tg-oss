@@ -11989,7 +11989,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { allPathsLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-all-paths-loader" */
-          "./allPathsLoader-DastgBst.js"
+          "./allPathsLoader-CBgaX3FG.js"
         );
         return { allPathsLoader };
       }), true ? [] : void 0, import.meta.url)).allPathsLoader;
@@ -11997,7 +11997,7 @@ function getLoaderFn(options2) {
       return (yield __vitePreload(() => __async(this, null, function* () {
         const { splitPathsBySizeLoader } = yield import(
           /* webpackChunkName: "blueprint-icons-split-paths-by-size-loader" */
-          "./splitPathsBySizeLoader-DTM-3MUJ.js"
+          "./splitPathsBySizeLoader-DlNAw0fd.js"
         );
         return { splitPathsBySizeLoader };
       }), true ? [] : void 0, import.meta.url)).splitPathsBySizeLoader;
@@ -106977,8 +106977,13 @@ function genbankToJson(string2, options2 = {}) {
       }
     }
     const key = lineArr[0];
+    if (key === "__proto__") {
+      addMessage("Warning: This qualifier has been ignored: " + line.trim());
+      currentFeatureNote = void 0;
+      return;
+    }
     const currentNotes = getCurrentFeature().notes;
-    if (currentNotes[key]) {
+    if (Object.hasOwn(currentNotes, key)) {
       currentNotes[key].push(val);
     } else {
       currentNotes[key] = [val];
@@ -138912,15 +138917,16 @@ function showFileDialog({ multiple = false, onSelect }) {
 }
 __name(showFileDialog, "showFileDialog");
 const name$1 = "@opencloning/tg-oss-ove";
-const version = "3.0.0";
+const version = "3.0.1";
 const license = "MIT";
 const main = "./src/index.js";
 const types$1 = "./index.d.ts";
 const type = "module";
 const repository = { "type": "git", "url": "git+https://github.com/OpenCloning/tg-oss.git" };
 const exports$1 = { ".": { "types": "./index.d.ts", "import": "./index.es.js", "require": "./index.cjs" }, "./*": "./*" };
-const dependencies = { "@blueprintjs/core": "^6.25.0", "@hello-pangea/dnd": "16.2.0", "@opencloning/tg-oss-bio-parsers": "workspace:*", "@opencloning/tg-oss-file-utils": "workspace:*", "@opencloning/tg-oss-range-utils": "workspace:*", "@opencloning/tg-oss-sequence-utils": "workspace:*", "@opencloning/tg-oss-ui": "workspace:*", "@risingstack/react-easy-state": "^6.3.0", "@teselagen/react-list": "0.8.18", "@use-gesture/react": "10.3.0", "classnames": "^2.3.2", "clipboard": "^2.0.11", "color": "^3.2.1", "combokeys": "^3.0.1", "html2canvas": "^1.4.1", "immer": "^9.0.15", "is-mobile": "^3.0.0", "lodash-es": "^4.17.21", "nanoid": "^5.1.16", "node-interval-tree": "^1.3.3", "papaparse": "5.3.2", "paths-js": "^0.4.11", "pluralize": "^7.0.0", "popper.js": "^1.16.1", "prop-types": "^15.6.2", "react": "^18.3.1", "react-dom": "^18.3.1", "react-draggable": "4.4.5", "react-dropzone": "^11.4.2", "react-redux": "^8.0.5", "recompose": "npm:react-recompose@0.31.1", "redux": "^4.1.2", "redux-act": "^1.8.0", "redux-form": "^8.3.10", "redux-thunk": "2.4.1", "reselect": "^4.1.7", "tg-use-local-storage-state": "^16.0.3", "use-debounce": "^8.0.4" };
-const devDependencies = { "biomsa": "^0.2.4", "react-markdown": "9.0.1", "remark-gfm": "^4.0.0", "to-regex-range": "5.0.1" };
+const dependencies = { "@blueprintjs/core": "^6.25.0", "@hello-pangea/dnd": "16.2.0", "@opencloning/tg-oss-bio-parsers": "workspace:*", "@opencloning/tg-oss-file-utils": "workspace:*", "@opencloning/tg-oss-range-utils": "workspace:*", "@opencloning/tg-oss-sequence-utils": "workspace:*", "@opencloning/tg-oss-ui": "workspace:*", "@risingstack/react-easy-state": "^6.3.0", "@teselagen/react-list": "0.8.18", "@use-gesture/react": "10.3.0", "classnames": "^2.3.2", "clipboard": "^2.0.11", "color": "^3.2.1", "combokeys": "^3.0.1", "html2canvas": "^1.4.1", "immer": "^9.0.15", "is-mobile": "^3.0.0", "lodash-es": "^4.17.21", "nanoid": "^5.1.16", "node-interval-tree": "^1.3.3", "papaparse": "5.3.2", "paths-js": "^0.4.11", "pluralize": "^7.0.0", "popper.js": "^1.16.1", "prop-types": "^15.6.2", "react-draggable": "4.4.5", "react-dropzone": "^11.4.2", "react-redux": "^8.0.5", "recompose": "npm:react-recompose@0.31.1", "redux": "^4.1.2", "redux-act": "^1.8.0", "redux-form": "^8.3.10", "redux-thunk": "2.4.1", "reselect": "^4.1.7", "tg-use-local-storage-state": "^16.0.3", "use-debounce": "^8.0.4" };
+const peerDependencies = { "react": "^18.3.1", "react-dom": "^18.3.1" };
+const devDependencies = { "biomsa": "^0.2.4", "react": "^18.3.1", "react-dom": "^18.3.1", "react-markdown": "9.0.1", "remark-gfm": "^4.0.0", "to-regex-range": "5.0.1" };
 const scripts = { "start": "yarn run -T vite", "build": "bun ../../tools/scripts/build.mjs", "build:demo": "bun ../../tools/scripts/build.mjs --mode=demo", "build:umd": "bun ../../tools/scripts/build.mjs --mode=umd", "lint": 'yarn run -T eslint "**/*.{ts,tsx,js,jsx}" package.json --max-warnings=0', "test": "cd ../.. && bun test packages/ove", "e2e": "node ../../tools/scripts/e2e.mjs run --e2e", "launch-e2e": "node ../../tools/scripts/e2e.mjs open --e2e --browser chrome" };
 const packageJson = {
   name: name$1,
@@ -138932,6 +138938,7 @@ const packageJson = {
   repository,
   exports: exports$1,
   dependencies,
+  peerDependencies,
   devDependencies,
   scripts
 };
@@ -138944,6 +138951,7 @@ const _package = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   license,
   main,
   name: name$1,
+  peerDependencies,
   repository,
   scripts,
   type,
@@ -183197,7 +183205,7 @@ function VersionSwitcher({
   reactExports.useEffect(() => {
     (/* @__PURE__ */ __name(function fetchData() {
       return __async(this, null, function* () {
-        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B871gcKk.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-COfmUgBh.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-Wa6sFLtN.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-i3dHY0ks.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-D8eyE4je.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-DMLbaTq8.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
+        const res = yield __variableDynamicImportRuntimeHelper(/* @__PURE__ */ Object.assign({ "../../bio-parsers/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-CEO23TDn.js"), true ? [] : void 0, import.meta.url), "../../bio-parsers/package.json"), "../../file-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-COfmUgBh.js"), true ? [] : void 0, import.meta.url), "../../file-utils/package.json"), "../../ove/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => Promise.resolve().then(() => _package), true ? void 0 : void 0, import.meta.url), "../../ove/package.json"), "../../range-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-Wa6sFLtN.js"), true ? [] : void 0, import.meta.url), "../../range-utils/package.json"), "../../sequence-utils/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-i3dHY0ks.js"), true ? [] : void 0, import.meta.url), "../../sequence-utils/package.json"), "../package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-B2gZ5pbe.js"), true ? [] : void 0, import.meta.url), "../package.json"), "../../ui/package.json": /* @__PURE__ */ __name(() => __vitePreload(() => import("./package-Daoa9nsp.js"), true ? [] : void 0, import.meta.url), "../../ui/package.json") }), `../../${packageName}/package.json`, 4);
         setVersion(res.version);
         try {
           if (window.Cypress) return;
