@@ -5,7 +5,7 @@
 
 ### Bug Fixes
 
-* declare react and react-dom as peer dependencies, check dependencies with knip ([#28](https://github.com/OpenCloning/tg-oss/issues/28)) ([8139752](https://github.com/OpenCloning/tg-oss/commit/81397521a90d4584cc9fc070f7888b72b361a61a))
+* check dependencies with knip, remove the unused `@types/events` dev dependency ([#28](https://github.com/OpenCloning/tg-oss/issues/28)) ([8139752](https://github.com/OpenCloning/tg-oss/commit/81397521a90d4584cc9fc070f7888b72b361a61a))
 * update vulnerable dev dependencies, parse GenBank qualifiers named like Object.prototype members ([#30](https://github.com/OpenCloning/tg-oss/issues/30)) ([40459d4](https://github.com/OpenCloning/tg-oss/commit/40459d4c70b0f1b81ff5ae37b9fda64a649e5372))
 
 ## [1.0.3](https://github.com/OpenCloning/tg-oss/compare/tg-oss-bio-parsers-v1.0.2...tg-oss-bio-parsers-v1.0.3) (2026-12-01)
